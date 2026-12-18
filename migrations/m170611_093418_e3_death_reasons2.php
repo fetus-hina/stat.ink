@@ -18,6 +18,8 @@ final class m170611_093418_e3_death_reasons2 extends Migration
         $this->registerWeapons();
         $this->registerSubweapons();
         $this->registerSpecials();
+
+        return true;
     }
 
     #[Override]
@@ -26,6 +28,8 @@ final class m170611_093418_e3_death_reasons2 extends Migration
         $this->unregisterSpecials();
         $this->unregisterSubweapons();
         $this->unregisterWeapons();
+
+        return true;
     }
 
     private function registerWeapons(): void

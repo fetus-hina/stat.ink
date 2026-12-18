@@ -14,15 +14,9 @@ use yii\web\AssetBundle;
 
 final class Spl3BadgeAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@app/resources/badge3';
 
-    /**
-     * @var array{only: string[]}
-     */
     #[Override]
     public $publishOptions = [
         'only' => [

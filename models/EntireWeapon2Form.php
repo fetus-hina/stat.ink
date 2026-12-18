@@ -15,6 +15,7 @@ use DateTimeZone;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\PrefixedKey;
 use yii\base\Model;
 
 use function array_keys;
@@ -52,7 +53,7 @@ final class EntireWeapon2Form extends Model
             ->orderBy(['released_at' => SORT_DESC])
             ->limit(1)
             ->one();
-        return $latest !== null ? 'v' . $latest->tag : '';
+        return $latest !== null ? PrefixedKey::join(PrefixedKey::VERSION, $latest->tag) : '';
     }
 
     #[Override]
@@ -144,13 +145,13 @@ final class EntireWeapon2Form extends Model
 
                 case 1:
                     $version = $versions[0];
-                    $result['v' . $version->tag] = Yii::t('app', 'Version {0}', [
+                    $result[PrefixedKey::join(PrefixedKey::VERSION, $version->tag)] = Yii::t('app', 'Version {0}', [
                         Yii::t('app-version2', $version->name),
                     ]);
                     break;
 
                 default:
-                    $result['~v' . $group->tag] = Yii::t('app', 'Version {0}', [
+                    $result[PrefixedKey::join(PrefixedKey::VERSION_GROUP, $group->tag ?? '')] = Yii::t('app', 'Version {0}', [
                         Yii::t('app-version2', (string)$group->name),
                     ]);
                     usort(
@@ -159,7 +160,7 @@ final class EntireWeapon2Form extends Model
                     );
                     $n = count($versions);
                     foreach ($versions as $i => $version) {
-                        $result['v' . $version->tag] = sprintf(
+                        $result[PrefixedKey::join(PrefixedKey::VERSION, $version->tag)] = sprintf(
                             '%s %s',
                             $i === $n - 1 ? '┗' : '┣',
                             Yii::t('app', 'Version {0}', [
@@ -180,12 +181,10 @@ final class EntireWeapon2Form extends Model
     {
         $interval = new DateInterval('P1M');
         $date = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/UTC'))
+            ->setTimezone(new DateTimeZone('Etc/UTC'))
             ->setDate(2017, 7, 1)
             ->setTime(0, 0, 0);
-        $limit = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $limit = DateTimeHelper::utcNow();
         // The keys are UTC year-months (matching stat_weapon2_use_count_per_month.year_month),
         // so the display labels must be rendered in UTC too — otherwise a user-local timezone
         // west of UTC would shift midnight back into the previous month.

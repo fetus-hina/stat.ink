@@ -30,7 +30,7 @@ final class DownloadAction extends BaseAction
     #[Override]
     public function run(): ?array
     {
-        if (!$user = Yii::$app->user->getIdentity()) {
+        if (($user = Yii::$app->user->getIdentity()) === null) {
             throw new ServerErrorHttpException();
         }
         $this->user = $user;
@@ -85,7 +85,7 @@ final class DownloadAction extends BaseAction
         $battles = $this->user->getBattles()
             ->with([
                 'rule', 'map', 'weapon', 'rank', 'rankAfter',
-                'battlePlayers', 'battlePlayers.rank', 'battlePlayers.weapon',
+                'sortedBattlePlayers', 'sortedBattlePlayers.rank', 'sortedBattlePlayers.weapon',
             ])
             ->orderBy('{{battle}}.[[id]] ASC');
         $generator = static function () use ($battles): Generator {

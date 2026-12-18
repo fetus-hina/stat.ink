@@ -12,6 +12,7 @@ namespace app\models;
 use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "stat_salmon2_weapon_clear_rate".
@@ -20,7 +21,8 @@ use yii\db\ActiveRecord;
  * @property int $weapon_id
  * @property int $plays
  * @property int $cleared
- * @property string $last_data_at
+ * @property-read string $last_data_at
+ * @property-write string|ExpressionInterface $last_data_at
  *
  * @property SalmonMap2 $stage
  * @property Weapon2 $weapon
@@ -41,19 +43,9 @@ final class StatSalmon2WeaponClearRate extends ActiveRecord
             [['stage_id', 'weapon_id', 'plays', 'cleared'], 'default', 'value' => null],
             [['stage_id', 'weapon_id', 'plays', 'cleared'], 'integer'],
             [['last_data_at'], 'safe'],
-            [['stage_id', 'weapon_id'], 'unique',
-                'targetAttribute' => ['stage_id', 'weapon_id'],
-            ],
-            [['stage_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => SalmonMap2::class,
-                'targetAttribute' => ['stage_id' => 'id'],
-            ],
-            [['weapon_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => Weapon2::class,
-                'targetAttribute' => ['weapon_id' => 'id'],
-            ],
+            [['stage_id', 'weapon_id'], 'unique', 'targetAttribute' => ['stage_id', 'weapon_id']],
+            [['stage_id'], 'exist', 'skipOnError' => true, 'targetClass' => SalmonMap2::class, 'targetAttribute' => ['stage_id' => 'id']],
+            [['weapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Weapon2::class, 'targetAttribute' => ['weapon_id' => 'id']],
         ];
     }
 
@@ -69,11 +61,17 @@ final class StatSalmon2WeaponClearRate extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap2>
+     */
     public function getStage(): ActiveQuery
     {
         return $this->hasOne(SalmonMap2::class, ['id' => 'stage_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon2>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);

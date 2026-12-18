@@ -7,7 +7,9 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\RandomId;
 use app\components\helpers\SendouInk;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Ability3;
 use app\models\Ability3Power;
@@ -65,7 +67,7 @@ $powers = Ability3Power::summarize(
   ),
 );
 
-if ($powers) {
+if ($powers !== []) {
   BootstrapAsset::register($this);
   BootstrapPluginAsset::register($this);
 
@@ -99,14 +101,14 @@ if ($powers) {
 
 $modalId = vsprintf('%s-%s', [
   $className,
-  substr(hash('sha1', uniqid('', true)), 0, 8),
+  RandomId::hex(),
 ]);
 
 $sendouInkUrl = SendouInk::getBuildUrl3($player->weapon, ...$gears);
 
 ?>
 <?= Html::beginTag('div', ['class' => ['mt-1', $className]]) . "\n" ?>
-  <?= Html::beginTag($powers ? 'span' : null, [
+  <?= Html::beginTag($powers !== [] ? 'span' : null, [
     'data' => [
       'toggle' => 'modal',
       'target' => sprintf('#%s', $modalId),
@@ -117,14 +119,14 @@ $sendouInkUrl = SendouInk::getBuildUrl3($player->weapon, ...$gears);
     <span class="d-inline-block gear-block"><?= implode('', [
       Html::tag(
         'span',
-        Icon::s3Ability(ArrayHelper::getValue($gear ?? [], 'ability.key', 'unknown')) ?? '',
+        Icon::s3Ability($gear->ability->key ?? 'unknown') ?? '',
         ['class' => 'main-ability'],
       ),
       Html::tag(
         'span',
         implode('', array_map(
           static fn (?GearConfigurationSecondary3 $secondary): string => (string)Icon::s3Ability(
-            ArrayHelper::getValue($secondary ?? [], 'ability.key', 'unknown'),
+            $secondary->ability->key ?? 'unknown',
           ),
           array_slice(
             array_merge(
@@ -142,8 +144,8 @@ $sendouInkUrl = SendouInk::getBuildUrl3($player->weapon, ...$gears);
       ),
     ]) ?></span>
 <?php } ?>
-  <?= Html::endTag($powers ? 'span' : null) . "\n" ?>
-<?php if ($powers) { ?>
+  <?= Html::endTag($powers !== [] ? 'span' : null) . "\n" ?>
+<?php if ($powers !== []) { ?>
   <?= Html::beginTag('div', [
     'class' => 'fade modal',
     'id' => $modalId,
@@ -234,7 +236,7 @@ $sendouInkUrl = SendouInk::getBuildUrl3($player->weapon, ...$gears);
           </table>
         </div>
         <div class="modal-footer">
-          <?= ($sendouInkUrl
+          <?= (!TypeHelper::isBlank($sendouInkUrl)
             ? Html::a(
               implode(' ', [
                 Icon::popup(),

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\PasskeyLoginNavbarAsset;
+use app\components\helpers\AppParams;
 use app\components\widgets\Icon;
 use app\components\widgets\UserIcon;
 use yii\helpers\Html;
@@ -19,12 +20,12 @@ use yii\web\View;
  * @var View $this
  */
 
-$user = Yii::$app->user->getIdentity() ?? null;
-$discordEnabled = Yii::$app->params['discord']['read_enabled'];
-$googleEnabled = Yii::$app->params['google']['read_enabled'];
-$twitterEnabled = Yii::$app->params['twitter']['read_enabled'];
+$user = Yii::$app->user->getIdentity();
+$discordEnabled = AppParams::discord()->enabled;
+$googleEnabled = AppParams::google()->enabled;
+$twitterEnabled = AppParams::twitter()->enabled;
 
-if (!$user) {
+if ($user === null) {
     PasskeyLoginNavbarAsset::register($this);
     $this->registerJs(
         sprintf(
@@ -47,7 +48,7 @@ if (!$user) {
 ?>
 <?= Html::a(
   implode(' ', [
-    $user
+    $user !== null
       ? UserIcon::widget([
         'user' => $user,
         'options' => [
@@ -59,7 +60,7 @@ if (!$user) {
         ],
       ])
       : Icon::user(),
-    $user
+    $user !== null
       ? Html::encode($user->name)
       : Html::encode(Yii::t('app-layouts', 'Guest')),
     ' ',
@@ -75,7 +76,7 @@ if (!$user) {
   ],
 ) . "\n" ?>
 <?= Html::tag('ul', implode('', array_merge(
-  $user
+  $user !== null
     ? [
       Html::tag('li', Html::a(
         implode(' ', [

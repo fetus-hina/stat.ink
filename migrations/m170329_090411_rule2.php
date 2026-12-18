@@ -25,11 +25,15 @@ final class m170329_090411_rule2 extends Migration
             'name' => 'Turf War',
             'short_name' => 'TW',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('rule2');
+
+        return true;
     }
 }

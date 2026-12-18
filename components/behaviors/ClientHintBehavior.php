@@ -18,7 +18,7 @@ use yii\db\ActiveRecord;
 final class ClientHintBehavior extends AttributeBehavior
 {
     /**
-     * @var array<string, string[]>
+     * @var array<string, string|list<string>>
      */
     #[Override]
     public $attributes = [
@@ -31,7 +31,7 @@ final class ClientHintBehavior extends AttributeBehavior
     protected function getValue($event): ?int
     {
         try {
-            if (!$model = HttpClientHint::findOrCreate()) {
+            if (($model = HttpClientHint::findOrCreate()) === null) {
                 return null;
             }
 

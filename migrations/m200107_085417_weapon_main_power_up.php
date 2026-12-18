@@ -37,6 +37,8 @@ final class m200107_085417_weapon_main_power_up extends Migration
             return false;
         }
         $this->alterColumn('weapon2', 'main_power_up_id', $this->integer()->notNull());
+
+        return true;
     }
 
     #[Override]
@@ -45,6 +47,8 @@ final class m200107_085417_weapon_main_power_up extends Migration
         $this->dropColumns('weapon2', [
             'main_power_up_id',
         ]);
+
+        return true;
     }
 
     public function updateWeaponData(): bool
@@ -75,7 +79,7 @@ final class m200107_085417_weapon_main_power_up extends Migration
             ->where(['main_power_up_id' => null])
             ->orderBy(['key' => SORT_ASC])
             ->all();
-        if ($nullWeapons) {
+        if ($nullWeapons !== []) {
             fwrite(STDERR, "BUG! main_power_up_id IS NULL. weapons:\n");
             foreach ($nullWeapons as $weapon) {
                 fwrite(STDERR, '  - ' . TypeHelper::string($weapon['key']) . "\n");

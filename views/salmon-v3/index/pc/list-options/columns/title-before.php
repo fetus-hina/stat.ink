@@ -14,7 +14,7 @@ return [
   'headerOptions' => ['class' => 'cell-title'],
   'label' => Yii::t('app', 'Title'),
   'value' => static function (Salmon3 $model): ?string {
-    if (!$model->title_before_id) {
+    if ($model->title_before_id === null) {
       return null;
     }
 

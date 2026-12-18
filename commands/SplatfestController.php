@@ -9,6 +9,9 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use DateInterval;
+use DateTimeImmutable;
+use DateTimeInterface;
 use Throwable;
 use Yii;
 use app\components\helpers\DateTimeHelper;
@@ -20,7 +23,6 @@ use app\models\SplatfestTeam;
 use yii\console\Controller;
 
 use function array_map;
-use function date;
 use function floor;
 use function implode;
 use function microtime;
@@ -28,18 +30,21 @@ use function min;
 use function printf;
 use function range;
 use function sprintf;
-use function strtotime;
 
 final class SplatfestController extends Controller
 {
     public function actionUpdateAuto(): void
     {
-        $now = DateTimeHelper::requestTime();
+        $now = DateTimeHelper::now();
 
         $query = Splatfest::find()
             ->with(['region'])
-            ->andWhere(['<=', '{{splatfest}}.[[start_at]]', date('Y-m-d\TH:i:sP', $now)])
-            ->andWhere(['>', '{{splatfest}}.[[end_at]]', date('Y-m-d\TH:i:sP', $now - 120)])
+            ->andWhere(['<=', '{{splatfest}}.[[start_at]]', $now->format(DateTimeInterface::ATOM)])
+            ->andWhere([
+                '>',
+                '{{splatfest}}.[[end_at]]',
+                $now->sub(new DateInterval('PT2M'))->format(DateTimeInterface::ATOM),
+            ])
             ->orderBy('{{splatfest}}.[[id]] ASC');
         foreach ($query->all() as $fest) {
             try {
@@ -60,11 +65,11 @@ final class SplatfestController extends Controller
 
     private function updateFest(string $region, int|string $number): int
     {
-        if (!$regionModel = Region::findOne(['key' => $region])) {
+        if (($regionModel = Region::findOne(['key' => $region])) === null) {
             printf("Unknown region: %s\n", $region);
             return 1;
         }
-        if (!$fest = Splatfest::findOne(['region_id' => $regionModel->id, '[[order]]' => $number])) {
+        if (($fest = Splatfest::findOne(['region_id' => $regionModel->id, '[[order]]' => $number])) === null) {
             printf("Unknown number: %s (region = %s)\n", $number, $regionModel->key);
             return 1;
         }
@@ -72,7 +77,7 @@ final class SplatfestController extends Controller
 
         $alpha = SplatfestTeam::findOne(['fest_id' => $fest->id, 'team_id' => 1]);
         $bravo = SplatfestTeam::findOne(['fest_id' => $fest->id, 'team_id' => 2]);
-        if (!$alpha || !$bravo || $alpha->color_hue === null || $bravo->color_hue === null) {
+        if ($alpha === null || $bravo === null || $alpha->color_hue === null || $bravo->color_hue === null) {
             printf("    > Team information is not ready\n");
             return 1;
         }
@@ -92,8 +97,8 @@ final class SplatfestController extends Controller
     private function createBattleSummaryTmpTimestamp(Splatfest $fest): void
     {
         $now = DateTimeHelper::requestTime();
-        $start_at = strtotime($fest->start_at);
-        $end_at = min(strtotime($fest->end_at), $now);
+        $start_at = new DateTimeImmutable($fest->start_at)->getTimestamp();
+        $end_at = min(new DateTimeImmutable($fest->end_at)->getTimestamp(), $now);
 
         // サマリ間隔に合うように補正
         $start_at = (int)floor($start_at / 120) * 120;
@@ -110,8 +115,8 @@ final class SplatfestController extends Controller
             echo "    >> skip (future)\n";
         } else {
             Yii::$app->db->createCommand()->batchInsert('tmp_summary_ts', ['timestamp'], array_map(
-                static fn ($at): array => [
-                    date('Y-m-d\TH:i:sP', $at),
+                static fn (int $at): array => [
+                    DateTimeHelper::fromTimestamp($at)->format(DateTimeInterface::ATOM),
                 ],
                 range($start_at, $end_at, 120),
             ))->execute();
@@ -184,14 +189,13 @@ final class SplatfestController extends Controller
             ->createCommand('INSERT INTO {{splatfest_battle_summary}} ' . $select)
             ->bindValues([
                 ':fest_id' => $fest->id,
-                ':now' => date('Y-m-d\TH:i:sP', DateTimeHelper::requestTime()),
+                ':now' => DateTimeHelper::isoNow(),
             ])
             ->execute();
     }
 
     private function createHueRange(string $column, int $hue, int $permitError = 6): string
     {
-        $hue = (int)$hue;
         $low = $hue - $permitError;
         $high = $hue + $permitError;
         if ($low <= 0) {

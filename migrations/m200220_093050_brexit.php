@@ -23,6 +23,8 @@ final class m200220_093050_brexit extends Migration
             'timezone_id' => $this->getUKTimeZone(),
             'country_id' => $this->getUKId(),
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -34,6 +36,8 @@ final class m200220_093050_brexit extends Migration
             'country_id' => $uk,
         ]);
         $this->delete('country', ['id' => $uk]);
+
+        return true;
     }
 
     private function getUKTimeZone(): int

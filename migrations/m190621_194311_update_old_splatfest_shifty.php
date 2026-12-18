@@ -45,6 +45,8 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
         $this->execute(vsprintf('DROP INDEX %s', [
             $db->quoteColumnName($tmpIndex),
         ]));
+
+        return true;
     }
 
     #[Override]
@@ -56,6 +58,8 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
             ['map_id' => $stages['mystery']],
             ['map_id' => array_values($stages)],
         );
+
+        return true;
     }
 
     /**
@@ -115,7 +119,7 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
      */
     private function loadLayoutData(): Generator
     {
-        if (!$fh = fopen(__FILE__, 'rt')) {
+        if (($fh = fopen(__FILE__, 'rt')) === false) {
             throw new Exception('Could not open the file');
         }
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
@@ -124,7 +128,11 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
             if ($line === '' || $line[0] === '#') {
                 continue;
             }
-            $items = preg_split('/\s+/', $line, 3) ?: throw new RuntimeException(preg_last_error_msg());
+            $items = preg_split('/\s+/', $line, 3);
+            if ($items === false) {
+                throw new RuntimeException(preg_last_error_msg());
+            }
+
             yield [
                 new DateTimeImmutable($items[0]),
                 new DateTimeImmutable($items[1]),

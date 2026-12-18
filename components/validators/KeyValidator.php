@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveRecord;
+use yii\helpers\ArrayHelper;
 use yii\validators\ExistValidator;
 use yii\validators\Validator;
 
@@ -48,7 +49,7 @@ final class KeyValidator extends Validator
     #[Override]
     public function validateAttribute($model, $attribute): void
     {
-        if ($this->validateValueImpl($model->$attribute)) {
+        if ($this->validateValueImpl(ArrayHelper::getValue($model, $attribute))) {
             return;
         }
 

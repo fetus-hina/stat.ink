@@ -18,6 +18,8 @@ final class m171029_122851_map2_area extends Migration
     public function safeUp()
     {
         $this->setArea($this->getList());
+
+        return true;
     }
 
     #[Override]
@@ -28,6 +30,8 @@ final class m171029_122851_map2_area extends Migration
             ['area' => null],
             ['key' => array_keys($this->getList())],
         );
+
+        return true;
     }
 
     /**

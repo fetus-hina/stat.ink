@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\actions\salmon\v3\stats\schedule;
 
-use app\components\helpers\TypeHelper;
 use app\models\SalmonEvent3;
 use app\models\SalmonSchedule3;
 use app\models\SalmonWaterLevel2;
@@ -25,12 +24,9 @@ use const SORT_ASC;
 
 trait EventTrait
 {
-    /**
-     * @phpstan-return EventStats
-     */
-    private function getEventStats(Connection $db, User $user, ?SalmonSchedule3 $schedule): array
+    private function getEventStats(Connection $db, User $user, ?SalmonSchedule3 $schedule): EventStats
     {
-        $waves = $schedule?->is_eggstra_work ? 5 : 3;
+        $waves = $schedule?->is_eggstra_work === true ? 5 : 3;
 
         $data = new Query()
             ->select([
@@ -57,7 +53,7 @@ trait EventTrait
                     '{{%salmon3}}.[[is_private]]' => false,
                     '{{%salmon3}}.[[user_id]]' => $user->id,
                 ],
-                $schedule
+                $schedule !== null
                     ? ['{{%salmon3}}.[[schedule_id]]' => $schedule->id]
                     : ['{{%salmon3}}.[[is_eggstra_work]]' => false],
                 ['between', '{{%salmon_wave3}}.[[wave]]', 1, $waves],
@@ -71,22 +67,7 @@ trait EventTrait
             ])
             ->all($db);
 
-        // Indexed by the event (0 for no event) and then by the tide
-        $stats = [];
-        foreach ($data as $row) {
-            $tideId = TypeHelper::int($row['tide_id']);
-            $eventId = TypeHelper::int($row['event_id']);
-            $stats[$eventId][$tideId] = [
-                'tide_id' => $tideId,
-                'event_id' => $eventId,
-                'waves' => TypeHelper::int($row['waves']),
-                'cleared' => TypeHelper::int($row['cleared']),
-                'total_quota' => TypeHelper::int($row['total_quota']),
-                'total_delivered' => TypeHelper::int($row['total_delivered']),
-            ];
-        }
-
-        return $stats;
+        return EventStats::fromRows($data);
     }
 
     /**
@@ -97,7 +78,7 @@ trait EventTrait
         return ArrayHelper::index(
             SalmonWaterLevel2::find()
                 ->orderBy(['id' => SORT_ASC])
-                ->all(),
+                ->all($db),
             'id',
         );
     }
@@ -110,7 +91,7 @@ trait EventTrait
         return ArrayHelper::index(
             SalmonEvent3::find()
                 ->orderBy(['id' => SORT_ASC])
-                ->all(),
+                ->all($db),
             'id',
         );
     }

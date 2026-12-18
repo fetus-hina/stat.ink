@@ -54,11 +54,17 @@ final class ScheduleMap3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Map3>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map3::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<Schedule3>
+     */
     public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(Schedule3::class, ['id' => 'schedule_id']);

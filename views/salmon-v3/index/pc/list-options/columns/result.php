@@ -29,7 +29,7 @@ return [
       if (
         $model->is_eggstra_work ||
         $model->clear_extra === null ||
-        !$king = $model->kingSalmonid
+        ($king = $model->kingSalmonid) === null
       ) {
         return Label::widget([
           'color' => 'success',
@@ -60,7 +60,7 @@ return [
             'waveNumber' => TypeHelper::instanceOf($column->grid->formatter, Formatter::class)->asInteger($clearWaves + 1),
           ]),
         ]),
-        $model->fail_reason_id
+        $model->fail_reason_id !== null
           ? Label::widget([
             'color' => $model->failReason?->color,
             'content' => Yii::t('app-salmon2', $model->failReason->short_name ?? ''),

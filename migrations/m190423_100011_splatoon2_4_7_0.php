@@ -24,11 +24,15 @@ final class m190423_100011_splatoon2_4_7_0 extends Migration
             '4.7.0',
             new DateTimeImmutable('2019-04-24T11:00:00+09:00'),
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downVersion2('4.7.0', '4.6.1');
+
+        return true;
     }
 }

@@ -70,56 +70,89 @@ final class EventSchedule3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Event3>
+     */
     public function getEvent(): ActiveQuery
     {
         return $this->hasOne(Event3::class, ['id' => 'event_id']);
     }
 
+    /**
+     * @return ActiveQuery<Event3StatsPower>
+     */
     public function getEvent3StatsPower(): ActiveQuery
     {
         return $this->hasOne(Event3StatsPower::class, ['schedule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Event3StatsPowerHistogram>
+     */
     public function getEvent3StatsPowerHistograms(): ActiveQuery
     {
         return $this->hasMany(Event3StatsPowerHistogram::class, ['schedule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Event3StatsSpecial>
+     */
     public function getEvent3StatsSpecials(): ActiveQuery
     {
         return $this->hasMany(Event3StatsSpecial::class, ['schedule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Event3StatsWeapon>
+     */
     public function getEvent3StatsWeapons(): ActiveQuery
     {
         return $this->hasMany(Event3StatsWeapon::class, ['schedule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<EventMap3>
+     */
     public function getEventMap3s(): ActiveQuery
     {
         return $this->hasMany(EventMap3::class, ['schedule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<EventPeriod3>
+     */
     public function getEventPeriod3s(): ActiveQuery
     {
         return $this->hasMany(EventPeriod3::class, ['schedule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Map3>
+     */
     public function getMaps(): ActiveQuery
     {
         return $this->hasMany(Map3::class, ['id' => 'map_id'])->viaTable('event_map3', ['schedule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule3>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule3::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Special3>
+     */
     public function getSpecials(): ActiveQuery
     {
         return $this->hasMany(Special3::class, ['id' => 'special_id'])->viaTable('event3_stats_special', ['schedule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon3::class, ['id' => 'weapon_id'])->viaTable('event3_stats_weapon', ['schedule_id' => 'id']);

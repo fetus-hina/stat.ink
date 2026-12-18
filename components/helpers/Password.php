@@ -9,9 +9,9 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use NoDiscard;
 use SensitiveParameter;
 use Yii;
-use yii\helpers\ArrayHelper;
 
 use function array_merge;
 use function base64_encode;
@@ -44,6 +44,7 @@ final class Password
         );
     }
 
+    #[NoDiscard('the result is the outcome of the check')]
     public static function verify(#[SensitiveParameter] string $password, string $hash): bool
     {
         return password_verify(
@@ -105,7 +106,7 @@ final class Password
         // 7.2.x : PASSWORD_ARGON2I
         // 7.3.x : PASSWORD_ARGON2ID
         // が選択されるはず
-        $phpVersion = TypeHelper::stringOrNull(ArrayHelper::getValue(Yii::$app->params, 'minimumPHP')) ?? '7.1.0';
+        $phpVersion = AppParams::minimumPhp();
         foreach (self::algoList() as $algoInfo) {
             if (version_compare($phpVersion, $algoInfo['php'], '>=')) {
                 return $algoInfo['algo'];

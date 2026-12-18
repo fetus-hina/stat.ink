@@ -12,9 +12,11 @@ namespace app\commands\dlStats3;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
+use DateTimeZone;
 use Throwable;
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use app\models\BattlePlayer3;
@@ -33,10 +35,9 @@ use function fopen;
 use function fprintf;
 use function fseek;
 use function fwrite;
-use function gmdate;
 use function implode;
+use function in_array;
 use function stream_copy_to_stream;
-use function strtotime;
 use function tmpfile;
 use function unlink;
 use function vfprintf;
@@ -224,16 +225,15 @@ trait BattleTrait
 
                     $csvColumns = [
                         self::season($battle),
-                        gmdate(
-                            DateTimeInterface::ATOM,
-                            BattleHelper::periodToRange2(TypeHelper::int($battle->period))[0],
-                        ),
+                        BattleHelper::periodToRange2DT(TypeHelper::int($battle->period))[0]
+                            ->setTimezone(new DateTimeZone('Etc/UTC'))
+                            ->format(DateTimeInterface::ATOM),
                         $battle->version?->tag,
                         $battle->lobby?->key,
                         $battle->rule?->key,
                         $battle->map?->key,
-                        (string)(strtotime($battle->end_at ?? '') - strtotime($battle->start_at ?? '')),
-                        $battle->result?->is_win ? 'alpha' : 'bravo',
+                        (string)(DateTimeHelper::elapsedSeconds($battle->start_at, $battle->end_at) ?? 0),
+                        $battle->result?->is_win === true ? 'alpha' : 'bravo',
                         $battle->is_knockout === null ? '' : ($battle->is_knockout ? 'TRUE' : 'FALSE'),
                         self::rank($battle->rankBefore, $battle->rank_before_s_plus),
                         match ($battle->lobby?->key) {
@@ -326,13 +326,13 @@ trait BattleTrait
 
             fwrite(STDERR, "    Copying\n");
             FileHelper::createDirectory(dirname($outPath));
-            if (!$out = fopen($outPath, 'w')) {
+            if (($out = fopen($outPath, 'w')) === false) {
                 fwrite(STDERR, "Could not open outpath for writing\n");
 
                 return false;
             }
 
-            if (!stream_copy_to_stream($fh, $out, null)) {
+            if (in_array(stream_copy_to_stream($fh, $out, null), [0, false], true)) {
                 fclose($out);
                 unlink($outPath);
                 fwrite(STDERR, "Could not write CSV\n");

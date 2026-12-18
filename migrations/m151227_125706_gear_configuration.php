@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151227_125706_gear_configuration extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -42,12 +45,19 @@ final class m151227_125706_gear_configuration extends Migration
             'ability',
             'id',
         );
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('gear_configuration_secondary');
         $this->dropTable('gear_configuration');
+
+        return true;
     }
 }

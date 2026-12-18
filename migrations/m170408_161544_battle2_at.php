@@ -16,6 +16,8 @@ final class m170408_161544_battle2_at extends Migration
     {
         $this->execute('ALTER TABLE {{battle2}} RENAME COLUMN [[at]] TO [[created_at]]');
         $this->execute('ALTER TABLE {{battle2}} ADD COLUMN [[updated_at]] TIMESTAMP(0) WITH TIME ZONE NOT NULL');
+
+        return true;
     }
 
     #[Override]
@@ -23,5 +25,7 @@ final class m170408_161544_battle2_at extends Migration
     {
         $this->execute('ALTER TABLE {{battle2}} DROP COLUMN [[updated_at]]');
         $this->execute('ALTER TABLE {{battle2}} RENAME COLUMN [[created_at]] TO [[at]]');
+
+        return true;
     }
 }

@@ -25,6 +25,8 @@ final class m180501_070903_nonslipsenseis extends Migration
             null,
             21002,
         );
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m180501_070903_nonslipsenseis extends Migration
         $this->downGear2(
             static::name2key('Non-slip Senseis'),
         );
+
+        return true;
     }
 }

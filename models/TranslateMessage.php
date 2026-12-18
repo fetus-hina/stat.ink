@@ -55,6 +55,9 @@ final class TranslateMessage extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<TranslateSourceMessage>
+     */
     public function getId0(): ActiveQuery
     {
         return $this->hasOne(TranslateSourceMessage::class, ['id' => 'id']);

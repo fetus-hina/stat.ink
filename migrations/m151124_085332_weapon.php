@@ -32,6 +32,8 @@ final class m151124_085332_weapon extends Migration
             'key' => 'bucketslosher_deco',
             'name' => 'Slosher Deco',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m151124_085332_weapon extends Migration
     {
         $this->delete('death_reason', ['key' => 'bucketslosher_deco']);
         $this->delete('weapon', ['key' => 'bucketslosher_deco']);
+
+        return true;
     }
 }

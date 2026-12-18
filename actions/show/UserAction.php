@@ -11,7 +11,9 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\components\helpers\ListViewHelper;
 use app\components\helpers\TypeHelper;
+use app\enums\ListView;
 use app\models\Battle;
 use app\models\BattleFilterForm;
 use app\models\User;
@@ -26,6 +28,8 @@ use function array_merge;
 use function str_contains;
 use function time;
 
+use const SORT_DESC;
+
 final class UserAction extends BaseAction
 {
     #[Override]
@@ -33,26 +37,24 @@ final class UserAction extends BaseAction
     {
         $request = Yii::$app->getRequest();
         $user = User::findOne(['screen_name' => $request->get('screen_name')]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }
 
         // リスト表示モード切替
         if (!TypeHelper::isBlank($request->get('v'))) {
-            $view = $request->get('v');
-            if ($view === 'simple' || $view === 'standard') {
+            $view = ListView::tryFrom(TypeHelper::stringOrEmpty($request->get('v')));
+            if ($view !== null) {
                 Yii::$app->response->cookies->add(
                     new Cookie([
                         'name' => 'battle-list',
-                        'value' => $view,
+                        'value' => $view->value,
                         'expire' => time() + 86400 * 366,
                     ]),
                 );
             }
 
-            $next = $_GET;
-            unset($next['v']);
-            $next[0] = 'show/user';
+            $next = ListViewHelper::redirectParams('show/user', $request->getQueryParams());
             $this->controller->redirect(Url::to($next));
             return null;
         }
@@ -69,10 +71,11 @@ final class UserAction extends BaseAction
                 'weapon',
                 'weapon.special',
                 'weapon.subweapon',
-            ]);
+            ])
+            ->orderBy(['{{battle}}.[[id]]' => SORT_DESC]);
 
         $filter = new BattleFilterForm();
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->screen_name = $user->screen_name;
         if ($filter->validate()) {
             $battle->filter($filter);
@@ -107,7 +110,7 @@ final class UserAction extends BaseAction
     {
         $request = Yii::$app->request;
         $mode = null;
-        if ($cookie = $request->cookies->get('battle-list')) {
+        if (($cookie = $request->cookies->get('battle-list')) !== null) {
             $mode = $cookie->value;
         }
 

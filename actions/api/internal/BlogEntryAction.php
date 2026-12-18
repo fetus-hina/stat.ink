@@ -9,11 +9,11 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal;
 
-use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\models\BlogEntry;
 use yii\web\ViewAction;
@@ -41,8 +41,7 @@ final class BlogEntryAction extends ViewAction
                 'title' => $entry->title,
                 'url' => $entry->url,
                 'at' => [
-                    'time' => $at->getTimestamp(),
-                    'iso8601' => $at->format(DateTime::ATOM),
+                    ...DateTimeFormatter::dateTimeToJsonTime($at, $tz)->jsonSerialize(),
                     'natural' => $f->asDatetime($at, 'medium'),
                     'relative' => $f->asRelativeTime($at, $now),
                 ],

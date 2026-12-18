@@ -23,7 +23,7 @@ final class UserAgentVariableApiFormatter
      */
     public static function toJson(?array $models): array
     {
-        if (!$models) {
+        if (($models ?? []) === []) {
             return [];
         }
 

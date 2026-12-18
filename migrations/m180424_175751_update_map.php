@@ -30,6 +30,8 @@ final class m180424_175751_update_map extends Migration
             ],
             ['key' => 'shottsuru'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -45,5 +47,7 @@ final class m180424_175751_update_map extends Migration
             ['area' => null, 'release_at' => null],
             ['key' => 'shottsuru'],
         );
+
+        return true;
     }
 }

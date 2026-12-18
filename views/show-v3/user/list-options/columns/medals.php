@@ -25,10 +25,10 @@ return [
         $ca = $a->canonical;
         $cb = $b->canonical;
         if ((bool)$ca !== (bool)$cb) { // どちらかが canonical データがない
-          return $ca ? -1 : 1; // canonical データを持つ方が先
+          return $ca !== null ? -1 : 1; // canonical データを持つ方が先
         }
 
-        if ($ca && $cb) {
+        if ($ca !== null && $cb !== null) {
           if ($ca->gold !== $cb->gold) {
             return $ca->gold ? -1 : 1;
           }
@@ -39,14 +39,14 @@ return [
         return strcmp($a->name, $b->name);
       },
     );
-    if (!$medals) {
+    if ($medals === []) {
       return null;
     }
 
     $items = [];
     foreach ($medals as $medal) {
       $canonical = $medal->canonical;
-      if ($canonical) {
+      if ($canonical !== null) {
         $items[] = Html::tag(
           'span',
           $canonical->gold ? Icon::s3GoldMedal() : Icon::s3SilverMedal(),

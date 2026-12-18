@@ -9,20 +9,11 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use Closure;
 use Override;
-use Yii;
-use app\components\helpers\Translator;
+use app\models\traits\Rule2JsonTrait;
+use app\models\traits\Rule2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_map;
-use function array_values;
-use function call_user_func;
-use function is_callable;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "rule2".
@@ -32,12 +23,22 @@ use const SORT_ASC;
  * @property string $name
  * @property string $short_name
  *
- * @property ModeRule2[] $modeRules
+ * @property Battle2[] $battle2s
+ * @property Knockout2[] $knockout2s
+ * @property ModeRule2[] $modeRule2s
  * @property Mode2[] $modes
+ * @property Schedule2[] $schedule2s
+ * @property StatWeapon2KdWinRate[] $statWeapon2KdWinRates
+ * @property StatWeapon2Result[] $statWeapon2Results
+ * @property StatWeapon2Tier[] $statWeapon2Tiers
+ * @property StatWeapon2UseCountPerMonth[] $statWeapon2UseCountPerMonths
+ * @property StatWeapon2UseCountPerWeek[] $statWeapon2UseCountPerWeeks
+ * @property StatWeapon2UseCount[] $statWeapon2UseCounts
  */
 final class Rule2 extends ActiveRecord
 {
-    use openapi\Util;
+    use Rule2JsonTrait;
+    use Rule2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -45,9 +46,6 @@ final class Rule2 extends ActiveRecord
         return 'rule2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -61,9 +59,6 @@ final class Rule2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -75,98 +70,91 @@ final class Rule2 extends ActiveRecord
         ];
     }
 
-    public function getModeRules(): ActiveQuery
+    /**
+     * @return ActiveQuery<Battle2>
+     */
+    public function getBattle2s(): ActiveQuery
+    {
+        return $this->hasMany(Battle2::class, ['rule_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Knockout2>
+     */
+    public function getKnockout2s(): ActiveQuery
+    {
+        return $this->hasMany(Knockout2::class, ['rule_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<ModeRule2>
+     */
+    public function getModeRule2s(): ActiveQuery
     {
         return $this->hasMany(ModeRule2::class, ['rule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Mode2>
+     */
     public function getModes(): ActiveQuery
     {
         return $this->hasMany(Mode2::class, ['id' => 'mode_id'])->viaTable('mode_rule2', ['rule_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Schedule2>
      */
-    public function toJsonArray(): array
+    public function getSchedule2s(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app-rule2', $this->name),
-        ];
+        return $this->hasMany(Schedule2::class, ['rule_id' => 'id']);
     }
 
     /**
-     * @template T
-     * @param (Closure(self): T)|string|null $valueCallback
-     * @return ($valueCallback is Closure ? array<string, T> : array<string, mixed>)
+     * @return ActiveQuery<StatWeapon2KdWinRate>
      */
-    public static function getSortedAll(
-        ?string $mode,
-        mixed $queryCallback = null,
-        Closure|string|null $valueCallback = null,
-    ): array {
-        $query = static::find()->orderBy(['rule2.id' => SORT_ASC]);
-        if ($mode) {
-            $query->innerJoinWith('modes')
-                ->andWhere(['mode2.key' => $mode]);
-        }
-
-        if ($queryCallback && is_callable($queryCallback)) {
-            call_user_func($queryCallback, $query);
-        }
-
-        if ($valueCallback === null) {
-            $valueCallback = static fn (self $row): string => Yii::t('app-rule2', ArrayHelper::getValue($row, 'name'));
-        }
-
-        return ArrayHelper::map($query->all(), 'key', $valueCallback);
+    public function getStatWeapon2KdWinRates(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2KdWinRate::class, ['rule_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<StatWeapon2Result>
      */
-    public static function openApiSchema(): array
+    public function getStatWeapon2Results(): ActiveQuery
     {
-        $values = static::find()->orderBy(['id' => SORT_ASC])->all();
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc2', 'Mode information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc2', 'Mode'),
-                        'app-rule2',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'name' => static::oapiRef(openapi\Name::class),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
+        return $this->hasMany(StatWeapon2Result::class, ['rule_id' => 'id']);
     }
 
     /**
-     * @return class-string[]
+     * @return ActiveQuery<StatWeapon2Tier>
      */
-    public static function openApiDepends(): array
+    public function getStatWeapon2Tiers(): ActiveQuery
     {
-        return [
-            openapi\Name::class,
-        ];
+        return $this->hasMany(StatWeapon2Tier::class, ['rule_id' => 'id']);
     }
 
     /**
-     * @return list<array<string, mixed>>
+     * @return ActiveQuery<StatWeapon2UseCountPerMonth>
      */
-    public static function openapiExample(): array
+    public function getStatWeapon2UseCountPerMonths(): ActiveQuery
     {
-        return array_values(array_map(
-            static fn (self $model): array => $model->toJsonArray(),
-            static::find()
-                ->orderBy(['id' => SORT_ASC])
-                ->all(),
-        ));
+        return $this->hasMany(StatWeapon2UseCountPerMonth::class, ['rule_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2UseCountPerWeek>
+     */
+    public function getStatWeapon2UseCountPerWeeks(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2UseCountPerWeek::class, ['rule_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2UseCount>
+     */
+    public function getStatWeapon2UseCounts(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2UseCount::class, ['rule_id' => 'id']);
     }
 }

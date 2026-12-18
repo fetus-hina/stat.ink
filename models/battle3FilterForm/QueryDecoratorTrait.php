@@ -15,7 +15,7 @@ use DateTimeZone;
 use LogicException;
 use Throwable;
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\enums\BattleResultFilter3;
@@ -40,12 +40,9 @@ use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
 use function array_filter;
-use function date;
 use function filter_var;
-use function gmdate;
 use function is_int;
 use function is_string;
-use function mktime;
 use function str_starts_with;
 use function substr;
 use function trim;
@@ -88,7 +85,7 @@ trait QueryDecoratorTrait
                 return;
 
             case self::LOBBY_NOT_PRIVATE:
-                if (!$private = Lobby3::find()->andWhere(['key' => 'private'])->limit(1)->one()) {
+                if (($private = Lobby3::find()->andWhere(['key' => 'private'])->limit(1)->one()) === null) {
                     throw new LogicException();
                 }
 
@@ -253,30 +250,15 @@ trait QueryDecoratorTrait
         };
     }
 
+    /**
+     * @param '24h'|'today'|'yesterday' $key
+     */
     private function decorateDateFilter(ActiveQuery $query, string $key): void
     {
-        $now = DateTimeHelper::requestTime();
-        $today = mktime(
-            year: (int)date('Y', $now),
-            month: (int)date('n', $now),
-            day: (int)date('j', $now),
-            hour: 0,
-            minute: 0,
-            second: 0,
-        );
-        if ($today === false) {
-            throw new LogicException();
-        }
+        [$startT, $endT] = DateTimeHelper::termRange($key, DateTimeHelper::now());
 
-        [$startT, $endT] = match ($key) {
-            '24h' => [$now - 86400, $now],
-            'today' => [$today, $today + 86400],
-            'yesterday' => [$today - 86400, $today],
-            default => throw new LogicException(),
-        };
-
-        $start = gmdate(DateTimeInterface::ATOM, $startT);
-        $end = gmdate(DateTimeInterface::ATOM, $endT);
+        $start = $startT->format(DateTimeInterface::ATOM);
+        $end = $endT->format(DateTimeInterface::ATOM);
 
         $query->andWhere(['and',
             ['>=', '{{%battle3}}.[[start_at]]', $start],
@@ -314,7 +296,7 @@ trait QueryDecoratorTrait
     {
         $from = self::normalizeTermDatetime($this->term_from);
         $to = self::normalizeTermDatetime($this->term_to);
-        if (!$from || !$to) {
+        if ($from === null || $to === null) {
             $query->andWhere('1 <> 1');
             return;
         }
@@ -348,7 +330,7 @@ trait QueryDecoratorTrait
         ?string $side,
         ?User $user,
     ): void {
-        if (!is_string($value) || $value === '' || !$user) {
+        if (!is_string($value) || $value === '' || $user === null) {
             return;
         }
 
@@ -360,7 +342,7 @@ trait QueryDecoratorTrait
             ->limit(1)
             ->one();
 
-        if (!$model) {
+        if ($model === null) {
             $query->andWhere('1 <> 1');
             return;
         }
@@ -443,7 +425,7 @@ trait QueryDecoratorTrait
                 return;
             }
 
-            if (!$groupId = self::findIdByKey($groupClass, substr($key, 1))) {
+            if (($groupId = self::findIdByKey($groupClass, substr($key, 1))) === null) {
                 $query->andWhere('1 <> 1');
                 return;
             }
@@ -488,7 +470,7 @@ trait QueryDecoratorTrait
             ->andWhere([$column => $key])
             ->limit(1)
             ->one();
-        return $model ? TypeHelper::intOrNull($model->getAttribute('id')) : null;
+        return $model !== null ? TypeHelper::intOrNull($model->getAttribute('id')) : null;
     }
 
     /**

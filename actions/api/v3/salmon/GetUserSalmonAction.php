@@ -50,7 +50,7 @@ final class GetUserSalmonAction extends Action
             ->andWhere(['screen_name' => $screen_name])
             ->limit(1)
             ->one();
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 
@@ -92,7 +92,7 @@ final class GetUserSalmonAction extends Action
             ]);
 
         $filter = Yii::createObject(Salmon3FilterForm::class);
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->validate();
         $filter->decorateQuery($query);
 

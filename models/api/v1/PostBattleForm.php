@@ -9,11 +9,15 @@ declare(strict_types=1);
 
 namespace app\models\api\v1;
 
-use Exception;
+use DateInterval;
+use DateTimeImmutable;
 use Generator;
+use LogicException;
+use NoDiscard;
 use Override;
 use RuntimeException;
 use Stringable;
+use Yii;
 use app\components\helpers\CriticalSection;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
@@ -42,6 +46,7 @@ use app\models\User;
 use app\models\Weapon;
 use stdClass;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 use yii\web\UploadedFile;
 
 use function array_diff;
@@ -54,7 +59,6 @@ use function explode;
 use function file_get_contents;
 use function filter_var;
 use function get_object_vars;
-use function gmdate;
 use function hash_hmac;
 use function imagecreatefromstring;
 use function implode;
@@ -72,6 +76,7 @@ use function preg_last_error_msg;
 use function preg_match;
 use function preg_replace;
 use function rtrim;
+use function sprintf;
 use function strtolower;
 use function substr;
 use function trim;
@@ -84,6 +89,7 @@ use const JSON_FORCE_OBJECT;
 use const JSON_THROW_ON_ERROR;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
+use const SORT_DESC;
 
 /**
  * @property-read bool $isTest
@@ -229,13 +235,13 @@ final class PostBattleForm extends Model
             [['image_judge', 'image_result', 'image_gear'], 'safe'],
             [['image_judge', 'image_result', 'image_gear'], 'file',
                 'maxSize' => 3 * 1024 * 1024,
-                'when' => static fn ($model, $attr): bool => !is_string($model->$attr),
+                'when' => static fn (self $model, string $attr): bool => !is_string(ArrayHelper::getValue($model, $attr)),
             ],
             [['image_judge', 'image_result', 'image_gear'], 'validateImageFile',
-                'when' => static fn ($model, $attr): bool => !is_string($model->$attr),
+                'when' => static fn (self $model, string $attr): bool => !is_string(ArrayHelper::getValue($model, $attr)),
             ],
             [['image_judge', 'image_result', 'image_gear'], 'validateImageString',
-                'when' => static fn ($model, $attr): bool => is_string($model->$attr),
+                'when' => static fn (self $model, string $attr): bool => is_string(ArrayHelper::getValue($model, $attr)),
             ],
             [['start_at', 'end_at'], 'integer'],
             [['agent'], 'string', 'max' => 64],
@@ -293,18 +299,20 @@ final class PostBattleForm extends Model
         if (trim(TypeHelper::stringOrEmpty($this->uuid)) === '') {
             return null;
         }
-        if (!$user = $this->getUser()) {
+        if (($user = $this->getUser()) === null) {
             return null;
         }
-        $t = DateTimeHelper::requestTime();
+        $threshold = DateTimeHelper::utcNow()
+            ->sub(new DateInterval(sprintf('PT%dS', static::SAME_BATTLE_THRESHOLD_TIME)));
         return Battle::find()
             ->where(['and',
                 [
                     'user_id' => $user->id,
                     'client_uuid' => $this->uuid,
                 ],
-                ['>=', 'at', gmdate('Y-m-d H:i:sP', $t - static::SAME_BATTLE_THRESHOLD_TIME)],
+                ['>=', 'at', $threshold->format('Y-m-d H:i:sP')],
             ])
+            ->orderBy(['{{battle}}.[[id]]' => SORT_DESC])
             ->limit(1)
             ->one();
     }
@@ -314,9 +322,9 @@ final class PostBattleForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        $value = $this->$attribute;
+        $value = ArrayHelper::getValue($this, $attribute);
         if (TypeHelper::isBlank($value)) {
-            $this->$attribute = [];
+            Yii::configure($this, [$attribute => []]);
             return;
         }
         if (!is_array($value) && !$value instanceof stdClass) {
@@ -342,22 +350,23 @@ final class PostBattleForm extends Model
             return;
         }
 
-        if (!is_array($this->$attribute)) {
+        $value = ArrayHelper::getValue($this, $attribute);
+        if (!is_array($value)) {
             $this->addError($attribute, "{$attribute} must be an array.");
             return;
         }
 
-        if (count($this->$attribute) === 0) {
+        if (count($value) === 0) {
             return;
         }
 
-        if (count($this->$attribute) < 2 || count($this->$attribute) > 8) {
+        if (count($value) < 2 || count($value) > 8) {
             $this->addError($attribute, "{$attribute} must be contain 2-8 elements.");
             return;
         }
 
         $newValues = [];
-        foreach ($this->$attribute as $i => $oldValue) {
+        foreach ($value as $i => $oldValue) {
             $newValue = new PostBattlePlayerForm();
             $newValue->attributes = InputValueHelper::attributesOf($oldValue);
             if (!$newValue->validate()) {
@@ -365,7 +374,7 @@ final class PostBattleForm extends Model
             }
             $newValues[] = $newValue;
         }
-        $this->$attribute = $newValues;
+        Yii::configure($this, [$attribute => $newValues]);
     }
 
     public function validateGears(string $attribute, mixed $params): void
@@ -375,7 +384,7 @@ final class PostBattleForm extends Model
         }
 
         $form = new PostGearsForm();
-        $form->load(InputValueHelper::attributesOf($this->$attribute), '');
+        $form->load(InputValueHelper::attributesOf(ArrayHelper::getValue($this, $attribute)), '');
         if (!$form->validate()) {
             foreach ($form->getErrors() as $key => $values) {
                 foreach ($values as $value) {
@@ -384,7 +393,7 @@ final class PostBattleForm extends Model
             }
             return;
         }
-        $this->$attribute = $form;
+        Yii::configure($this, [$attribute => $form]);
     }
 
     public function validateEvents(string $attribute, mixed $params): void
@@ -393,17 +402,18 @@ final class PostBattleForm extends Model
             return;
         }
 
-        if (!is_array($this->$attribute)) {
+        $input = ArrayHelper::getValue($this, $attribute);
+        if (!is_array($input)) {
             $this->addError($attribute, "{$attribute} must be an array.");
             return;
         }
 
-        if (count($this->$attribute) === 0) {
+        if (count($input) === 0) {
             return;
         }
 
         $newValues = [];
-        foreach ($this->$attribute as $value) {
+        foreach ($input as $value) {
             if (is_array($value)) {
                 $value = (object)$value;
             }
@@ -417,7 +427,7 @@ final class PostBattleForm extends Model
             $newValues[] = $value;
         }
         usort($newValues, static fn (stdClass $a, stdClass $b): int => $a->at <=> $b->at);
-        $this->$attribute = $newValues;
+        Yii::configure($this, [$attribute => $newValues]);
     }
 
     public function validateTeamColor(string $attribute, mixed $params): void
@@ -425,12 +435,13 @@ final class PostBattleForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        if (!is_array($this->$attribute)) {
+        $value = ArrayHelper::getValue($this, $attribute);
+        if (!is_array($value)) {
             $this->addError($attribute, "{$attribute} must be a map.");
             return;
         }
         $subForm = new TeamColorForm();
-        $subForm->attributes = InputValueHelper::attributesOf($this->$attribute);
+        $subForm->attributes = InputValueHelper::attributesOf($value);
         if (!$subForm->validate()) {
             foreach ($subForm->getErrors() as $k => $v) {
                 foreach ($v as $v2) {
@@ -439,7 +450,7 @@ final class PostBattleForm extends Model
             }
             return;
         }
-        $this->$attribute = $subForm->attributes;
+        Yii::configure($this, [$attribute => $subForm->attributes]);
     }
 
     public function validateImageFile(string $attribute, mixed $params): void
@@ -447,20 +458,21 @@ final class PostBattleForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        if (!($this->$attribute instanceof UploadedFile)) {
+        $value = ArrayHelper::getValue($this, $attribute);
+        if (!($value instanceof UploadedFile)) {
             // 先に file バリデータを通すのでここは絶対通らないはず
             $this->addError($attribute, '[BUG?] $attributes is not an instance of UploadedFile');
             return;
         }
         $this->validateImageStringImpl(
-            file_get_contents($this->$attribute->tempName, false, null),
+            file_get_contents($value->tempName, false, null),
             $attribute,
         );
     }
 
     public function validateImageString(string $attribute, mixed $params): void
     {
-        $value = $this->$attribute;
+        $value = ArrayHelper::getValue($this, $attribute);
         $this->validateImageStringImpl(is_string($value) ? $value : false, $attribute);
     }
 
@@ -470,7 +482,7 @@ final class PostBattleForm extends Model
             return;
         }
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
-        if ($binary === false || !@imagecreatefromstring($binary)) {
+        if ($binary === false || @imagecreatefromstring($binary) === false) {
             $this->addError($attribute, 'Could not decode binary that contained an image data.');
             return;
         }
@@ -482,7 +494,7 @@ final class PostBattleForm extends Model
             return;
         }
 
-        if (mb_check_encoding(TypeHelper::stringOrEmpty($this->$attribute), 'UTF-8')) {
+        if (mb_check_encoding(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attribute)), 'UTF-8')) {
             return;
         }
 
@@ -494,14 +506,14 @@ final class PostBattleForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        $value = $this->$attribute;
+        $value = ArrayHelper::getValue($this, $attribute);
         if (TypeHelper::isBlank($value)) {
-            $this->$attribute = null;
+            Yii::configure($this, [$attribute => null]);
             return;
         }
         if (is_array($value)) {
             if (count($value) === 0) {
-                $this->$attribute = null;
+                Yii::configure($this, [$attribute => null]);
                 return;
             }
             $value = (object)$value;
@@ -535,7 +547,7 @@ final class PostBattleForm extends Model
                 }
                 $newValue->$k = $v;
             }
-            $this->$attribute = $newValue;
+            Yii::configure($this, [$attribute => $newValue]);
         } else {
             $this->addError($attribute, 'Invalid format: ' . $attribute);
         }
@@ -547,22 +559,22 @@ final class PostBattleForm extends Model
             return;
         }
 
-        $value = $this->$attr;
+        $value = ArrayHelper::getValue($this, $attr);
         if (is_string($value)) {
-            if (preg_match('/^v?([0-9.]+)/', trim($value), $match)) {
+            if (preg_match('/^v?([0-9.]+)/', trim($value), $match) === 1) {
                 $version = SplatoonVersion::find()
                     ->andWhere(['or',
                         ['tag' => $match[1]],
                         ['name' => $match[1]],
                     ])
                     ->one();
-                if ($version) {
-                    $this->$attr = $version->tag;
+                if ($version !== null) {
+                    Yii::configure($this, [$attr => $version->tag]);
                     return;
                 }
             }
         }
-        $this->$attr = null;
+        Yii::configure($this, [$attr => null]);
     }
 
     public function validateAndFixAgentGameVersionDate(string $attr, mixed $params): void
@@ -571,14 +583,14 @@ final class PostBattleForm extends Model
             return;
         }
 
-        $value = $this->$attr;
+        $value = ArrayHelper::getValue($this, $attr);
         if (is_string($value)) {
             $value = trim($value);
-            if (preg_match('/^\d{4}-\d{2}-\d{2}/', $value)) {
+            if (preg_match('/^\d{4}-\d{2}-\d{2}/', $value) === 1) {
                 return;
             }
         }
-        $this->$attr = null;
+        Yii::configure($this, [$attr => null]);
     }
 
     public function getUser(): ?User
@@ -593,29 +605,29 @@ final class PostBattleForm extends Model
 
     public function toBattle(): Battle
     {
-        if (!$user = $this->getUser()) {
+        if (($user = $this->getUser()) === null) {
             throw new RuntimeException('The user is not found');
         }
 
         $o = new Battle();
         $o->user_id = $user->id;
         $o->env_id = $user->env_id;
-        $o->lobby_id = $this->lobby
+        $o->lobby_id = !TypeHelper::isBlank($this->lobby)
             ? TypeHelper::instanceOf(Lobby::findOne(['key' => $this->lobby]), Lobby::class)->id
             : null;
-        $o->rule_id = $this->rule
+        $o->rule_id = !TypeHelper::isBlank($this->rule)
             ? TypeHelper::instanceOf(Rule::findOne(['key' => $this->rule]), Rule::class)->id
             : null;
-        $o->map_id = $this->map ? TypeHelper::instanceOf(Map::findOne(['key' => $this->map]), Map::class)->id : null;
-        $o->weapon_id = $this->weapon
+        $o->map_id = !TypeHelper::isBlank($this->map) ? TypeHelper::instanceOf(Map::findOne(['key' => $this->map]), Map::class)->id : null;
+        $o->weapon_id = !TypeHelper::isBlank($this->weapon)
             ? TypeHelper::instanceOf(Weapon::findOne(['key' => $this->weapon]), Weapon::class)->id
             : null;
-        $o->level = $this->level ? (int)TypeHelper::stringOrEmpty($this->level) : null;
-        $o->level_after = $this->level_after ? (int)TypeHelper::stringOrEmpty($this->level_after) : null;
-        $o->rank_id = $this->rank
+        $o->level = !TypeHelper::isBlank($this->level) ? (int)TypeHelper::stringOrEmpty($this->level) : null;
+        $o->level_after = !TypeHelper::isBlank($this->level_after) ? (int)TypeHelper::stringOrEmpty($this->level_after) : null;
+        $o->rank_id = !TypeHelper::isBlank($this->rank)
             ? TypeHelper::instanceOf(Rank::findOne(['key' => $this->rank]), Rank::class)->id
             : null;
-        $o->rank_after_id = $this->rank_after
+        $o->rank_after_id = !TypeHelper::isBlank($this->rank_after)
             ? TypeHelper::instanceOf(Rank::findOne(['key' => $this->rank_after]), Rank::class)->id
             : null;
         $o->rank_exp = InputValueHelper::optionalInt($this->rank_exp);
@@ -623,14 +635,14 @@ final class PostBattleForm extends Model
         $o->cash = InputValueHelper::optionalInt($this->cash);
         $o->cash_after = InputValueHelper::optionalInt($this->cash_after);
         $o->is_win = $this->result === 'win' ? true : ($this->result === 'lose' ? false : null);
-        $o->rank_in_team = $this->rank_in_team ? (int)TypeHelper::stringOrEmpty($this->rank_in_team) : null;
+        $o->rank_in_team = !TypeHelper::isBlank($this->rank_in_team) ? (int)TypeHelper::stringOrEmpty($this->rank_in_team) : null;
         $o->kill = InputValueHelper::optionalInt($this->kill);
         $o->death = InputValueHelper::optionalInt($this->death);
         $o->gender_id = $this->gender === 'boy' ? 1 : ($this->gender === 'girl' ? 2 : null);
-        $o->fest_title_id = $this->fest_title
+        $o->fest_title_id = !TypeHelper::isBlank($this->fest_title)
             ? TypeHelper::instanceOf(FestTitle::findOne(['key' => $this->fest_title]), FestTitle::class)->id
             : null;
-        $o->fest_title_after_id = $this->fest_title_after
+        $o->fest_title_after_id = !TypeHelper::isBlank($this->fest_title_after)
             ? TypeHelper::instanceOf(FestTitle::findOne(['key' => $this->fest_title_after]), FestTitle::class)->id
             : null;
         $o->fest_exp = InputValueHelper::optionalInt($this->fest_exp);
@@ -643,14 +655,20 @@ final class PostBattleForm extends Model
         $o->his_team_color_hue = InputValueHelper::teamColorHue($this->his_team_color);
         $o->his_team_color_rgb = InputValueHelper::teamColorRgb($this->his_team_color);
         $o->start_at = !TypeHelper::isBlank($this->start_at)
-            ? gmdate('Y-m-d H:i:sP', (int)TypeHelper::stringOrEmpty($this->start_at))
+            ? DateTimeImmutable::createFromTimestamp((int)TypeHelper::stringOrEmpty($this->start_at))->format('Y-m-d H:i:sP')
             : null;
         $o->end_at = !TypeHelper::isBlank($this->end_at)
-            ? gmdate('Y-m-d H:i:sP', (int)TypeHelper::stringOrEmpty($this->end_at))
+            ? DateTimeImmutable::createFromTimestamp((int)TypeHelper::stringOrEmpty($this->end_at))->format('Y-m-d H:i:sP')
             : new Now();
         $o->agent_id = null;
         $o->ua_custom = InputValueHelper::optionalString($this->agent_custom);
-        $o->ua_variables = $this->agent_variables ? json_encode($this->agent_variables, JSON_FORCE_OBJECT | JSON_THROW_ON_ERROR) : null;
+        // ua_variables of Splatoon 1 holds a JSON string in the jsonb column, which the readers decode
+        $o->setAttribute(
+            'ua_variables',
+            !TypeHelper::isBlankOrEmptyArray($this->agent_variables)
+                ? json_encode($this->agent_variables, JSON_FORCE_OBJECT | JSON_THROW_ON_ERROR)
+                : null,
+        );
         $o->agent_game_version_id = !TypeHelper::isBlank($this->agent_game_version)
             ? (SplatoonVersion::findOne(['tag' => $this->agent_game_version])->id ?? null)
             : null;
@@ -677,18 +695,18 @@ final class PostBattleForm extends Model
 
         $o->use_for_entire = $this->getIsUsableForEntireStats();
 
-        if ($this->gears) {
+        if (!TypeHelper::isBlankOrEmptyArray($this->gears)) {
             $o->headgear_id = $this->processGear('headgear');
             $o->clothing_id = $this->processGear('clothing');
             $o->shoes_id = $this->processGear('shoes');
         }
 
         if ($this->getIsTest()) {
-            $now = DateTimeHelper::requestTime();
+            $now = DateTimeHelper::utcNow()->format('Y-m-d H:i:sP');
             $o->id = 0;
             foreach ($o->attributes as $k => $v) {
                 if ($v instanceof Now) {
-                    $o->$k = gmdate('Y-m-d H:i:sP', $now);
+                    Yii::configure($o, [$k => $now]);
                 }
             }
         }
@@ -698,7 +716,7 @@ final class PostBattleForm extends Model
 
     public function toEvents(Battle $battle): ?BattleEvents
     {
-        if (!$this->events) {
+        if (TypeHelper::isBlankOrEmptyArray($this->events)) {
             return null;
         }
         $o = new BattleEvents();
@@ -717,7 +735,7 @@ final class PostBattleForm extends Model
             foreach ((array)$this->death_reasons as $key => $count) {
                 $reason = DeathReason::findOne(['key' => $key]);
                 // The counts are read as validateDeathReasons() checked them (true is 1)
-                if ($key === 'unknown' || !$reason) {
+                if ($key === 'unknown' || $reason === null) {
                     $unknownCount += (int)filter_var($count, FILTER_VALIDATE_INT);
                 } else {
                     $o = new BattleDeathReason();
@@ -729,11 +747,11 @@ final class PostBattleForm extends Model
             }
             if ($unknownCount > 0) {
                 $reason = DeathReason::findOne(['key' => 'unknown']);
-                if ($reason) {
+                if ($reason !== null) {
                     $o = new BattleDeathReason();
                     $o->battle_id = $battle->id;
                     $o->reason_id = $reason->id;
-                    $o->count = (int)$unknownCount;
+                    $o->count = $unknownCount;
                     yield $o;
                 }
             }
@@ -745,10 +763,10 @@ final class PostBattleForm extends Model
      */
     public function toPlayers(Battle $battle): Generator
     {
-        if (is_array($this->players) && $this->players) {
+        if (is_array($this->players) && $this->players !== []) {
             foreach ($this->players as $form) {
                 if (!$form instanceof PostBattlePlayerForm) {
-                    throw new Exception('Logic error: assert: instanceof PostBattlePlayerForm');
+                    throw new LogicException('Logic error: assert: instanceof PostBattlePlayerForm');
                 }
 
                 $weapon = TypeHelper::isBlank($form->weapon)
@@ -764,8 +782,8 @@ final class PostBattleForm extends Model
                     'battle_id' => $battle->id,
                     'is_my_team' => $form->team === 'my',
                     'is_me' => $form->is_me === 'yes',
-                    'weapon_id' => $weapon ? $weapon->id : null,
-                    'rank_id' => $rank ? $rank->id : null,
+                    'weapon_id' => $weapon !== null ? $weapon->id : null,
+                    'rank_id' => $rank !== null ? $rank->id : null,
                     'level' => InputValueHelper::optionalInt($form->level),
                     'rank_in_team' => InputValueHelper::optionalInt($form->rank_in_team),
                     'kill' => InputValueHelper::optionalInt($form->kill),
@@ -824,7 +842,7 @@ final class PostBattleForm extends Model
         $this->automated = 'no';
         if (!TypeHelper::isBlank($this->agent)) {
             $attr = AgentAttribute::findOne(['name' => TypeHelper::stringOrEmpty($this->agent)]);
-            if ($attr && $attr->is_automated) {
+            if ($attr !== null && $attr->is_automated) {
                 $this->automated = 'yes';
             }
         }
@@ -845,7 +863,7 @@ final class PostBattleForm extends Model
         }
 
         $gearModel = $gearForm->getGearModel(); // may null
-        $primaryAbility = $gearForm->primary_ability
+        $primaryAbility = !TypeHelper::isBlank($gearForm->primary_ability)
             ? Ability::findOne(['key' => $gearForm->primary_ability])
             : null;
         $secondaryAbilityIdList = [];
@@ -854,28 +872,28 @@ final class PostBattleForm extends Model
                 if (TypeHelper::isBlank($aKey)) {
                     $secondaryAbilityIdList[] = null;
                 } else {
-                    if ($a = Ability::findOne(['key' => $aKey])) {
+                    if (($a = Ability::findOne(['key' => $aKey])) !== null) {
                         $secondaryAbilityIdList[] = $a->id;
                     }
                 }
             }
         }
         $fingerPrint = GearConfiguration::generateFingerPrint(
-            $gearModel ? $gearModel->id : null,
-            $primaryAbility ? $primaryAbility->id : null,
+            $gearModel !== null ? $gearModel->id : null,
+            $primaryAbility !== null ? $primaryAbility->id : null,
             $secondaryAbilityIdList,
         );
 
         $lock = CriticalSection::lock(__METHOD__, 60);
         try {
             $config = GearConfiguration::findOne(['finger_print' => $fingerPrint]);
-            if (!$config) {
+            if ($config === null) {
                 $config = new GearConfiguration();
                 $config->finger_print = $fingerPrint;
-                $config->gear_id = $gearModel ? $gearModel->id : null;
-                $config->primary_ability_id = $primaryAbility ? $primaryAbility->id : null;
+                $config->gear_id = $gearModel !== null ? $gearModel->id : null;
+                $config->primary_ability_id = $primaryAbility !== null ? $primaryAbility->id : null;
                 if (!$config->save()) {
-                    throw new Exception('Could not save gear_counfiguration');
+                    throw new RuntimeException('Could not save gear_counfiguration');
                 }
 
                 foreach ($secondaryAbilityIdList as $aId) {
@@ -883,7 +901,7 @@ final class PostBattleForm extends Model
                     $sub->config_id = $config->id;
                     $sub->ability_id = $aId;
                     if (!$sub->save()) {
-                        throw new Exception('Could not save gear_configuration_secondary');
+                        throw new RuntimeException('Could not save gear_configuration_secondary');
                     }
                 }
             }
@@ -911,7 +929,7 @@ final class PostBattleForm extends Model
             ->orderBy('[[from]] DESC')
             ->limit(1)
             ->one();
-        if (!$ikalogReq) {
+        if ($ikalogReq === null) {
             // 最小IkaLogバージョンの定義がなければokと見なす
             return true;
         }
@@ -961,6 +979,7 @@ final class PostBattleForm extends Model
     /**
      * @return Resource<string>|false
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     public function acquireLock(int $timeout = 60): Resource|false
     {
         try {

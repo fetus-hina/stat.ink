@@ -20,6 +20,8 @@ final class m190401_012905_spring_fest extends Migration
         foreach ($this->getGears() as $gearData) {
             $this->upGear2(...$gearData);
         }
+
+        return true;
     }
 
     #[Override]
@@ -28,6 +30,8 @@ final class m190401_012905_spring_fest extends Migration
         foreach ($this->getGears() as $gearData) {
             $this->downGear2($gearData[0]);
         }
+
+        return true;
     }
 
     /**

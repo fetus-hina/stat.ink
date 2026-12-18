@@ -44,11 +44,15 @@ $type = implode(', ', array_map(
         'foreach ($this->getWeapons() as $weaponData) {',
         '    $this->upWeapon(...$weaponData);',
         '}',
+        '',
+        'return true;',
     ]),
     'downCode' => implode("\n", [
         'foreach ($this->getWeapons() as $weaponData) {',
         '    $this->downWeapon($weaponData[0]);',
         '}',
+        '',
+        'return true;',
     ]),
     'extraCode' => implode("\n", [
         'public function getWeapons(): array',

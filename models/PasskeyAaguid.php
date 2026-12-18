@@ -10,21 +10,25 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use yii\db\ActiveQuery;
+use app\models\traits\PasskeyAaguidTrait;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "passkey_aaguid".
  *
  * @property string $aaguid
  * @property string $name
- * @property string $created_at
- * @property string $updated_at
- *
- * @property PasskeyAaguidIcon[] $passkeyAaguidIcons
+ * @property-read string $created_at
+ * @property-write string|ExpressionInterface $created_at
+ * @property-read string $updated_at
+ * @property-write string|ExpressionInterface $updated_at
+ * @property string $source
  */
 final class PasskeyAaguid extends ActiveRecord
 {
+    use PasskeyAaguidTrait;
+
     #[Override]
     public static function tableName(): string
     {
@@ -35,10 +39,13 @@ final class PasskeyAaguid extends ActiveRecord
     public function rules(): array
     {
         return [
+            [['source'], 'default', 'value' => 'community'],
             [['aaguid', 'name', 'created_at', 'updated_at'], 'required'],
             [['aaguid', 'name'], 'string'],
             [['created_at', 'updated_at'], 'safe'],
+            [['source'], 'string', 'max' => 16],
             [['aaguid'], 'unique'],
+            ...$this->sourceRules(),
         ];
     }
 
@@ -50,11 +57,7 @@ final class PasskeyAaguid extends ActiveRecord
             'name' => 'Name',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
+            'source' => 'Source',
         ];
-    }
-
-    public function getPasskeyAaguidIcons(): ActiveQuery
-    {
-        return $this->hasMany(PasskeyAaguidIcon::class, ['aaguid' => 'aaguid']);
     }
 }

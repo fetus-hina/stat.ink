@@ -36,8 +36,12 @@ $latestVersion = SplatoonVersion2::find()
         '    \'NEW.VER.SION\',',
         '    new DateTimeImmutable(\'YYYY-MM-DDT11:00:00+09:00\')',
         ');',
+        '',
+        'return true;',
     ]),
     'downCode' => implode("\n", [
         '$this->downVersion2(\'NEW.VER.SION\', \'' . addslashes($latestVersion->tag ?? '') . '\');',
+        '',
+        'return true;',
     ]),
 ]) ?>

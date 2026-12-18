@@ -7,11 +7,10 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
+use app\actions\salmon\v3\stats\schedule\OverfishingStats;
 use app\components\widgets\Icon;
 use app\models\SalmonEvent3;
 use app\models\SalmonWaterLevel2;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -79,7 +78,7 @@ $fmt->nullDisplay = '';
                 <?= Icon::goldenEgg() . "\n" ?>
                 <?= Html::encode(
                   $fmt->asInteger(
-                    TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'total.total_3_night')),
+                    $stats->total->total3Night,
                   ),
                 ) . "\n" ?>
               </td>
@@ -94,7 +93,7 @@ $fmt->nullDisplay = '';
                 <?= Icon::goldenEgg() . "\n" ?>
                 <?= Html::encode(
                   $fmt->asInteger(
-                    TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'total.total_2_night')),
+                    $stats->total->total2Night,
                   ),
                 ) . "\n" ?>
               </td>
@@ -109,7 +108,7 @@ $fmt->nullDisplay = '';
                 <?= Icon::goldenEgg() . "\n" ?>
                 <?= Html::encode(
                   $fmt->asInteger(
-                    TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'total.total_1_night')),
+                    $stats->total->total1Night,
                   ),
                 ) . "\n" ?>
               </td>
@@ -124,7 +123,7 @@ $fmt->nullDisplay = '';
                 <?= Icon::goldenEgg() . "\n" ?>
                 <?= Html::encode(
                   $fmt->asInteger(
-                    TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'total.total_0_night')),
+                    $stats->total->total0Night,
                   ),
                 ) . "\n" ?>
               </td>
@@ -132,24 +131,14 @@ $fmt->nullDisplay = '';
             <?= $this->render('./overfishing/event', [
               'event' => null,
               'fmt' => $fmt,
-              'stats' => array_values(
-                array_filter(
-                  ArrayHelper::getValue($stats, 'waves', []),
-                  static fn ($wave): bool => $wave['event_id'] === -1,
-                ),
-              ),
+              'stats' => $stats->wavesOfEvent(null),
               'tides' => $tides,
             ]) . "\n" ?>
 <?php foreach ($events as $event) { ?>
             <?= $this->render('./overfishing/event', [
               'event' => $event,
               'fmt' => $fmt,
-              'stats' => array_values(
-                array_filter(
-                  ArrayHelper::getValue($stats, 'waves', []),
-                  static fn ($wave): bool => $wave['event_id'] === $event->id,
-                ),
-              ),
+              'stats' => $stats->wavesOfEvent($event->id),
               'tides' => $tides,
             ]) . "\n" ?>
 <?php } ?>

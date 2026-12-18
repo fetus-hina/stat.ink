@@ -29,6 +29,8 @@ final class m200409_172543_new_caledonia extends Migration
             ['country_id' => $cc['fr']],
             ['timezone_id' => $this->getTimezoneId()],
         );
+
+        return true;
     }
 
     #[Override]
@@ -41,6 +43,8 @@ final class m200409_172543_new_caledonia extends Migration
             ['timezone_id' => $this->getTimezoneId()],
         );
         $this->delete('country', ['key' => 'fr']);
+
+        return true;
     }
 
     private function getTimezoneId(): int

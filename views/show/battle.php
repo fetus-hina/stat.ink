@@ -14,9 +14,10 @@ use app\assets\BattleTimelineAsset;
 use app\assets\GearCalcAsset;
 use app\assets\GraphIconAsset;
 use app\assets\PhotoSwipeAsset;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\IkalogVersion;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\FA;
 use app\components\widgets\Icon;
@@ -50,10 +51,10 @@ $title = Yii::t('app-battle', 'Results of {name}\'s Battle', ['name' => $user->n
 $this->title = sprintf('%s | %s', Yii::$app->name, $title);
 
 $summary = [];
-if ($battle->rule) {
+if ($battle->rule !== null) {
   $summary[] = Yii::t('app-rule', $battle->rule->name);
 }
-if ($battle->map) {
+if ($battle->map !== null) {
   $summary[] = Yii::t('app-map', $battle->map->name);
 }
 if ($battle->is_win !== null) {
@@ -71,7 +72,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
     'content' => sprintf('@%s', $user->twitter),
   ]);
 }
-if ($battle->previousBattle) {
+if ($battle->previousBattle !== null) {
   $this->registerLinkTag([
     'rel' => 'prev',
     'href' => Url::to(
@@ -83,7 +84,7 @@ if ($battle->previousBattle) {
     ),
   ]);
 }
-if ($battle->nextBattle) {
+if ($battle->nextBattle !== null) {
   $this->registerLinkTag([
     'rel' => 'next',
     'href' => Url::to(
@@ -134,7 +135,7 @@ $this->registerCss(implode('', [
     ])
   ?></h1>
 
-<?php if ($battle->agent && IkalogVersion::isOutdated($battle)) { ?>
+<?php if ($battle->agent !== null && IkalogVersion::isOutdated($battle)) { ?>
   <?= Html::tag(
     'p',
     Html::encode(
@@ -152,10 +153,10 @@ $this->registerCss(implode('', [
 
   <?= SnsWidget::widget() . "\n" ?>
 
-<?php if ($battle->battleImageJudge || $battle->battleImageResult) { ?>
+<?php if ($battle->battleImageJudge !== null || $battle->battleImageResult !== null) { ?>
 <?php PhotoSwipeAsset::register($this) ?>
     <div class="row mb-3" data-pswp="">
-<?php if ($battle->battleImageJudge) { ?>
+<?php if ($battle->battleImageJudge !== null) { ?>
       <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 image-container">
         <?= Html::a(
           implode('', [
@@ -175,7 +176,7 @@ $this->registerCss(implode('', [
         ) . "\n" ?>
       </div>
 <?php } ?>
-<?php if ($battle->battleImageResult) { ?>
+<?php if ($battle->battleImageResult !== null) { ?>
       <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 image-container">
         <?= Html::a(
           implode('', [
@@ -204,9 +205,9 @@ $this->registerCss(implode('', [
 
   <div class="row">
     <div class="col-xs-12 col-sm-8 col-md-8 col-lg-9">
-<?php if ($battle->previousBattle || $battle->nextBattle) { ?>
+<?php if ($battle->previousBattle !== null || $battle->nextBattle !== null) { ?>
       <div class="row mb-3">
-<?php if ($battle->previousBattle) { ?>
+<?php if ($battle->previousBattle !== null) { ?>
         <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
           <?= Html::a(
             implode(' ', [
@@ -221,7 +222,7 @@ $this->registerCss(implode('', [
           ) . "\n" ?>
         </div>
 <?php } ?>
-<?php if ($battle->nextBattle) { ?>
+<?php if ($battle->nextBattle !== null) { ?>
         <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 pull-right text-right">
           <?= Html::a(
             implode('', [
@@ -239,7 +240,7 @@ $this->registerCss(implode('', [
       </div>
 <?php } ?>
 
-<?php if ($battle->link_url && EmbedVideo::isSupported($battle->link_url)) { ?>
+<?php if (!TypeHelper::isBlank($battle->link_url) && EmbedVideo::isSupported($battle->link_url)) { ?>
       <div class="mb-3">
         <?= EmbedVideo::widget([
           'url' => $battle->link_url,
@@ -249,13 +250,13 @@ $this->registerCss(implode('', [
 
       <table class="table table-striped" id="battle">
         <tbody>
-<?php if ($battle->lobby) { ?>
+<?php if ($battle->lobby !== null) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Lobby')) ?></th>
             <td><?= Html::encode(Yii::t('app-rule', $battle->lobby->name)) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->rule) { ?>
+<?php if ($battle->rule !== null) { ?>
           <tr>
             <th><?= implode(' ', [
               Html::encode(Yii::t('app', 'Mode')),
@@ -278,7 +279,7 @@ $this->registerCss(implode('', [
             ]) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->map) { ?>
+<?php if ($battle->map !== null) { ?>
           <tr>
             <th><?= implode(' ', [
               Html::encode(Yii::t('app', 'Stage')),
@@ -305,7 +306,7 @@ $this->registerCss(implode('', [
             ]) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->weapon) { ?>
+<?php if ($battle->weapon !== null) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Weapon')) ?></th>
             <td><?= implode(' ', [
@@ -326,11 +327,11 @@ $this->registerCss(implode('', [
             ]) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->rank || $battle->rankAfter) { ?>
+<?php if ($battle->rank !== null || $battle->rankAfter !== null) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Rank')) ?></th>
-            <td><?= implode(' ', array_map(TypeHelper::string(...), array_filter(ArrayHelper::toFlatten([
-              $battle->rank
+            <td><?= implode(' ', array_map(TypeHelper::string(...), ArrayHelper::withoutBlanks(ArrayHelper::toFlatten([
+              $battle->rank !== null
                 ? [
                   Html::encode(Yii::t('app-rank', $battle->rank->name)),
                   $battle->rank_exp !== null
@@ -339,7 +340,7 @@ $this->registerCss(implode('', [
                 ]
                 : '?',
               (string)FA::fas('arrow-right')->fw(),
-              $battle->rankAfter
+              $battle->rankAfter !== null
                 ? [
                   Html::encode(Yii::t('app-rank', $battle->rankAfter->name)),
                   $battle->rank_exp_after !== null
@@ -350,21 +351,21 @@ $this->registerCss(implode('', [
             ])))) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->level || $battle->level_after) { ?>
+<?php if ($battle->level !== null || $battle->level_after !== null) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Level')) ?></th>
             <td><?= implode(' ', [
-              Html::encode((string)($battle->level ?: '?')),
+              Html::encode(in_array($battle->level, [null, 0], true) ? '?' : (string)$battle->level),
               (string)FA::fas('arrow-right')->fw(),
-              Html::encode((string)($battle->level_after ?: '?')),
+              Html::encode(in_array($battle->level_after, [null, 0], true) ? '?' : (string)$battle->level_after),
             ]) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->festTitle || $battle->festTitleAfter) { ?>
+<?php if ($battle->festTitle !== null || $battle->festTitleAfter !== null) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Splatfest Title')) ?></th>
             <td>
-<?php if ($battle->my_team_color_rgb) { ?>
+<?php if (!TypeHelper::isBlank($battle->my_team_color_rgb)) { ?>
               <?= Html::tag(
                 'span',
                 (string)FA::fas('square')->fw(),
@@ -373,8 +374,8 @@ $this->registerCss(implode('', [
                 ]],
               ) . "\n" ?>
 <?php } ?>
-              <?= implode(' ', array_map(TypeHelper::string(...), array_filter(ArrayHelper::toFlatten([
-                $battle->festTitle
+              <?= implode(' ', array_map(TypeHelper::string(...), ArrayHelper::withoutBlanks(ArrayHelper::toFlatten([
+                $battle->festTitle !== null
                   ? [
                     Html::encode(Yii::t('app-fest', $battle->festTitle->getName($battle->gender), [
                       '***',
@@ -386,7 +387,7 @@ $this->registerCss(implode('', [
                   ]
                   : '?',
                 (string)FA::fas('arrow-right')->fw(),
-                $battle->festTitleAfter
+                $battle->festTitleAfter !== null
                   ? [
                     Html::encode(
                       Yii::t('app-fest', $battle->festTitleAfter->getName($battle->gender), [
@@ -403,20 +404,20 @@ $this->registerCss(implode('', [
             </td>
           </tr>
 <?php } ?>
-<?php if ($battle->fest_power) { ?>
+<?php if (($battle->fest_power ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Splatfest Power')) ?></th>
             <td><?= Html::encode((string)$battle->fest_power) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->my_team_power || $battle->his_team_power) { ?>
+<?php if (($battle->my_team_power ?? 0) !== 0 || ($battle->his_team_power ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-show', 'My Team Splatfest Power')) ?></th>
-            <td><?= Html::encode((string)($battle->my_team_power ?: '?')) ?></td>
+            <td><?= Html::encode(in_array($battle->my_team_power, [null, 0], true) ? '?' : (string)$battle->my_team_power) ?></td>
           </tr>
           <tr>
             <th><?= Html::encode(Yii::t('app-show', 'Their Team Splatfest Power')) ?></th>
-            <td><?= Html::encode((string)($battle->his_team_power ?: '?')) ?></td>
+            <td><?= Html::encode(in_array($battle->his_team_power, [null, 0], true) ? '?' : (string)$battle->his_team_power) ?></td>
           </tr>
 <?php } ?>
 <?php if ($battle->is_win !== null) { ?>
@@ -446,7 +447,7 @@ $this->registerCss(implode('', [
             </td>
           </tr>
 <?php } ?>
-<?php if ($battle->rank_in_team) { ?>
+<?php if (($battle->rank_in_team ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Rank in Team')) ?></th>
             <td><?= Html::encode((string)$battle->rank_in_team) ?></td>
@@ -503,11 +504,11 @@ $this->registerCss(implode('', [
 <?php } ?>
 <?php $deathReasons = BattleDeathReason::find()
   ->andWhere(['battle_id' => $battle->id])
-  ->with(['reason'])
+  ->with(['reason', 'reason.type'])
   ->orderBy(['{{battle_death_reason}}.[[count]]' => SORT_DESC])
   ->all()
 ?>
-<?php if ($deathReasons) { ?>
+<?php if ($deathReasons !== []) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Cause of Death')) ?></th>
             <td>
@@ -516,7 +517,7 @@ $this->registerCss(implode('', [
 <?php foreach ($deathReasons as $deathReason) { ?>
                   <tr>
                     <td><?= Html::encode(
-                      $deathReason->reason->translatedName
+                      $deathReason->reason->translatedName !== ''
                         ? $deathReason->reason->translatedName
                         : '?',
                     ) ?></td>
@@ -534,14 +535,14 @@ $this->registerCss(implode('', [
             </td>
           </tr>
 <?php } ?>
-<?php if ($battle->my_point) { ?>
+<?php if (($battle->my_point ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Turf Inked + Bonus')) ?></th>
             <td><?= Html::encode(vsprintf('%s P', [
               $battle->inked === null
                 ? Yii::$app->formatter->asInteger((int)$battle->my_point)
                 : (
-                  ($battle->is_win && $battle->bonus)
+                  ($battle->is_win === true && $battle->bonus !== null)
                     ? vsprintf('%s + %s', [
                       Yii::$app->formatter->asInteger((int)$battle->inked),
                       Yii::$app->formatter->asInteger((int)$battle->bonus->bonus),
@@ -551,11 +552,11 @@ $this->registerCss(implode('', [
             ])) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->my_team_final_point || $battle->his_team_final_point) { ?>
+<?php if (($battle->my_team_final_point ?? 0) !== 0 || ($battle->his_team_final_point ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-show', 'My Team Score')) ?></th>
             <td><?= Html::encode(vsprintf('%s P (%s)', [
-              $battle->my_team_final_point
+              ($battle->my_team_final_point ?? 0) !== 0
                 ? Yii::$app->formatter->asInteger($battle->my_team_final_point)
                 : '?',
               $battle->my_team_final_percent === null
@@ -566,7 +567,7 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= Html::encode(Yii::t('app-show', 'Their Team Score')) ?></th>
             <td><?= Html::encode(vsprintf('%s P (%s)', [
-              $battle->his_team_final_point
+              ($battle->his_team_final_point ?? 0) !== 0
                 ? Yii::$app->formatter->asInteger($battle->his_team_final_point)
                 : '?',
               $battle->his_team_final_percent === null
@@ -575,7 +576,7 @@ $this->registerCss(implode('', [
             ])) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->my_team_count || $battle->his_team_count) { ?>
+<?php if (($battle->my_team_count ?? 0) !== 0 || ($battle->his_team_count ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'My Team Count')) ?></th>
             <td><?= Html::encode((string)($battle->my_team_count ?? '?')) ?></td>
@@ -585,7 +586,7 @@ $this->registerCss(implode('', [
             <td><?= Html::encode((string)($battle->his_team_count ?? '?')) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->cash || $battle->cash_after) { ?>
+<?php if (($battle->cash ?? 0) !== 0 || ($battle->cash_after ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Cash')) ?></th>
             <td>
@@ -601,11 +602,11 @@ $this->registerCss(implode('', [
             </td>
           </tr>
 <?php } ?>
-<?php if ($battle->headgear || $battle->clothing || $battle->shoes) { ?>
+<?php if ($battle->headgear !== null || $battle->clothing !== null || $battle->shoes !== null) { ?>
           <tr>
             <th>
               <?= Html::encode(Yii::t('app-battle', 'Gear')) . "\n" ?>
-<?php if ($battle->battleImageGear) { ?>
+<?php if ($battle->battleImageGear !== null) { ?>
               <span data-pswp><?= Html::a(
                 implode('', [
                   (string)FA::fas('image')->fw(),
@@ -678,7 +679,7 @@ $this->registerCss(implode('', [
 <?php } ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Battle Start')) ?></th>
-            <td><?= $battle->start_at
+            <td><?= $battle->start_at !== null
               ? TimestampColumnWidget::widget([
                 'value' => $battle->start_at,
                 'showRelative' => true,
@@ -688,7 +689,7 @@ $this->registerCss(implode('', [
           </tr>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Battle End')) ?></th>
-            <td><?= $battle->end_at
+            <td><?= $battle->end_at !== null
               ? TimestampColumnWidget::widget([
                 'value' => $battle->end_at,
                 'showRelative' => true,
@@ -699,7 +700,7 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Data Sent')) ?></th>
             <td>
-<?php if ($battle->at && ($_t = strtotime($battle->at))) { ?>
+<?php if (($_t = DateTimeHelper::parse($battle->at)) !== null) { ?>
               <?= TimestampColumnWidget::widget([
                 'value' => $battle->at,
                 'showRelative' => true,
@@ -707,17 +708,17 @@ $this->registerCss(implode('', [
 <?php foreach (['dateCreated', 'dateModified', 'datePublished'] as $itemprop) { ?>
               <?= Html::tag('meta', '', [
                 'itemprop' => $itemprop,
-                'content' => gmdate('Y-m-d\TH:i:sP', $_t),
+                'content' => $_t->setTimezone(new DateTimeZone('Etc/UTC'))->format(DateTimeInterface::ATOM),
               ]) . "\n" ?>
 <?php } ?>
 <?php } ?>
             </td>
           </tr>
-<?php if ($battle->agent) { ?>
+<?php if ($battle->agent !== null) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'User Agent')) ?></th>
             <td><?= vsprintf('%s / %s', [
-              $battle->agent->productUrl
+              !TypeHelper::isBlank($battle->agent->productUrl)
                 ? Html::a(
                   Html::encode($battle->agent->name),
                   $battle->agent->productUrl,
@@ -727,7 +728,7 @@ $this->registerCss(implode('', [
                   ],
                 )
                 : Html::encode($battle->agent->name),
-              $battle->agent->versionUrl
+              !TypeHelper::isBlank($battle->agent->versionUrl)
                 ? Html::a(
                   Html::encode($battle->agent->version),
                   $battle->agent->versionUrl,
@@ -740,7 +741,7 @@ $this->registerCss(implode('', [
             ]) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->ua_variables) { ?>
+<?php if (!TypeHelper::isBlankOrEmptyArray($battle->ua_variables)) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Extra Data')) ?></th>
             <td>
@@ -783,7 +784,7 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Game Version')) ?></th>
             <td><?=
-              $battle->splatoonVersion
+              $battle->splatoonVersion !== null
                 ? Html::encode($battle->splatoonVersion->name)
                 : Html::encode(Yii::t('app', 'Unknown'))
             ?></td>
@@ -801,8 +802,8 @@ $this->registerCss(implode('', [
       ) ?></p>
 <?php } ?>
 <?php $hasExtendedData = false ?>
-<?php if ($battle->myTeamPlayers && $battle->hisTeamPlayers) { ?>
-<?php if ($battle->my_team_color_rgb && $battle->his_team_color_rgb) { ?>
+<?php if ($battle->myTeamPlayers !== [] && $battle->hisTeamPlayers !== []) { ?>
+<?php if (!TypeHelper::isBlank($battle->my_team_color_rgb) && !TypeHelper::isBlank($battle->his_team_color_rgb)) { ?>
 <?php $this->registerCss(Html::renderCss([
   '#players .bg-my' => [
     'background' => '#' . $battle->my_team_color_rgb,
@@ -820,12 +821,12 @@ $this->registerCss(implode('', [
 <?php
 $hideRank = true;
 $hidePoint = true;
-if (!$battle->rule || $battle->rule->key !== 'nawabari') {
+if ($battle->rule === null || $battle->rule->key !== 'nawabari') {
   $hideRank = false;
 }
 if (
-  !$battle->rule ||
-  ($battle->rule->key === 'nawabari' && (!$battle->lobby || $battle->lobby->key !== 'fest'))
+  $battle->rule === null ||
+  ($battle->rule->key === 'nawabari' && ($battle->lobby === null || $battle->lobby->key !== 'fest'))
 ) {
   $hidePoint = false;
 }
@@ -923,15 +924,9 @@ foreach ($battle->$attr as $player) {
                     Yii::$app->formatter->asInteger($totalDeath),
                   ]))
               ?></td>
-              <td class="text-right"><?=
-                ($hasNull || ($totalDeath === 0) && ($totalKill === 0))
-                  ? ''
-                  : Html::encode(Yii::$app->formatter->asDecimal(
-                    $totalDeath === 0
-                      ? 99.99
-                      : $totalKill / $totalDeath,
-                    2,
-                  ))
+              <td class="text-right"><?php
+                $totalRatio = $hasNull ? null : KillRatio::fromCounts($totalKill, $totalDeath);
+                echo $totalRatio === null ? '' : Html::encode(Yii::$app->formatter->asDecimal($totalRatio, 2));
               ?></td>
               <td class="text-right">
 <?php if (!$hasNull && ($totalDeath > 0 || $totalKill > 0)) { ?>
@@ -946,7 +941,7 @@ foreach ($battle->$attr as $player) {
             <?= Html::beginTag('tr', ['class' => $player->is_me ? 'its-me' : '']) . "\n" ?>
               <?= Html::tag('td', '', ['class' => "bg-{$teamKey}"]) . "\n" ?>
               <td class="col-weapon">
-<?php if ($player->weapon) { ?>
+<?php if ($player->weapon !== null) { ?>
                 <?= Html::tag(
                   'span',
                   Html::encode(Yii::t('app-weapon', $player->weapon->name)),
@@ -993,15 +988,9 @@ foreach ($battle->$attr as $player) {
               </td>
               <td class="col-kr text-right"><?php
                 if ($player->kill !== null && $player->death !== null) {
-                  if ($player->death === 0) {
-                    if ($player->kill > 0) {
-                      echo Html::encode(Yii::$app->formatter->asDecimal(99.99, 2));
-                    }
-                  } else {
-                    echo Html::encode(Yii::$app->formatter->asDecimal(
-                      $player->kill / $player->death,
-                      2,
-                    ));
+                  $ratio = KillRatio::fromCounts($player->kill, $player->death);
+                  if ($ratio !== null) {
+                    echo Html::encode(Yii::$app->formatter->asDecimal($ratio, 2));
                   }
                 }
               ?></td>
@@ -1021,9 +1010,9 @@ foreach ($battle->$attr as $player) {
         </tbody>
       </table>
 <?php } ?>
-<?php if ($battle->events) { ?>
+<?php if (!TypeHelper::isBlank($battle->events)) { ?>
 <?php $events = json_decode($battle->events, false) ?>
-<?php if ($events) { ?>
+<?php if (!TypeHelper::isBlankOrEmptyArray($events)) { ?>
 <?php
 BattleTimelineAsset::register($this);
 $hasExtendedData = true;
@@ -1035,7 +1024,7 @@ $this->registerJsVar('deathReasons', $battle->getDeathReasonNamesFromEvents());
           </div>
           <div class="graph" id="timeline">
           </div>
-<?php if ($battle->rule && $battle->isGachi) { ?>
+<?php if ($battle->rule !== null && $battle->isGachi) { ?>
           <p class="text-right">
             <label>
               <?= Html::tag('input', '', [
@@ -1078,7 +1067,7 @@ $this->registerJsVar('graphIcon', [
     static fn (Special $special): JsExpression => $iconLoad('specials/' . $special->key . '.png'),
   ),
 ]);
-if ($battle->rule) {
+if ($battle->rule !== null) {
   $this->registerJsVar('isNawabari', ($battle->rule->key === 'nawabari'));
   $this->registerJsVar('isGachi', !($battle->rule->key === 'nawabari'));
   $this->registerJsVar('ruleKey', $battle->rule->key);
@@ -1125,7 +1114,7 @@ $this->registerJsVar('timelineTranslates', [
 
 <?php
 $effects = trim($this->render('_battle_ability_effect', ['battle' => $battle]));
-if ($effects) {
+if ($effects !== '') {
   $hasExtendedData = true;
   echo $effects . "\n";
 }
@@ -1143,7 +1132,6 @@ if ($effects) {
     </div>
     <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
       <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
   <span itemscope itemprop="publisher" itemtype="http://schema.org/Organization">

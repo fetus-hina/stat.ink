@@ -41,11 +41,11 @@ final class KDWin3Action extends Action
         }
 
         $filter = Yii::createObject(KDWin3FilterForm::class);
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         if ($filter->validate()) {
-            if (!$filter->season) {
+            if (TypeHelper::isBlank($filter->season)) {
                 $filter->season = Season3Helper::getCurrentSeason()?->key;
-                if (!$filter->season) {
+                if (TypeHelper::isBlank($filter->season)) {
                     throw new ServerErrorHttpException();
                 }
 
@@ -88,11 +88,11 @@ final class KDWin3Action extends Action
             ->andWhere(['key' => $filter->season])
             ->limit(1)
             ->one($db);
-        if (!$season) {
+        if ($season === null) {
             return [];
         }
 
-        $lobby = $filter->lobby
+        $lobby = !TypeHelper::isBlank($filter->lobby)
             ? Lobby3::find()->andWhere(['key' => $filter->lobby])->limit(1)->one($db)
             : null;
 
@@ -107,7 +107,7 @@ final class KDWin3Action extends Action
             ->from('{{%stat_kd_win_rate3}}')
             ->andWhere(['{{%stat_kd_win_rate3}}.[[season_id]]' => $season->id])
             ->andWhere(
-                $lobby
+                $lobby !== null
                     ? ['{{%stat_kd_win_rate3}}.[[lobby_id]]' => $lobby->id]
                     : '1 = 1',
             )

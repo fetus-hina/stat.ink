@@ -44,6 +44,8 @@ final class m171002_124420_link_from_others extends Migration
             'DEFAULT ' . $inGame . ' ' .
             'REFERENCES {{link_mode}}([[id]])',
         );
+
+        return true;
     }
 
     #[Override]
@@ -51,5 +53,7 @@ final class m171002_124420_link_from_others extends Migration
     {
         $this->dropColumn('{{user}}', 'link_mode_id');
         $this->dropTable('link_mode');
+
+        return true;
     }
 }

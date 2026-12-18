@@ -3,16 +3,12 @@ paths:
   data: tests/_data
   helpers: tests/_support
   log: tests/_output
-  output: .
+  output: tests/_output
   tests: tests
 bootstrap: _bootstrap.php
 settings:
   memory_limit: 1024M
   colors: true
-modules:
-  config:
-    Yii2:
-      configFile: 'config/console.php'
 
 # To enable code coverage:
 #coverage:

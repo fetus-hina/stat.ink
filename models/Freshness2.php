@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\Translator;
+use app\models\traits\Freshness2JsonTrait;
 use yii\db\ActiveRecord;
 
 /**
@@ -23,6 +23,8 @@ use yii\db\ActiveRecord;
  */
 final class Freshness2 extends ActiveRecord
 {
+    use Freshness2JsonTrait;
+
     #[Override]
     public static function tableName(): string
     {
@@ -49,13 +51,5 @@ final class Freshness2 extends ActiveRecord
             'color' => 'Color',
             'range' => 'Range',
         ];
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    public function toJsonArray(): array
-    {
-        return Translator::translateToAll('app-freshness2', $this->name);
     }
 }

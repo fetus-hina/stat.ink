@@ -138,7 +138,7 @@ trait UpdateTrait
                 $number,
             ]);
 
-        if ($battle) {
+        if ($battle !== null) {
             [$playerTable, $aliasTable] = match ($battle->rule_id) {
                 $tricolor->id => ['{{%battle_tricolor_player3}}', '{{p2}}'],
                 default => ['{{%battle_player3}}', '{{p1}}'],
@@ -218,7 +218,7 @@ trait UpdateTrait
                 '{{%salmon_player3}}.[[number]]',
             ]);
 
-        if ($salmon) {
+        if ($salmon !== null) {
             $subQuery = new Query()
                 ->select(['name', 'number'])
                 ->from('{{%salmon_player3}}')

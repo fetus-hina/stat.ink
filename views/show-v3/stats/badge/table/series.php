@@ -9,11 +9,9 @@ declare(strict_types=1);
 
 use app\assets\s3PixelIcons\LobbyIconAsset;
 use app\components\helpers\Battle3SeriesWin;
-use app\components\helpers\TypeHelper;
 use app\enums\BadgeOrder3;
 use app\enums\SeriesWinLobby3;
 use app\models\UserBadge3SeriesWin;
-use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
@@ -60,8 +58,8 @@ if ($order === BadgeOrder3::Number) {
   $counts = [];
   foreach ($items as $i => $item) {
     $counts[$i] = array_sum([
-      TypeHelper::intOrNull(ArrayHelper::getValue($badgeSeriesWins, [$item['lobby'], 'count'], 0)) ?? 0,
-      TypeHelper::intOrNull(ArrayHelper::getValue($badgeAdjust, "series-{$item['lobby']}", 0)) ?? 0,
+      $badgeSeriesWins[$item['lobby']]->count ?? 0,
+      $badgeAdjust["series-{$item['lobby']}"] ?? 0,
     ]);
   }
 
@@ -78,8 +76,8 @@ foreach ($items as $item) {
     'itemKey' => $key,
     'icon' => $am->getAssetUrl($icon, $item['icon']),
     'label' => $item['label'],
-    'value' => ArrayHelper::getValue($badgeSeriesWins, [$item['lobby'], 'count']),
-    'adjust' => (int)ArrayHelper::getValue($badgeAdjust, $key, 0),
+    'value' => $badgeSeriesWins[$item['lobby']]->count ?? null,
+    'adjust' => $badgeAdjust[$key] ?? 0,
     'badgePath' => 'series/' . $item['lobby'],
     'steps' => $item['steps'],
   ]);

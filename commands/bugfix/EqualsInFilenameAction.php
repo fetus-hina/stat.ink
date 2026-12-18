@@ -12,6 +12,7 @@ namespace app\commands\bugfix;
 use LogicException;
 use RuntimeException;
 use Yii;
+use app\commands\BugFixController;
 use app\components\helpers\RandomFilename;
 use app\components\helpers\TypeHelper;
 use app\models\BattleImage;
@@ -21,6 +22,7 @@ use yii\base\Action;
 use yii\console\ExitCode;
 use yii\db\ActiveRecord;
 use yii\db\Expression;
+use yii\helpers\ArrayHelper;
 use yii\helpers\FileHelper;
 
 use function array_reverse;
@@ -76,7 +78,7 @@ final class EqualsInFilenameAction extends Action
      */
     public function run(): int
     {
-        $dryRun = (bool)($this->controller->dryRun ?? false);
+        $dryRun = $this->controller instanceof BugFixController && $this->controller->dryRun;
         if ($dryRun) {
             fprintf(STDERR, "[Info] Running in dry-run mode (no changes will be made)\n");
         }
@@ -135,7 +137,7 @@ final class EqualsInFilenameAction extends Action
                     'skip' => ++$skipCount,
                     'fail' => ++$failCount,
                 };
-                $lastPk = $model->$pkColumn;
+                $lastPk = ArrayHelper::getValue($model, $pkColumn);
             }
         }
 

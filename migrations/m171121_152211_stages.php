@@ -19,11 +19,15 @@ final class m171121_152211_stages extends Migration
             ['arowana', 'Arowana Mall', 'Mall', null],
             ['hakofugu', 'Walleye Warehouse', 'Warehouse', null],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => ['zatou', 'arowana', 'hakofugu']]);
+
+        return true;
     }
 }

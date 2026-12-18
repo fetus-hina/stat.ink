@@ -16,7 +16,7 @@ final class m191115_113155_queue_priority extends Migration
     public function safeUp()
     {
         if (!$this->hasQueueTable()) {
-            return;
+            return true;
         }
 
         $priorities = $this->getPriorities();
@@ -35,16 +35,20 @@ final class m191115_113155_queue_priority extends Migration
             ]),
         ]);
         $this->execute($sql);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         if (!$this->hasQueueTable()) {
-            return;
+            return true;
         }
 
         $this->update('queue', ['priority' => 1024], '1 = 1');
+
+        return true;
     }
 
     private function hasQueueTable(): bool

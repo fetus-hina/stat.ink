@@ -50,11 +50,11 @@ final class Weapons2TierAction extends ViewAction
     public function run(): ?string
     {
         // redirect to default page if input is empty
-        if (!$this->input['version'] || !$this->input['month'] || !$this->input['rule']) {
+        if ($this->input['version'] === '' || $this->input['month'] === '' || $this->input['rule'] === '') {
             $rule = null;
             foreach ([$this->input['rule'], 'area'] as $ruleKey) {
-                if ($ruleKey) {
-                    if ($rule = Rule2::findOne(['key' => (string)$ruleKey])) {
+                if ($ruleKey !== '') {
+                    if (($rule = Rule2::findOne(['key' => (string)$ruleKey])) !== null) {
                         break;
                     }
                 }
@@ -66,7 +66,7 @@ final class Weapons2TierAction extends ViewAction
                 ->orderBy(['id' => SORT_DESC])
                 ->limit(1)
                 ->one();
-            if (!$latest) {
+            if ($latest === null) {
                 self::error404();
             }
 
@@ -78,7 +78,7 @@ final class Weapons2TierAction extends ViewAction
             return null;
         }
 
-        if (!preg_match('/^\d{4}-\d{2}$/', $this->input['month'])) {
+        if (preg_match('/^\d{4}-\d{2}$/', $this->input['month']) !== 1) {
             self::error404();
         }
 
@@ -87,7 +87,7 @@ final class Weapons2TierAction extends ViewAction
             ->andWhere(['<>', 'key', 'nawabari'])
             ->limit(1)
             ->one();
-        if (!$rule) {
+        if ($rule === null) {
             self::error404();
         }
 
@@ -95,7 +95,7 @@ final class Weapons2TierAction extends ViewAction
             ->andWhere(['tag' => (string)$this->input['version']])
             ->limit(1)
             ->one();
-        if (!$vGroup) {
+        if ($vGroup === null) {
             self::error404();
         }
 
@@ -113,7 +113,7 @@ final class Weapons2TierAction extends ViewAction
                 'weapon.special',
             ])
             ->all();
-        if (!$data) {
+        if ($data === []) {
             self::error404();
         }
 

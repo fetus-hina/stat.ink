@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\StatByMapRuleAsset;
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
@@ -141,7 +140,6 @@ $this->registerCss(implode('', [
         'result' => false,
       ]) . "\n" ?>
       <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

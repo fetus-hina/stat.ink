@@ -43,12 +43,12 @@ final class PerLobby extends Widget
     {
         $user = $this->user;
         $model = $this->model;
-        if (!$user || !$model) {
+        if ($user === null || $model === null) {
             return '';
         }
 
         return implode('', [
-            $this->renderHeader($user, $model),
+            $this->renderHeader($model),
             $this->renderContent($user, $model),
             $model->lobby?->key === 'xmatch'
                 ? $this->renderXMatch($user, $model)
@@ -56,7 +56,7 @@ final class PerLobby extends Widget
         ]);
     }
 
-    private function renderHeader(User $user, UserStat3 $model): string
+    private function renderHeader(UserStat3 $model): string
     {
         return Html::tag(
             'p',
@@ -175,7 +175,7 @@ final class PerLobby extends Widget
     private function attrPeakRank(): array
     {
         $peakRank = $this->peakRank;
-        if (!$peakRank) {
+        if (($peakRank ?? []) === []) {
             return self::attribute(require __DIR__ . '/items/empty.php');
         }
 

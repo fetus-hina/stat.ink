@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\OgpHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Rule3;
 use app\models\Season3;
@@ -46,7 +45,6 @@ $abstracts = ArrayHelper::map(
   <h1>
     <?= Html::encode($title) . "\n" ?>
   </h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <div class="alert alert-danger mb-3">

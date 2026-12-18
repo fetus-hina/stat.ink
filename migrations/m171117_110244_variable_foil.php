@@ -27,11 +27,15 @@ final class m171117_110244_variable_foil extends Migration
             null,
             1031,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('variableroller_foil');
+
+        return true;
     }
 }

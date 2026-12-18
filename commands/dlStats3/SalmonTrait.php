@@ -12,9 +12,9 @@ namespace app\commands\dlStats3;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
+use DateTimeZone;
 use Throwable;
 use Yii;
-use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
 use app\models\SalmonPlayer3;
 use app\models\SalmonPlayerWeapon3;
@@ -34,11 +34,10 @@ use function fopen;
 use function fprintf;
 use function fseek;
 use function fwrite;
-use function gmdate;
 use function implode;
+use function in_array;
 use function ksort;
 use function stream_copy_to_stream;
-use function strtotime;
 use function tmpfile;
 use function unlink;
 use function vfprintf;
@@ -239,8 +238,10 @@ trait SalmonTrait
 
                 $csvColumns = [
                     self::season($battle),
-                    $battle->schedule
-                        ? gmdate(DateTimeInterface::ATOM, TypeHelper::int(strtotime($battle->schedule->start_at)))
+                    $battle->schedule !== null
+                        ? new DateTimeImmutable($battle->schedule->start_at)
+                            ->setTimezone(new DateTimeZone('Etc/UTC'))
+                            ->format(DateTimeInterface::ATOM)
                         : '',
                     $battle->version?->tag,
                     match (true) {
@@ -259,7 +260,7 @@ trait SalmonTrait
                     $battle->clear_waves,
                     $battle->king_smell,
                     $battle->kingSalmonid?->key,
-                    $battle->kingSalmonid && $battle->clear_extra !== null
+                    $battle->kingSalmonid !== null && $battle->clear_extra !== null
                         ? ($battle->clear_extra ? 'TRUE' : 'FALSE')
                         : '',
                     match (true) {
@@ -268,18 +269,18 @@ trait SalmonTrait
                         default => (string)(int)$battle->danger_rate,
                     },
                     $battle->titleBefore?->key,
-                    $battle->titleBefore && $battle->title_exp_before !== null
+                    $battle->titleBefore !== null && $battle->title_exp_before !== null
                         ? $battle->title_exp_before
                         : '',
                     $battle->titleAfter?->key,
-                    $battle->titleAfter && $battle->title_exp_after !== null
+                    $battle->titleAfter !== null && $battle->title_exp_after !== null
                         ? $battle->title_exp_after
                         : '',
                     $battle->golden_eggs,
                     $battle->power_eggs,
-                    $battle->kingSalmonid && $battle->gold_scale !== null ? $battle->gold_scale : '',
-                    $battle->kingSalmonid && $battle->silver_scale !== null ? $battle->silver_scale : '',
-                    $battle->kingSalmonid && $battle->bronze_scale !== null ? $battle->bronze_scale : '',
+                    $battle->kingSalmonid !== null && $battle->gold_scale !== null ? $battle->gold_scale : '',
+                    $battle->kingSalmonid !== null && $battle->silver_scale !== null ? $battle->silver_scale : '',
+                    $battle->kingSalmonid !== null && $battle->bronze_scale !== null ? $battle->bronze_scale : '',
                     $battle->job_point,
                     $battle->job_score,
                     $battle->job_rate,
@@ -326,14 +327,14 @@ trait SalmonTrait
                 $bosses = [];
                 foreach ($battle->salmonBossAppearance3s as $tmp) {
                     $k = $tmp->boss->key;
-                    if ($k) {
+                    if ($k !== '') {
                         $bosses[$k] = [
                             'appearances' => $tmp->appearances,
                             'defeated' => $tmp->defeated,
                         ];
                     }
                 }
-                if ($bosses) {
+                if ($bosses !== []) {
                     ksort($bosses, SORT_STRING);
                     $csvColumns[] = Json::encode($bosses);
                 } else {
@@ -356,13 +357,13 @@ trait SalmonTrait
 
             fwrite(STDERR, "    Copying\n");
             FileHelper::createDirectory(dirname($outPath));
-            if (!$out = fopen($outPath, 'w')) {
+            if (($out = fopen($outPath, 'w')) === false) {
                 fwrite(STDERR, "Could not open outpath for writing\n");
 
                 return false;
             }
 
-            if (!stream_copy_to_stream($fh, $out, null)) {
+            if (in_array(stream_copy_to_stream($fh, $out, null), [0, false], true)) {
                 fclose($out);
                 unlink($outPath);
                 fwrite(STDERR, "Could not write CSV\n");
@@ -410,16 +411,16 @@ trait SalmonTrait
      */
     private static function salmonWaveCsvColumns(?SalmonWave3 $wave): array
     {
-        if (!$wave) {
+        if ($wave === null) {
             return array_fill(0, 7, '');
         }
 
         $specials = '';
-        if ($wave->salmonSpecialUse3s) {
+        if ($wave->salmonSpecialUse3s !== []) {
             $data = [];
             foreach ($wave->salmonSpecialUse3s as $tmp) {
                 $k = $tmp->special->key;
-                if ($k) {
+                if ($k !== '') {
                     $data[$k] = (int)$tmp->count;
                 }
             }
@@ -443,7 +444,7 @@ trait SalmonTrait
      */
     private static function salmonPlayerCsvColumns(Salmon3 $battle, ?SalmonPlayer3 $player): array
     {
-        if (!$player) {
+        if ($player === null) {
             return array_fill(0, 13, '');
         }
 

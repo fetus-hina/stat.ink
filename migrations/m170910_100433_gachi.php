@@ -20,6 +20,8 @@ final class m170910_100433_gachi extends Migration
             'ADD COLUMN [[my_team_estimate_league_point]] INTEGER NULL',
             'ADD COLUMN [[his_team_estimate_league_point]] INTEGER NULL',
         ]));
+
+        return true;
     }
 
     #[Override]
@@ -31,5 +33,7 @@ final class m170910_100433_gachi extends Migration
             'DROP COLUMN [[my_team_estimate_league_point]]',
             'DROP COLUMN [[his_team_estimate_league_point]]',
         ]));
+
+        return true;
     }
 }

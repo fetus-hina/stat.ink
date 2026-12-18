@@ -10,11 +10,11 @@ declare(strict_types=1);
 namespace app\components;
 
 use DateTimeImmutable;
-use DateTimeZone;
-use Exception;
 use Throwable;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\ShellCommand;
+use app\components\helpers\TypeHelper;
 
 use function array_filter;
 use function array_shift;
@@ -43,25 +43,25 @@ final class Version
     public static function getRevision(): ?string
     {
         self::fetchRevision();
-        return self::$revision ?: null;
+        return TypeHelper::nonEmptyStringOrNull(self::$revision);
     }
 
     public static function getShortRevision(): ?string
     {
         self::fetchRevision();
-        return self::$shortRevision ?: null;
+        return TypeHelper::nonEmptyStringOrNull(self::$shortRevision);
     }
 
     public static function getLastCommited(): ?DateTimeImmutable
     {
         self::fetchRevision();
-        return self::$lastCommited ?: null;
+        return self::$lastCommited === false ? null : self::$lastCommited;
     }
 
     public static function getFullHash(string $shortHash): ?string
     {
         $lines = self::doGit(sprintf('git rev-parse %s -q', escapeshellarg($shortHash)));
-        return $lines ? array_shift($lines) : null;
+        return $lines !== false ? array_shift($lines) : null;
     }
 
     /**
@@ -71,15 +71,15 @@ final class Version
     {
         $revision = $hash ?? static::getRevision();
 
-        if (!preg_match('/^[0-9a-f]+$/', $revision ?? '')) {
+        if (preg_match('/^[0-9a-f]+$/', $revision ?? '') !== 1) {
             return [];
         }
 
-        if (!$lines = self::doGit(sprintf('git tag --points-at %s', escapeshellarg($revision)))) {
+        if (($lines = self::doGit(sprintf('git tag --points-at %s', escapeshellarg($revision)))) === false) {
             return [];
         }
 
-        $lines = array_filter($lines, static fn (string $line): bool => !!preg_match('/^v?\d+\.\d+\.\d+/', $line));
+        $lines = array_filter($lines, static fn (string $line): bool => preg_match('/^v?\d+\.\d+\.\d+/', $line) === 1);
 
         usort($lines, static fn (string $a, string $b): int => version_compare($b, $a));
 
@@ -97,24 +97,42 @@ final class Version
         }
 
         try {
-            if (!$line = self::getGitLog('%H:%h:%cd')) {
-                throw new Exception();
-            }
-            $revisions = explode(':', $line);
-            if (count($revisions) !== 3) {
-                throw new Exception();
-            }
-
-            self::$revision = $revisions[0];
-            self::$shortRevision = $revisions[1];
-            self::$lastCommited = new DateTimeImmutable()
-                ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
-                ->setTimestamp((int)$revisions[2]);
+            $revisions = self::parseRevisionLine(self::getGitLog('%H:%h:%cd'));
+            $lastCommited = $revisions === null ? null : DateTimeHelper::fromTimestamp($revisions[2]);
         } catch (Throwable $e) {
+            $revisions = null;
+            $lastCommited = null;
+        }
+
+        if ($revisions === null || $lastCommited === null) {
             self::$revision = false;
             self::$shortRevision = false;
             self::$lastCommited = false;
+            return;
         }
+
+        self::$revision = $revisions[0];
+        self::$shortRevision = $revisions[1];
+        self::$lastCommited = $lastCommited;
+    }
+
+    /**
+     * Reads a "hash:short hash:raw date" line of git log
+     *
+     * @return array{string, string, int}|null null when the line is not available or not in the format
+     */
+    public static function parseRevisionLine(string|false $line): ?array
+    {
+        if ($line === false || $line === '') {
+            return null;
+        }
+
+        $revisions = explode(':', $line);
+        if (count($revisions) !== 3 || preg_match('/\A(\d+)/', $revisions[2], $match) !== 1) {
+            return null;
+        }
+
+        return [$revisions[0], $revisions[1], (int)$match[1]];
     }
 
     private static function getGitLog(string $format): string|false
@@ -123,7 +141,8 @@ final class Version
             'git log -n 1 --format=%s --date=raw',
             escapeshellarg($format),
         );
-        if (!$lines = self::doGit($gitCommand)) {
+        $lines = self::doGit($gitCommand);
+        if ($lines === false || $lines === []) {
             return false;
         }
         return trim(array_shift($lines));

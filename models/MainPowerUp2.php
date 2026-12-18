@@ -10,14 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
-use app\components\helpers\TypeHelper;
+use app\models\traits\MainPowerUp2JsonTrait;
+use app\models\traits\MainPowerUp2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "main_power_up2".
@@ -26,11 +22,12 @@ use const SORT_ASC;
  * @property string $key
  * @property string $name
  *
- * @property Weapon2[] $weapons
+ * @property Weapon2[] $weapon2s
  */
 final class MainPowerUp2 extends ActiveRecord
 {
-    use openapi\Util;
+    use MainPowerUp2JsonTrait;
+    use MainPowerUp2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -59,69 +56,11 @@ final class MainPowerUp2 extends ActiveRecord
         ];
     }
 
-    public function getWeapons(): ActiveQuery
+    /**
+     * @return ActiveQuery<Weapon2>
+     */
+    public function getWeapon2s(): ActiveQuery
     {
         return $this->hasMany(Weapon2::class, ['main_power_up_id' => 'id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app-ability2', $this->name),
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openApiSchema(): array
-    {
-        $values = static::find()
-            ->orderBy(['key' => SORT_ASC])
-            ->all();
-
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc2', 'Main Power Up effects information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc2', 'Effects'),
-                        'app-ability2',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'name' => static::oapiRef(openapi\Name::class),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
-    }
-
-    /**
-     * @return class-string[]
-     */
-    public static function openApiDepends(): array
-    {
-        return [
-            openapi\Name::class,
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openapiExample(): array
-    {
-        $model = static::find()
-            ->orderBy(['key' => SORT_ASC])
-            ->limit(1)
-            ->one();
-
-        return TypeHelper::instanceOf($model, static::class)->toJsonArray();
     }
 }

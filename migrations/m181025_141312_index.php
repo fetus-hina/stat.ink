@@ -15,11 +15,15 @@ final class m181025_141312_index extends Migration
     public function up()
     {
         $this->createIndex('ix_salmon_player2_work_id', 'salmon_player2', 'work_id');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropIndex('ix_salmon_player2_work_id', 'salmon_player2');
+
+        return true;
     }
 }

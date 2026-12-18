@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
+use app\components\helpers\WebAuthnHelper;
 use app\enums\PasskeyPurpose;
 use app\models\LoginMethod;
 use app\models\PasskeyAssertionForm;
@@ -46,7 +47,7 @@ final class PasskeyLoginFinishAction extends BaseAction
 
         // The challenge is single-use; take it before anything can fail
         $challenge = PasskeyChallengeStore::take(PasskeyPurpose::Login, null);
-        if (!$challenge) {
+        if ($challenge === null) {
             return PasskeyResponse::failure('no_challenge');
         }
 
@@ -62,7 +63,7 @@ final class PasskeyLoginFinishAction extends BaseAction
         );
 
         $passkeyUser = UserPasskeyUser::findOne(['user_handle' => $form->user_handle]);
-        if (!$passkeyUser) {
+        if ($passkeyUser === null) {
             return PasskeyResponse::failure('unknown_user_handle');
         }
 
@@ -70,16 +71,20 @@ final class PasskeyLoginFinishAction extends BaseAction
             'credential_id' => $form->credential_id,
             'user_id' => $passkeyUser->user_id,
         ]);
-        if (!$passkey) {
+        if ($passkey === null) {
             return PasskeyResponse::failure('unknown_credential');
         }
 
         $user = User::findOne(['id' => $passkeyUser->user_id]);
-        if (!$user) {
+        if ($user === null) {
             return PasskeyResponse::failure('user_not_found');
         }
 
-        if (!$form->verify($passkey, $challenge->challenge)) {
+        $options = WebAuthnHelper::loginRequestOptions(
+            WebAuthnHelper::getRpId(),
+            WebAuthnHelper::base64UrlDecode($challenge->challenge),
+        );
+        if (!$form->verify($passkey, $passkeyUser->user_handle, $options)) {
             return PasskeyResponse::failure((string)$form->errorCode);
         }
 

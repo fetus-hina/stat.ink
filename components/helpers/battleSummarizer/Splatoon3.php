@@ -27,7 +27,7 @@ trait Splatoon3
     {
         $db = Yii::$app->db;
         $now = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
+            ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
             ->setTimestamp(DateTimeHelper::requestTime());
         $cond24Hours = sprintf(
             '(({{battle3}}.[[end_at]] IS NOT NULL) AND ({{battle3}}.[[end_at]] BETWEEN %s AND %s))',

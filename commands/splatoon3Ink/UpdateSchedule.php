@@ -13,6 +13,7 @@ use LogicException;
 use Throwable;
 use UnexpectedValueException;
 use Yii;
+use app\components\helpers\db\DeleteResult;
 use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Lobby3;
 use app\models\Schedule3;
@@ -58,7 +59,7 @@ trait UpdateSchedule
                         ->andWhere(['key' => $lobbyKey])
                         ->limit(1)
                         ->one();
-                    if ($lobby) {
+                    if ($lobby !== null) {
                         if (!$this->registerSchedules($lobby, $scheduleData)) {
                             ($db->transaction ?? throw new LogicException('No active transaction'))
                                 ->rollBack();
@@ -140,7 +141,7 @@ trait UpdateSchedule
             ])
             ->limit(1)
             ->one();
-        if (!$schedule) {
+        if ($schedule === null) {
             // 完全にデータなし
             return false;
         }
@@ -181,7 +182,7 @@ trait UpdateSchedule
             ])
             ->limit(1)
             ->one();
-        if (!$schedule) {
+        if ($schedule === null) {
             return true;
         }
 
@@ -192,12 +193,12 @@ trait UpdateSchedule
 
         try {
             foreach ($schedule->scheduleMap3s as $map) {
-                if (!$map->delete()) {
+                if (!DeleteResult::isDeleted($map->delete())) {
                     return false;
                 }
             }
 
-            if (!$schedule->delete()) {
+            if (!DeleteResult::isDeleted($schedule->delete())) {
                 return false;
             }
         } catch (Throwable $e) {

@@ -34,7 +34,7 @@ $items = [null, ...array_values($rules)];
             'li',
             Html::tag(
               'a',
-              $item
+              $item !== null
                 ? trim(
                   implode(' ', [
                     Icon::s3Rule($item),

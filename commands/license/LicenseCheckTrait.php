@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands\license;
 
+use Closure;
 use Throwable;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -18,7 +19,6 @@ use yii\helpers\Json;
 
 use function array_map;
 use function array_shift;
-use function call_user_func;
 use function count;
 use function escapeshellarg;
 use function fwrite;
@@ -30,7 +30,6 @@ use function natcasesort;
 use function preg_match;
 use function preg_split;
 use function str_starts_with;
-use function substr;
 use function trim;
 use function vsprintf;
 
@@ -132,7 +131,10 @@ trait LicenseCheckTrait
         );
     }
 
-    protected function check(string $manager, string $cmdline, ?string $packagesSelector, ?callable $normalizer): int
+    /**
+     * @param (Closure(array<mixed>): array<mixed>)|null $normalizer
+     */
+    protected function check(string $manager, string $cmdline, ?string $packagesSelector, ?Closure $normalizer): int
     {
         try {
             $jsonStr = $this->execCommand($cmdline);
@@ -155,13 +157,13 @@ trait LicenseCheckTrait
                 $json = ArrayHelper::getValue($json, $packagesSelector);
             }
 
-            if ($normalizer !== null) {
-                $json = call_user_func($normalizer, $json);
-            }
-
             if (!is_array($json)) {
                 fwrite(STDERR, "Failed to get the packages: is not an array\n");
                 return 1;
+            }
+
+            if ($normalizer !== null) {
+                $json = $normalizer($json);
             }
 
             // A license that is not a string is checked as an empty (unknown) license
@@ -170,6 +172,7 @@ trait LicenseCheckTrait
                 $json,
             ));
         } catch (Throwable $e) {
+            fwrite(STDERR, "Failed to check the licenses of {$manager}: {$e->getMessage()}\n");
             return 1;
         }
     }
@@ -193,7 +196,7 @@ trait LicenseCheckTrait
             }
         }
 
-        if (!$list) {
+        if ($list === []) {
             return 0;
         }
 
@@ -211,13 +214,17 @@ trait LicenseCheckTrait
 
         // OK if known license (regex match)
         foreach ($this->safeLicenseRegexes as $regex) {
-            if (preg_match($regex, $license)) {
+            if (preg_match($regex, $license) === 1) {
                 return true;
             }
         }
 
         // AND and OR, check recursive
-        $list = preg_split('/\s+(?:OR|AND)\s+/i', trim($license, '()')) ?: [];
+        $list = preg_split('/\s+(?:OR|AND)\s+/i', trim($license, '()'));
+        if ($list === false) {
+            $list = [];
+        }
+
         if (count($list) > 1) {
             foreach ($list as $tmp) {
                 if ($this->isSafeLicense($tmp)) {
@@ -227,7 +234,7 @@ trait LicenseCheckTrait
         }
 
         // Process JSON encoded
-        if (substr($license, 0, 1) === '[') {
+        if (str_starts_with($license, '[')) {
             try {
                 $list = Json::decode($license);
                 if (is_array($list)) {

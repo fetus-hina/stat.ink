@@ -20,14 +20,15 @@ use app\models\UserStat2;
 use yii\console\Controller;
 use yii\db\ActiveQuery;
 use yii\db\Expression as DbExpr;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Console;
 
-use function array_filter;
 use function array_map;
 use function escapeshellarg;
 use function implode;
 use function printf;
 use function sprintf;
+use function str_starts_with;
 use function substr;
 use function version_compare;
 
@@ -37,17 +38,17 @@ final class Battle2Controller extends Controller
 {
     public function actionUserStat(string $id): int
     {
-        if (substr($id, 0, 1) === '@') {
+        if (str_starts_with($id, '@')) {
             $user = User::findOne(['screen_name' => substr($id, 1)]);
         } else {
             $user = User::findOne(['id' => (int)$id]);
         }
-        if (!$user) {
+        if ($user === null) {
             $this->stderr("Could not find user {$id}\n");
             return 1;
         }
 
-        if (!$model = UserStat2::findOne(['user_id' => $user->id])) {
+        if (($model = UserStat2::findOne(['user_id' => $user->id])) === null) {
             $model = Yii::createObject([
                 'class' => UserStat2::class,
                 'user_id' => $user->id,
@@ -63,8 +64,8 @@ final class Battle2Controller extends Controller
 
     public function actionDelete(string $id): int
     {
-        $battle = Battle2::findOne(['id' => (int)(string)$id]);
-        if (!$battle) {
+        $battle = Battle2::findOne(['id' => (int)$id]);
+        if ($battle === null) {
             $this->stderr("Could not find specified battle \"{$id}\"\n", Console::FG_RED);
             return 1;
         }
@@ -83,7 +84,7 @@ final class Battle2Controller extends Controller
     private function fixSquidtracks(): void
     {
         $this->stderr("Getting target agents...\n");
-        $agentIds = array_filter(array_map(
+        $agentIds = ArrayHelper::withoutNulls(array_map(
             function (Agent $agent): ?int {
                 if (
                     version_compare($agent->version, '0.1.4', '>') &&
@@ -115,7 +116,7 @@ final class Battle2Controller extends Controller
             ])
             ->orderBy(['id' => SORT_ASC]);
 
-        $count = $query->count();
+        $count = (int)$query->count();
         $this->stderr('Target battles = ' . $count . "\n");
 
         $i = -1;
@@ -127,7 +128,7 @@ final class Battle2Controller extends Controller
 
                 printf("Working %d of %d, #%d\r", $i + 1, $count, $battle->id);
 
-                if ($battle->is_win && $battle->my_point >= 1000) {
+                if ($battle->is_win === true && $battle->my_point >= 1000) {
                     $myPointTargets[] = $battle->id;
                 }
 
@@ -138,7 +139,7 @@ final class Battle2Controller extends Controller
                 }
             }
 
-            if ($myPointTargets) {
+            if ($myPointTargets !== []) {
                 echo "Updating battle2...\n";
                 Battle2::updateAll(
                     ['my_point' => new DbExpr('my_point - 1000')],
@@ -146,7 +147,7 @@ final class Battle2Controller extends Controller
                 );
             }
 
-            if ($playersTargets) {
+            if ($playersTargets !== []) {
                 echo "Updating battle_player2...\n";
                 BattlePlayer2::updateAll(
                     ['point' => new DbExpr('point - 1000')],
@@ -160,8 +161,8 @@ final class Battle2Controller extends Controller
 
     public function actionTestSlack(string $id): ?int
     {
-        $battle = Battle2::findOne(['id' => (int)(string)$id]);
-        if (!$battle) {
+        $battle = Battle2::findOne(['id' => (int)$id]);
+        if ($battle === null) {
             $this->stderr("Could not find specified battle \"{$id}\"\n", Console::FG_RED);
             return 1;
         }

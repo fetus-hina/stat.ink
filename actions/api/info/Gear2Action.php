@@ -30,7 +30,7 @@ final class Gear2Action extends Action
 
     public function run(): string
     {
-        if (!$type = $this->getType()) {
+        if (($type = $this->getType()) === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 

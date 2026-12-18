@@ -20,11 +20,15 @@ final class m170801_112751_mystery_zone extends Migration
             'short_name' => 'Shifty',
             'release_at' => '2017-08-04T15:00:00+09',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('{{map2}}', ['key' => 'mystery']);
+
+        return true;
     }
 }

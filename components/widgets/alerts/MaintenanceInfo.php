@@ -38,7 +38,7 @@ final class MaintenanceInfo extends Widget
             ->recently()
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             return '';
         }
 
@@ -103,7 +103,7 @@ final class MaintenanceInfo extends Widget
         return Html::tag(
             'time',
             vsprintf('%s %s', [
-                Html::encode(Yii::$app->formatter->asDateTime($dt, 'short')),
+                Html::encode(Yii::$app->formatter->asDatetime($dt, 'short')),
                 Html::a(
                     Html::encode($dt->format('T')),
                     '#timezone-dialog',

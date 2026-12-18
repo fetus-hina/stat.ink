@@ -19,6 +19,8 @@ final class m190209_183030_latin_america extends Migration
             [60, 'Central America'],
             [70, 'South America'],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m190209_183030_latin_america extends Migration
             'order' => 60,
             'name' => 'Latin America',
         ]);
+
+        return true;
     }
 }

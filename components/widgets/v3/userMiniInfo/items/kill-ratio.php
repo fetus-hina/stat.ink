@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets\v3\userMiniInfo\items;
 
 use Yii;
+use app\components\helpers\KillRatio;
 use app\models\UserStat3;
 
 return [
@@ -19,12 +20,7 @@ return [
             return Yii::t('app', 'N/A');
         }
 
-        if ($model->deaths === 0) {
-            return $model->kills === 0
-                ? Yii::t('app', 'N/A')
-                : Yii::$app->formatter->asDecimal(99.99, 2);
-        }
-
-        return Yii::$app->formatter->asDecimal($model->kills / $model->deaths, 2);
+        $ratio = KillRatio::fromCounts($model->kills, $model->deaths);
+        return $ratio === null ? Yii::t('app', 'N/A') : Yii::$app->formatter->asDecimal($ratio, 2);
     },
 ];

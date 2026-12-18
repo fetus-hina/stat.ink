@@ -23,6 +23,8 @@ final class m170611_074525_e3_weapons extends Migration
             $this->registerSubs(),
             $this->registerSpecials(),
         );
+
+        return true;
     }
 
     #[Override]
@@ -32,6 +34,8 @@ final class m170611_074525_e3_weapons extends Migration
         $this->unregisterSubs();
         $this->unregisterSpecials();
         $this->unregisterTypes();
+
+        return true;
     }
 
     /**

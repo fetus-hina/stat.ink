@@ -8,4 +8,5 @@ modules:
   enabled:
     - Asserts
     - Yii2:
-      part: [orm]
+        configFile: 'tests/config/console.php'
+        part: [orm]

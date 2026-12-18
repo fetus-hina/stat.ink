@@ -34,6 +34,8 @@ final class m171112_165011_gear_configuration2 extends Migration
             ),
             ['headgear_id', 'clothing_id', 'shoes_id'],
         )));
+
+        return true;
     }
 
     #[Override]
@@ -45,5 +47,7 @@ final class m171112_165011_gear_configuration2 extends Migration
         )));
         $this->dropTable('gear_configuration_secondary2');
         $this->dropTable('gear_configuration2');
+
+        return true;
     }
 }

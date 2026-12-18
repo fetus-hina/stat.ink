@@ -36,7 +36,7 @@ final class SalmonWaveApiFormatter
      */
     public static function toJson(?SalmonWave3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

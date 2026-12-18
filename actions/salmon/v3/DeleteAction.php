@@ -22,21 +22,18 @@ use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
 use function assert;
-use function date;
 use function preg_match;
-
-use const DATE_ATOM;
 
 final class DeleteAction extends Action
 {
     public function run(string $screen_name, string $battle): Response
     {
-        if (!preg_match(UuidRegexp::get(true), $battle)) {
+        if (preg_match(UuidRegexp::get(true), $battle) !== 1) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 
         $user = Yii::$app->user->identity;
-        if (!$user) {
+        if ($user === null) {
             throw new ForbiddenHttpException();
         }
 
@@ -50,12 +47,12 @@ final class DeleteAction extends Action
             ])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 
         $model->is_deleted = true;
-        $model->updated_at = date(DATE_ATOM, DateTimeHelper::requestTime());
+        $model->updated_at = DateTimeHelper::isoNow();
         if (!$model->save(false)) {
             throw new ServerErrorHttpException();
         }

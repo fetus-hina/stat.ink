@@ -54,11 +54,17 @@ final class UserBadge3Tricolor extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<TricolorRole3>
+     */
     public function getRole(): ActiveQuery
     {
         return $this->hasOne(TricolorRole3::class, ['id' => 'role_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

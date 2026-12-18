@@ -10,16 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
+use app\models\traits\RuleJsonTrait;
+use app\models\traits\RuleTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_map;
-use function array_values;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "rule".
@@ -31,16 +25,25 @@ use const SORT_ASC;
  * @property string $short_name
  *
  * @property Battle[] $battles
+ * @property Knockout[] $knockouts
+ * @property Map[] $maps
  * @property GameMode $mode
+ * @property PeriodMap[] $periodMaps
  * @property SplapiRule[] $splapiRules
+ * @property StatWeaponBattleCount|null $statWeaponBattleCount
+ * @property StatWeaponKdWinRate[] $statWeaponKdWinRates
+ * @property StatWeaponKillDeath[] $statWeaponKillDeaths
+ * @property StatWeaponMapTrend[] $statWeaponMapTrends
+ * @property StatWeaponUseCountPerWeek[] $statWeaponUseCountPerWeeks
+ * @property StatWeaponUseCount[] $statWeaponUseCounts
+ * @property StatWeaponVsWeapon[] $statWeaponVsWeapons
  * @property StatWeapon[] $statWeapons
  * @property Weapon[] $weapons
- * @property StatWeaponBattleCount|null $statWeaponBattleCount
  */
 final class Rule extends ActiveRecord
 {
-    use SafeFindOneTrait;
-    use openapi\Util;
+    use RuleJsonTrait;
+    use RuleTrait;
 
     #[Override]
     public static function tableName(): string
@@ -48,25 +51,21 @@ final class Rule extends ActiveRecord
         return 'rule';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['mode_id', 'key', 'name', 'short_name'], 'required'],
+            [['mode_id'], 'default', 'value' => null],
             [['mode_id'], 'integer'],
             [['key', 'short_name'], 'string', 'max' => 16],
             [['name'], 'string', 'max' => 32],
             [['key'], 'unique'],
             [['name'], 'unique'],
+            [['mode_id'], 'exist', 'skipOnError' => true, 'targetClass' => GameMode::class, 'targetAttribute' => ['mode_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -75,102 +74,127 @@ final class Rule extends ActiveRecord
             'mode_id' => 'Mode ID',
             'key' => 'Key',
             'name' => 'Name',
+            'short_name' => 'Short Name',
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['rule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Knockout>
+     */
+    public function getKnockouts(): ActiveQuery
+    {
+        return $this->hasMany(Knockout::class, ['rule_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Map>
+     */
+    public function getMaps(): ActiveQuery
+    {
+        return $this->hasMany(Map::class, ['id' => 'map_id'])->viaTable('knockout', ['rule_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<GameMode>
+     */
     public function getMode(): ActiveQuery
     {
         return $this->hasOne(GameMode::class, ['id' => 'mode_id']);
     }
 
+    /**
+     * @return ActiveQuery<PeriodMap>
+     */
+    public function getPeriodMaps(): ActiveQuery
+    {
+        return $this->hasMany(PeriodMap::class, ['rule_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<SplapiRule>
+     */
     public function getSplapiRules(): ActiveQuery
     {
         return $this->hasMany(SplapiRule::class, ['rule_id' => 'id']);
     }
 
-    public function getStatWeapons(): ActiveQuery
-    {
-        return $this->hasMany(StatWeapon::class, ['rule_id' => 'id']);
-    }
-
-    public function getWeapons(): ActiveQuery
-    {
-        return $this->hasMany(Weapon::class, ['id' => 'weapon_id'])->viaTable('stat_weapon', ['rule_id' => 'id']);
-    }
-
+    /**
+     * @return ActiveQuery<StatWeaponBattleCount>
+     */
     public function getStatWeaponBattleCount(): ActiveQuery
     {
         return $this->hasOne(StatWeaponBattleCount::class, ['rule_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<StatWeaponKdWinRate>
      */
-    public function toJsonArray(): array
+    public function getStatWeaponKdWinRates(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'mode' => $this->mode->toJsonArray(),
-            'name' => Translator::translateToAll('app-rule', $this->name),
-        ];
+        return $this->hasMany(StatWeaponKdWinRate::class, ['rule_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<StatWeaponKillDeath>
      */
-    public static function openApiSchema(): array
+    public function getStatWeaponKillDeaths(): ActiveQuery
     {
-        $values = static::find()
-            ->with('mode')
-            ->orderBy(['id' => SORT_ASC])
-            ->all();
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc1', 'Mode information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc1', 'Mode'),
-                        'app-rule',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'mode' => static::oapiRef(GameMode::class),
-                'name' => static::oapiRef(openapi\Name::class),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
+        return $this->hasMany(StatWeaponKillDeath::class, ['rule_id' => 'id']);
     }
 
     /**
-     * @return class-string[]
+     * @return ActiveQuery<StatWeaponMapTrend>
      */
-    public static function openApiDepends(): array
+    public function getStatWeaponMapTrends(): ActiveQuery
     {
-        return [
-            GameMode::class,
-            openapi\Name::class,
-        ];
+        return $this->hasMany(StatWeaponMapTrend::class, ['rule_id' => 'id']);
     }
 
     /**
-     * @return list<array<string, mixed>>
+     * @return ActiveQuery<StatWeaponUseCountPerWeek>
      */
-    public static function openapiExample(): array
+    public function getStatWeaponUseCountPerWeeks(): ActiveQuery
     {
-        $values = static::find()
-            ->with('mode')
-            ->orderBy(['id' => SORT_ASC])
-            ->all();
-        return array_values(array_map(
-            static fn (self $model): array => $model->toJsonArray(),
-            $values,
-        ));
+        return $this->hasMany(StatWeaponUseCountPerWeek::class, ['rule_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeaponUseCount>
+     */
+    public function getStatWeaponUseCounts(): ActiveQuery
+    {
+        return $this->hasMany(StatWeaponUseCount::class, ['rule_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeaponVsWeapon>
+     */
+    public function getStatWeaponVsWeapons(): ActiveQuery
+    {
+        return $this->hasMany(StatWeaponVsWeapon::class, ['rule_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon>
+     */
+    public function getStatWeapons(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon::class, ['rule_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Weapon>
+     */
+    public function getWeapons(): ActiveQuery
+    {
+        return $this->hasMany(Weapon::class, ['id' => 'weapon_id'])->viaTable('stat_weapon', ['rule_id' => 'id']);
     }
 }

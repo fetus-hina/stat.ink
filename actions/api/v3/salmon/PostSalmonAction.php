@@ -13,18 +13,17 @@ use Override;
 use Yii;
 use app\actions\api\v3\traits\ApiInitializerTrait;
 use app\components\formatters\api\v3\SalmonApiFormatter;
+use app\components\helpers\AppParams;
 use app\components\jobs\S3ImgGenPrefetchJob;
 use app\components\jobs\SalmonPlayedWith3Job;
 use app\enums\S3ImgGenPrefetchType;
 use app\models\Salmon3;
 use app\models\api\v3\PostSalmonForm;
 use yii\base\Action;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
-use function is_array;
 use function rawurlencode;
 use function vsprintf;
 
@@ -42,11 +41,10 @@ final class PostSalmonAction extends Action
     public function run(): Response
     {
         $form = Yii::createObject(PostSalmonForm::class);
-        $params = Yii::$app->request->getBodyParams();
-        $form->load(is_array($params) ? $params : [], '');
+        $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
 
         $battle = $form->save();
-        if (!$battle) {
+        if ($battle === null) {
             return $this->formatError($form->getFirstErrors(), 400);
         } elseif ($battle === true) {
             return $this->formatError(null, 200); // validation OK
@@ -72,7 +70,7 @@ final class PostSalmonAction extends Action
             ->andWhere(['uuid' => $uuid])
             ->limit(1)
             ->one();
-        if (!$battle) {
+        if ($battle === null) {
             throw new ServerErrorHttpException('Could not load the saved job');
         }
 
@@ -140,7 +138,7 @@ final class PostSalmonAction extends Action
         // Prefetch s3-img-gen
         if (
             !$user->hide_data_on_toppage &&
-            ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') &&
+            AppParams::useS3ImgGen() &&
             false // disable for now
         ) {
             Yii::$app->queue

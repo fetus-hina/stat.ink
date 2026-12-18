@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\validators;
 
 use Override;
+use yii\helpers\ArrayHelper;
 use yii\validators\EachValidator;
 
 use function count;
@@ -43,7 +44,7 @@ final class ArrayValidator extends EachValidator
     #[Override]
     public function validateAttribute($model, $attribute): void
     {
-        $arrayOfValues = $model->$attribute;
+        $arrayOfValues = ArrayHelper::getValue($model, $attribute);
         if (is_countable($arrayOfValues)) {
             if ($this->min !== null && count($arrayOfValues) < $this->min) {
                 $this->addError($model, $attribute, $this->tooSmall, ['min' => $this->min]);

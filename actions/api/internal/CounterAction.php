@@ -9,12 +9,13 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal;
 
-use Exception;
 use Throwable;
+use UnexpectedValueException;
 use Yii;
 use app\assets\s3PixelIcons\LobbyIconAsset;
 use app\assets\s3PixelIcons\SalmonModeIconAsset;
 use app\assets\s3PixelIcons\UiIconAsset;
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\Battle2;
 use app\models\Salmon2;
@@ -47,6 +48,7 @@ final class CounterAction extends Action
             try {
                 return $this->make();
             } catch (Throwable $e) {
+                Yii::error($e, __METHOD__);
             }
         }
 
@@ -62,12 +64,12 @@ final class CounterAction extends Action
             __METHOD__,
             static fn (): array => Yii::$app->db->transaction(
                 static fn (Connection $db): array => [
-                    'battle1' => Battle::getRoughCount(),
-                    'battle2' => Battle2::getRoughCount(),
-                    'battle3' => self::getBattle3RoughCount($db),
-                    'salmon2' => Salmon2::getRoughCount(),
-                    'salmon3' => self::getSalmon3RoughCount($db),
-                    'user' => User::getRoughCount(),
+                    'battle1' => self::requireCount('battle1', Battle::getRoughCount()),
+                    'battle2' => self::requireCount('battle2', Battle2::getRoughCount()),
+                    'battle3' => self::requireCount('battle3', self::getBattle3RoughCount($db)),
+                    'salmon2' => self::requireCount('salmon2', Salmon2::getRoughCount()),
+                    'salmon3' => self::requireCount('salmon3', self::getSalmon3RoughCount($db)),
+                    'user' => self::requireCount('user', User::getRoughCount()),
                 ],
                 Transaction::REPEATABLE_READ,
             ),
@@ -79,7 +81,7 @@ final class CounterAction extends Action
                 'battle1',
                 'battle',
                 'Battles',
-                $data['battle1'] ?? null,
+                $data['battle1'],
                 LobbyIconAsset::class,
                 'regular.png',
             ),
@@ -87,7 +89,7 @@ final class CounterAction extends Action
                 'battle2',
                 'battle',
                 'Battles',
-                $data['battle2'] ?? null,
+                $data['battle2'],
                 LobbyIconAsset::class,
                 'regular.png',
             ),
@@ -95,7 +97,7 @@ final class CounterAction extends Action
                 'battle3',
                 'battle',
                 'Battles',
-                $data['battle3'] ?? null,
+                $data['battle3'],
                 LobbyIconAsset::class,
                 'regular.png',
             ),
@@ -103,7 +105,7 @@ final class CounterAction extends Action
                 'salmon2',
                 'salmon',
                 'Shifts',
-                $data['salmon2'] ?? null,
+                $data['salmon2'],
                 SalmonModeIconAsset::class,
                 'salmon.png',
             ),
@@ -111,7 +113,7 @@ final class CounterAction extends Action
                 'salmon3',
                 'salmon',
                 'Shifts',
-                $data['salmon3'] ?? null,
+                $data['salmon3'],
                 SalmonModeIconAsset::class,
                 'salmon.png',
             ),
@@ -119,7 +121,7 @@ final class CounterAction extends Action
                 'user',
                 'user',
                 'Users',
-                $data['user'] ?? null,
+                $data['user'],
                 UiIconAsset::class,
                 'inkling.png',
             ),
@@ -134,16 +136,12 @@ final class CounterAction extends Action
         string $key,
         string $type,
         string $labelEn,
-        ?int $count,
+        int $count,
         ?string $iconAsset = null,
         ?string $iconFile = null,
     ): array {
-        if ($count === null || $count < 0) {
-            throw new Exception();
-        }
-
         $iconUrl = null;
-        if ($iconAsset && $iconFile) {
+        if ($iconAsset !== null && !TypeHelper::isBlank($iconFile)) {
             $am = Yii::$app->assetManager;
             $iconUrl = Url::to(
                 $am->getAssetUrl(
@@ -160,9 +158,21 @@ final class CounterAction extends Action
                 'type' => $type,
                 'icon' => $iconUrl,
                 'label' => Yii::t('app-counter', $labelEn),
-                'count' => (int)$count,
+                'count' => $count,
             ],
         ];
+    }
+
+    /**
+     * Returns the count, or throws so that the cache does not keep a count that is not available
+     */
+    private static function requireCount(string $key, ?int $count): int
+    {
+        if ($count === null || $count < 0) {
+            throw new UnexpectedValueException("The count of {$key} is not available");
+        }
+
+        return $count;
     }
 
     private static function getBattle3RoughCount(Connection $db): ?int

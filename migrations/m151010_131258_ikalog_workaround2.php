@@ -28,10 +28,13 @@ final class m151010_131258_ikalog_workaround2 extends Migration
                 'fest_title_id IS NOT NULL',
             ]),
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
+        return true;
     }
 }

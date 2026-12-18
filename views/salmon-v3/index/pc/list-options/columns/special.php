@@ -15,13 +15,13 @@ return [
   'label' => Yii::t('app', 'Special'),
   'value' => static function (Salmon3 $model): ?string {
     $players = $model->salmonPlayer3s;
-    if (!$players) {
+    if ($players === []) {
       return null;
     }
 
     $player = array_shift($players);
 
-    if (!$special = $player->special) {
+    if (($special = $player->special) === null) {
       return null;
     }
 

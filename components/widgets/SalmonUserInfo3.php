@@ -40,7 +40,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
 
         $maxTitle = null;
         $maxTitleFull = null;
-        if ($stats->peakTitle) {
+        if ($stats->peakTitle !== null) {
             $maxTitleFull = vsprintf('%s %s', [
                 Yii::t('app-salmon-title3', $stats->peakTitle->name),
                 $stats->peak_title_exp === null ? '?' : $fmt->asInteger($stats->peak_title_exp),

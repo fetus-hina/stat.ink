@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
+use app\models\traits\SalmonPlayerBossKill2JsonTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -26,7 +26,7 @@ use yii\db\ActiveRecord;
  */
 final class SalmonPlayerBossKill2 extends ActiveRecord
 {
-    use openapi\Util;
+    use SalmonPlayerBossKill2JsonTrait;
 
     #[Override]
     public static function tableName(): string
@@ -42,14 +42,8 @@ final class SalmonPlayerBossKill2 extends ActiveRecord
             [['player_id', 'boss_id', 'count'], 'default', 'value' => null],
             [['player_id', 'boss_id', 'count'], 'integer'],
             [['player_id', 'boss_id'], 'unique', 'targetAttribute' => ['player_id', 'boss_id']],
-            [['boss_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => SalmonBoss2::class,
-                'targetAttribute' => ['boss_id' => 'id'],
-            ],
-            [['player_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => SalmonPlayer2::class,
-                'targetAttribute' => ['player_id' => 'id'],
-            ],
+            [['boss_id'], 'exist', 'skipOnError' => true, 'targetClass' => SalmonBoss2::class, 'targetAttribute' => ['boss_id' => 'id']],
+            [['player_id'], 'exist', 'skipOnError' => true, 'targetClass' => SalmonPlayer2::class, 'targetAttribute' => ['player_id' => 'id']],
         ];
     }
 
@@ -63,65 +57,19 @@ final class SalmonPlayerBossKill2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonBoss2>
+     */
     public function getBoss(): ActiveQuery
     {
         return $this->hasOne(SalmonBoss2::class, ['id' => 'boss_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayer2>
+     */
     public function getPlayer(): ActiveQuery
     {
         return $this->hasOne(SalmonPlayer2::class, ['id' => 'player_id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'boss' => $this->boss->toJsonArray(),
-            'count' => (int)$this->count,
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openApiSchema(): array
-    {
-        return [
-            'type' => 'object',
-            'properties' => [
-                'boss' => static::oapiRef(SalmonBoss2::class),
-                'count' => [
-                    'type' => 'integer',
-                    'format' => 'int32',
-                    'minimum' => 0,
-                    'description' => Yii::t('app-apidoc2', 'Number of kills the boss salmonid'),
-                ],
-            ],
-            'example' => static::openapiExample(),
-        ];
-    }
-
-    /**
-     * @return class-string[]
-     */
-    public static function openApiDepends(): array
-    {
-        return [
-            SalmonBoss2::class,
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openapiExample(): array
-    {
-        return [
-            'boss' => SalmonBoss2::openapiExample(),
-            'count' => 42,
-        ];
     }
 }

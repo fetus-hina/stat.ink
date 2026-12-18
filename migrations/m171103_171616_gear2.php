@@ -23,11 +23,15 @@ final class m171103_171616_gear2 extends Migration
             'ability_id' => $this->pkRef('ability2')->null(),
             'splatnet' => $this->integer()->unique()->null(),
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('gear2');
+
+        return true;
     }
 }

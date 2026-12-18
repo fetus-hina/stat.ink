@@ -10,12 +10,11 @@ declare(strict_types=1);
 namespace app\actions\api\internal;
 
 use DateTimeImmutable;
-use DateTimeZone;
 use Override;
 use Yii;
 use app\actions\api\internal\schedule\Splatoon2;
 use app\actions\api\internal\schedule\Splatoon3;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use yii\base\Action;
 
@@ -32,11 +31,8 @@ final class ScheduleAction extends Action
     {
         parent::init();
 
-        $t = DateTimeHelper::requestTime();
-        $this->now = new DateTimeImmutable()
-            ->setTimestamp($t)
-            ->setTimezone(new DateTimeZone('Etc/UTC'));
-        $this->currentPeriod = BattleHelper::calcPeriod2($t);
+        $this->now = DateTimeHelper::utcNow();
+        $this->currentPeriod = BattleHelper::calcPeriod2($this->now->getTimestamp());
     }
 
     /**

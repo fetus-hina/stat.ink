@@ -11,6 +11,7 @@ namespace app\assets;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\helpers\Json;
 use yii\web\AssetBundle;
 use yii\web\View;
@@ -34,15 +35,15 @@ final class NumberFormatAsset extends AssetBundle
         parent::publish($am);
 
         $formatted = Yii::$app->formatter->asDecimal(1000.5, 1);
-        if (preg_match('/^1(.)000(.)5$/', $formatted, $match)) {
+        if (preg_match('/^1(.)000(.)5$/', $formatted, $match) === 1) {
             $seps = [
                 'decimal' => $match[2],
                 'thousand' => $match[1],
             ];
         } else {
             $seps = [
-                'decimal' => Yii::$app->formatter->decimalSeparator ?: '.',
-                'thousand' => Yii::$app->formatter->thousandSeparator ?: ',',
+                'decimal' => TypeHelper::nonEmptyStringOrNull(Yii::$app->formatter->decimalSeparator) ?? '.',
+                'thousand' => TypeHelper::nonEmptyStringOrNull(Yii::$app->formatter->thousandSeparator) ?? ',',
             ];
         }
 

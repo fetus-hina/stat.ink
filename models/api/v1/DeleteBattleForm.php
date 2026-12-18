@@ -18,10 +18,12 @@ use app\models\User;
 use app\models\openapi\Apikey;
 use app\models\openapi\Util;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function count;
 use function filter_var;
 use function implode;
+use function in_array;
 use function is_array;
 use function is_scalar;
 use function vsprintf;
@@ -77,32 +79,34 @@ final class DeleteBattleForm extends Model
             return;
         }
 
-        if (is_scalar($this->$attribute)) {
-            $this->$attribute = [$this->$attribute];
+        $ids = ArrayHelper::getValue($this, $attribute);
+        if (is_scalar($ids)) {
+            $ids = [$ids];
+            Yii::configure($this, [$attribute => $ids]);
         }
 
-        if (!is_array($this->$attribute)) {
+        if (!is_array($ids)) {
             $this->addError($attribute, "{$attribute} should be an array of or scalar ID.");
             return;
         }
 
-        if (count($this->$attribute) > 100) {
+        if (count($ids) > 100) {
             $this->addError($attribute, 'too many values.');
             return;
         }
 
         $valueErrors = [];
-        foreach ($this->$attribute as $id) {
+        foreach ($ids as $id) {
             if (!is_scalar($id)) {
                 $this->addError($attribute, "{$attribute} should be an array of or scalar ID.");
                 return;
             }
-            if (!filter_var($id, FILTER_VALIDATE_INT)) {
+            if (in_array(filter_var($id, FILTER_VALIDATE_INT), [0, false], true)) {
                 $valueErrors[] = (string)$id;
             }
         }
 
-        if ($valueErrors) {
+        if ($valueErrors !== []) {
             $this->addError($attribute, vsprintf('%s has non-integer value(s): %s', [
                 $attribute,
                 implode(', ', $valueErrors),
@@ -120,14 +124,14 @@ final class DeleteBattleForm extends Model
             return false;
         }
 
-        if (!$user = User::findOne(['api_key' => $this->apikey])) {
+        if (($user = User::findOne(['api_key' => $this->apikey])) === null) {
             $this->addError('apikey', 'User does not exist.');
             return false;
         }
 
         foreach (is_array($this->id) ? $this->id : [] as $id) {
             $battle = Battle::findOne(['id' => (int)TypeHelper::stringOrEmpty($id)]);
-            if (!$battle) {
+            if ($battle === null) {
                 $this->errorIdList[] = [
                     'id' => $id,
                     'error' => 'not found',
@@ -151,7 +155,7 @@ final class DeleteBattleForm extends Model
                 continue;
             }
 
-            if (!$this->test) {
+            if (TypeHelper::isBlank($this->test)) {
                 $battle->delete();
             }
 

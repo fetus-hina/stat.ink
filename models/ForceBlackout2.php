@@ -26,13 +26,11 @@ final class ForceBlackout2 extends ActiveRecord
         return 'force_blackout2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['note'], 'default', 'value' => null],
             [['splatnet_id'], 'required'],
             [['note'], 'string'],
             [['splatnet_id'], 'string', 'max' => 16],
@@ -40,9 +38,6 @@ final class ForceBlackout2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

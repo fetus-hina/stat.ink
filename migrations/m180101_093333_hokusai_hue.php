@@ -27,11 +27,15 @@ final class m180101_093333_hokusai_hue extends Migration
             null,
             1111,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('hokusai_hue');
+
+        return true;
     }
 }

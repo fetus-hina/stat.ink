@@ -294,7 +294,7 @@ final class V1 extends Base
                             'enum' => ArrayHelper::getColumn(
                                 Weapon::find()
                                     ->naturalOrder()
-                                    ->asarray()
+                                    ->asArray()
                                     ->all(),
                                 'key',
                             ),

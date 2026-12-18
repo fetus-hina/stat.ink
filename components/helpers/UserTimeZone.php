@@ -37,7 +37,7 @@ final class UserTimeZone
             ];
 
             foreach ($methods as $method) {
-                if ($ret = $method()) {
+                if (($ret = $method()) !== null) {
                     return $ret;
                 }
             }
@@ -46,7 +46,6 @@ final class UserTimeZone
                 Yii::info('Returns default timezone, UTC', __METHOD__);
                 return Timezone::find()
                     ->andWhere(['identifier' => 'Etc/UTC'])
-                    ->orderBy(null)
                     ->limit(1)
                     ->one();
             }
@@ -62,23 +61,22 @@ final class UserTimeZone
         try {
             Yii::beginProfile(__FUNCTION__, __METHOD__);
             $cookie = Yii::$app->request->cookies->get(self::COOKIE_KEY);
-            if (!$cookie) {
+            if ($cookie === null) {
                 return null;
             }
 
             $tz = Timezone::find()
                 ->andWhere(['identifier' => $cookie->value])
-                ->orderBy(null)
                 ->limit(1)
                 ->one();
-            if ($tz) {
+            if ($tz !== null) {
                 Yii::info(
                     'Detected timezone by cookie, ' . $tz->identifier,
                     __METHOD__,
                 );
             }
 
-            return $tz && self::isUsable($tz) ? $tz : null;
+            return $tz !== null && self::isUsable($tz) ? $tz : null;
         } finally {
             Yii::endProfile(__FUNCTION__, __METHOD__);
         }
@@ -118,10 +116,9 @@ final class UserTimeZone
                 if (StringHelper::matchWildcard($match, $lang, $wildcardOptions)) {
                     $tz = Timezone::find()
                         ->andWhere(['identifier' => $ourTZ])
-                        ->orderBy(null)
                         ->limit(1)
                         ->one();
-                    if ($tz && self::isUsable($tz)) {
+                    if ($tz !== null && self::isUsable($tz)) {
                         Yii::info(
                             'Detected language by application language, ' . $tz->identifier,
                             __METHOD__,
@@ -140,7 +137,7 @@ final class UserTimeZone
 
     public static function guessByGeoIP(): ?Timezone
     {
-        if (!$result = self::guessByGeoIPEx()) {
+        if ((($result = self::guessByGeoIPEx()) ?? []) === []) {
             return null;
         }
 
@@ -155,20 +152,19 @@ final class UserTimeZone
         try {
             Yii::beginProfile(__FUNCTION__, __METHOD__);
             $ipAddr = Yii::$app->request->getUserIP();
-            if (!$ipAddr) {
+            if (TypeHelper::isBlank($ipAddr)) {
                 return null;
             }
 
-            if (!$identifier = self::consultGeoIPDB($ipAddr)) {
+            if (($identifier = self::consultGeoIPDB($ipAddr)) === null) {
                 return null;
             }
 
             $tz = Timezone::find()
                 ->andWhere(['identifier' => $identifier])
-                ->orderBy(null)
                 ->limit(1)
                 ->one();
-            if ($tz && self::isUsable($tz)) {
+            if ($tz !== null && self::isUsable($tz)) {
                 Yii::info(
                     'Detected timezone by geoip, ' . $tz->identifier,
                     __METHOD__,
@@ -182,7 +178,7 @@ final class UserTimeZone
                 __METHOD__,
             );
             $tz = self::guessTimezoneByIdentifier($identifier);
-            if ($tz && self::isUsable($tz)) {
+            if ($tz !== null && self::isUsable($tz)) {
                 Yii::info(
                     sprintf(
                         'Detected timezone by geoip %s, guessed our timezone %s',
@@ -206,7 +202,7 @@ final class UserTimeZone
         try {
             Yii::beginProfile(__FUNCTION__, __METHOD__);
 
-            if (!$city = Yii::$app->geoip->city($ipAddr)) {
+            if (($city = Yii::$app->geoip->city($ipAddr)) === null) {
                 Yii::warning('Could not determinate user\'s city from IP ' . $ipAddr, __METHOD__);
                 return null;
             }
@@ -253,7 +249,7 @@ final class UserTimeZone
             } catch (Throwable $e) {
                 return null;
             }
-            if ($guessed = self::guessTimezoneByTimezone($tz)) {
+            if (($guessed = self::guessTimezoneByTimezone($tz)) !== null) {
                 return $guessed;
             }
 
@@ -304,10 +300,9 @@ final class UserTimeZone
         $tzName = sprintf('Etc/GMT%+d', -$offsetHours);
         $tz = Timezone::find()
             ->andWhere(['identifier' => $tzName])
-            ->orderBy(null)
             ->limit(1)
             ->one();
-        return $tz && self::isUsable($tz) ? $tz : null;
+        return $tz !== null && self::isUsable($tz) ? $tz : null;
     }
 
     private static function isUsable(Timezone $tz): bool

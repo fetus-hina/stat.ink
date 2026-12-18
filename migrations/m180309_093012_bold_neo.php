@@ -27,11 +27,15 @@ final class m180309_093012_bold_neo extends Migration
             null,
             1,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('bold_neo');
+
+        return true;
     }
 }

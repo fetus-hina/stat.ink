@@ -11,6 +11,7 @@ namespace app\actions\show\v3\stats;
 
 use Override;
 use Yii;
+use app\actions\show\v3\stats\seasonXPower\DailyXPower;
 use app\components\helpers\Season3Helper;
 use app\components\helpers\TypeHelper;
 use app\models\Lobby3;
@@ -26,7 +27,9 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 
-use function array_column;
+use function array_map;
+use function array_values;
+use function vsprintf;
 
 use const SORT_ASC;
 
@@ -46,7 +49,7 @@ final class SeasonXPowerAction extends Action
             ->limit(1)
             ->one();
 
-        if (!$this->user) {
+        if ($this->user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }
@@ -58,8 +61,8 @@ final class SeasonXPowerAction extends Action
                 $db->createCommand("SET LOCAL timezone TO 'Etc/UTC'")->execute();
 
                 $user = TypeHelper::instanceOf($this->user, User::class);
-                if (!$season = Season3Helper::getUrlTargetSeason('season')) {
-                    if (!$season = Season3Helper::getCurrentSeason()) {
+                if (($season = Season3Helper::getUrlTargetSeason('season')) === null) {
+                    if (($season = Season3Helper::getCurrentSeason()) === null) {
                         throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
                     }
 
@@ -74,7 +77,7 @@ final class SeasonXPowerAction extends Action
                     'dailyData' => $this->makeDailyData($db, $user, $season),
                     'rules' => $this->getRules($db),
                     'season' => $season,
-                    'seasons' => $this->getSeasons($db),
+                    'seasons' => $this->getSeasons(),
                     'user' => $user,
                 ];
             },
@@ -91,7 +94,7 @@ final class SeasonXPowerAction extends Action
     /**
      * @return Season3[]
      */
-    private function getSeasons(Connection $db): array
+    private function getSeasons(): array
     {
         return Season3Helper::getSeasons(xSupported: true);
     }
@@ -110,35 +113,11 @@ final class SeasonXPowerAction extends Action
     }
 
     /**
-     * @return DailyData[]
+     * The X Power by rule and date
+     *
+     * @return list<DailyXPower>
      */
     private function makeDailyData(Connection $db, User $user, Season3 $season): array
-    {
-        if (!$list = $this->makeDailyDataCore($db, $user, $season)) {
-            return [];
-        }
-
-        $xPowers = $this->getXPowerOfBattles($db, $user, array_column($list, 'max_id'));
-        $results = [];
-        foreach ($list as $row) {
-            $results[] = [...$row, 'final' => $xPowers[$row['max_id']] ?? null];
-        }
-
-        return $results;
-    }
-
-    /**
-     * @return array{
-     *   rule_id: int,
-     *   date: string,
-     *   count: int,
-     *   min: float,
-     *   max: float,
-     *   avg: float,
-     *   max_id: int
-     * }[]
-     */
-    private function makeDailyDataCore(Connection $db, User $user, Season3 $season): array
     {
         $lobby = TypeHelper::instanceOf(
             Lobby3::find()->andWhere(['key' => 'xmatch'])->limit(1)->cache(86400)->one($db),
@@ -164,7 +143,11 @@ final class SeasonXPowerAction extends Action
                 'min' => "MIN({$xPower})",
                 'max' => "MAX({$xPower})",
                 'avg' => "ROUND(AVG({$xPower}), 1)",
-                'max_id' => 'MAX({{%battle3}}.[[id]])',
+                // The last battle played, not the last one received: an older battle may be sent later
+                'final' => vsprintf('(ARRAY_AGG(%s ORDER BY %s))[1]', [
+                    $xPower,
+                    '{{%battle3}}.[[start_at]] DESC, {{%battle3}}.[[id]] DESC',
+                ]),
             ])
             ->from('{{%battle3}}')
             ->andWhere(['and',
@@ -192,54 +175,12 @@ final class SeasonXPowerAction extends Action
         $rows = TypeHelper::array(
             Yii::$app->cache->getOrSet([$command->rawSql], static fn (): array => $command->queryAll(), 300),
         );
-        $results = [];
-        foreach ($rows as $row) {
-            $row = TypeHelper::array($row);
-            $results[] = [
-                'rule_id' => TypeHelper::int($row['rule_id']),
-                'date' => TypeHelper::string($row['date']),
-                'count' => TypeHelper::int($row['count']),
-                'min' => TypeHelper::float($row['min']),
-                'max' => TypeHelper::float($row['max']),
-                'avg' => TypeHelper::float($row['avg']),
-                'max_id' => TypeHelper::int($row['max_id']),
-            ];
-        }
 
-        return $results;
-    }
-
-    /**
-     * @param int[] $idList
-     * @return array<int, float>
-     */
-    private function getXPowerOfBattles(Connection $db, User $user, array $idList): array
-    {
-        $command = new Query()
-            ->select([
-                'id' => '{{%battle3}}.[[id]]',
-                'xp' => 'COALESCE({{%battle3}}.[[x_power_after]], {{%battle3}}.[[x_power_before]])',
-            ])
-            ->from('{{%battle3}}')
-            ->andWhere([
-                'id' => $idList,
-                'is_deleted' => false,
-                'user_id' => $user->id,
-            ])
-            ->andWhere(['or',
-                '{{%battle3}}.[[x_power_after]] IS NOT NULL',
-                '{{%battle3}}.[[x_power_before]] IS NOT NULL',
-            ])
-            ->createCommand($db);
-        $rows = TypeHelper::array(
-            Yii::$app->cache->getOrSet([$command->rawSql], static fn (): array => $command->queryAll(), 86400),
+        return array_values(
+            array_map(
+                static fn (mixed $row): DailyXPower => DailyXPower::fromRow(TypeHelper::array($row)),
+                $rows,
+            ),
         );
-        $results = [];
-        foreach ($rows as $row) {
-            $row = TypeHelper::array($row);
-            $results[TypeHelper::int($row['id'])] = TypeHelper::float($row['xp']);
-        }
-
-        return $results;
     }
 }

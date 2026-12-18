@@ -13,12 +13,14 @@ use Override;
 use Yii;
 use app\assets\AutoTooltipAsset;
 use app\assets\UserDetailedStatsCellAsset;
+use app\components\helpers\KillRatio;
+use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\components\widgets\userDetailedStatsCell\CellData;
 use yii\base\Widget;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
-use function array_filter;
 use function array_keys;
 use function array_map;
 use function array_values;
@@ -57,9 +59,9 @@ final class UserDetailedStatsCell extends Widget
             'Deaths/min' => $this->renderDeathPerMin(),
         ];
 
-        return implode('<br>', array_filter(array_map(
+        return implode('<br>', ArrayHelper::withoutNulls(array_map(
             static function (string $enLabel, ?string $content): ?string {
-                if (!$content) {
+                if (TypeHelper::isBlank($content)) {
                     return null;
                 }
                 return vsprintf('%s: %s', [
@@ -74,7 +76,7 @@ final class UserDetailedStatsCell extends Widget
 
     public function renderWin(): string
     {
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
             Html::tag('span', Html::encode($this->f->asInteger($this->data->win)), [
                 'class' => 'positive',
             ]),
@@ -92,7 +94,7 @@ final class UserDetailedStatsCell extends Widget
 
     public function renderLose(): string
     {
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
             Html::tag('span', Html::encode($this->f->asInteger($this->data->lose)), [
                 'class' => 'negative',
             ]),
@@ -121,7 +123,7 @@ final class UserDetailedStatsCell extends Widget
 
     public function renderKill(): string
     {
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
             Html::tag('span', Html::encode($this->f->asInteger($this->data->kill_sum)), [
                 'class' => 'positive',
             ]),
@@ -143,7 +145,7 @@ final class UserDetailedStatsCell extends Widget
 
     public function renderDeath(): string
     {
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
             Html::tag('span', Html::encode($this->f->asInteger($this->data->death_sum)), [
                 'class' => 'negative',
             ]),
@@ -165,17 +167,14 @@ final class UserDetailedStatsCell extends Widget
 
     public function renderKD(): string
     {
-        if ($this->data->kill_sum < 1 && $this->data->death_sum < 1) {
+        $kill = $this->data->kill_sum;
+        $death = $this->data->death_sum;
+        $ratio = KillRatio::fromCounts($kill, $death);
+        if ($ratio === null) {
             return $this->na();
         }
 
-        if ($this->data->death_sum < 1) {
-            $ratio = 99.99;
-            $rate = 1.00;
-        } else {
-            $ratio = $this->data->kill_sum / $this->data->death_sum;
-            $rate = $this->data->kill_sum / ($this->data->kill_sum + $this->data->death_sum);
-        }
+        $rate = $kill / ($kill + $death);
 
         AutoTooltipAsset::register($this->view);
         return vsprintf('%s (%s)', [

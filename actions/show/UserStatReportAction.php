@@ -42,7 +42,7 @@ final class UserStatReportAction extends BaseAction
         )->execute();
 
         $user = User::findOne(['screen_name' => Yii::$app->request->get('screen_name')]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
         $this->user = $user;
@@ -51,9 +51,7 @@ final class UserStatReportAction extends BaseAction
     #[Override]
     public function run(): ?string
     {
-        $now = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $now = DateTimeHelper::now();
 
         $request = Yii::$app->request;
         $form = UserStatReportForm::validateData([
@@ -69,7 +67,7 @@ final class UserStatReportAction extends BaseAction
             ]);
             return null;
         }
-        return $form->month
+        return !TypeHelper::isBlank($form->month)
             ? $this->runMonth($form)
             : $this->runYear($form);
     }
@@ -79,12 +77,12 @@ final class UserStatReportAction extends BaseAction
         $tz = new DateTimeZone(Yii::$app->timeZone);
 
         $from = new DateTimeImmutable()
-            ->setTimeZone($tz)
+            ->setTimezone($tz)
             ->setDate((int)$form->year, (int)$form->month, 1)
             ->setTime(0, 0, 0);
 
         $next = new DateTimeImmutable()
-            ->setTimeZone($tz)
+            ->setTimezone($tz)
             ->setDate((int)$form->year, (int)$form->month + 1, 1)
             ->setTime(0, 0, 0);
 
@@ -92,9 +90,7 @@ final class UserStatReportAction extends BaseAction
 
         $prev = $from->sub(new DateInterval('P1M'));
 
-        $upperBound = new DateTimeImmutable()
-            ->setTimeZone($tz)
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $upperBound = DateTimeHelper::now()->setTimezone($tz);
 
         $lowerBound = new DateTimeImmutable('2015-09-01T00:00:00', $tz);
 

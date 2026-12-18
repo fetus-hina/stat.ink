@@ -60,6 +60,9 @@ final class XMatchingGroup3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<XMatchingGroupWeapon3>
+     */
     public function getXMatchingGroupWeapon3s(): ActiveQuery
     {
         return $this->hasMany(XMatchingGroupWeapon3::class, ['group_id' => 'id']);

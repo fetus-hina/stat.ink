@@ -18,7 +18,7 @@ final class LobbyApiFormatter
      */
     public static function toJson(?Lobby3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

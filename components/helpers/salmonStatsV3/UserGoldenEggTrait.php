@@ -12,7 +12,7 @@ namespace app\components\helpers\salmonStatsV3;
 use DateTimeImmutable;
 use LogicException;
 use Throwable;
-use Yii;
+use app\components\helpers\db\TransactionFailure;
 use app\models\Salmon3UserStatsGoldenEgg;
 use app\models\Salmon3UserStatsGoldenEggIndividualHistogram;
 use app\models\Salmon3UserStatsGoldenEggTeamHistogram;
@@ -54,16 +54,7 @@ trait UserGoldenEggTrait
                 ]);
             }
 
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            return TransactionFailure::rollBack($db, $e, __METHOD__);
         }
     }
 

@@ -15,6 +15,6 @@ final class ResultApiFormatter
 {
     public static function toJson(?Result3 $model): ?string
     {
-        return $model ? $model->key : null;
+        return $model !== null ? $model->key : null;
     }
 }

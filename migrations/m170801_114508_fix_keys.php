@@ -19,6 +19,8 @@ final class m170801_114508_fix_keys extends Migration
         $this->update('weapon2', ['key' => 'maneuver_collabo'], ['key' => 'manueuver_collabo']);
         $this->update('death_reason2', ['key' => 'maneuver'], ['key' => 'manueuver']);
         $this->update('death_reason2', ['key' => 'maneuver_collabo'], ['key' => 'manueuver_collabo']);
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m170801_114508_fix_keys extends Migration
         $this->update('weapon2', ['key' => 'manueuver_collabo'], ['key' => 'maneuver_collabo']);
         $this->update('death_reason2', ['key' => 'manueuver'], ['key' => 'maneuver']);
         $this->update('death_reason2', ['key' => 'manueuver_collabo'], ['key' => 'maneuver_collabo']);
+
+        return true;
     }
 }

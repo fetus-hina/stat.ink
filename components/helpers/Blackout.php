@@ -9,11 +9,13 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use Closure;
 use app\enums\BlackoutMode;
 
 use function array_filter;
 use function in_array;
 use function range;
+use function trim;
 
 final class Blackout
 {
@@ -23,7 +25,7 @@ final class Blackout
     public static function getBlackoutTargetList(
         mixed $lobbyKey,
         BlackoutMode $mode,
-        mixed $myPosition,
+        int|false $myPosition,
     ): array {
         if ($myPosition === false) {
             return [];
@@ -56,14 +58,52 @@ final class Blackout
     }
 
     /**
-     * @param array<mixed> $except
+     * Whether a list of players shows the name of a player anonymized
+     *
+     * @param BlackoutMode $mode The setting of the owner of the data for the lists
+     * @param bool|Closure(): bool $isForceBlackouted A closure to decide it only when needed, since it may cost a query
+     * @param bool $isViewedByOwner The owner of the data is the one viewing it
+     * @param bool $isFriend The player is known to be a friend of the owner (same team of a squad battle)
+     */
+    public static function isNameHidden(
+        BlackoutMode $mode,
+        ?string $name,
+        bool $isMe,
+        bool|Closure $isForceBlackouted,
+        bool $isViewedByOwner,
+        bool $isPrivate,
+        bool $isFriend,
+    ): bool {
+        return match (true) {
+            // The owner themself
+            $isMe => false,
+
+            // Requested to be blacked out everywhere
+            $isForceBlackouted instanceof Closure ? $isForceBlackouted() : $isForceBlackouted => true,
+
+            // Only the anonymized name can be shown
+            trim($name ?? '') === '' => true,
+
+            $isViewedByOwner => false,
+
+            default => match ($mode) {
+                BlackoutMode::No => false,
+                BlackoutMode::NotPrivate => !$isPrivate,
+                BlackoutMode::NotFriend => !$isPrivate && !$isFriend,
+                BlackoutMode::Always => true,
+            },
+        };
+    }
+
+    /**
+     * @param list<int> $except
      * @return array<int, int>
      */
     private static function createList(array $except): array
     {
         return array_filter(
             range(1, 8),
-            static fn ($pos): bool => !in_array($pos, $except),
+            static fn (int $pos): bool => !in_array($pos, $except, true),
         );
     }
 }

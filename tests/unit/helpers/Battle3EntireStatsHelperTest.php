@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\Battle3EntireStatsHelper as H;
 use app\enums\EntireStatsExclusionReason3 as Reason;
@@ -16,10 +17,10 @@ final class Battle3EntireStatsHelperTest extends Unit
     private const string PAIR_CUP = 'TGVhZ3VlTWF0Y2hFdmVudC1QYWlyQ3Vw';
 
     /**
-     * @dataProvider provideCases
      * @param array<string, mixed> $override
      * @param list<Reason> $expected
      */
+    #[DataProvider('provideCases')]
     public function testDetectExclusionReasons(array $override, array $expected): void
     {
         $params = array_merge(
@@ -43,7 +44,7 @@ final class Battle3EntireStatsHelperTest extends Unit
     /**
      * @return array<string, array{array<string, mixed>, list<Reason>}>
      */
-    public function provideCases(): array
+    public static function provideCases(): array
     {
         $day = 86400;
 
@@ -142,5 +143,53 @@ final class Battle3EntireStatsHelperTest extends Unit
                 [Reason::NotAutomated, Reason::NoStartTime, Reason::InvalidPlayers],
             ],
         ];
+    }
+
+    /**
+     * @return array<string, array{string, string, ?string, array{int, int, int}, int, int, bool}>
+     */
+    public static function providePlayers(): array
+    {
+        // lobby, rule, event, players of the teams, me in our team, me in the other teams, valid
+        return [
+            '4 vs 4' => ['regular', 'nawabari', null, [4, 4, 0], 1, 0, true],
+            'missing player' => ['regular', 'nawabari', null, [4, 3, 0], 1, 0, false],
+            'no me' => ['regular', 'nawabari', null, [4, 4, 0], 0, 0, false],
+            'two me' => ['regular', 'nawabari', null, [4, 4, 0], 2, 0, false],
+            'me in the other team' => ['regular', 'nawabari', null, [4, 4, 0], 1, 1, false],
+            'third team out of tricolor' => ['regular', 'nawabari', null, [4, 4, 4], 1, 0, false],
+            'tricolor, defense' => ['splatfest_open', 'tricolor', null, [4, 2, 2], 1, 0, true],
+            'tricolor, attack' => ['splatfest_open', 'tricolor', null, [2, 4, 2], 1, 0, true],
+            'tricolor, missing player' => ['splatfest_open', 'tricolor', null, [4, 2, 1], 1, 0, false],
+            'pair cup' => ['event', 'area', self::PAIR_CUP, [2, 2, 0], 1, 0, true],
+            'pair cup with 4 vs 4' => ['event', 'area', self::PAIR_CUP, [4, 4, 0], 1, 0, false],
+            'other event' => ['event', 'area', 'other', [4, 4, 0], 1, 0, true],
+        ];
+    }
+
+    /**
+     * @param array{int, int, int} $teamPlayerCounts
+     */
+    #[DataProvider('providePlayers')]
+    public function testIsValidPlayers(
+        string $lobbyKey,
+        string $ruleKey,
+        ?string $eventInternalId,
+        array $teamPlayerCounts,
+        int $ourTeamMeCount,
+        int $otherTeamsMeCount,
+        bool $expected,
+    ): void {
+        $this->assertSame(
+            $expected,
+            H::isValidPlayers(
+                $lobbyKey,
+                $ruleKey,
+                $eventInternalId,
+                $teamPlayerCounts,
+                $ourTeamMeCount,
+                $otherTeamsMeCount,
+            ),
+        );
     }
 }

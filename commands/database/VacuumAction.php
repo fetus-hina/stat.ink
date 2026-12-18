@@ -43,7 +43,7 @@ final class VacuumAction extends Action
 
     private function getDatabaseName(Connection $db): ?string
     {
-        return preg_match('/^.*?dbname=([\w-]+)\b.*$/', $db->dsn, $match)
+        return preg_match('/^.*?dbname=([\w-]+)\b.*$/', $db->dsn, $match) === 1
             ? $match[1]
             : null;
     }

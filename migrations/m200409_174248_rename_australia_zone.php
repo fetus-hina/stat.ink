@@ -19,6 +19,8 @@ final class m200409_174248_rename_australia_zone extends Migration
             ['name' => 'Australia'],
             ['name' => 'Australia/Oceania'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m200409_174248_rename_australia_zone extends Migration
             ['name' => 'Australia/Oceania'],
             ['name' => 'Australia'],
         );
+
+        return true;
     }
 }

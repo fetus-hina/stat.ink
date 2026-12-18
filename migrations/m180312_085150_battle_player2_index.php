@@ -16,11 +16,15 @@ final class m180312_085150_battle_player2_index extends Migration
     {
         $this->createIndex('ix_battle_player2_battle_id', 'battle_player2', ['battle_id']);
         $this->execute('VACUUM ANALYZE {{battle_player2}}');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropIndex('ix_battle_player2_battle_id', 'battle_player2');
+
+        return true;
     }
 }

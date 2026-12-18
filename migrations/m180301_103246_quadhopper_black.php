@@ -24,11 +24,15 @@ final class m180301_103246_quadhopper_black extends Migration
             'robotbomb',
             'chakuchi',
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('quadhopper_black');
+
+        return true;
     }
 }

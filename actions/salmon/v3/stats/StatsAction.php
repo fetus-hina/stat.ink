@@ -14,6 +14,7 @@ use Override;
 use Yii;
 use app\actions\salmon\v3\stats\schedule\AbstractTrait;
 use app\actions\salmon\v3\stats\schedule\BossSalmonidTrait;
+use app\actions\salmon\v3\stats\schedule\CachingConditionTrait;
 use app\actions\salmon\v3\stats\schedule\EventTrait;
 use app\actions\salmon\v3\stats\schedule\KingSalmonidTrait;
 use app\actions\salmon\v3\stats\stats\GoldenEggHistogramTrait;
@@ -21,13 +22,12 @@ use app\actions\salmon\v3\stats\stats\MapTrait;
 use app\actions\salmon\v3\stats\stats\PlayerTrait;
 use app\actions\salmon\v3\stats\stats\SpecialTrait;
 use app\actions\salmon\v3\stats\stats\WeaponTrait;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\models\User;
 use yii\base\Action;
 use yii\db\Connection;
-use yii\db\Query;
 use yii\db\Transaction;
-use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 
@@ -38,6 +38,7 @@ final class StatsAction extends Action
 {
     use AbstractTrait;
     use BossSalmonidTrait;
+    use CachingConditionTrait;
     use EventTrait;
     use GoldenEggHistogramTrait;
     use KingSalmonidTrait;
@@ -61,25 +62,25 @@ final class StatsAction extends Action
                 ->one()
             : null;
 
-        if (!$this->user) {
+        if ($this->user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }
 
     public function run(): string
     {
-        if (!($user = $this->user)) {
+        if (($user = $this->user) === null) {
             throw new LogicException();
         }
 
         $data = Yii::$app->db->transaction(
             fn (Connection $db): array => Yii::$app->cache->getOrSet(
                 [
-                    'cond' => $this->getCachingCondition($db, $user),
+                    'cond' => $this->getCachingCondition($db, $user, ['is_eggstra_work' => false]),
                     'id' => __METHOD__,
-                    'revision' => ArrayHelper::getValue(Yii::$app->params, 'gitRevision.longHash'),
+                    'revision' => AppParams::gitRevision()?->longHash,
                     'user' => $user->id,
-                    'version' => 10,
+                    'version' => 12,
                 ],
                 fn (): array => [
                     'bossStats' => $this->getBossStats($db, $user, null),
@@ -116,28 +117,5 @@ final class StatsAction extends Action
                     ],
                 ),
             );
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function getCachingCondition(Connection $db, User $user): array
-    {
-        // An aggregate query without GROUP BY always returns a row
-        $row = new Query()
-            ->select([
-                'max' => 'MAX([[id]])',
-                'count' => 'COUNT(*)',
-            ])
-            ->from('{{%salmon3}}')
-            ->andWhere([
-                'is_deleted' => false,
-                'is_eggstra_work' => false,
-                'is_private' => false,
-                'user_id' => $user->id,
-            ])
-            ->one($db);
-
-        return $row !== false ? $row : throw new LogicException('The aggregate query returned no rows');
     }
 }

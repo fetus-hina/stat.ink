@@ -70,13 +70,12 @@ final class User extends \yii\web\User
             return;
         }
 
-        /** @var array{class: class-string<Cookie>} $config */
-        $config = array_merge($this->identityCookie, [
-            'class' => Cookie::class,
-            'value' => $this->createIdentityCookieValue($id, $authKey, $duration),
-            'expire' => time() + $duration,
+        $cookie = Yii::createObject(Cookie::class, [
+            array_merge($this->identityCookie, [
+                'value' => $this->createIdentityCookieValue($id, $authKey, $duration),
+                'expire' => time() + $duration,
+            ]),
         ]);
-        $cookie = Yii::createObject($config);
         Yii::$app->getResponse()->getCookies()->add($cookie);
     }
 
@@ -161,7 +160,7 @@ final class User extends \yii\web\User
         }
 
         $data = $this->decodeIdentityCookieValue($value);
-        if ($data) {
+        if (($data ?? []) !== []) {
             $class = $this->identityClass;
             $identity = $class::findIdentity($data['id']);
             if ($identity !== null) {
@@ -233,7 +232,7 @@ final class User extends \yii\web\User
         Yii::beginProfile('decodeIdentityCookieValue', __METHOD__);
         try {
             $value = StringHelper::base64UrlDecode($value);
-            if (!$value) {
+            if ($value === '') {
                 return null;
             }
 
@@ -268,7 +267,7 @@ final class User extends \yii\web\User
                 $ivBinary,
                 $tagBinary,
             );
-            if (!$decoded) {
+            if (TypeHelper::isBlank($decoded)) {
                 return null;
             }
 

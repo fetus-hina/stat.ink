@@ -64,7 +64,7 @@ final class Label extends Widget
             $options['id'] = $this->getId();
         }
 
-        $class = ArrayHelper::getValue($options, 'class');
+        $class = $options['class'] ?? null;
         if (is_array($class)) {
             $class[] = 'label';
             $class[] = "label-{$this->color}";
@@ -77,7 +77,7 @@ final class Label extends Widget
         }
         $options['class'] = $class;
 
-        if ($this->link) {
+        if (!TypeHelper::isBlankOrEmptyArray($this->link)) {
             return Html::a(
                 $this->formatter->format($this->content, $this->format),
                 $this->link,
@@ -85,7 +85,7 @@ final class Label extends Widget
             );
         } else {
             return Html::tag(
-                TypeHelper::stringOrNull($tag) ?: 'span',
+                TypeHelper::nonEmptyStringOrNull(TypeHelper::stringOrNull($tag)) ?? 'span',
                 $this->formatter->format($this->content, $this->format),
                 $options,
             );

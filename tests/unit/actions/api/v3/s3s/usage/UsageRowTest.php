@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace tests\actions\api\v3\s3s\usage;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use TypeError;
 use app\actions\api\v3\s3s\usage\UsageRow;
@@ -35,8 +36,8 @@ final class UsageRowTest extends Unit
 
     /**
      * @param array<mixed> $row
-     * @dataProvider invalidRowProvider
      */
+    #[DataProvider('invalidRowProvider')]
     public function testFromRowRejectsInvalidRow(array $row): void
     {
         $this->expectException(TypeError::class);

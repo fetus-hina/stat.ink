@@ -8,8 +8,8 @@
 declare(strict_types=1);
 
 use app\actions\stage\map\History;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Map;
 use app\models\Rule;
@@ -55,7 +55,6 @@ $this->registerCss(
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <p class="form-inline">
@@ -175,13 +174,13 @@ JS) ?>
               <td class="text-right"><?= Html::tag(
                 'time',
                 Html::encode($formatter->asDatetime($_h->start)),
-                ['datetime' => gmdate(DateTime::ATOM, $_h->start)],
+                ['datetime' => DateTimeFormatter::unixTimeToString($_h->start)],
               ) ?></td>
               <td class="range">-</td>
               <td class="text-left"><?= Html::tag(
                 'time',
                 Html::encode($formatter->asDatetime($_h->end)),
-                ['datetime' => gmdate(DateTime::ATOM, $_h->end)],
+                ['datetime' => DateTimeFormatter::unixTimeToString($_h->end)],
               ) . "\n" ?></td>
               <td class="text-left"><?php
                 if ($_h->interval === null) {

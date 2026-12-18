@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\fest;
 
+use DateTimeImmutable;
 use Override;
 use Yii;
 use app\models\FestViewForm;
@@ -20,7 +21,6 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 use function array_values;
-use function strtotime;
 
 use const SORT_ASC;
 
@@ -42,7 +42,7 @@ final class ViewAction extends BaseAction
 
     private function doInit(): void
     {
-        if (!$form = $this->createAndValidateRequestForm()) {
+        if (($form = $this->createAndValidateRequestForm()) === false) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
         $this->fest = Splatfest::find()
@@ -53,12 +53,12 @@ final class ViewAction extends BaseAction
             ])
             ->limit(1)
             ->one();
-        if (!$this->fest) {
+        if ($this->fest === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
         $this->alpha = SplatfestTeam::findOne(['fest_id' => $this->fest->id, 'team_id' => 1]);
         $this->bravo = SplatfestTeam::findOne(['fest_id' => $this->fest->id, 'team_id' => 2]);
-        if (!$this->alpha || !$this->bravo) {
+        if ($this->alpha === null || $this->bravo === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }
@@ -100,7 +100,7 @@ final class ViewAction extends BaseAction
 
         return array_values(array_map(
             static fn (SplatfestBattleSummary $a): array => [
-                'at' => strtotime($a->timestamp),
+                'at' => new DateTimeImmutable($a->timestamp)->getTimestamp(),
                 'alpha' => $a->alpha_win + $a->bravo_lose,
                 'bravo' => $a->bravo_win + $a->alpha_lose,
             ],

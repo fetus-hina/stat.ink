@@ -67,6 +67,8 @@ final class m160511_092026_14th_splatfest extends Migration
                 [ $ids['na'], 2, 'Costume Party' ],
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -78,5 +80,7 @@ final class m160511_092026_14th_splatfest extends Migration
         );
         $this->delete('splatfest_team', ['fest_id' => $ids]);
         $this->delete('splatfest', ['id' => $ids]);
+
+        return true;
     }
 }

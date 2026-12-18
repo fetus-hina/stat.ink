@@ -10,14 +10,13 @@ declare(strict_types=1);
 namespace app\models\api\v2\salmon;
 
 use DateInterval;
-use DateTime;
-use DateTimeImmutable;
-use DateTimeZone;
+use DateTimeInterface;
 use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\IPHelper;
 use app\components\helpers\TypeHelper;
@@ -45,7 +44,6 @@ use function array_keys;
 use function array_map;
 use function array_values;
 use function count;
-use function gmdate;
 use function implode;
 use function is_array;
 use function is_object;
@@ -168,7 +166,7 @@ final class PostForm extends Model
             return;
         }
 
-        if (!$this->boss_appearances) {
+        if ($this->boss_appearances === []) {
             $this->boss_appearances = null;
             return;
         }
@@ -180,7 +178,7 @@ final class PostForm extends Model
         ]);
         foreach ($this->boss_appearances as $key => $value) {
             $boss = SalmonBoss2::findOne(['key' => (string)$key]);
-            if (!$boss) {
+            if ($boss === null) {
                 $this->addError('boss_appearances', sprintf('unknown key "%s"', (string)$key));
                 continue;
             }
@@ -209,7 +207,7 @@ final class PostForm extends Model
             return;
         }
 
-        if (!$this->waves) {
+        if ($this->waves === []) {
             $this->waves = null;
             return;
         }
@@ -226,7 +224,7 @@ final class PostForm extends Model
 
         for ($i = 0; $i < 3; ++$i) {
             $wave = $this->waves[$i] ?? null;
-            if (!$wave) {
+            if (TypeHelper::isBlankOrEmptyArray($wave)) {
                 break;
             }
 
@@ -248,12 +246,13 @@ final class PostForm extends Model
             return;
         }
 
-        if (TypeHelper::isBlank($this->$attribute)) {
-            $this->$attribute = null;
+        $value = ArrayHelper::getValue($this, $attribute);
+        if (TypeHelper::isBlank($value)) {
+            Yii::configure($this, [$attribute => null]);
             return;
         }
 
-        $this->validatePlayer($this->$attribute, $attribute, $attribute, true);
+        $this->validatePlayer($value, $attribute, $attribute, true);
     }
 
     public function validateTeammates(string $attribute, mixed $params): void
@@ -262,18 +261,13 @@ final class PostForm extends Model
             return;
         }
 
-        if (TypeHelper::isBlank($this->$attribute)) {
-            $this->$attribute = null;
-            return;
-        }
-
-        if (!$this->$attribute) {
-            $this->$attribute = null;
+        $players = ArrayHelper::getValue($this, $attribute);
+        if (TypeHelper::isBlankOrEmptyArray($players)) {
+            Yii::configure($this, [$attribute => null]);
             return;
         }
 
         // isIndexed() is false for a value that is not an array
-        $players = $this->$attribute;
         if (!is_array($players) || !ArrayHelper::isIndexed($players)) {
             $this->addError($attribute, "{$attribute} should be an array (not associative array)");
             return;
@@ -285,7 +279,8 @@ final class PostForm extends Model
         }
 
         for ($i = 0; $i < 3; ++$i) {
-            if (!$data = $players[$i] ?? null) {
+            $data = $players[$i] ?? null;
+            if (TypeHelper::isBlankOrEmptyArray($data)) {
                 return;
             }
 
@@ -300,7 +295,7 @@ final class PostForm extends Model
         bool $isMe,
     ): void {
         $model = $this->playerFormInstantiation($data, $isMe);
-        if (!$model) {
+        if ($model === null) {
             $this->addError(
                 $attribute,
                 "{$attributeLabel} should be an instance of player structure",
@@ -339,12 +334,12 @@ final class PostForm extends Model
 
         return Yii::$app->db->transactionEx(function (): ?Salmon2 {
             $this->is_found = false;
-            if ($main = $this->findByUuid()) {
+            if (($main = $this->findByUuid()) !== null) {
                 $this->is_found = true;
                 return $main;
             }
 
-            if (!$main = $this->saveMain()) {
+            if (($main = $this->saveMain()) === null) {
                 return null;
             }
 
@@ -366,16 +361,14 @@ final class PostForm extends Model
 
     private function findByUuid(): ?Salmon2
     {
-        $findThreshold = new DateTimeImmutable()
-            ->setTimestamp(DateTimeHelper::requestTime())
-            ->setTimezone(new DateTimeZone('Etc/UTC'))
+        $findThreshold = DateTimeHelper::utcNow()
             ->sub(new DateInterval('P1D')); // 24 hours, No DST because timezone is now UTC.
 
         return Salmon2::find()
             ->andWhere(['and',
                 ['user_id' => Yii::$app->user->id],
                 ['uuid' => $this->getUuidFormatted()],
-                ['>=', 'created_at', $findThreshold->format(DateTime::ATOM)],
+                ['>=', 'created_at', $findThreshold->format(DateTimeInterface::ATOM)],
             ])
             ->limit(1)
             ->one();
@@ -414,15 +407,15 @@ final class PostForm extends Model
                     : BattleHelper::calcPeriod2((int)TypeHelper::stringOrEmpty($this->shift_start_at)),
                 'start_at' => TypeHelper::isBlank($this->start_at)
                     ? null
-                    : gmdate(DateTime::ATOM, (int)TypeHelper::stringOrEmpty($this->start_at)),
+                    : DateTimeFormatter::unixTimeToString((int)TypeHelper::stringOrEmpty($this->start_at)),
                 'end_at' => TypeHelper::isBlank($this->end_at)
                     ? null
-                    : gmdate(DateTime::ATOM, (int)TypeHelper::stringOrEmpty($this->end_at)),
+                    : DateTimeFormatter::unixTimeToString((int)TypeHelper::stringOrEmpty($this->end_at)),
                 'note' => $this->note,
                 'private_note' => $this->private_note,
                 'link_url' => $this->link_url,
                 'is_automated' => TypeHelper::isBlank($this->automated)
-                    ? ($agent ? $agent->getIsAutomatedByDefault() : null)
+                    ? ($agent !== null ? $agent->getIsAutomatedByDefault() : null)
                     : ($this->automated === 'yes'),
                 'agent_id' => $agent->id ?? null,
                 'remote_addr' => Yii::$app->request->getUserIP() ?? '127.0.0.2',
@@ -475,7 +468,7 @@ final class PostForm extends Model
 
             for ($i = 0; $i < 3; ++$i) {
                 $wave = $this->waves[$i] ?? null;
-                if (!$wave) {
+                if (TypeHelper::isBlankOrEmptyArray($wave)) {
                     return true;
                 }
 
@@ -495,14 +488,14 @@ final class PostForm extends Model
     {
         return Yii::$app->db->transactionEx(function () use ($salmon): bool {
             $transactPlayer = function ($data, bool $isMe) use ($salmon): bool {
-                if (!$form = $this->playerFormInstantiation($data, $isMe)) {
+                if (($form = $this->playerFormInstantiation($data, $isMe)) === null) {
                     return false;
                 }
 
                 return !!$form->save($salmon);
             };
 
-            if ($this->my_data) {
+            if (!TypeHelper::isBlankOrEmptyArray($this->my_data)) {
                 if (!$transactPlayer($this->my_data, true)) {
                     return false;
                 }
@@ -511,7 +504,8 @@ final class PostForm extends Model
             $teammates = $this->teammates;
             if (is_array($teammates)) {
                 for ($i = 0; $i < 3; ++$i) {
-                    if (!$data = $teammates[$i] ?? null) {
+                    $data = $teammates[$i] ?? null;
+                    if (TypeHelper::isBlankOrEmptyArray($data)) {
                         break;
                     }
 
@@ -557,9 +551,9 @@ final class PostForm extends Model
         }
 
         if (TypeHelper::stringOrEmpty($this->splatnet_number) !== '') {
-            if ($this->my_data) {
-                if ($myData = $this->playerFormInstantiation($this->my_data, true)) {
-                    if ($myData->splatnet_id) {
+            if (!TypeHelper::isBlankOrEmptyArray($this->my_data)) {
+                if (($myData = $this->playerFormInstantiation($this->my_data, true)) !== null) {
+                    if (!TypeHelper::isBlank($myData->splatnet_id)) {
                         return Uuid::v5(
                             static::UUID_NAMESPACE_BY_PRINCIPAL_ID,
                             sprintf(
@@ -596,7 +590,7 @@ final class PostForm extends Model
                 'name' => $this->agent,
                 'version' => $this->agent_version,
             ]);
-            if ($model) {
+            if ($model !== null) {
                 return $model;
             }
 

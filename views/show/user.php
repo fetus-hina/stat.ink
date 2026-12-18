@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\BattleListAsset;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
-use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
@@ -91,8 +90,8 @@ $f = Yii::$app->formatter;
   
 <?php
 if (
-  $battle &&
-  $battle->agent &&
+  $battle !== null &&
+  $battle->agent !== null &&
   $battle->agent->isIkaLog &&
   $battle->agent->getIsOldIkalogAsAtTheTime($battle->at)
 ) { ?>
@@ -125,21 +124,9 @@ if (
         [
           $f->asInteger($summary->battle_count),
           $summary->wp === null ? '-' : $f->asPercent($summary->wp / 100, 1),
-          $summary->kd_present > 0
-            ? $f->asDecimal($summary->total_kill / $summary->kd_present, 2)
-            : '-',
-          $summary->kd_present > 0
-            ? $f->asDecimal($summary->total_death / $summary->kd_present, 2)
-            : '-',
-          $summary->kd_present > 0
-            ? ($summary->total_death > 0
-              ? $f->asDecimal($summary->total_kill / $summary->total_death, 2)
-              : ($summary->total_kill > 0
-                ? '∞'
-                : '-'
-              )
-            )
-            : '-',
+          $summary->averageKills() === null ? '-' : $f->asDecimal($summary->averageKills(), 2),
+          $summary->averageDeaths() === null ? '-' : $f->asDecimal($summary->averageDeaths(), 2),
+          $summary->killRatio() === null ? '-' : $f->asDecimal($summary->killRatio(), 2),
         ],
       ),
     ),
@@ -240,7 +227,6 @@ if (
     <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
       <?= BattleFilterWidget::widget(['route' => 'show/user', 'screen_name' => $user->screen_name, 'filter' => $filter]) . "\n" ?>
       <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
   <div class="row">

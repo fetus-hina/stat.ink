@@ -91,7 +91,7 @@ final class AuditController extends Controller
         $ourPackages = $this->getInstalledPackages();
 
         $fh = fopen($path, 'r');
-        if (!$fh) {
+        if ($fh === false) {
             $this->stderr('Failed to open audit file: ' . basename($path) . "\n");
             return false;
         }
@@ -164,13 +164,7 @@ final class AuditController extends Controller
         foreach ($dependencies as $name => $info) {
             $result[] = vsprintf('npm::%s@%s', [
                 $name,
-                TypeHelper::string(
-                    ArrayHelper::getValue(
-                        TypeHelper::array($info),
-                        'version',
-                        'unknown',
-                    ),
-                ),
+                TypeHelper::string(TypeHelper::array($info)['version'] ?? 'unknown'),
             ]);
         }
 

@@ -9,9 +9,10 @@ declare(strict_types=1);
 
 namespace app\commands;
 
-use Exception;
+use RuntimeException;
+use UnexpectedValueException;
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Map2;
 use app\models\Rule2;
@@ -48,7 +49,7 @@ final class Splapi2Controller extends Controller
         $json = $this->queryJson('https://splapi2.stat.ink/schedule');
         Yii::$app->db->transaction(function () use ($json): void {
             foreach ((array)TypeHelper::instanceOf($json, stdClass::class) as $modeKey => $json_) {
-                if (!$mode = ScheduleMode2::findOne(['key' => $modeKey])) {
+                if (($mode = ScheduleMode2::findOne(['key' => $modeKey])) === null) {
                     $this->stderr("Unknown mode \"$modeKey\", skip...\n");
                     continue;
                 }
@@ -75,7 +76,7 @@ final class Splapi2Controller extends Controller
         $rules = $this->ruleIds ??= ArrayHelper::map(Rule2::find()->all(), 'key', 'id');
         $maps = $this->mapIds ??= ArrayHelper::map(Map2::find()->all(), 'key', 'id');
         $period = BattleHelper::calcPeriod2(self::startTime($info));
-        if (!$schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) {
+        if (($schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) === null) {
             $schedule = Yii::createObject([
                 'class' => Schedule2::class,
                 'period' => $period,
@@ -83,11 +84,11 @@ final class Splapi2Controller extends Controller
             ]);
         }
         $ruleKey = TypeHelper::string(TypeHelper::instanceOf($info->mode, stdClass::class)->key);
-        $schedule->rule_id = $rules[$ruleKey] ?? throw new Exception("Unknown rule: {$ruleKey}");
-        if ($schedule->isNewRecord || $schedule->dirtyAttributes) {
+        $schedule->rule_id = $rules[$ruleKey] ?? throw new UnexpectedValueException("Unknown rule: {$ruleKey}");
+        if ($schedule->isNewRecord || $schedule->dirtyAttributes !== []) {
             if (!$schedule->save()) {
                 $this->stderr('Schedule insert/update error at line ' . __LINE__ . "\n");
-                throw new Exception();
+                throw new RuntimeException('Could not save the schedule');
             }
             echo 'Created or updated schedule ' . Json::encode($schedule) . "\n";
         }
@@ -95,7 +96,7 @@ final class Splapi2Controller extends Controller
         $mapIds = array_map(
             static function (stdClass $stage) use ($maps): int {
                 $key = TypeHelper::string($stage->key);
-                return $maps[$key] ?? throw new Exception("Unknown stage: {$key}");
+                return $maps[$key] ?? throw new UnexpectedValueException("Unknown stage: {$key}");
             },
             TypeHelper::arrayOf($info->stages, stdClass::class),
         );
@@ -120,7 +121,7 @@ final class Splapi2Controller extends Controller
             ]);
             if (!$stage->save()) {
                 $this->stderr('Could not insert to schedule_map2. ' . Json::encode($stage) . "\n");
-                throw new Exception();
+                throw new RuntimeException('Could not save the stage of the schedule');
             }
         }
         $this->stderr("  => updated\n");
@@ -159,10 +160,10 @@ final class Splapi2Controller extends Controller
                 ->setData($data)
                 ->send();
         } catch (HttpClientException $e) {
-            throw new Exception("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
+            throw new RuntimeException("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
         }
         if (!$response->isOk) {
-            throw new Exception("Request failed: url={$url}, code={$response->statusCode}");
+            throw new RuntimeException("Request failed: url={$url}, code={$response->statusCode}");
         }
         return Json::decode($response->content, false);
     }

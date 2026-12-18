@@ -17,7 +17,7 @@ return [
   'format' => 'raw',
   'value' => static function (Battle3 $model): string {
     $weapon = $model->weapon;
-    return $weapon
+    return $weapon !== null
       ? WeaponName::widget([
         'model' => $weapon,
         'showName' => true,

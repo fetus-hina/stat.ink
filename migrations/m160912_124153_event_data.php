@@ -66,11 +66,15 @@ final class m160912_124153_event_data extends Migration
             ['2016-06-18T09:00:00+09', 'Splatfest JP #15', 'splatfest'],
             ['2016-07-22T12:00:00+09', 'Final Splatfest', 'splatfest'],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('event');
+
+        return true;
     }
 }

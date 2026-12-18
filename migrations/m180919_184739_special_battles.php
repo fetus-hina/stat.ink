@@ -28,6 +28,8 @@ final class m180919_184739_special_battles extends Migration
             'special_battle_id',
             $this->pkRef('special_battle2')->null(),
         );
+
+        return true;
     }
 
     #[Override]
@@ -35,5 +37,7 @@ final class m180919_184739_special_battles extends Migration
     {
         $this->dropColumn('battle2', 'special_battle_id');
         $this->dropTable('special_battle2');
+
+        return true;
     }
 }

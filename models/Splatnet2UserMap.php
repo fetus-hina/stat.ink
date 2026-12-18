@@ -30,26 +30,19 @@ final class Splatnet2UserMap extends ActiveRecord
         return 'splatnet2_user_map';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['splatnet_id', 'user_id', 'battles'], 'required'],
+            [['user_id', 'battles'], 'default', 'value' => null],
             [['user_id', 'battles'], 'integer'],
             [['splatnet_id'], 'string', 'max' => 16],
-            [['user_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => User::class,
-                'targetAttribute' => ['user_id' => 'id'],
-            ],
+            [['splatnet_id', 'user_id'], 'unique', 'targetAttribute' => ['splatnet_id', 'user_id']],
+            [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -60,6 +53,9 @@ final class Splatnet2UserMap extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

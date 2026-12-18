@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
-use Closure;
-use LogicException;
 use Override;
 use Yii;
 use app\assets\GameModeIconsAsset;
 use app\assets\UserMiniinfoAsset;
+use app\components\helpers\DetailViewHelper;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\models\Rule2;
 use app\models\User;
@@ -26,18 +26,14 @@ use yii\i18n\Formatter;
 use yii\widgets\DetailView;
 
 use function array_any;
-use function array_filter;
 use function array_map;
 use function array_merge;
 use function chr;
 use function implode;
-use function is_array;
-use function is_string;
 use function mb_convert_encoding;
 use function pow;
+use function str_starts_with;
 use function strtolower;
-use function strtr;
-use function substr;
 
 use const SORT_ASC;
 
@@ -58,7 +54,7 @@ final class UserMiniInfo2 extends Widget
                 'div',
                 implode('', [
                     $this->renderHeading(),
-                    implode('<hr>', array_filter([
+                    implode('<hr>', ArrayHelper::withoutBlanks([
                         $this->renderStatsTotal($stats),
                         $this->renderStatsRegular($stats),
                         $this->renderStatsRanked($stats),
@@ -138,7 +134,7 @@ final class UserMiniInfo2 extends Widget
 
     private function renderStatsTotal(?UserStat2 $model): ?string
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 
@@ -205,14 +201,8 @@ final class UserMiniInfo2 extends Widget
                                 return Yii::t('app', 'N/A');
                             }
 
-                            if ($model->death === 0) {
-                                if ($model->kill === 0) {
-                                    return Yii::t('app', 'N/A');
-                                } else {
-                                    return $fmt->asDecimal(99.99, 2);
-                                }
-                            }
-                            return $fmt->asDecimal($model->kill / $model->death, 2);
+                            $ratio = KillRatio::fromCounts($model->kill, $model->death);
+                            return $ratio === null ? Yii::t('app', 'N/A') : $fmt->asDecimal($ratio, 2);
                         },
                     ],
                     [
@@ -256,7 +246,7 @@ final class UserMiniInfo2 extends Widget
 
     private function renderStatsRegular(?UserStat2 $model): ?string
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 
@@ -334,14 +324,8 @@ final class UserMiniInfo2 extends Widget
                                 if ($model->turf_have_kill_death < 1) {
                                     return Yii::t('app', 'N/A');
                                 }
-                                if ($model->turf_death === 0) {
-                                    if ($model->turf_kill === 0) {
-                                        return Yii::t('app', 'N/A');
-                                    } else {
-                                        return $fmt->asDecimal(99.99, 2);
-                                    }
-                                }
-                                return $fmt->asDecimal($model->turf_kill / $model->turf_death, 2);
+                                $ratio = KillRatio::fromCounts($model->turf_kill, $model->turf_death);
+                                return $ratio === null ? Yii::t('app', 'N/A') : $fmt->asDecimal($ratio, 2);
                             },
                         ],
                         [
@@ -388,7 +372,7 @@ final class UserMiniInfo2 extends Widget
 
     private function renderStatsRanked(?UserStat2 $model): ?string
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 
@@ -469,14 +453,8 @@ final class UserMiniInfo2 extends Widget
                                 if ($model->gachi_have_kill_death < 1) {
                                     return Yii::t('app', 'N/A');
                                 }
-                                if ($model->gachi_death === 0) {
-                                    if ($model->gachi_kill === 0) {
-                                        return Yii::t('app', 'N/A');
-                                    } else {
-                                        return $fmt->asDecimal(99.99, 2);
-                                    }
-                                }
-                                return $fmt->asDecimal($model->gachi_kill / $model->gachi_death, 2);
+                                $ratio = KillRatio::fromCounts($model->gachi_kill, $model->gachi_death);
+                                return $ratio === null ? Yii::t('app', 'N/A') : $fmt->asDecimal($ratio, 2);
                             },
                         ],
                         [
@@ -611,7 +589,7 @@ final class UserMiniInfo2 extends Widget
                             }
 
                             $html = Html::rank2($value);
-                            if (!$html) {
+                            if ($html === null) {
                                 return Html::encode(Yii::t('app', 'N/A'));
                             }
 
@@ -717,7 +695,7 @@ final class UserMiniInfo2 extends Widget
                             }
 
                             $html = Html::rank2($value);
-                            if (!$html) {
+                            if ($html === null) {
                                 return Html::encode(Yii::t('app', 'N/A'));
                             }
 
@@ -870,9 +848,9 @@ final class UserMiniInfo2 extends Widget
     private function formatShortNumber(int $value): string
     {
         $lang = strtolower(Yii::$app->language);
-        if (substr($lang, 0, 3) === 'ja-') {
+        if (str_starts_with($lang, 'ja-')) {
             return $this->formatShortNumberJapanese($value);
-        } elseif (substr($lang, 0, 3) === 'ko-') {
+        } elseif (str_starts_with($lang, 'ko-')) {
             return $this->formatShortNumberKorean($value);
         } elseif ($lang === 'zh-cn') {
             return $this->formatShortNumberChineseS($value);
@@ -943,21 +921,10 @@ final class UserMiniInfo2 extends Widget
      */
     private static function fillTemplate(string $html, array $attribute, DetailView $widget): string
     {
-        $format = $attribute['format'];
-        if (!is_string($format) && !is_array($format) && !$format instanceof Closure) {
-            throw new LogicException('Unexpected format');
-        }
-
-        return strtr($html, [
-            '{captionOptions}' => Html::renderTagAttributes(
-                TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
-            ),
-            '{contentOptions}' => Html::renderTagAttributes(
-                TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
-            ),
-            '{label}' => TypeHelper::string($attribute['label']),
-            '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)
-                ->format($attribute['value'], $format),
-        ]);
+        return DetailViewHelper::renderTemplate(
+            $attribute,
+            DetailViewHelper::formatValue($attribute, TypeHelper::instanceOf($widget->formatter, Formatter::class)),
+            $html,
+        );
     }
 }

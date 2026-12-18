@@ -18,6 +18,8 @@ final class m190509_101024_accept_language_de extends Migration
             'rule' => 'de*',
             'language_id' => $this->key2id('language', 'de-DE', 'lang'),
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -26,5 +28,7 @@ final class m190509_101024_accept_language_de extends Migration
         $this->delete('accept_language', [
             'rule' => 'de*',
         ]);
+
+        return true;
     }
 }

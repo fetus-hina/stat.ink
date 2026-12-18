@@ -11,7 +11,6 @@ namespace app\actions\salmon\v3\stats\schedule;
 
 use app\models\SalmonSchedule3;
 use app\models\SplatoonVersion3;
-use app\models\User;
 use yii\db\Connection;
 
 use const SORT_DESC;

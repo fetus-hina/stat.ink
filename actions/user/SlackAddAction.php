@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\actions\user;
 
 use Override;
-use Throwable;
 use Yii;
 use app\models\Language;
 use app\models\SlackAddForm;
@@ -33,20 +32,14 @@ final class SlackAddAction extends BaseAction
             $params = $request->bodyParams;
             $form->load(is_array($params) ? $params : []);
             if ($form->validate()) {
-                if (!$ident = Yii::$app->user->getIdentity()) {
+                if (($ident = Yii::$app->user->getIdentity()) === null) {
                     throw new ServerErrorHttpException();
                 }
 
-                $transaction = Yii::$app->db->beginTransaction();
-                try {
-                    if ($form->save($ident)) {
-                        $transaction->commit();
-                        $this->controller->redirect(['user/profile']);
-                        return null;
-                    }
-                } catch (Throwable $e) {
+                if (Yii::$app->db->transactionEx(static fn (): bool => $form->save($ident))) {
+                    $this->controller->redirect(['user/profile']);
+                    return null;
                 }
-                $transaction->rollback();
             }
         } else {
             $lang = Language::findOne(['lang' => Yii::$app->language]);

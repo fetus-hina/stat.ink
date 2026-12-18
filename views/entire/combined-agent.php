@@ -9,16 +9,17 @@ declare(strict_types=1);
 
 use ParagonIE\ConstantTime\Base32;
 use app\assets\EntireAgentAsset;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\AgentGroup;
+use app\models\AgentGroupMap;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
 
 /**
  * @var AgentGroup $group
+ * @var AgentGroupMap[] $maps
  * @var View $this
  * @var list<array{date: string, battle: int, user: int}> $posts
  * @var string $name
@@ -47,7 +48,6 @@ $this->registerCss('#graph{height:300px}');
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <p>
@@ -62,7 +62,7 @@ $this->registerCss('#graph{height:300px}');
   </p>
 
   <ul>
-<?php foreach ($group->agentGroupMaps as $_) : ?>
+<?php foreach ($maps as $_) : ?>
     <li>
       <?= Html::a(
         Html::encode($_->agent_name),

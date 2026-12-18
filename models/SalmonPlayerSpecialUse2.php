@@ -38,10 +38,7 @@ final class SalmonPlayerSpecialUse2 extends ActiveRecord
             [['player_id', 'wave', 'count'], 'default', 'value' => null],
             [['player_id', 'wave', 'count'], 'integer'],
             [['player_id', 'wave'], 'unique', 'targetAttribute' => ['player_id', 'wave']],
-            [['player_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => SalmonPlayer2::class,
-                'targetAttribute' => ['player_id' => 'id'],
-            ],
+            [['player_id'], 'exist', 'skipOnError' => true, 'targetClass' => SalmonPlayer2::class, 'targetAttribute' => ['player_id' => 'id']],
         ];
     }
 
@@ -55,6 +52,9 @@ final class SalmonPlayerSpecialUse2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayer2>
+     */
     public function getPlayer(): ActiveQuery
     {
         return $this->hasOne(SalmonPlayer2::class, ['id' => 'player_id']);

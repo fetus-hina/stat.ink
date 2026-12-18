@@ -9,10 +9,12 @@ declare(strict_types=1);
 
 use app\assets\KillRatioColumnAsset;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\WeaponShortener;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\KillRatioBadgeWidget;
 use app\models\Battle;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -33,7 +35,7 @@ $f = Yii::$app->formatter;
       ['/show/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->id],
       ['class' => 'btn btn-primary btn-xs'],
     ) . "\n" ?>
-<?php if ($model->link_url) : ?>
+<?php if (!TypeHelper::isBlank($model->link_url)) : ?>
     <?= Html::a(
       Html::tag('span', '', ['class' => [
         'fas',
@@ -45,25 +47,25 @@ $f = Yii::$app->formatter;
     ) . "\n" ?>
 <?php endif ?>
   </td>
-  <td class="cell-lobby"><?= Html::encode($model->lobby ? Yii::t('app-rule', $model->lobby->name) : '?') ?></td>
-  <td class="cell-rule"><?= Html::encode($model->rule ? Yii::t('app-rule', $model->rule->name) : '?') ?></td>
+  <td class="cell-lobby"><?= Html::encode($model->lobby !== null ? Yii::t('app-rule', $model->lobby->name) : '?') ?></td>
+  <td class="cell-rule"><?= Html::encode($model->rule !== null ? Yii::t('app-rule', $model->rule->name) : '?') ?></td>
   <td class="cell-rule-short"><?=
     Html::tag(
       'span',
-      Html::encode($model->rule ? Yii::t('app-rule', $model->rule->short_name) : '?'),
-      ['class' => 'auto-tooltip', 'title' => $model->rule ? Yii::t('app-rule', $model->rule->name) : '?'],
+      Html::encode($model->rule !== null ? Yii::t('app-rule', $model->rule->short_name) : '?'),
+      ['class' => 'auto-tooltip', 'title' => $model->rule !== null ? Yii::t('app-rule', $model->rule->name) : '?'],
     )
   ?></td>
-  <td class="cell-map"><?= Html::encode($model->map ? Yii::t('app-map', $model->map->name) : '?') ?></td>
+  <td class="cell-map"><?= Html::encode($model->map !== null ? Yii::t('app-map', $model->map->name) : '?') ?></td>
   <td class="cell-map-short"><?=
     Html::tag(
       'span',
-      Html::encode($model->map ? Yii::t('app-map', $model->map->short_name) : '?'),
-      ['class' => 'auto-tooltip', 'title' => $model->map ? Yii::t('app-map', $model->map->name) : '?'],
+      Html::encode($model->map !== null ? Yii::t('app-map', $model->map->short_name) : '?'),
+      ['class' => 'auto-tooltip', 'title' => $model->map !== null ? Yii::t('app-map', $model->map->name) : '?'],
     )
   ?></td>
   <td class="cell-main-weapon"><?=
-    $model->weapon
+    $model->weapon !== null
       ? Html::tag(
         'span',
         Html::encode(Yii::t('app-weapon', $model->weapon->name)),
@@ -84,7 +86,7 @@ $f = Yii::$app->formatter;
       : Html::encode('?')
   ?></td>
   <td class="cell-main-weapon-short"><?=
-    $model->weapon
+    $model->weapon !== null
       ? Html::tag(
         'span',
         Yii::t('app-weapon', $model->weapon->name) |> WeaponShortener::makeShorter(...) |> Html::encode(...),
@@ -104,10 +106,10 @@ $f = Yii::$app->formatter;
       )
       : Html::encode('?')
   ?></td>
-  <td class="cell-sub-weapon"><?= Html::encode($model->weapon ? Yii::t('app-subweapon', $model->weapon->subweapon->name) : '?') ?></td>
-  <td class="cell-special"><?= Html::encode($model->weapon ? Yii::t('app-special', $model->weapon->special->name) : '?') ?></td>
+  <td class="cell-sub-weapon"><?= Html::encode($model->weapon !== null ? Yii::t('app-subweapon', $model->weapon->subweapon->name) : '?') ?></td>
+  <td class="cell-special"><?= Html::encode($model->weapon !== null ? Yii::t('app-special', $model->weapon->special->name) : '?') ?></td>
   <td class="cell-rank"><?= Html::encode(
-    $model->rank
+    $model->rank !== null
       ? implode(' ', [
         Yii::t('app-rank', $model->rank->name),
         $model->rank_exp,
@@ -115,7 +117,7 @@ $f = Yii::$app->formatter;
       : '',
   ) ?></td>
   <td class="cell-rank-after"><?= Html::encode(
-    $model->rankAfter
+    $model->rankAfter !== null
       ? implode(' ', [
         Yii::t('app-rank', $model->rankAfter->name),
         $model->rank_exp_after,
@@ -123,7 +125,7 @@ $f = Yii::$app->formatter;
       : '',
   ) ?></td>
   <td class="cell-level"><?= Html::encode((string)$model->level) ?></td>
-  <td class="cell-result"><?= implode('&nbsp;', array_filter([
+  <td class="cell-result"><?= implode('&nbsp;', ArrayHelper::withoutBlanks([
     $model->is_win === null
       ? Html::encode('?')
       : ($model->is_win
@@ -177,7 +179,7 @@ $f = Yii::$app->formatter;
       ],
     )) . "\n"
   ?>
-  <td class="cell-point"><?= Html::encode((string)($model->my_point ? ($model->inked ?? '?') : '')) ?></td> 
+  <td class="cell-point"><?= Html::encode((string)(($model->my_point ?? 0) !== 0 ? ($model->inked ?? '?') : '')) ?></td> 
   <td class="cell-rank-in-team"><?= Html::encode((string)$model->rank_in_team) ?></td>
   <td class="cell-datetime">
 <?php if ($model->end_at === null) : ?>
@@ -186,9 +188,9 @@ $f = Yii::$app->formatter;
 <?php $t = new DateTimeImmutable($model->end_at, new DateTimeZone(Yii::$app->timeZone)) ?>
     <?= Html::tag(
       'time',
-      Html::encode($f->asDateTime($t, 'short')),
+      Html::encode($f->asDatetime($t, 'short')),
       [
-        'datetime' => $t->setTimeZone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
+        'datetime' => $t->setTimezone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
       ],
     ) . "\n" ?>
 <?php endif ?>
@@ -202,8 +204,8 @@ $f = Yii::$app->formatter;
       Html::encode($f->asRelativeTime($t, DateTimeHelper::requestTime())),
       [
         'class' => 'auto-tooltip',
-        'title' => $f->asDateTime($t, 'medium'),
-        'datetime' => $t->setTimeZone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
+        'title' => $f->asDatetime($t, 'medium'),
+        'datetime' => $t->setTimezone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
       ],
     ) . "\n" ?>
 <?php endif ?>

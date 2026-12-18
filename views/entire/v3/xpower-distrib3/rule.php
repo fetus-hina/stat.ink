@@ -9,11 +9,11 @@ declare(strict_types=1);
 
 use app\assets\JqueryEasyChartjsAsset;
 use app\assets\RatioAsset;
+use app\components\helpers\AppParams;
 use app\models\Rule3;
 use app\models\Season3;
 use app\models\StatXPowerDistribAbstract3;
 use app\models\StatXPowerDistribHistogram3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 use yii\web\View;
 
@@ -24,7 +24,7 @@ use yii\web\View;
  * @var View $this
  */
 
-$assetRevision = ArrayHelper::getValue(Yii::$app->params, 'assetRevision');
+$assetRevision = AppParams::assetRevision();
 
 $histogramData = Yii::$app->cache->getOrSet(
   [

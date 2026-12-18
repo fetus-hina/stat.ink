@@ -140,7 +140,7 @@ final class SalmonItem2Widget extends Widget
 
     protected function getMapName(): string
     {
-        if (!$this->model->stage) {
+        if ($this->model->stage === null) {
             return '?';
         }
 
@@ -149,7 +149,7 @@ final class SalmonItem2Widget extends Widget
 
     protected function getSpecialWeaponName(): string
     {
-        if (!$this->myData || !$this->myData->special) {
+        if ($this->myData === null || $this->myData->special === null) {
             return '?';
         }
 
@@ -159,7 +159,7 @@ final class SalmonItem2Widget extends Widget
     protected function getHazardLevel(): string
     {
         $value = '?';
-        if ($this->model->danger_rate) {
+        if ($this->model->danger_rate !== null) {
             $value = Yii::$app->formatter->asDecimal((float)$this->model->danger_rate, 1);
         }
 
@@ -170,7 +170,7 @@ final class SalmonItem2Widget extends Widget
     {
         $golden = '?';
         $power = '?';
-        if ($this->myData) {
+        if ($this->myData !== null) {
             if ($this->myData->golden_egg_delivered !== null) {
                 $golden = Yii::$app->formatter->asInteger((int)$this->myData->golden_egg_delivered);
             }
@@ -191,9 +191,9 @@ final class SalmonItem2Widget extends Widget
 
     protected function renderDatetimeHtml(): string
     {
-        if ($this->model->end_at) {
+        if ($this->model->end_at !== null) {
             $at = $this->model->end_at;
-        } elseif ($this->model->start_at) {
+        } elseif ($this->model->start_at !== null) {
             $at = $this->model->start_at;
         } else {
             return '';

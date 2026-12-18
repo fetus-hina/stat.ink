@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use ParagonIE\ConstantTime\Base32;
 use app\assets\EntireAgentAsset;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\AgentGroup;
@@ -46,7 +45,6 @@ $this->registerCss('#graph{height:300px}');
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <div class="row">
@@ -62,7 +60,7 @@ $this->registerCss('#graph{height:300px}');
         ) . "\n" ?>
       </p>
     </div>
-<?php if ($combineds) : ?>
+<?php if ($combineds !== []) : ?>
     <div class="col-xs-6">
       <p class="text-right">
 <?php foreach ($combineds as $_combined) : ?>

@@ -34,6 +34,8 @@ final class m180330_191315_update_map2 extends Migration
         );
         $this->update('map2', ['area' => 1632], ['key' => 'hakofugu']);
         $this->update('map2', ['area' => 2221], ['key' => 'ajifry']);
+
+        return true;
     }
 
     #[Override]
@@ -53,5 +55,7 @@ final class m180330_191315_update_map2 extends Migration
             ],
         );
         $this->update('map2', ['area' => null], ['key' => ['hakofugu', 'ajifry']]);
+
+        return true;
     }
 }

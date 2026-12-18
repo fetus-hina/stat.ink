@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\actions\salmon;
 
 use DateTimeImmutable;
-use DateTimeZone;
 use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version as FeedVersion;
 use Override;
@@ -32,7 +31,6 @@ use yii\helpers\Url;
 use function array_map;
 use function implode;
 use function sprintf;
-use function strtotime;
 use function vsprintf;
 
 use const SORT_DESC;
@@ -49,7 +47,7 @@ final class FeedAction extends Action
     }
 
     /**
-     * @return array{error: mixed}|string
+     * @return array{error: array<string, string[]>|string}|string
      */
     public function run(): array|string
     {
@@ -73,16 +71,14 @@ final class FeedAction extends Action
         $feedType = TypeHelper::string($input->type);
 
         $resp->format = 'raw';
-        if (!$user = User::findOne(['screen_name' => $input->screen_name])) {
+        if (($user = User::findOne(['screen_name' => $input->screen_name])) === null) {
             $resp->format = 'json';
             $resp->statusCode = 500;
             $resp->statusText = 'Internal Server Error';
             return ['error' => 'something happend'];
         }
 
-        $now = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $now = DateTimeHelper::utcNow();
 
         $feed = new FeedWriter();
         $feed->setGenerator(
@@ -138,8 +134,8 @@ final class FeedAction extends Action
         );
         $feed->setLanguage($lang);
         $feed->setEncoding('UTF-8');
-        $feed->setDateModified((int)$now->getTimestamp());
-        $feed->setLastBuildDate((int)$now->getTimestamp());
+        $feed->setDateModified($now->getTimestamp());
+        $feed->setLastBuildDate($now->getTimestamp());
         $feed->setBaseUrl(Url::home(true));
 
         //FIXME
@@ -177,8 +173,8 @@ final class FeedAction extends Action
                 'name' => $user->name,
                 'uri' => Url::to(['salmon/index', 'screen_name' => $user->screen_name], true),
             ]);
-            $entry->setDateCreated(TypeHelper::int(strtotime($model->created_at)));
-            $entry->setDateModified(TypeHelper::int(strtotime($model->updated_at)));
+            $entry->setDateCreated(new DateTimeImmutable($model->created_at)->getTimestamp());
+            $entry->setDateModified(new DateTimeImmutable($model->updated_at)->getTimestamp());
             $entry->setId(
                 Uuid::v5(
                     UuidNS::url(),
@@ -228,7 +224,7 @@ final class FeedAction extends Action
                 $result[] = Yii::t('app-salmon2', 'Failed in wave {waveNumber}', [
                     'waveNumber' => $model->clear_waves + 1,
                 ], $lang);
-                if ($model->failReason) {
+                if ($model->failReason !== null) {
                     $result[] = Yii::t('app-salmon2', $model->failReason->name, [], $lang);
                 }
             }
@@ -238,7 +234,7 @@ final class FeedAction extends Action
             implode(' / ', array_map(TypeHelper::string(...), ArrayHelper::toFlatten([
                 Yii::t('app-salmon2', 'Salmon Run', [], $lang),
                 Yii::t('app-salmon-map2', $model->stage->name ?? '?', [], $lang),
-                $result ?: '?',
+                $result !== [] ? $result : '?',
             ]))),
             $model->user->name,
             $model->id,

@@ -26,7 +26,7 @@ final class ModalBody extends Widget
     #[Override]
     public function run(): string
     {
-        if (!$this->model) {
+        if ($this->model === null) {
             throw new LogicException();
         }
 

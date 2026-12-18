@@ -8,8 +8,8 @@
 declare(strict_types=1);
 
 use app\actions\salmon\v3\stats\bosses\BossStats;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Salmon3FilterWidget;
 use app\components\widgets\SalmonUserInfo3;
 use app\components\widgets\SnsWidget;
@@ -17,7 +17,6 @@ use app\models\Salmon3FilterForm;
 use app\models\SalmonBoss3;
 use app\models\User;
 use statink\yii2\sortableTable\SortableTableAsset;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;
@@ -80,7 +79,7 @@ SortableTableAsset::register($this);
             Yii::$app->language,
             $user->id,
             $stats,
-            ArrayHelper::getValue(Yii::$app->params, 'assetRevision'),
+            AppParams::assetRevision(),
         ],
         fn (): string => $this->render('bosses/table', [
           'bosses' => $bosses,
@@ -100,7 +99,6 @@ SortableTableAsset::register($this);
     <div class="col-xs-12 col-sm-4 col-lg-3">
       <?= Salmon3FilterWidget::widget(['filter' => $filter, 'user' => $user]) . "\n" ?>
       <?= SalmonUserInfo3::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

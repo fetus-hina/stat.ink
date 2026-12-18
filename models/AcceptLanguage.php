@@ -11,17 +11,9 @@ namespace app\models;
 
 use Override;
 use app\models\query\AcceptLanguageQuery;
+use app\models\traits\AcceptLanguageTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\StringHelper;
-
-use function array_find;
-use function chr;
-use function preg_match;
-use function str_replace;
-use function strcmp;
-use function strlen;
-use function strtolower;
 
 /**
  * This is the model class for table "accept_language".
@@ -34,49 +26,12 @@ use function strtolower;
  */
 final class AcceptLanguage extends ActiveRecord
 {
-    #[Override]
-    public static function find(): AcceptLanguageQuery
-    {
-        return new AcceptLanguageQuery(static::class);
-    }
-
-    public static function findMatched(string $test): ?self
-    {
-        return array_find(
-            static::find()->all(),
-            static fn (self $self): bool => $self->isMatch($test),
-        );
-    }
+    use AcceptLanguageTrait;
 
     #[Override]
     public static function tableName(): string
     {
         return 'accept_language';
-    }
-
-    public static function compare(self $a, self $b): int
-    {
-        $ruleA = $a->rule;
-        $ruleB = $b->rule;
-
-        if ($ruleA === '*' || $ruleB === '*') {
-            return $ruleA === '*' ? 1 : -1;
-        }
-
-        return strlen($ruleB) - strlen($ruleA)
-            ?: strcmp(str_replace('*', chr(0), $ruleA), str_replace('*', chr(0), $ruleB));
-    }
-
-    public function isMatch(string $test): bool
-    {
-        $test = strtolower($test);
-
-        if (preg_match('/^([a-z]+)\*$/', $this->rule, $match)) { // "ja*" form
-            // test it as "ja or ja-*"
-            return ($test === $match[1]) || StringHelper::matchWildcard($match[1] . '-*', $test);
-        }
-
-        return StringHelper::matchWildcard($this->rule, $test);
     }
 
     #[Override]
@@ -88,10 +43,7 @@ final class AcceptLanguage extends ActiveRecord
             [['language_id'], 'integer'],
             [['rule'], 'string', 'max' => 17],
             [['rule'], 'unique'],
-            [['language_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Language::class,
-                'targetAttribute' => ['language_id' => 'id'],
-            ],
+            [['language_id'], 'exist', 'skipOnError' => true, 'targetClass' => Language::class, 'targetAttribute' => ['language_id' => 'id']],
         ];
     }
 
@@ -105,8 +57,17 @@ final class AcceptLanguage extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Language>
+     */
     public function getLanguage(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'language_id']);
+    }
+
+    #[Override]
+    public static function find(): AcceptLanguageQuery
+    {
+        return new AcceptLanguageQuery(self::class);
     }
 }

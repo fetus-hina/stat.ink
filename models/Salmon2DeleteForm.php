@@ -11,6 +11,7 @@ namespace app\models;
 
 use Override;
 use Yii;
+use app\components\helpers\db\DeleteResult;
 use yii\base\Model;
 use yii\web\ServerErrorHttpException;
 
@@ -47,7 +48,7 @@ final class Salmon2DeleteForm extends Model
             return false;
         }
 
-        if (!$model = $this->model) {
+        if (($model = $this->model) === null) {
             throw new ServerErrorHttpException('The job is not set');
         }
 
@@ -55,6 +56,6 @@ final class Salmon2DeleteForm extends Model
             throw new ServerErrorHttpException('User mismatch and logic error');
         }
 
-        return !!$model->delete();
+        return DeleteResult::isDeleted($model->delete());
     }
 }

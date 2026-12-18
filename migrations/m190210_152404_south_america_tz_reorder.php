@@ -30,6 +30,8 @@ final class m190210_152404_south_america_tz_reorder extends Migration
                 ['identifier' => $ident],
             );
         }
+
+        return true;
     }
 
     #[Override]
@@ -51,6 +53,8 @@ final class m190210_152404_south_america_tz_reorder extends Migration
                 ['identifier' => $ident],
             );
         }
+
+        return true;
     }
 
     /**

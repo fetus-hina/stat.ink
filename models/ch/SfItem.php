@@ -13,6 +13,7 @@ use DomainException;
 use LogicException;
 use Override;
 use Stringable;
+use UnexpectedValueException;
 use Yii;
 use yii\base\Model;
 
@@ -52,7 +53,7 @@ final class SfItem extends Model implements Stringable
 
     public static function create(string $text): ?self
     {
-        if (!$_ = static::parseAndCreate($text)) {
+        if ((($_ = static::parseAndCreate($text)) ?? []) === []) {
             return null;
         }
         [$obj, $remains] = $_;
@@ -87,7 +88,7 @@ final class SfItem extends Model implements Stringable
         } elseif (is_float($value)) {
             return $this->renderSfDecimal($value);
         } elseif (is_string($value)) {
-            return preg_match('/\A[\x20-\x7e]+\z/', $value)
+            return preg_match('/\A[\x20-\x7e]+\z/', $value) === 1
                 ? $this->renderSfString($value)
                 : $this->renderSfBinary($value);
         } elseif (is_bool($value)) {
@@ -104,7 +105,7 @@ final class SfItem extends Model implements Stringable
     {
         $results = [];
         foreach ($params as $key => $value) {
-            if (!preg_match('/\A[a-z*][a-z0-9_.*-]*\z/', $key)) {
+            if (preg_match('/\A[a-z*][a-z0-9_.*-]*\z/', $key) !== 1) {
                 throw new DomainException('Unexpected parameter key');
             }
 
@@ -136,7 +137,7 @@ final class SfItem extends Model implements Stringable
 
     protected function renderSfString(string $value): string
     {
-        if (!preg_match('/\A[\x20-\x7e]+\z/', $value)) {
+        if (preg_match('/\A[\x20-\x7e]+\z/', $value) !== 1) {
             throw new DomainException('Unexpected value');
         }
 
@@ -186,21 +187,22 @@ final class SfItem extends Model implements Stringable
             $sfInteger,
             $sfString
         ): float|int|string|bool|null {
-            if (preg_match("/\\A{$sfDecimal}\\z/", $encoded, $match)) {
+            if (preg_match("/\\A{$sfDecimal}\\z/", $encoded, $match) === 1) {
                 return floatval($match[0]);
-            } elseif (preg_match("/\\A{$sfInteger}\\z/", $encoded, $match)) {
+            } elseif (preg_match("/\\A{$sfInteger}\\z/", $encoded, $match) === 1) {
                 return intval($match[0]);
-            } elseif (preg_match("/\\A{$sfString}\\z/", $encoded, $match)) {
+            } elseif (preg_match("/\\A{$sfString}\\z/", $encoded, $match) === 1) {
                 return preg_replace(
                     '/\x5c([\x22\x5c])/',
                     '$1',
                     substr($match[0], 1, strlen($match[0]) - 2),
                 );
-            } elseif (preg_match("/\\A{$sfBinary}\\z/", $encoded, $match)) {
-                return base64_decode(
-                    substr($match[0], 1, strlen($match[0]) - 2),
-                );
-            } elseif (preg_match("/\\A{$sfBoolean}\\z/", $encoded, $match)) {
+            } elseif (preg_match("/\\A{$sfBinary}\\z/", $encoded, $match) === 1) {
+                $binary = base64_decode(substr($match[0], 1, strlen($match[0]) - 2), true);
+                return $binary !== false
+                    ? $binary
+                    : throw new UnexpectedValueException('Invalid sf-binary');
+            } elseif (preg_match("/\\A{$sfBoolean}\\z/", $encoded, $match) === 1) {
                 return $encoded === '?1';
             } else {
                 throw new LogicException('BUG');
@@ -208,40 +210,49 @@ final class SfItem extends Model implements Stringable
         };
 
         if (
-            !preg_match(
+            preg_match(
                 "/\\A{$sfItem}(?<remains>.*)\\z/",
                 $encoded,
                 $match,
                 PREG_UNMATCHED_AS_NULL,
-            )
+            ) !== 1
         ) {
             return null;
         }
-        $paramsStr = (string)$match['params'];
-        $remains = (string)$match['remains'];
+        $paramsStr = $match['params'];
+        $remains = $match['remains'];
 
-        $this->value = $parseValue((string)$match['bareItem']);
+        try {
+            $value = $parseValue($match['bareItem']);
 
-        $paramsStr = ltrim($paramsStr, "; \t");
-        while (strlen($paramsStr) > 0) {
-            if (
-                !preg_match(
-                    "/\\A(?<name>{$pname})(?:=(?<value>{$pvalue}))?/",
-                    $paramsStr,
-                    $match,
-                    PREG_UNMATCHED_AS_NULL,
-                )
-            ) {
-                throw new LogicException('BUG');
+            $params = [];
+            $paramsStr = ltrim($paramsStr, "; \t");
+            while (strlen($paramsStr) > 0) {
+                if (
+                    preg_match(
+                        "/\\A(?<name>{$pname})(?:=(?<value>{$pvalue}))?/",
+                        $paramsStr,
+                        $match,
+                        PREG_UNMATCHED_AS_NULL,
+                    ) !== 1
+                ) {
+                    throw new LogicException('BUG');
+                }
+
+                $params[$match['name']] = $match['value'] === null
+                    ? null
+                    : $parseValue($match['value']);
+
+                $paramsStr = ltrim(substr($paramsStr, strlen($match[0])), "; \t");
             }
-
-            $this->params[$match['name']] = $match['value'] === null
-                ? null
-                : $parseValue((string)$match['value']);
-
-            $paramsStr = ltrim(substr($paramsStr, strlen($match[0])), "; \t");
+        } catch (UnexpectedValueException) {
+            // An invalid sf-binary
+            return null;
         }
-        ksort($this->params, SORT_STRING);
+        ksort($params, SORT_STRING);
+
+        $this->value = $value;
+        $this->params = $params;
 
         return $remains;
     }

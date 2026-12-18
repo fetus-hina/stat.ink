@@ -48,17 +48,17 @@ final class PhpController extends Controller
 {
     public function actionLatestVersion(): int
     {
-        if (!$series = $this->detectRequiredPhpSeries()) {
+        if (($series = $this->detectRequiredPhpSeries()) === null) {
             fwrite(STDERR, "Could not determinate requirement.\n");
             return ExitCode::DATAERR;
         }
         fwrite(STDERR, "[info] Required PHP {$series} (from composer.json)\n");
 
-        if (!$changelogHtml = $this->fetchChangelog($series)) {
+        if (($changelogHtml = $this->fetchChangelog($series)) === null) {
             return ExitCode::UNAVAILABLE;
         }
 
-        if (!$version = $this->getLatestVersion($changelogHtml, $series)) {
+        if (($version = $this->getLatestVersion($changelogHtml, $series)) === null) {
             vfprintf(STDERR, "Could not determinate latest version of series PHP %s\n", [
                 $series,
             ]);
@@ -111,7 +111,7 @@ final class PhpController extends Controller
 
     private function getLatestVersion(string $html, string $series): ?string
     {
-        if (!$versions = $this->detectReleasedVersionsFromChangeLog($html)) {
+        if (($versions = $this->detectReleasedVersionsFromChangeLog($html)) === []) {
             return null;
         }
 
@@ -121,7 +121,7 @@ final class PhpController extends Controller
                 $version,
             )),
         );
-        if (!$versions) {
+        if ($versions === []) {
             return null;
         }
 
@@ -140,7 +140,7 @@ final class PhpController extends Controller
         $document = HTMLDocument::createFromString($html, LIBXML_NOERROR);
         $versions = [];
         foreach ($document->querySelectorAll('section.version[id] > h3') as $element) {
-            if (preg_match('/^Version\s+([0-9.]+)$/', trim($element->textContent ?? ''), $match)) {
+            if (preg_match('/^Version\s+([0-9.]+)$/', trim($element->textContent ?? ''), $match) === 1) {
                 $versions[] = $match[1];
             }
         }
@@ -162,10 +162,10 @@ final class PhpController extends Controller
             return null;
         }
 
-        if (!preg_match('/\b(\d\.\d+)\b/', $php, $match)) {
+        if (preg_match('/\b(\d\.\d+)\b/', $php, $match) !== 1) {
             return null;
         }
 
-        return (string)$match[1];
+        return $match[1];
     }
 }

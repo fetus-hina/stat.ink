@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace app\components\behaviors;
 
 use Override;
+use Yii;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function array_keys;
 
@@ -34,7 +36,7 @@ final class AutoTrimAttributesBehavior extends TrimAttributesBehavior
     {
         $owner = TypeHelper::instanceOf($this->owner, Model::class);
         foreach (array_keys($owner->attributes) as $attrName) {
-            $owner->{$attrName} = $this->doTrim($owner->{$attrName});
+            Yii::configure($owner, [$attrName => $this->doTrim(ArrayHelper::getValue($owner, $attrName))]);
         }
     }
 }

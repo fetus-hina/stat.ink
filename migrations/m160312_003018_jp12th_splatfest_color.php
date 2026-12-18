@@ -42,6 +42,8 @@ final class m160312_003018_jp12th_splatfest_color extends Migration
             'splatfest_battle_summary',
             ['fest_id' => $fest->id],
         );
+
+        return true;
     }
 
     #[Override]
@@ -73,5 +75,7 @@ final class m160312_003018_jp12th_splatfest_color extends Migration
             'splatfest_battle_summary',
             ['fest_id' => $fest->id],
         );
+
+        return true;
     }
 }

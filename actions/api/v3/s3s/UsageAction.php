@@ -20,7 +20,6 @@ use yii\db\Expression;
 use yii\db\Query;
 
 use function array_values;
-use function gmdate;
 use function usort;
 use function vsprintf;
 
@@ -43,7 +42,7 @@ final class UsageAction extends Action
         $conn = Yii::$app->db;
         $conn->createCommand("SET TIMEZONE TO 'Etc/UTC'")->execute();
 
-        $today = gmdate('Y-m-d', DateTimeHelper::requestTime());
+        $today = DateTimeHelper::utcNow()->format('Y-m-d');
         $query = new Query()
             ->select([
                 'date' => '{{%battle3}}.[[created_at]]::date',

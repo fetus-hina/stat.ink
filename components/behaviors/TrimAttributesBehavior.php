@@ -12,8 +12,11 @@ namespace app\components\behaviors;
 use ArrayAccess;
 use Override;
 use Traversable;
+use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\Behavior;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function array_map;
 use function is_array;
@@ -27,7 +30,7 @@ use function trim;
 class TrimAttributesBehavior extends Behavior
 {
     /**
-     * @var array<array-key, mixed>
+     * @var array<array-key, string> names of the attributes to trim
      */
     public array $targets = [];
 
@@ -47,8 +50,9 @@ class TrimAttributesBehavior extends Behavior
 
     public function trim(): void
     {
+        $owner = TypeHelper::instanceOf($this->owner, Model::class);
         foreach ($this->targets as $attrName) {
-            $this->owner->{$attrName} = $this->doTrim($this->owner->{$attrName});
+            Yii::configure($owner, [$attrName => $this->doTrim(ArrayHelper::getValue($owner, $attrName))]);
         }
     }
 

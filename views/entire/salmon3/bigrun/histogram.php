@@ -13,6 +13,7 @@ use app\assets\ColorSchemeAsset;
 use app\assets\JqueryEasyChartjsAsset;
 use app\assets\RatioAsset;
 use app\models\StatEggstraWorkDistribUserAbstract3;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\JsExpression;
 use yii\web\View;
@@ -27,7 +28,7 @@ use yii\web\View;
  * @var int|null $chartMax
  */
 
-if (!$histogram) {
+if ($histogram === []) {
   return;
 }
 
@@ -71,7 +72,7 @@ $makeDistributionData = static function (NormalDistribution $nd) use ($abstract,
 };
 
 $datasetNormalDistrib = null;
-if ($normalDistrib && $abstract && $chartMax > 0) {
+if ($normalDistrib !== null && $abstract !== null && $chartMax > 0) {
   $datasetNormalDistrib = [
     'backgroundColor' => [ new JsExpression('window.colorScheme.graph1') ],
     'borderColor' => [ new JsExpression('window.colorScheme.graph1') ],
@@ -84,7 +85,7 @@ if ($normalDistrib && $abstract && $chartMax > 0) {
 }
 
 $datasetEstimatedDistrib = null;
-if ($estimatedDistrib && $abstract && $chartMax > 0) {
+if ($estimatedDistrib !== null && $abstract !== null && $chartMax > 0) {
   $datasetEstimatedDistrib = [
     'backgroundColor' => [ new JsExpression('window.colorScheme.moving1') ],
     'borderColor' => [ new JsExpression('window.colorScheme.moving1') ],
@@ -97,7 +98,7 @@ if ($estimatedDistrib && $abstract && $chartMax > 0) {
 }
 
 $datasetRuleOfThumbDistrib = null;
-if (!$datasetEstimatedDistrib && $ruleOfThumbDistrib && $abstract && $chartMax > 0) {
+if (($datasetEstimatedDistrib ?? []) === [] && $ruleOfThumbDistrib !== null && $abstract !== null && $chartMax > 0) {
   $datasetRuleOfThumbDistrib = [
     'backgroundColor' => [ new JsExpression('window.colorScheme.moving1') ],
     'borderColor' => [ new JsExpression('window.colorScheme.moving1') ],
@@ -116,14 +117,12 @@ if (!$datasetEstimatedDistrib && $ruleOfThumbDistrib && $abstract && $chartMax >
   'data' => [
     'chart' => [
       'data' => [
-        'datasets' => [
+        'datasets' => array_values(ArrayHelper::withoutNulls([
           $datasetRuleOfThumbDistrib,
           $datasetEstimatedDistrib,
           $datasetNormalDistrib,
           $datasetHistogram,
-        ]
-          |> array_filter(...)
-          |> array_values(...),
+        ])),
       ],
       'options' => [
         'aspectRatio' => 4 / 3, // 16 / 10,
@@ -166,7 +165,7 @@ if (!$datasetEstimatedDistrib && $ruleOfThumbDistrib && $abstract && $chartMax >
     ],
   ],
 ]) . "\n" ?>
-<?php if ($estimatedDistrib && $datasetEstimatedDistrib) { ?>
+<?php if ($estimatedDistrib !== null && ($datasetEstimatedDistrib ?? []) !== []) { ?>
 <p class="mt-0 mb-3 text-muted small">
   <?= vsprintf('%s: %s %s', [
     Html::encode(Yii::t('app-entire', 'Overall Estimates')),
@@ -178,7 +177,7 @@ if (!$datasetEstimatedDistrib && $ruleOfThumbDistrib && $abstract && $chartMax >
   ]) . "\n" ?>
 </p>
 <?php } ?>
-<?php if ($ruleOfThumbDistrib && $datasetRuleOfThumbDistrib) { ?>
+<?php if ($ruleOfThumbDistrib !== null && ($datasetRuleOfThumbDistrib ?? []) !== []) { ?>
 <p class="mt-0 mb-3 text-muted small">
   <?= vsprintf('%s: %s %s', [
     Html::encode(Yii::t('app-entire', 'Empirical Estimates')),

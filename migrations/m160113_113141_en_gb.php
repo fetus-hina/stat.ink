@@ -25,6 +25,8 @@ final class m160113_113141_en_gb extends Migration
             'name' => 'English (EU/OC)',
             'name_en' => 'English (EU/OC)',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -37,5 +39,7 @@ final class m160113_113141_en_gb extends Migration
         ], [
             'lang' => 'en-US',
         ]);
+
+        return true;
     }
 }

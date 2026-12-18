@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\commands\stat\actions;
 
-use Exception;
 use LogicException;
+use RuntimeException;
 use Yii;
 use app\models\StatInkColor3;
 use yii\base\Action;
@@ -50,7 +50,7 @@ final class InkColor3Action extends Action
     private function makeStats(Connection $db): bool
     {
         $transaction = $db->transaction;
-        if (!$transaction) {
+        if ($transaction === null) {
             throw new LogicException();
         }
 
@@ -101,8 +101,8 @@ final class InkColor3Action extends Action
             ),
             $select->createCommand($db)->rawSql,
         ]);
-        if (!$db->createCommand($sql)->execute()) {
-            throw new Exception('Failed to update');
+        if ($db->createCommand($sql)->execute() === 0) {
+            throw new RuntimeException('Failed to update');
         }
 
         return true;

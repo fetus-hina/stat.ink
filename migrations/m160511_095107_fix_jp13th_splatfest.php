@@ -24,10 +24,13 @@ final class m160511_095107_fix_jp13th_splatfest extends Migration
                 'order' => 13,
             ],
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
+        return true;
     }
 }

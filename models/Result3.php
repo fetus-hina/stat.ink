@@ -60,6 +60,9 @@ final class Result3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['result_id' => 'id']);

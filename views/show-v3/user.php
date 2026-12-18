@@ -10,14 +10,12 @@ declare(strict_types=1);
 use app\assets\BattleListAsset;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Battle3FilterWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
 use app\models\Battle3FilterForm;
 use app\models\User;
 use yii\data\BaseDataProvider;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;
@@ -59,18 +57,9 @@ OgpHelper::profileV3($this, $user, $permLink);
         Yii::t('app-battle', 'Battles:{0} / Win %:{1} / Avg Kills:{2} / Avg Deaths:{3} / Kill Ratio:{4}', [
           $fmt->asInteger($summary->battle_count),
           $summary->wp === null ? '-' : $fmt->asPercent($summary->wp / 100, 1),
-          $summary->kd_present > 0
-            ? $fmt->asDecimal($summary->total_kill / $summary->kd_present, 2)
-            : '-',
-          $summary->kd_present > 0
-            ? $fmt->asDecimal($summary->total_death / $summary->kd_present, 2)
-            : '-',
-          $summary->kd_present > 0
-            ? (($summary->total_death ?? 0) === 0
-              ? (($summary->total_kill ?? 0) === 0 ? '-' : '∞')
-              : $fmt->asDecimal($summary->total_kill / $summary->total_death, 2)
-            )
-            : '-',
+          $summary->averageKills() === null ? '-' : $fmt->asDecimal($summary->averageKills(), 2),
+          $summary->averageDeaths() === null ? '-' : $fmt->asDecimal($summary->averageDeaths(), 2),
+          $summary->killRatio() === null ? '-' : $fmt->asDecimal($summary->killRatio(), 2),
         ]),
       );
     })(),
@@ -82,9 +71,9 @@ OgpHelper::profileV3($this, $user, $permLink);
     'jsonUrl' => array_merge(
       $filter->toPermLink(),
       ['show-v3/user-json',
-        'full' => preg_match('/^(?:en|ja)-/', (string)Yii::$app->language) ? null : '1',
-        'page' => ArrayHelper::getValue(Yii::$app->request->get(), 'page'),
-        'per-page' => ArrayHelper::getValue(Yii::$app->request->get(), 'per-page'),
+        'full' => preg_match('/^(?:en|ja)-/', (string)Yii::$app->language) === 1 ? null : '1',
+        'page' => Yii::$app->request->get('page'),
+        'per-page' => Yii::$app->request->get('per-page'),
         'screen_name' => $user->screen_name,
       ],
     ),
@@ -104,7 +93,6 @@ OgpHelper::profileV3($this, $user, $permLink);
         'user' => $user,
       ]) . "\n" ?>
       <?= UserMiniInfo3::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
   <div class="row">

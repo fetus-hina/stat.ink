@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\salmon3\MapTideStats;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\BigrunMap3;
 use app\models\SalmonEvent3;
@@ -25,7 +25,7 @@ use yii\web\View;
  * @var array<int, SalmonEvent3> $events
  * @var array<int, SalmonMap3> $maps
  * @var array<int, SalmonWaterLevel2> $tides
- * @var list<SalmonMapTide3> $mapTides
+ * @var list<MapTideStats> $mapTides
  */
 
 TypeHelper::instanceOf($this->context, Controller::class)->layout = 'main';
@@ -45,7 +45,6 @@ OgpHelper::default($this, title: $this->title);
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <?= $this->render('tide/tide', compact('bigMaps', 'maps', 'tides', 'mapTides')) . "\n" ?>

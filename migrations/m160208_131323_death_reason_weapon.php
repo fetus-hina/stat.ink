@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160208_131323_death_reason_weapon extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -24,11 +27,18 @@ final class m160208_131323_death_reason_weapon extends Migration
         $update .= 'AND ( {{death_reason}}.[[type_id]] = {{death_reason_type}}.[[id]] ) ';
         $update .= 'AND ( {{death_reason_type}}.[[key]] = :mainWeapon ) ';
         $this->execute($update, [':mainWeapon' => 'main']);
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{death_reason}} DROP COLUMN [[weapon_id]]');
+
+        return true;
     }
 }

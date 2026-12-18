@@ -19,8 +19,6 @@ use app\models\RegisterForm;
 use yii\web\BadRequestHttpException;
 use yii\web\ViewAction as BaseAction;
 
-use function is_array;
-
 /**
  * Starts a new user registration with a passkey (no password)
  *
@@ -44,8 +42,7 @@ final class PasskeySignupStartAction extends BaseAction
         $resp->format = 'json';
 
         $form = new RegisterForm(['scenario' => RegisterForm::SCENARIO_PASSKEY]);
-        $params = Yii::$app->request->post();
-        $form->load(is_array($params) ? $params : []);
+        $form->load(Yii::$app->request->getBodyParamsAsArray());
         if (!$form->validate()) {
             return PasskeyResponse::validationFailure($form);
         }
@@ -54,19 +51,18 @@ final class PasskeySignupStartAction extends BaseAction
         $name = (string)$form->name;
         $userHandle = WebAuthnHelper::generateUserHandleBase64();
 
-        $webAuthn = WebAuthnHelper::create();
-        $createArgs = $webAuthn->getCreateArgs(
-            userId: WebAuthnHelper::base64UrlDecode($userHandle),
+        $challenge = WebAuthnHelper::generateChallenge();
+        $options = WebAuthnHelper::creationOptions(
+            rpId: WebAuthnHelper::getRpId(),
+            challenge: $challenge,
+            userHandle: WebAuthnHelper::base64UrlDecode($userHandle),
             userName: $screenName,
-            userDisplayName: $name !== '' ? $name : $screenName,
-            timeout: 60,
-            requireResidentKey: 'required',
-            requireUserVerification: 'required',
+            userDisplayName: WebAuthnHelper::userDisplayName($screenName, $name),
         );
 
         PasskeyChallengeStore::issue(
             PasskeyPurpose::Signup,
-            $webAuthn->getChallenge()->getBinaryString(),
+            $challenge,
             null,
             [
                 'user_handle' => $userHandle,
@@ -77,7 +73,7 @@ final class PasskeySignupStartAction extends BaseAction
 
         return [
             'result' => true,
-            'options' => $createArgs,
+            'options' => WebAuthnHelper::toJson($options),
         ];
     }
 }

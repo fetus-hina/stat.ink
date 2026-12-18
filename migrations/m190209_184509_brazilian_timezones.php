@@ -42,6 +42,8 @@ final class m190209_184509_brazilian_timezones extends Migration
                 'country_id' => $countryId,
             ]);
         }
+
+        return true;
     }
 
     #[Override]
@@ -59,6 +61,8 @@ final class m190209_184509_brazilian_timezones extends Migration
         ],
         ]);
         $this->delete('country', ['id' => $countryId]);
+
+        return true;
     }
 
     /**

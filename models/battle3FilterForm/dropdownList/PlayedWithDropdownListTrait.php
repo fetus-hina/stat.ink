@@ -28,7 +28,7 @@ trait PlayedWithDropdownListTrait
     {
         return [
             array_merge(
-                $currentFilter
+                $currentFilter !== null
                     ? [$currentFilter->ref_id => self::formatPlayedWithName($currentFilter)]
                     : [],
                 $this->getFrequentlyPlayedWithDropdown($user, $currentFilter),
@@ -44,7 +44,7 @@ trait PlayedWithDropdownListTrait
         ?User $user,
         ?Battle3PlayedWith $exclude,
     ): array {
-        if (!$user) {
+        if ($user === null) {
             return [];
         }
 
@@ -52,7 +52,7 @@ trait PlayedWithDropdownListTrait
             ->andWhere(['and',
                 ['user_id' => $user->id],
                 ['>', 'count', 1],
-                $exclude
+                $exclude !== null
                     ? ['<>', 'ref_id', $exclude->ref_id]
                     : '1 = 1',
             ])

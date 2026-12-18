@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\Spl2WeaponAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
 use app\models\Rule2;
@@ -18,6 +17,7 @@ use app\models\StatWeapon2Tier;
 use yii\bootstrap\Nav;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\helpers\Url;
@@ -55,7 +55,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
       'title' => Yii::t('app-statistics', 'Average'),
       'class' => 'auto-tooltip',
     ]),
-    Yii::$app->formatter->asDecimal($model->{"avg_{$column}"}, 2),
+    Yii::$app->formatter->asDecimal(ArrayHelper::getValue($model, "avg_{$column}"), 2),
     Yii::$app->formatter->asDecimal((TypeHelper::floatOrNull($model->getAttribute("stderr_{$column}")) ?? 0.0) * 2, 2),
   ]),
   vsprintf('%s=%s', [
@@ -63,14 +63,14 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
       'title' => Yii::t('app-statistics', 'Median'),
       'class' => 'auto-tooltip',
     ]),
-    Yii::$app->formatter->asDecimal($model->{"med_{$column}"}, 1),
+    Yii::$app->formatter->asDecimal(ArrayHelper::getValue($model, "med_{$column}"), 1),
   ]),
   vsprintf('%s=%s', [
     Html::tag('span', Html::encode('σ'), [
       'title' => Yii::t('app-statistics', 'Standard Deviation'),
       'class' => 'auto-tooltip',
     ]),
-    Yii::$app->formatter->asDecimal($model->{"stddev_{$column}"}, 3),
+    Yii::$app->formatter->asDecimal(ArrayHelper::getValue($model, "stddev_{$column}"), 3),
   ]),
 ]);
 ?>
@@ -84,7 +84,6 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
     Yii::t('app-entire', 'Weapon Tier'),
   ])) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <ul class="mb-3">
@@ -97,7 +96,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
         ])) ?></li>
         <li>Excluded the uploader (<?= Html::encode(Yii::$app->name) ?>'s user)</li>
         <li><?= Html::encode(vsprintf('Filtered: n%s%s', [
-          substr(Yii::$app->language, 0, 3) === 'ja-' ? '≧' : '≥',
+          str_starts_with(Yii::$app->language, 'ja-') ? '≧' : '≥',
           Yii::$app->formatter->asInteger(StatWeapon2Tier::PLAYERS_COUNT_THRESHOLD),
         ])) ?></li>
       </ul>
@@ -123,7 +122,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
     </li>
   </ul>
 
-<?php if ($data) { ?>
+<?php if ($data !== []) { ?>
   <p class="mb-3 text-right">
     Last Updated:
     <?= Yii::$app->formatter->asHtmlDatetime($data[0]->updated_at) ?>
@@ -146,7 +145,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
         ],
         'active' => $key === $rule->key,
         'options' => [
-          'class' => array_filter([
+          'class' => ArrayHelper::withoutNulls([
             $data['enabled'] ? null : 'disabled',
           ]),
         ],
@@ -206,7 +205,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
         'format' => 'raw',
         'value' => static function (StatWeapon2Tier $model): string {
           $rate = $model->getWinRates();
-          if ($rate && $rate[0] !== null) {
+          if (($rate ?? []) !== [] && $rate[0] !== null) {
             if ($rate[0] > 0.5) {
               return (string)FA::far('smile')->size('2x')->fw();
             } elseif ($rate[2] < 0.5) {
@@ -260,7 +259,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
         'headerOptions' => ['style' => ['min-width' => '300px']],
         'format' => 'raw',
         'value' => static function (StatWeapon2Tier $model): ?string {
-          if (!$rate = $model->getWinRates()) {
+          if ((($rate = $model->getWinRates()) ?? []) === []) {
             return null;
           }
 
@@ -285,7 +284,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
               ),
               vsprintf('%s±??%s??%%', [
                 Yii::$app->formatter->asDecimal($rate[1] * 100, 2),
-                Yii::$app->formatter->decimalSeparator ?: '.',
+                TypeHelper::nonEmptyStringOrNull(Yii::$app->formatter->decimalSeparator) ?? '.',
               ]),
             ]);
           }

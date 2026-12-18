@@ -19,6 +19,8 @@ final class m200823_190217_inksplode extends Migration
             ['name' => 'Rainmaker Inksplosion'],
             ['key' => 'hoko_inksplode'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m200823_190217_inksplode extends Migration
             ['name' => 'Rainmaker Inksplode'],
             ['key' => 'hoko_inksplode'],
         );
+
+        return true;
     }
 }

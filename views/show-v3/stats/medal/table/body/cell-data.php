@@ -15,7 +15,7 @@ use yii\web\View;
  * @var int $count
  */
 
-if (!$count) {
+if ($count === 0) {
   echo Html::tag('td', '', ['data-sort-value' => '0']);
   return;
 }

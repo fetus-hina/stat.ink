@@ -51,11 +51,11 @@ final class SfList extends Model implements Stringable
         $items = [];
 
         while (strlen($encoded) > 0) {
-            if (!$_ = SfItem::parseAndCreate($encoded)) {
+            if ((($_ = SfItem::parseAndCreate($encoded)) ?? []) === []) {
                 return false;
             }
 
-            if (!$_[0]) {
+            if ($_[0] === null) {
                 return false;
             }
             $items[] = $_[0];
@@ -64,7 +64,7 @@ final class SfList extends Model implements Stringable
                 break;
             }
 
-            if (!preg_match('/\A[\x20\x09]*,[\x20\x09]*(.*)\z/', $_[1], $match)) {
+            if (preg_match('/\A[\x20\x09]*,[\x20\x09]*(.*)\z/', $_[1], $match) !== 1) {
                 return false;
             }
             $encoded = $match[1];

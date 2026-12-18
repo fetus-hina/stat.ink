@@ -23,11 +23,15 @@ final class m170329_092025_bonus2 extends Migration
             'bonus' => 1000,
             'start_at' => '2017-03-25 04:00:00+09:00',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('turfwar_win_bonus2');
+
+        return true;
     }
 }

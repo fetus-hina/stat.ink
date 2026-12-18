@@ -47,7 +47,7 @@ $model = match (count($targetStats)) {
 echo Html::tag(
   'td',
   Html::encode(
-    $model && $totalJobs > 0
+    $model !== null && $totalJobs > 0
       ? Yii::$app->formatter->asPercent($model->jobs / $totalJobs, 2)
       : '',
   ),
@@ -56,7 +56,7 @@ echo Html::tag(
 echo Html::tag(
   'td',
   Html::encode(
-    $event !== '*' && $model && $tideJobs > 0
+    $event !== '*' && $model !== null && $tideJobs > 0
       ? sprintf('(%s)', Yii::$app->formatter->asPercent($model->jobs / $tideJobs, 2))
       : '',
   ),
@@ -65,8 +65,8 @@ echo Html::tag(
 echo Html::tag(
   'td',
   Html::encode(
-    (int)$model?->jobs > 0
-      ? Yii::$app->formatter->asPercent($model?->cleared / $model?->jobs, 2)
+    $model !== null && $model->jobs > 0
+      ? Yii::$app->formatter->asPercent(($model->cleared ?? 0) / $model->jobs, 2)
       : '',
   ),
   ['class' => 'text-center'],

@@ -19,6 +19,8 @@ final class m160710_195736_fix_hokke_release extends Migration
             ['release_at' => '2015-06-02 11:00:00+09'],
             ['key' => 'hokke'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m160710_195736_fix_hokke_release extends Migration
             ['release_at' => '2015-05-28 00:00:00+09'],
             ['key' => 'hokke'],
         );
+
+        return true;
     }
 }

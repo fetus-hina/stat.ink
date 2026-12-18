@@ -27,7 +27,7 @@ final class GearConfiguration3Fingerprint
      */
     public static function calc(null $gear, ?Ability3 $primary, array $secondaries): string
     {
-        $data = self::makeData(null, $primary, $secondaries);
+        $data = self::makeData($primary, $secondaries);
         return (string)Uuid::v5(self::NS_UUID, Json::encode($data, 320));
     }
 
@@ -35,7 +35,7 @@ final class GearConfiguration3Fingerprint
      * @param array<Ability3|null> $secondaries
      * @return array{gear: null, primary: string|null, secondary: list<string|null>}
      */
-    private static function makeData(null $gear, ?Ability3 $primary, array $secondaries): array
+    private static function makeData(?Ability3 $primary, array $secondaries): array
     {
         $secondaries = array_values($secondaries);
         if (count($secondaries) > 3) {
@@ -44,9 +44,9 @@ final class GearConfiguration3Fingerprint
 
         return [
             'gear' => null,
-            'primary' => $primary ? $primary->key : null,
+            'primary' => $primary !== null ? $primary->key : null,
             'secondary' => array_map(
-                static fn (?Ability3 $secondary): ?string => $secondary ? $secondary->key : null,
+                static fn (?Ability3 $secondary): ?string => $secondary !== null ? $secondary->key : null,
                 $secondaries,
             ),
         ];

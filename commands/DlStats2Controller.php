@@ -12,12 +12,13 @@ namespace app\commands;
 use DateInterval;
 use DateTime;
 use DateTimeImmutable;
+use DateTimeInterface;
 use DateTimeZone;
 use Override;
 use Throwable;
 use Yii;
 use ZipArchive;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle2;
@@ -36,13 +37,12 @@ use function file_exists;
 use function fopen;
 use function fseek;
 use function fwrite;
-use function gmdate;
 use function implode;
+use function in_array;
 use function printf;
 use function str_contains;
 use function str_replace;
 use function stream_copy_to_stream;
-use function strtotime;
 use function tempnam;
 use function tmpfile;
 use function unlink;
@@ -112,7 +112,7 @@ final class DlStats2Controller extends Controller
                 $prefix . '-level',
             ];
             $playerCsv = static function (Battle2 $b, ?BattlePlayer2 $p): array {
-                if (!$p) {
+                if ($p === null) {
                     return ['', '', '', '', '', '', '', '', ''];
                 }
 
@@ -131,7 +131,7 @@ final class DlStats2Controller extends Controller
                 };
 
                 return [
-                    $p->weapon ? $p->weapon->key : '',
+                    $p->weapon !== null ? $p->weapon->key : '',
                     (string)$p->kill_or_assist,
                     (string)$p->kill,
                     $p->kill_or_assist !== null && $p->kill !== null
@@ -140,7 +140,7 @@ final class DlStats2Controller extends Controller
                     (string)$p->death,
                     (string)$p->special,
                     (string)$inked($p->point),
-                    $p->rank ? $p->rank->key : '',
+                    $p->rank !== null ? $p->rank->key : '',
                     $p->level === null ? '' : (string)(((int)$p->star_rank * 99) + $p->level),
                 ];
             };
@@ -168,7 +168,7 @@ final class DlStats2Controller extends Controller
                 ])
                 ->orderBy(['battle2.start_at' => SORT_ASC]);
             foreach ($query->each(500) as $battle) {
-                if (count($battle->myTeamPlayers) && count($battle->hisTeamPlayers)) {
+                if (count($battle->myTeamPlayers) !== 0 && count($battle->hisTeamPlayers) !== 0) {
                     if (!$header) {
                         fwrite($fh, self::csvRow(array_merge(
                             [
@@ -196,14 +196,16 @@ final class DlStats2Controller extends Controller
                     printf("      #%d %s\n", $battle->id, $battle->start_at);
 
                     $csv = self::csvRow([
-                        gmdate(DateTime::ATOM, BattleHelper::periodToRange2(TypeHelper::int($battle->period))[0]),
+                        BattleHelper::periodToRange2DT(TypeHelper::int($battle->period))[0]
+                            ->setTimezone(new DateTimeZone('Etc/UTC'))
+                            ->format(DateTimeInterface::ATOM),
                         $battle->version->tag ?? '',
                         $battle->mode->key ?? '',
                         $battle->lobby->key ?? '',
                         $battle->rule->key ?? '',
                         $battle->map->key ?? '',
-                        (string)(strtotime($battle->end_at ?? '') - strtotime($battle->start_at ?? '')),
-                        $battle->is_win ? 'alpha' : 'bravo',
+                        (string)(DateTimeHelper::elapsedSeconds($battle->start_at, $battle->end_at) ?? 0),
+                        $battle->is_win === true ? 'alpha' : 'bravo',
                         $battle->is_knockout === null ? '' : ($battle->is_knockout ? 'TRUE' : 'FALSE'),
                     ]);
 
@@ -231,11 +233,11 @@ final class DlStats2Controller extends Controller
 
             echo "    Copying\n";
             FileHelper::createDirectory(dirname($outPath));
-            if (!$out = fopen($outPath, 'w')) {
+            if (($out = fopen($outPath, 'w')) === false) {
                 echo "Could not open outpath for writing\n";
                 return false;
             }
-            if (!stream_copy_to_stream($fh, $out)) {
+            if (in_array(stream_copy_to_stream($fh, $out), [0, false], true)) {
                 fclose($out);
                 unlink($outPath);
                 echo "Could not write CSV\n";
@@ -300,16 +302,15 @@ final class DlStats2Controller extends Controller
     private static function startDay(): DateTimeImmutable
     {
         return new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Asia/Tokyo'))
+            ->setTimezone(new DateTimeZone('Asia/Tokyo'))
             ->setDate(2017, 8, 10)
             ->setTime(0, 0, 0);
     }
 
     private static function today(): DateTimeImmutable
     {
-        return new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Asia/Tokyo'))
-            ->setTimestamp(DateTimeHelper::requestTime())
+        return DateTimeHelper::now()
+            ->setTimezone(new DateTimeZone('Asia/Tokyo'))
             ->setTime(0, 0, 0);
     }
 

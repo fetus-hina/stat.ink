@@ -289,12 +289,16 @@ final class m171103_171937_gear2 extends Migration
                 ['yellow_mesh_sneakers', 'Yellow-Mesh Sneakers', $t->shoes, $b->tentatek, $a->cold_blooded],
             ],
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('gear2');
+
+        return true;
     }
 
     public function getList(string $table): stdClass

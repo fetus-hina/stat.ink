@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 use app\assets\FontAwesomeAsset;
 use app\assets\PhotoSwipeAsset;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\DetailViewHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\BattleDeathReasonsTable;
 use app\components\widgets\BattleKillDeathColumn;
@@ -46,24 +48,9 @@ use yii\widgets\DetailView;
     if ($attribute['value'] === null) {
       return null;
     }
-    $format = $attribute['format'];
-    if (!is_string($format) && !is_array($format) && !$format instanceof Closure) {
-      throw new LogicException('Unexpected format');
-    }
-    $captionOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
-    );
-    $contentOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
-    );
-    return strtr(
-      '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>',
-      [
-        '{label}' => TypeHelper::string($attribute['label']),
-        '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format),
-        '{captionOptions}' => $captionOptions,
-        '{contentOptions}' => $contentOptions,
-      ],
+    return DetailViewHelper::renderTemplate(
+      $attribute,
+      DetailViewHelper::formatValue($attribute, TypeHelper::instanceOf($widget->formatter, Formatter::class)),
     );
   },
   'attributes' => [
@@ -80,7 +67,8 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app', 'Mode'),
       'value' => static function (Battle2 $model): string {
-        if ($text = $model->getPrettyMode()) {
+        $text = $model->getPrettyMode();
+        if (!TypeHelper::isBlank($text)) {
           return $text;
         }
         return sprintf(
@@ -113,7 +101,7 @@ use yii\widgets\DetailView;
             return null;
         }
 
-        if (!$freshness = $model->freshnessModel) {
+        if (($freshness = $model->freshnessModel) === null) {
             return null;
         }
 
@@ -131,7 +119,7 @@ use yii\widgets\DetailView;
 
         $history = FreshnessHistory::widget(['current' => $model]);
 
-        return implode('<br>', array_filter([
+        return implode('<br>', ArrayHelper::withoutBlanks([
           $statusLine,
           $history,
         ]));
@@ -153,7 +141,7 @@ use yii\widgets\DetailView;
                     if ($rankExp !== null) {
                         return implode(' ', [
                             Yii::t('app-rank2', $rank->name ?? ''),
-                            (string)(int)$rankExp,
+                            (string)$rankExp,
                         ]);
                     }
                     break;
@@ -206,7 +194,7 @@ use yii\widgets\DetailView;
       'attribute' => 'special_battle_id',
       'format' => 'raw',
       'value' => static function (Battle2 $model): ?string {
-        if (!$model->special_battle_id || !$model->specialBattle) {
+        if ($model->special_battle_id === null || $model->specialBattle === null) {
           return null;
         }
         return Label::widget([
@@ -220,13 +208,13 @@ use yii\widgets\DetailView;
       'value' => static function (Battle2 $model): ?string {
         $title1 = $model->festTitle;
         $title2 = $model->festTitleAfter;
-        if (!$title1 && !$title2) {
+        if ($title1 === null && $title2 === null) {
           return null;
         }
         $gender = $model->gender;
         $theme = $model->myTeamFestTheme;
         $format = static function (?FestTitle $title, ?int $exp) use ($gender, $theme): string {
-          if (!$title) {
+          if ($title === null) {
             return '?';
           }
           $themeName = $theme->name ?? '***';
@@ -266,7 +254,6 @@ use yii\widgets\DetailView;
           ]);
         }
 
-        $text = null;
         if ($model->total_clout === null && $model->total_clout_after === null) {
           $text = sprintf('+%s', Yii::$app->formatter->asInteger($model->clout));
         } else {
@@ -306,7 +293,7 @@ use yii\widgets\DetailView;
         $html = FestPowerHistory::widget([
           'current' => $model,
         ]);
-        return $html ?: null;
+        return TypeHelper::nonEmptyStringOrNull($html);
       },
     ],
     [
@@ -325,7 +312,7 @@ use yii\widgets\DetailView;
         $html = LeaguePowerHistory::widget([
           'current' => $model,
         ]);
-        return $html ?: null;
+        return TypeHelper::nonEmptyStringOrNull($html);
       },
     ],
     [
@@ -363,7 +350,7 @@ use yii\widgets\DetailView;
         $html = XPowerHistory::widget([
           'current' => $model,
         ]);
-        return $html ?: null;
+        return TypeHelper::nonEmptyStringOrNull($html);
       },
     ],
     [
@@ -510,7 +497,7 @@ use yii\widgets\DetailView;
             if ($model->my_team_point !== null && $model->his_team_point !== null) {
               $myPoint = Yii::t('app-battle', '{point}p', ['point' => $model->my_team_point]);
               $hisPoint = Yii::t('app-battle', '{point}p', ['point' => $model->his_team_point]);
-            } elseif ($model->map && $model->map->area !== null) {
+            } elseif ($model->map !== null && $model->map->area !== null) {
               $myPoint = Yii::t('app-battle', '~{point}p', [
                 'point' => Yii::$app->formatter->asInteger(round($model->map->area * $myPct / 100)),
               ]);
@@ -630,7 +617,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Cause of Death'),
       'format' => 'raw',
-      'value' => static fn (Battle2 $model): ?string => ($reasons = $model->battleDeathReasons)
+      'value' => static fn (Battle2 $model): ?string => (($reasons = $model->battleDeathReasons) !== [])
         ? BattleDeathReasonsTable::widget(['reasons' => $reasons])
         : null,
     ],
@@ -680,7 +667,7 @@ use yii\widgets\DetailView;
         array_filter(
           [
             Html::encode(Yii::t('app-battle', 'Gear')),
-            $battle->battleImageGear
+            $battle->battleImageGear !== null
               ? (function () use ($battle): string {
                 PhotoSwipeAsset::register($this);
                 FontAwesomeAsset::register($this);
@@ -777,14 +764,14 @@ use yii\widgets\DetailView;
             [
               'class' => 'auto-tooltip',
               'title' => Yii::t('app', 'Search {from} - {to}', [
-                'from' => $fmt->asDateTime($periodFrom, 'short'),
-                'to' => $fmt->asDateTime($periodTo, 'short'),
+                'from' => $fmt->asDatetime($periodFrom, 'short'),
+                'to' => $fmt->asDatetime($periodTo, 'short'),
               ]),
             ],
           );
         }
 
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
           TimestampColumnWidget::widget([
             'value' => $model->start_at,
             'showRelative' => true,
@@ -823,13 +810,13 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Elapsed Time'),
       'value' => static function (Battle2 $model): ?string {
-        if (!$value = $model->elapsedTime) {
+        $value = $model->elapsedTime;
+        if (($value ?? 0) === 0) {
           return null;
         }
 
-        return vsprintf('%d:%02d (%s)', [
-          (int)floor($value / 60),
-          $value % 60,
+        return vsprintf('%s (%s)', [
+          DateTimeHelper::formatMinutesSeconds($value),
           Yii::t('app-battle', '{sec,plural,=1{# second} other{# seconds}}', ['sec' => $value]),
         ]);
       },
@@ -846,18 +833,18 @@ use yii\widgets\DetailView;
       'label' => Yii::t('app', 'User Agent'),
       'format' => 'raw',
       'value' => static function (Battle2 $model): ?string {
-        if (!$model->agent) {
+        if ($model->agent === null) {
           return null;
         }
         return implode(' / ', [
-          $model->agent->productUrl
+          !TypeHelper::isBlank($model->agent->productUrl)
             ? Html::a(
               Html::encode($model->agent->name),
               $model->agent->productUrl,
               ['target' => '_blank', 'rel' => 'nofollow'],
             )
             : Html::encode($model->agent->name),
-          $model->agent->versionUrl
+          !TypeHelper::isBlank($model->agent->versionUrl)
             ? Html::a(
               Html::encode($model->agent->version),
               $model->agent->versionUrl,
@@ -940,7 +927,7 @@ use yii\widgets\DetailView;
       'value' => static function (Battle2 $model): string {
         $lobby = $model->lobby->key ?? null;
         $mode = $model->mode->key ?? null;
-        if (!$lobby || !$mode || !$model->weapon || !$model->map) {
+        if ($lobby === null || $mode === null || $model->weapon === null || $model->map === null) {
           return implode('', [
             Html::tag('span', (string)FA::fas('times')->fw(), ['class' => 'text-danger']),
             Html::encode(Yii::t('app-battle', 'Incomplete Data')),

@@ -19,15 +19,9 @@ use yii\web\AssetBundle;
 
 final class PasswordStrengthAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@app/resources/.compiled/react';
 
-    /**
-     * @var list<string>
-     */
     #[Override]
     public $js = [
         'password-strength.js',
@@ -37,8 +31,6 @@ final class PasswordStrengthAsset extends AssetBundle
      * The language packages register themselves to window.zxcvbnts, and they must be
      * loaded before password-strength.js. The one for the current language is added
      * in init().
-     *
-     * @var list<class-string<AssetBundle>>
      */
     #[Override]
     public $depends = [

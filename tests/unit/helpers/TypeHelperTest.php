@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace tests\helpers;
 
 use ArrayObject;
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use Override;
 use Stringable;
@@ -181,6 +182,14 @@ final class TypeHelperTest extends Unit
         TypeHelper::array('not array');
     }
 
+    public function testArrayOrNull(): void
+    {
+        $this->assertSame(['a' => 1], TypeHelper::arrayOrNull(['a' => 1]));
+        $this->assertSame([], TypeHelper::arrayOrNull([]));
+        $this->assertNull(TypeHelper::arrayOrNull('abc'));
+        $this->assertNull(TypeHelper::arrayOrNull(null));
+    }
+
     public function testArrayOfReturnsTheArrayWhenEveryElementMatches(): void
     {
         $a = new stdClass();
@@ -215,9 +224,8 @@ final class TypeHelperTest extends Unit
 
     /**
      * The expected values are those of the loose comparison $value == '' in PHP 8
-     *
-     * @dataProvider provideIsBlank
      */
+    #[DataProvider('provideIsBlank')]
     public function testIsBlankMatchesTheLooseComparisonWithAnEmptyString(mixed $value, bool $expected): void
     {
         $this->assertSame($expected, TypeHelper::isBlank($value));
@@ -226,7 +234,7 @@ final class TypeHelperTest extends Unit
     /**
      * @return array<string, array{mixed, bool}>
      */
-    public function provideIsBlank(): array
+    public static function provideIsBlank(): array
     {
         return [
             'null' => [null, true],
@@ -238,6 +246,54 @@ final class TypeHelperTest extends Unit
             'empty array' => [[], false],
             'string' => ['a', false],
             'Stringable' => [self::stringable('a'), false],
+        ];
+    }
+
+    #[DataProvider('provideIsBlankOrEmptyArray')]
+    public function testIsBlankOrEmptyArray(mixed $value, bool $expected): void
+    {
+        $this->assertSame($expected, TypeHelper::isBlankOrEmptyArray($value));
+    }
+
+    /**
+     * @return array<string, array{mixed, bool}>
+     */
+    public static function provideIsBlankOrEmptyArray(): array
+    {
+        return [
+            'null' => [null, true],
+            'false' => [false, true],
+            'empty string' => ['', true],
+            'empty array' => [[], true],
+            'empty Stringable' => [self::stringable(''), true],
+            'zero string' => ['0', false],
+            'zero' => [0, false],
+            'zero float' => [0.0, false],
+            'true' => [true, false],
+            'array' => [[null], false],
+            'string' => ['a', false],
+            'object' => [new stdClass(), false],
+        ];
+    }
+
+    #[DataProvider('provideNonEmptyStringOrNull')]
+    public function testNonEmptyStringOrNull(string|false|null $value, ?string $expected): void
+    {
+        $this->assertSame($expected, TypeHelper::nonEmptyStringOrNull($value));
+    }
+
+    /**
+     * @return array<string, array{string|false|null, string|null}>
+     */
+    public static function provideNonEmptyStringOrNull(): array
+    {
+        return [
+            'string' => ['a', 'a'],
+            'zero string' => ['0', '0'],
+            'space' => [' ', ' '],
+            'empty string' => ['', null],
+            'false' => [false, null],
+            'null' => [null, null],
         ];
     }
 

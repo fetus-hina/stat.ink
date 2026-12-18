@@ -15,11 +15,15 @@ final class m171214_071854_hakofugu extends Migration
     public function safeUp()
     {
         $this->update('map2', ['splatnet' => 14], ['key' => 'hakofugu']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('map2', ['splatnet' => null], ['key' => 'hakofugu']);
+
+        return true;
     }
 }

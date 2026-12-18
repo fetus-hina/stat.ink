@@ -10,7 +10,8 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\Translator;
+use app\models\traits\Rank2JsonTrait;
+use app\models\traits\Rank2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -24,41 +25,40 @@ use yii\db\ActiveRecord;
  * @property string $name
  * @property int $int_base
  *
- * @property Battle2[] $battles
+ * @property Battle2[] $battle2s
+ * @property Battle2[] $battle2s0
+ * @property BattlePlayer2[] $battlePlayer2s
  * @property RankGroup2 $group
+ * @property Knockout2[] $knockout2s
+ * @property StatWeapon2Result[] $statWeapon2Results
  */
 final class Rank2 extends ActiveRecord
 {
+    use Rank2JsonTrait;
+    use Rank2Trait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'rank2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['group_id', 'rank', 'key', 'name', 'int_base'], 'required'],
+            [['group_id', 'rank', 'int_base'], 'default', 'value' => null],
             [['group_id', 'rank', 'int_base'], 'integer'],
             [['key'], 'string', 'max' => 16],
             [['name'], 'string', 'max' => 32],
             [['key'], 'unique'],
             [['name'], 'unique'],
             [['rank'], 'unique'],
-            [['group_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => RankGroup2::class,
-                'targetAttribute' => ['group_id' => 'id'],
-            ],
+            [['group_id'], 'exist', 'skipOnError' => true, 'targetClass' => RankGroup2::class, 'targetAttribute' => ['group_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -72,44 +72,51 @@ final class Rank2 extends ActiveRecord
         ];
     }
 
-    public function getBattles(): ActiveQuery
+    /**
+     * @return ActiveQuery<Battle2>
+     */
+    public function getBattle2s(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['rank_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
+    public function getBattle2s0(): ActiveQuery
+    {
+        return $this->hasMany(Battle2::class, ['rank_after_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<BattlePlayer2>
+     */
+    public function getBattlePlayer2s(): ActiveQuery
+    {
+        return $this->hasMany(BattlePlayer2::class, ['rank_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<RankGroup2>
+     */
     public function getGroup(): ActiveQuery
     {
         return $this->hasOne(RankGroup2::class, ['id' => 'group_id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Knockout2>
      */
-    public function toJsonArray(): array
+    public function getKnockout2s(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'zone' => $this->group->toJsonArray(),
-            'name' => Translator::translateToAll('app-rank2', $this->name),
-        ];
+        return $this->hasMany(Knockout2::class, ['rank_id' => 'id']);
     }
 
     /**
-     * @return array{string, int|null}|null
+     * @return ActiveQuery<StatWeapon2Result>
      */
-    public static function parseRankNumber(int $rankNumber): ?array
+    public function getStatWeapon2Results(): ActiveQuery
     {
-        $numberInRank = $rankNumber % 100;
-        $rankNumber = $rankNumber - $numberInRank;
-        $model = self::findOne(['int_base' => $rankNumber]);
-        if (!$model) {
-            return null;
-        }
-
-        if ($model->key !== 's+') {
-            return [$model->name, null];
-        }
-
-        return [$model->name, $numberInRank];
+        return $this->hasMany(StatWeapon2Result::class, ['rank_id' => 'id']);
     }
 }

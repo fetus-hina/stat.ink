@@ -39,7 +39,7 @@ final class SendouInk
         ?GearConfiguration3 $clothing,
         ?GearConfiguration3 $shoes,
     ): ?string {
-        if (!$weapon || !$headgear || !$clothing || !$shoes) {
+        if ($weapon === null || $headgear === null || $clothing === null || $shoes === null) {
             return null;
         }
 
@@ -48,7 +48,7 @@ final class SendouInk
             return null;
         }
 
-        if (!$abilities = self::getAbilities($headgear, $clothing, $shoes)) {
+        if (($abilities = self::getAbilities($headgear, $clothing, $shoes)) === []) {
             return null;
         }
 
@@ -61,7 +61,7 @@ final class SendouInk
      */
     public static function getBuildUrl3FromConfig(?Weapon3 $weapon, array $config, array $codes): ?string
     {
-        if (!$weapon) {
+        if ($weapon === null) {
             return null;
         }
 
@@ -109,7 +109,7 @@ final class SendouInk
             static fn (?int $value): bool => is_int($value),
         );
 
-        return $ids ? max($ids) : null;
+        return $ids !== [] ? max($ids) : null;
     }
 
     /**

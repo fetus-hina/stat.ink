@@ -24,11 +24,15 @@ final class m171016_120902_knockout2 extends Migration
             'avg_knockout_time' => $this->double()->notNull(),
             'PRIMARY KEY ([[rule_id]], [[map_id]], [[rank_id]])',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('knockout2');
+
+        return true;
     }
 }

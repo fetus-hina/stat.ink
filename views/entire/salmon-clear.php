@@ -12,7 +12,6 @@ use app\assets\ChartJsDataLabelsAsset;
 use app\assets\ColorSchemeAsset;
 use app\assets\PatternomalyAsset;
 use app\assets\Spl2WeaponAsset;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\StatSalmon2ClearRate;
 use yii\helpers\Html;
@@ -271,7 +270,6 @@ $wLabels = [
   <h1>
     <?= Html::encode($title) . "\n" ?>
   </h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 <?php foreach ($models as $model) { ?>
   <?= Html::tag(

@@ -9,18 +9,18 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\latestBattles;
 
+use DateTimeImmutable;
 use Yii;
 use app\assets\s3PixelIcons\ModeBackgroundAsset;
 use app\assets\s3PixelIcons\SalmonModeIconAsset;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\web\AssetManager;
 
 use function rawurlencode;
 use function sprintf;
-use function strtotime;
 use function vsprintf;
 
 trait Salmon3Formatter
@@ -60,16 +60,16 @@ trait Salmon3Formatter
                     'name' => Yii::t('app-salmon2', 'Salmon Run'),
                 ],
             },
-            'stage' => $this->salmonStage3($battle),
+            'stage' => null,
             'summary' => (static function () use ($battle): ?string {
                 $stage = $battle->stage ?? $battle->bigStage;
-                if (!$stage && $battle->clear_waves === null) {
+                if ($stage === null && $battle->clear_waves === null) {
                     return null;
                 }
 
                 $stageName = '?';
                 $result = '?';
-                if ($stage) {
+                if ($stage !== null) {
                     $stageName = Yii::t('app-map3', $stage->name);
                 }
 
@@ -78,7 +78,7 @@ trait Salmon3Formatter
                     if ($battle->clear_waves >= $expectWaves) {
                         if (
                             !$battle->is_eggstra_work &&
-                            $battle->kingSalmonid &&
+                            $battle->kingSalmonid !== null &&
                             $battle->clear_extra !== null
                         ) {
                             $result = vsprintf('%s:%s', [
@@ -103,7 +103,7 @@ trait Salmon3Formatter
                 $battle->is_eggstra_work === true => Yii::t('app-salmon3', 'Eggstra Work'),
                 default => Yii::t('app-salmon3', 'Salmon Run'),
             },
-            'time' => strtotime($battle->start_at ?: $battle->created_at),
+            'time' => new DateTimeImmutable($battle->start_at ?? $battle->created_at)->getTimestamp(),
             'rule' => null,
             'url' => Url::to(
                 ['salmon-v3/view',
@@ -119,7 +119,7 @@ trait Salmon3Formatter
 
     private static function salmonImage3(Salmon3 $model): ?string
     {
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (AppParams::useS3ImgGen()) {
             return vsprintf('https://s3-img-gen.stats.ink/salmon/%s/%s.jpg', [
                 rawurlencode(Yii::$app->language),
                 rawurlencode($model->uuid),
@@ -131,7 +131,7 @@ trait Salmon3Formatter
 
     private static function salmonThumb3(Salmon3 $model): ?string
     {
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (AppParams::useS3ImgGen()) {
             return vsprintf('https://s3-img-gen.stats.ink/salmon/thumb-<w>x<h>/%s/%s.jpg', [
                 rawurlencode(Yii::$app->language),
                 rawurlencode($model->uuid),
@@ -143,13 +143,5 @@ trait Salmon3Formatter
             $am->getBundle(ModeBackgroundAsset::class),
             'salmon.png',
         );
-    }
-
-    /**
-     * @return array<string, mixed>|null
-     */
-    private function salmonStage3(Salmon3 $battle): ?array
-    {
-        return null;
     }
 }

@@ -19,7 +19,7 @@ use yii\web\View;
 $waves = $model->getWaves()
     ->with(['event', 'water'])
     ->all();
-if (!$waves) {
+if ($waves === []) {
     return '';
 }
 ?>

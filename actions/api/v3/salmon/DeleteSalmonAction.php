@@ -46,7 +46,7 @@ final class DeleteSalmonAction extends Action
         $user = Yii::$app->user->identity;
         if (
             !$user instanceof User || // Logic error
-            !preg_match(UuidRegexp::get(true), $uuid)
+            preg_match(UuidRegexp::get(true), $uuid) !== 1
         ) {
             // Logic error
             throw new BadRequestHttpException();
@@ -60,7 +60,7 @@ final class DeleteSalmonAction extends Action
             ])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             throw new NotFoundHttpException('The job is not online');
         }
 

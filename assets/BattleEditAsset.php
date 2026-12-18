@@ -15,23 +15,14 @@ use yii\web\YiiAsset;
 
 final class BattleEditAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
 
-    /**
-     * @var list<string>
-     */
     #[Override]
     public $js = [
         'battle-edit.js',
     ];
 
-    /**
-     * @var list<class-string<AssetBundle>>
-     */
     #[Override]
     public $depends = [
         ApiFetchAsset::class,

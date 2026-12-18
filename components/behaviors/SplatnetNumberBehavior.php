@@ -11,13 +11,14 @@ namespace app\components\behaviors;
 
 use Closure;
 use Override;
+use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\Behavior;
 use yii\base\Model;
 use yii\db\Query;
+use yii\helpers\ArrayHelper;
 
-use function call_user_func;
 use function filter_var;
-use function is_callable;
 use function is_scalar;
 use function str_starts_with;
 use function strlen;
@@ -30,7 +31,7 @@ final class SplatnetNumberBehavior extends Behavior
 {
     public string $trigger = Model::EVENT_BEFORE_VALIDATE;
 
-    public ?string $attribute = null; // e.g. "weapon" $model->$attribute
+    public string $attribute; // e.g. "weapon" for $model->weapon
     public string $prefix = '#';
     public string $tableName; // '{{weapon2}}'
     public string $tableAttribute = '[[splatnet]]';
@@ -40,7 +41,12 @@ final class SplatnetNumberBehavior extends Behavior
      * @var (Closure(Query): void)|null
      */
     public ?Closure $modifier = null; // function (Query $query) : void {}
-    public mixed $notFound = null; // value || function (int $value) : ?string {}
+    /**
+     * The key to set when no row has the number, or a closure that returns it
+     *
+     * @var (Closure(int): ?string)|string|null
+     */
+    public Closure|string|null $notFound = null;
 
     /**
      * @return array<string, callable|string>
@@ -55,8 +61,9 @@ final class SplatnetNumberBehavior extends Behavior
 
     public function doExec(): void
     {
+        $owner = TypeHelper::instanceOf($this->owner, Model::class);
         $attrName = $this->attribute;
-        $value = $this->owner->{$attrName};
+        $value = ArrayHelper::getValue($owner, $attrName);
         if (!is_scalar($value)) {
             // Empty, or not a key; the validation rules report it
             return;
@@ -87,19 +94,17 @@ final class SplatnetNumberBehavior extends Behavior
                 "{$this->tableName}.{$this->tableAttribute}" => $value,
             ])
             ->limit(1);
-        if ($this->modifier) {
-            call_user_func($this->modifier, $query);
+        if ($this->modifier !== null) {
+            ($this->modifier)($query);
         }
 
         $key = $query->scalar();
-        if (!$key) {
-            if (is_callable($this->notFound)) {
-                $key = call_user_func($this->notFound, $value);
-            } else {
-                $key = $this->notFound;
-            }
+        if (TypeHelper::isBlank($key)) {
+            $key = $this->notFound instanceof Closure
+                ? ($this->notFound)($value)
+                : $this->notFound;
         }
 
-        $this->owner->{$attrName} = $key;
+        Yii::configure($owner, [$attrName => $key]);
     }
 }

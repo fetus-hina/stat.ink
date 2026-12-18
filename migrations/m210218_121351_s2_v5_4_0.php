@@ -24,11 +24,15 @@ final class m210218_121351_s2_v5_4_0 extends Migration
             '5.4.0',
             new DateTimeImmutable('2021-02-24T11:00:00+09:00'),
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downVersion2('5.4.0', '5.3.1');
+
+        return true;
     }
 }

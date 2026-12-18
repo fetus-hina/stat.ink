@@ -54,11 +54,17 @@ final class UserStatBigrun3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonSchedule3>
+     */
     public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(SalmonSchedule3::class, ['id' => 'schedule_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

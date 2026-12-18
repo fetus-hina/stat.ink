@@ -23,11 +23,15 @@ final class m170329_085347_lobby2 extends Migration
             'key' => 'standard',
             'name' => 'Solo Queue',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('lobby2');
+
+        return true;
     }
 }

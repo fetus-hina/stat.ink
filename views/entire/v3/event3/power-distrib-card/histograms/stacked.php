@@ -36,7 +36,7 @@ foreach ($periods as $i => $period) {
     static fn (Event3StatsPowerPeriodHistogram $it): bool => $it->period_id === $period->id,
   );
 
-  if ($thisHistogram) {
+  if ($thisHistogram !== []) {
     $datasets[] = [
       'backgroundColor' => [
         $colors[$i % count($colors)],
@@ -62,7 +62,7 @@ foreach ($periods as $i => $period) {
   }
 }
 
-if (!$datasets) {
+if ($datasets === []) {
   return;
 }
 

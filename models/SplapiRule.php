@@ -30,23 +30,19 @@ final class SplapiRule extends ActiveRecord
         return 'splapi_rule';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['rule_id', 'name'], 'required'],
+            [['rule_id'], 'default', 'value' => null],
             [['rule_id'], 'integer'],
             [['name'], 'string', 'max' => 32],
             [['name'], 'unique'],
+            [['rule_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rule::class, 'targetAttribute' => ['rule_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -57,6 +53,9 @@ final class SplapiRule extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Rule>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);

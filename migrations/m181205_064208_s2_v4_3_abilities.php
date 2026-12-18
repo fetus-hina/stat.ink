@@ -16,6 +16,8 @@ final class m181205_064208_s2_v4_3_abilities extends Migration
     {
         $this->update('ability2', ['splatnet' => 200], ['key' => 'bomb_defense_up_dx']);
         $this->update('ability2', ['splatnet' => 201], ['key' => 'main_power_up']);
+
+        return true;
     }
 
     #[Override]
@@ -26,5 +28,7 @@ final class m181205_064208_s2_v4_3_abilities extends Migration
             'main_power_up',
         ],
         ]);
+
+        return true;
     }
 }

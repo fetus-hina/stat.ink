@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models\api\v1;
 
 use Override;
+use app\components\helpers\TypeHelper;
 use app\models\Ability;
 use app\models\Brand;
 use app\models\GearType;
@@ -53,17 +54,17 @@ final class GearGetForm extends Model
 
     public function filterQuery(ActiveQuery $query): ActiveQuery
     {
-        if ($this->type) {
+        if (!TypeHelper::isBlank($this->type)) {
             $query
                 ->innerJoinWith('type')
                 ->andWhere(['{{gear_type}}.[[key]]' => $this->type]);
         }
-        if ($this->brand) {
+        if (!TypeHelper::isBlank($this->brand)) {
             $query
                 ->innerJoinWith('brand')
                 ->andWhere(['{{brand}}.[[key]]' => $this->brand]);
         }
-        if ($this->ability) {
+        if (!TypeHelper::isBlank($this->ability)) {
             $query
                 ->innerJoinWith('ability')
                 ->andWhere(['{{ability}}.[[key]]' => $this->ability]);

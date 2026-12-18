@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\OgpHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Map3;
 use app\models\Splatfest3;
@@ -45,7 +44,6 @@ OgpHelper::default($this, title: $this->title);
     ['class' => 'mt-0 mb-3'],
   ) . "\n" ?>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <div class="mb-3">

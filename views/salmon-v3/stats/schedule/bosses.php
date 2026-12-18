@@ -20,7 +20,7 @@ use yii\web\View;
  * @var array<int, array{boss_id: int, appearances: int, defeated: int, defeated_by_me: int}> $bossStats
  */
 
-if (!$bossStats) {
+if ($bossStats === []) {
   return;
 }
 

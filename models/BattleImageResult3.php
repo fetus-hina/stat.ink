@@ -35,6 +35,7 @@ final class BattleImageResult3 extends ActiveRecord
     public function rules(): array
     {
         return [
+            [['bucket_id'], 'default', 'value' => 1],
             [['battle_id', 'filename'], 'required'],
             [['battle_id', 'bucket_id'], 'default', 'value' => null],
             [['battle_id', 'bucket_id'], 'integer'],
@@ -56,11 +57,17 @@ final class BattleImageResult3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle3::class, ['id' => 'battle_id']);
     }
 
+    /**
+     * @return ActiveQuery<ImageBucket>
+     */
     public function getBucket(): ActiveQuery
     {
         return $this->hasOne(ImageBucket::class, ['id' => 'bucket_id']);

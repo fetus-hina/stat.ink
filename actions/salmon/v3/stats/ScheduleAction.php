@@ -14,6 +14,7 @@ use Override;
 use Yii;
 use app\actions\salmon\v3\stats\schedule\AbstractTrait;
 use app\actions\salmon\v3\stats\schedule\BossSalmonidTrait;
+use app\actions\salmon\v3\stats\schedule\CachingConditionTrait;
 use app\actions\salmon\v3\stats\schedule\EventTrait;
 use app\actions\salmon\v3\stats\schedule\KingSalmonidTrait;
 use app\actions\salmon\v3\stats\schedule\OverfishingTrait;
@@ -21,14 +22,13 @@ use app\actions\salmon\v3\stats\schedule\PlayerTrait;
 use app\actions\salmon\v3\stats\schedule\SpecialTrait;
 use app\actions\salmon\v3\stats\schedule\VersionTrait;
 use app\actions\salmon\v3\stats\schedule\WeaponTrait;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\models\SalmonSchedule3;
 use app\models\User;
 use yii\base\Action;
 use yii\db\Connection;
-use yii\db\Query;
 use yii\db\Transaction;
-use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 
@@ -40,6 +40,7 @@ final class ScheduleAction extends Action
 {
     use AbstractTrait;
     use BossSalmonidTrait;
+    use CachingConditionTrait;
     use EventTrait;
     use KingSalmonidTrait;
     use OverfishingTrait;
@@ -77,7 +78,7 @@ final class ScheduleAction extends Action
                 ->one()
             : null;
 
-        if (!$this->user || !$this->schedule) {
+        if ($this->user === null || $this->schedule === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }
@@ -85,8 +86,8 @@ final class ScheduleAction extends Action
     public function run(): string
     {
         if (
-            !($user = $this->user) ||
-            !($schedule = $this->schedule)
+            ($user = $this->user) === null ||
+            ($schedule = $this->schedule) === null
         ) {
             throw new LogicException();
         }
@@ -94,19 +95,19 @@ final class ScheduleAction extends Action
         $data = Yii::$app->db->transaction(
             fn (Connection $db): array => Yii::$app->cache->getOrSet(
                 [
-                    'cond' => $this->getCachingCondition($db, $user, $schedule),
+                    'cond' => $this->getCachingCondition($db, $user, ['schedule_id' => $schedule->id]),
                     'id' => __METHOD__,
-                    'revision' => ArrayHelper::getValue(Yii::$app->params, 'gitRevision.longHash'),
+                    'revision' => AppParams::gitRevision()?->longHash,
                     'schedule' => $schedule->id,
                     'user' => $user->id,
-                    'version' => 13,
+                    'version' => 16,
                 ],
                 fn (): array => [
                     'bossStats' => $this->getBossStats($db, $user, $schedule),
                     'bosses' => $this->getBosses($db),
                     'eventStats' => $this->getEventStats($db, $user, $schedule),
                     'events' => $this->getEvents($db),
-                    'isRandomWeapon' => $this->isRandomWeaponSchedule($db, $schedule),
+                    'isRandomWeapon' => $this->isRandomWeaponSchedule($schedule),
                     'kingStats' => $this->getKingStats($db, $user, $schedule),
                     'kings' => $this->getKings($db),
                     'map' => $schedule->map ?? $schedule->bigMap ?? null,
@@ -136,31 +137,5 @@ final class ScheduleAction extends Action
                     ],
                 ),
             );
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function getCachingCondition(
-        Connection $db,
-        User $user,
-        SalmonSchedule3 $schedule,
-    ): array {
-        // An aggregate query without GROUP BY always returns a row
-        $row = new Query()
-            ->select([
-                'max' => 'MAX([[id]])',
-                'count' => 'COUNT(*)',
-            ])
-            ->from('{{%salmon3}}')
-            ->andWhere([
-                'is_deleted' => false,
-                'is_private' => false,
-                'schedule_id' => $schedule->id,
-                'user_id' => $user->id,
-            ])
-            ->one($db);
-
-        return $row !== false ? $row : throw new LogicException('The aggregate query returned no rows');
     }
 }

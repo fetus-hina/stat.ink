@@ -53,6 +53,9 @@ final class SalmonMap3Alias extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap3>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(SalmonMap3::class, ['id' => 'map_id']);

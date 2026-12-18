@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 namespace app\commands;
 
-use Exception;
+use DateTimeImmutable;
+use DateTimeInterface;
 use LogicException;
 use Override;
+use RuntimeException;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\ShellCommand;
@@ -26,7 +28,6 @@ use yii\helpers\Json;
 
 use function clearstatcache;
 use function count;
-use function date;
 use function dirname;
 use function escapeshellarg;
 use function fclose;
@@ -50,7 +51,6 @@ use function random_int;
 use function rtrim;
 use function sprintf;
 use function strlen;
-use function strtotime;
 use function touch;
 use function unlink;
 
@@ -143,7 +143,7 @@ final class UserJsonController extends Controller
         if (!file_exists(dirname($lockPath))) {
             FileHelper::createDirectory(dirname($lockPath));
         }
-        if (!$lock = fopen($lockPath, 'c+')) {
+        if (($lock = fopen($lockPath, 'c+')) === false) {
             echo "Could not open lock file: $lockPath\n";
             return 1;
         }
@@ -159,7 +159,11 @@ final class UserJsonController extends Controller
                 'last_updated' => 'MAX({{battle}}.[[at]])',
             ])
             ->from('battle')
-            ->where(['>=', '{{battle}}.[[at]]', date('Y-m-d\TH:i:sP', $lastExec)])
+            ->where([
+                '>=',
+                '{{battle}}.[[at]]',
+                DateTimeHelper::fromTimestamp($lastExec)->format(DateTimeInterface::ATOM),
+            ])
             ->groupBy('{{battle}}.[[user_id]]')
             ->orderBy('MAX({{battle}}.[[at]]), {{battle}}.[[user_id]]');
         echo $query->createCommand()->rawSql . "\n";
@@ -168,7 +172,8 @@ final class UserJsonController extends Controller
             $row = TypeHelper::array($row);
             $userId = TypeHelper::int($row['user_id']);
             $jsonPath = $this->basePath . '/' . $userId . '.json.gz';
-            if (!file_exists($jsonPath) || filemtime($jsonPath) < strtotime(TypeHelper::string($row['last_updated']))) {
+            $lastUpdated = new DateTimeImmutable(TypeHelper::string($row['last_updated']));
+            if (!file_exists($jsonPath) || filemtime($jsonPath) < $lastUpdated->getTimestamp()) {
                 $cmdline = sprintf(
                     '/usr/bin/env %s user-json/update --userId=%s --basePath=%s',
                     escapeshellarg(dirname(__DIR__) . '/yii'),
@@ -194,8 +199,8 @@ final class UserJsonController extends Controller
 
     public function actionUpdate(): ?int
     {
-        if (!$this->findUser()) {
-            $this->stdErr("ユーザが見つかりません (userId か screenName のどちらかは必須です)\n");
+        if ($this->findUser() === null) {
+            $this->stderr("ユーザが見つかりません (userId か screenName のどちらかは必須です)\n");
             return 1;
         }
 
@@ -203,20 +208,20 @@ final class UserJsonController extends Controller
         $count = 0;
         while (true) {
             printf("<Memory: %s>\n", number_format(memory_get_usage(true)));
-            if (!$list = $this->getNextBattles($lastId)) {
+            if (($list = $this->getNextBattles($lastId)) === []) {
                 break;
             }
             echo "Converting...\n";
             foreach ($list as $battle) {
                 $this->appendJson(
                     Json::encode($battle->toJsonArray(['user']), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-                    TypeHelper::int(strtotime($battle->at)),
+                    new DateTimeImmutable($battle->at)->getTimestamp(),
                 );
                 $lastId = (string)$battle->id;
                 ++$count;
             }
         }
-        if ($count && random_int(0, 29) === 0) {
+        if ($count !== 0 && random_int(0, 29) === 0) {
             $this->recompress();
         }
 
@@ -236,10 +241,10 @@ final class UserJsonController extends Controller
         if ($this->user === false) {
             $where = ['and'];
             // An option without a value is true, which names no user
-            if (!is_bool($this->userId) && $this->userId) {
+            if (!is_bool($this->userId) && !TypeHelper::isBlank($this->userId)) {
                 $where[] = ['{{user}}.[[id]]' => $this->userId];
             }
-            if (!is_bool($this->screenName) && $this->screenName) {
+            if (!is_bool($this->screenName) && !TypeHelper::isBlank($this->screenName)) {
                 $where[] = ['{{user}}.[[screen_name]]' => $this->screenName];
             }
             if (count($where) === 1) {
@@ -260,7 +265,12 @@ final class UserJsonController extends Controller
         $last = Battle::find()
             ->andWhere(['and',
                 ['{{battle}}.[[user_id]]' => $user->id],
-                ['<=', '{{battle}}.[[at]]', date('Y-m-d\TH:i:sP', TypeHelper::int(filemtime($jsonPath)))],
+                [
+                    '<=',
+                    '{{battle}}.[[at]]',
+                    DateTimeHelper::fromTimestamp(TypeHelper::int(filemtime($jsonPath)))
+                        ->format(DateTimeInterface::ATOM),
+                ],
             ])
             ->orderBy('{{battle}}.[[id]] DESC')
             ->limit(1)
@@ -280,17 +290,21 @@ final class UserJsonController extends Controller
                 'agent',
                 'agentGameVersion',
                 'battleDeathReasons',
+                'battleDeathReasons.reason',
+                'battleDeathReasons.reason.type',
                 'battleEvents',
                 'battleImageGear',
                 'battleImageJudge',
                 'battleImageResult',
-                'battlePlayers',
-                'battlePlayers.rank',
-                'battlePlayers.weapon',
+                'sortedBattlePlayers',
+                'sortedBattlePlayers.rank',
+                'sortedBattlePlayers.weapon',
                 'bonus',
                 'env',
                 'festTitle',
+                'festTitle.festTitleGenders',
                 'festTitleAfter',
+                'festTitleAfter.festTitleGenders',
                 'gender',
                 'lobby',
                 'map',
@@ -324,6 +338,7 @@ final class UserJsonController extends Controller
                 "{$gearKey}.gear.brand.weakness",
                 "{$gearKey}.secondaries",
                 "{$gearKey}.secondaries.ability",
+                "{$gearKey}.secondaries.ability",
             ]);
         }
         echo $query->createCommand()->rawSql . "\n";
@@ -340,8 +355,8 @@ final class UserJsonController extends Controller
         }
 
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
-        if (!$fh = @fopen($path, 'cb')) {
-            throw new Exception('Could not open file in "c" mode: ' . $path);
+        if (($fh = @fopen($path, 'cb')) === false) {
+            throw new RuntimeException('Could not open file in "c" mode: ' . $path);
         }
         flock($fh, LOCK_EX);
         fseek($fh, 0, SEEK_END);
@@ -356,7 +371,7 @@ final class UserJsonController extends Controller
         $mainPath = $this->jsonPath;
         $tmpPath = $mainPath . '.tmp';
         if (!file_exists($mainPath)) {
-            throw new Exception('File does not exists : ' . $mainPath);
+            throw new RuntimeException('File does not exist: ' . $mainPath);
         }
         if (file_exists($tmpPath)) {
             unlink($tmpPath);
@@ -364,8 +379,8 @@ final class UserJsonController extends Controller
 
         // 書き換えを防ぐためにロックする
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
-        if (!$fh = @fopen($mainPath, 'r+')) {
-            throw new Exception('Could not open file in "r+" mode: ' . $mainPath);
+        if (($fh = @fopen($mainPath, 'r+')) === false) {
+            throw new RuntimeException('Could not open file in "r+" mode: ' . $mainPath);
         }
         flock($fh, LOCK_EX);
         $mtime = TypeHelper::int(filemtime($mainPath));
@@ -385,7 +400,7 @@ final class UserJsonController extends Controller
             }
             flock($fh, LOCK_UN);
             fclose($fh);
-            throw new Exception('Could not recompress file');
+            throw new RuntimeException('Could not recompress file');
         }
         echo "Recomressed.\n";
         echo '  Before: ' . number_format(TypeHelper::int(filesize($mainPath))) . "\n";

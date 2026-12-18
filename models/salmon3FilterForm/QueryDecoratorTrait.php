@@ -78,7 +78,7 @@ trait QueryDecoratorTrait
             ->cache(600)
             ->limit(1)
             ->one();
-        if ($salmonMap) {
+        if ($salmonMap !== null) {
             $query->andWhere(['{{%salmon3}}.[[stage_id]]' => $salmonMap->id]);
             return;
         }
@@ -88,7 +88,7 @@ trait QueryDecoratorTrait
             ->cache(600)
             ->limit(1)
             ->one();
-        if ($map) {
+        if ($map !== null) {
             $query->andWhere(['{{%salmon3}}.[[big_stage_id]]' => $map->id]);
             return;
         }
@@ -179,7 +179,7 @@ trait QueryDecoratorTrait
     {
         $from = self::normalizeTermDatetime($this->term_from);
         $to = self::normalizeTermDatetime($this->term_to);
-        if (!$from || !$to) {
+        if ($from === null || $to === null) {
             $query->andWhere('1 <> 1');
             return;
         }

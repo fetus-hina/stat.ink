@@ -10,11 +10,11 @@ declare(strict_types=1);
 namespace app\actions\feed;
 
 use DateTimeImmutable;
-use DateTimeZone;
 use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version;
 use Override;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\CombinedBattles;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\FeedEntryContent;
@@ -27,7 +27,6 @@ use app\models\User3FeedForm;
 use jp3cki\uuid\NS as UuidNS;
 use jp3cki\uuid\Uuid;
 use yii\base\Action;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -37,7 +36,6 @@ use function array_merge;
 use function implode;
 use function rawurlencode;
 use function sprintf;
-use function strtotime;
 use function substr;
 use function vsprintf;
 
@@ -54,7 +52,7 @@ final class User3Action extends Action
     }
 
     /**
-     * @return array{error: mixed}|string
+     * @return array{error: array<string, string[]>|string}|string
      */
     public function run(): array|string
     {
@@ -79,16 +77,14 @@ final class User3Action extends Action
 
         $resp->format = 'raw';
 
-        if (!$user = User::findOne(['screen_name' => $model->screen_name])) {
+        if (($user = User::findOne(['screen_name' => $model->screen_name])) === null) {
             $resp->format = 'json';
             $resp->statusCode = 500;
             $resp->statusText = 'Internal Server Error';
             return ['error' => 'something happend'];
         }
 
-        $now = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $now = DateTimeHelper::utcNow();
 
         $feed = new FeedWriter();
         $feed->setGenerator(
@@ -156,8 +152,8 @@ final class User3Action extends Action
         );
         $feed->setLanguage($lang);
         $feed->setEncoding('UTF-8');
-        $feed->setDateModified((int)$now->getTimestamp());
-        $feed->setLastBuildDate((int)$now->getTimestamp());
+        $feed->setDateModified($now->getTimestamp());
+        $feed->setLastBuildDate($now->getTimestamp());
         $feed->setBaseUrl(Url::home(true));
 
         //FIXME
@@ -220,7 +216,7 @@ final class User3Action extends Action
                 ),
             ]);
             $entry->setDateCreated(TypeHelper::int(CombinedBattles::getPlayedAt($battle)));
-            $entry->setDateModified(TypeHelper::int(strtotime($battle->updated_at)));
+            $entry->setDateModified(new DateTimeImmutable($battle->updated_at)->getTimestamp());
             $entry->setId(
                 Uuid::v5(
                     UuidNS::url(),
@@ -245,7 +241,7 @@ final class User3Action extends Action
             );
             $entry->setTitle(FeedEntryContent::title($this->makeEntryTitle($battle, $user, $lang), $feedType));
             $items = $this->makeEntryItems($battle, $lang);
-            $entry->setDescription(FeedEntryContent::summary($items) ?: 'Splatlog');
+            $entry->setDescription(TypeHelper::nonEmptyStringOrNull(FeedEntryContent::summary($items)) ?? 'Splatlog');
             $entry->setContent($this->makeEntryContent($battle, $lang, $items));
             $feed->addEntry($entry);
         }
@@ -267,10 +263,10 @@ final class User3Action extends Action
         return vsprintf('%s - %s (#%s)', [
             implode(' / ', array_filter(
                 [
-                    $battle->rule
+                    $battle->rule !== null
                         ? Yii::t('app-rule3', $battle->rule->name, [], $lang)
                         : '???',
-                    $battle->map
+                    $battle->map !== null
                         ? Yii::t('app-map3', $battle->map->name, [], $lang)
                         : '???',
                     $this->getResult($battle, $lang),
@@ -291,7 +287,7 @@ final class User3Action extends Action
         $imageUrls = $this->getEntryImageUrls($battle, $lang);
         // The img tags are written by hand: Html::img() omits the slash of the void element, and
         // the Atom renderer of laminas-feed loads the content as XML (unless ext-tidy is loaded)
-        if ($imageUrls) {
+        if ($imageUrls !== []) {
             $html .= Html::tag('p', implode('', array_map(
                 static fn (string $url): string => sprintf('<img src="%s" />', Html::encode($url)),
                 $imageUrls,
@@ -299,7 +295,7 @@ final class User3Action extends Action
         }
 
         $html .= FeedEntryContent::definitionList($items);
-        return $html ?: '<p>Splatlog</p>';
+        return TypeHelper::nonEmptyStringOrNull($html) ?? '<p>Splatlog</p>';
     }
 
     /**
@@ -385,13 +381,13 @@ final class User3Action extends Action
     private function getRank(Battle3 $battle, Formatter $fmt, string $lang): ?string
     {
         $change = match (true) {
-            !$battle->rank_exp_change => null,
+            ($battle->rank_exp_change ?? 0) === 0 => null,
             $battle->rank_exp_change > 0 => '+' . $fmt->asInteger($battle->rank_exp_change),
             default => '-' . $fmt->asInteger(-$battle->rank_exp_change),
         };
         $change = $change === null ? null : Yii::t('app-battle', '{point}p', ['point' => $change], $lang);
 
-        if (!$battle->rankBefore && !$battle->rankAfter) {
+        if ($battle->rankBefore === null && $battle->rankAfter === null) {
             return $change;
         }
 
@@ -409,7 +405,7 @@ final class User3Action extends Action
      */
     private static function formatRank(?Rank3 $rank, ?int $sPlus, ?int $exp, Formatter $fmt, string $lang): string
     {
-        if (!$rank) {
+        if ($rank === null) {
             return '???';
         }
 
@@ -463,7 +459,7 @@ final class User3Action extends Action
      */
     private function getResult(Battle3 $battle, string $lang): ?string
     {
-        if (!$battle->result) {
+        if ($battle->result === null) {
             return null;
         }
 
@@ -482,18 +478,18 @@ final class User3Action extends Action
     {
         $resultImage = $battle->battleImageResult3;
         $judgeImage = $battle->battleImageJudge3;
-        if ($resultImage || $judgeImage) {
+        if ($resultImage !== null || $judgeImage !== null) {
             $urls = [];
-            if ($resultImage) {
+            if ($resultImage !== null) {
                 $urls[] = Url::to('@imageurl/' . $resultImage->filename, true);
             }
-            if ($judgeImage) {
+            if ($judgeImage !== null) {
                 $urls[] = Url::to('@imageurl/' . $judgeImage->filename, true);
             }
             return $urls;
         }
 
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (AppParams::useS3ImgGen()) {
             return [
                 vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [
                     rawurlencode($lang),

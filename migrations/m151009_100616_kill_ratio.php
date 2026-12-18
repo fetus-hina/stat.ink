@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151009_100616_kill_ratio extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -30,11 +33,18 @@ final class m151009_100616_kill_ratio extends Migration
             "FROM ( {$select} ) AS [[tmp]] " .
             'WHERE {{battle}}.[[id]] = [[tmp]].[[id]]';
         $this->execute($update);
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[kill_ratio]]');
+
+        return true;
     }
 }

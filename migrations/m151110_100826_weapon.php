@@ -32,6 +32,8 @@ final class m151110_100826_weapon extends Migration
             'key' => 'bold_neo',
             'name' => 'Neo Sploosh-o-matic',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m151110_100826_weapon extends Migration
     {
         $this->delete('death_reason', ['key' => 'bold_neo']);
         $this->delete('weapon', ['key' => 'bold_neo']);
+
+        return true;
     }
 }

@@ -11,23 +11,23 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\actions\entire\kdWin\KDWinGrid;
 use app\actions\entire\kdWin\RuleKDWin;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\GameMode;
 use app\models\Map;
 use app\models\Rule;
-use app\models\StatWeaponKDWinRate;
+use app\models\StatWeaponKdWinRate;
 use app\models\WeaponType;
 use yii\db\Query;
 use yii\web\ViewAction as BaseAction;
 
+use function array_map;
 use function array_merge;
 use function asort;
-use function min;
-use function range;
 use function strcmp;
-use function substr;
 use function usort;
 
 /**
@@ -42,7 +42,7 @@ final class KDWinAction extends BaseAction
     public function run(): string
     {
         $filter = new BattleFilterForm();
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->validate();
 
         $data = [];
@@ -73,29 +73,18 @@ final class KDWinAction extends BaseAction
      */
     private function makeData(Rule $rule, BattleFilterForm $filter): array
     {
-        $ret = [];
-        foreach (range(0, static::KD_LIMIT) as $i) {
-            $tmp = [];
-            foreach (range(0, static::KD_LIMIT) as $j) {
-                $tmp[] = [
-                    'battle' => 0,
-                    'win' => 0,
-                ];
-            }
-            $ret[] = $tmp;
-        }
-
-        foreach ($this->query($rule, $filter) as $row) {
-            $i = min(static::KD_LIMIT, TypeHelper::int($row['kill']));
-            $j = min(static::KD_LIMIT, TypeHelper::int($row['death']));
-            $cell = $ret[$i][$j];
-            $ret[$i][$j] = [
-                'battle' => $cell['battle'] + TypeHelper::int($row['count']),
-                'win' => $cell['win'] + TypeHelper::int($row['win']),
-            ];
-        }
-
-        return $ret;
+        return KDWinGrid::build(
+            array_map(
+                static fn (array $row): array => [
+                    'kill' => TypeHelper::int($row['kill']),
+                    'death' => TypeHelper::int($row['death']),
+                    'battle' => TypeHelper::int($row['count']),
+                    'win' => TypeHelper::int($row['win']),
+                ],
+                $this->query($rule, $filter),
+            ),
+            static::KD_LIMIT,
+        );
     }
 
     /**
@@ -103,7 +92,7 @@ final class KDWinAction extends BaseAction
      */
     private function query(Rule $rule, BattleFilterForm $filter): array
     {
-        $t = StatWeaponKDWinRate::tableName();
+        $t = StatWeaponKdWinRate::tableName();
         $query = new Query()
             ->select([
                 'kill' => "{{{$t}}}.[[kill]]",
@@ -122,41 +111,48 @@ final class KDWinAction extends BaseAction
             }
             if (!TypeHelper::isBlank($filter->weapon)) {
                 $query->innerJoin('weapon', "{{{$t}}}.[[weapon_id]] = {{weapon}}.[[id]]");
-                switch (substr($filter->weapon, 0, 1)) {
+                // The main weapon (~) has no filter here, and its value matches no weapon key
+                [$prefix, $key] = PrefixedKey::split(
+                    $filter->weapon,
+                    PrefixedKey::WEAPON_TYPE,
+                    PrefixedKey::SUB_WEAPON,
+                    PrefixedKey::SPECIAL_WEAPON,
+                );
+                switch ($prefix) {
                     default:
-                        $query->andWhere(['{{weapon}}.[[key]]' => $filter->weapon]);
+                        $query->andWhere(['{{weapon}}.[[key]]' => $key]);
                         break;
 
-                    case '@':
+                    case PrefixedKey::WEAPON_TYPE:
                         $query
                             ->innerJoin(
                                 'weapon_type',
                                 '{{weapon}}.[[type_id]] = {{weapon_type}}.[[id]]',
                             )
                             ->andWhere([
-                                '{{weapon_type}}.[[key]]' => substr($filter->weapon, 1),
+                                '{{weapon_type}}.[[key]]' => $key,
                             ]);
                         break;
 
-                    case '+':
+                    case PrefixedKey::SUB_WEAPON:
                         $query
                             ->innerJoin(
                                 'subweapon',
                                 '{{weapon}}.[[subweapon_id]] = {{subweapon}}.[[id]]',
                             )
                             ->andWhere([
-                                '{{subweapon}}.[[key]]' => substr($filter->weapon, 1),
+                                '{{subweapon}}.[[key]]' => $key,
                             ]);
                         break;
 
-                    case '*':
+                    case PrefixedKey::SPECIAL_WEAPON:
                         $query
                             ->innerJoin(
                                 'special',
                                 '{{weapon}}.[[special_id]] = {{special}}.[[id]]',
                             )
                             ->andWhere([
-                                '{{special}}.[[key]]' => substr($filter->weapon, 1),
+                                '{{special}}.[[key]]' => $key,
                             ]);
                         break;
                 }
@@ -192,7 +188,7 @@ final class KDWinAction extends BaseAction
         foreach (WeaponType::find()->orderBy('id ASC')->all() as $type) {
             $ret[Yii::t('app-weapon', $type->name)] = array_merge(
                 [
-                    "@{$type->key}" => Yii::t('app-weapon', 'All of {0}', [
+                    PrefixedKey::join(PrefixedKey::WEAPON_TYPE, $type->key) => Yii::t('app-weapon', 'All of {0}', [
                         Yii::t('app-weapon', $type->name),
                     ]),
                 ],

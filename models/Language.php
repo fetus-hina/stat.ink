@@ -9,15 +9,11 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use Exception;
 use Override;
 use app\models\query\LanguageQuery;
+use app\models\traits\LanguageTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-
-use function preg_match;
-use function strtolower;
-use function vsprintf;
 
 /**
  * This is the model class for table "language".
@@ -28,24 +24,16 @@ use function vsprintf;
  * @property string $name_en
  * @property int $support_level_id
  *
- * @property SupportLevel $supportLevel
- * @property LanguageCharset[] $languageCharsets
+ * @property AcceptLanguage[] $acceptLanguages
  * @property Charset[] $charsets
+ * @property LanguageCharset[] $languageCharsets
  * @property Slack[] $slacks
+ * @property SupportLevel $supportLevel
  * @property User[] $users
- *
- * @property-read string[] $htmlClasses
- * @property-read string $countryCode
- * @property-read string $languageCode
- * @property-read string $languageId
  */
 final class Language extends ActiveRecord
 {
-    #[Override]
-    public static function find(): LanguageQuery
-    {
-        return new LanguageQuery(static::class);
-    }
+    use LanguageTrait;
 
     #[Override]
     public static function tableName(): string
@@ -64,10 +52,7 @@ final class Language extends ActiveRecord
             [['lang'], 'unique'],
             [['name_en'], 'unique'],
             [['name'], 'unique'],
-            [['support_level_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => SupportLevel::class,
-                'targetAttribute' => ['support_level_id' => 'id'],
-            ],
+            [['support_level_id'], 'exist', 'skipOnError' => true, 'targetClass' => SupportLevel::class, 'targetAttribute' => ['support_level_id' => 'id']],
         ];
     }
 
@@ -83,70 +68,57 @@ final class Language extends ActiveRecord
         ];
     }
 
-    public function getLanguageId(): string
+    /**
+     * @return ActiveQuery<AcceptLanguage>
+     */
+    public function getAcceptLanguages(): ActiveQuery
     {
-        return vsprintf('%s-%s', $this->splitLangId());
-    }
-
-    public function getLanguageCode(): string
-    {
-        return $this->splitLangId()[0];
-    }
-
-    public function getCountryCode(): string
-    {
-        return strtolower($this->splitLangId()[1]);
+        return $this->hasMany(AcceptLanguage::class, ['language_id' => 'id']);
     }
 
     /**
-     * @return array{string, string}
+     * @return ActiveQuery<Charset>
      */
-    private function splitLangId(): array
+    public function getCharsets(): ActiveQuery
     {
-        if (!preg_match('/^(\w+)[-_](\w+)/', $this->lang, $match)) {
-            throw new Exception('Invalid language format: ' . $this->lang);
-        }
-
-        return [
-            $match[1],
-            $match[2],
-        ];
+        return $this->hasMany(Charset::class, ['id' => 'charset_id'])->viaTable('language_charset', ['language_id' => 'id']);
     }
 
     /**
-     * @return string[]
+     * @return ActiveQuery<LanguageCharset>
      */
-    public function getHtmlClasses(): array
-    {
-        return [
-            'lang-' . strtolower($this->getLanguageCode()), // lang-ja
-            'lang-' . strtolower($this->getLanguageId()), // lang-ja-jp
-        ];
-    }
-
-    public function getSupportLevel(): ActiveQuery
-    {
-        return $this->hasOne(SupportLevel::class, ['id' => 'support_level_id']);
-    }
-
     public function getLanguageCharsets(): ActiveQuery
     {
         return $this->hasMany(LanguageCharset::class, ['language_id' => 'id']);
     }
 
-    public function getCharsets(): ActiveQuery
-    {
-        return $this->hasMany(Charset::class, ['id' => 'charset_id'])
-            ->viaTable('language_charset', ['language_id' => 'id']);
-    }
-
+    /**
+     * @return ActiveQuery<Slack>
+     */
     public function getSlacks(): ActiveQuery
     {
         return $this->hasMany(Slack::class, ['language_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SupportLevel>
+     */
+    public function getSupportLevel(): ActiveQuery
+    {
+        return $this->hasOne(SupportLevel::class, ['id' => 'support_level_id']);
+    }
+
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
-        return $this->hasMany(User::class, ['default_language_id' => 'id']);
+        return $this->hasMany(User::class, ['email_lang_id' => 'id']);
+    }
+
+    #[Override]
+    public static function find(): LanguageQuery
+    {
+        return new LanguageQuery(self::class);
     }
 }

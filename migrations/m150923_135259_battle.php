@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m150923_135259_battle extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -57,13 +60,20 @@ final class m150923_135259_battle extends Migration
         ]);
         $this->addPrimaryKey('pk_battle_gachi', 'battle_gachi', 'id');
         $this->addForeignKey('fk_battle_gachi_1', 'battle_gachi', 'id', 'battle', 'id', 'RESTRICT');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('battle_gachi');
         $this->dropTable('battle_nawabari');
         $this->dropTable('battle');
+
+        return true;
     }
 }

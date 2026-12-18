@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\knockout\KnockoutCount;
 use app\models\Knockout3;
 use yii\helpers\Html;
 use yii\helpers\Json;
@@ -17,7 +18,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$model || $model->battles <= 0) {
+if ($model === null || $model->battles <= 0) {
   return '';
 }
 
@@ -25,10 +26,7 @@ echo implode('', [
   Html::tag('div', '', [
     'class' => 'pie-flot-container',
     'data' => [
-      'json' => Json::encode([
-        'battle' => (int)$model->battles,
-        'ko' => (int)$model->knockout,
-      ]),
+      'json' => Json::encode(new KnockoutCount($model->battles, $model->knockout)->pieData()),
     ],
   ]),
   $model->avg_battle_time > 0

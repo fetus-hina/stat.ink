@@ -58,7 +58,7 @@ abstract class BaseStatAction extends BaseAction
             return ['error' => ['screen_name' => ['not found']]];
         }
 
-        if (!$user = User::findOne(['screen_name' => $screenName])) {
+        if (($user = User::findOne(['screen_name' => $screenName])) === null) {
             return ['error' => ['screen_name' => ['not found']]];
         }
 

@@ -7,14 +7,13 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SalmonUserInfo3;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\v3\BattlePrevNext;
 use app\models\Salmon3;
 use app\models\SalmonWave3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;
@@ -40,7 +39,7 @@ $canonicalUrl = Url::to(
   true,
 );
 
-$s3ImgGenUrl = ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')
+$s3ImgGenUrl = AppParams::useS3ImgGen()
   ? vsprintf('https://s3-img-gen.stats.ink/salmon/%s/%s.jpg', [
     rawurlencode(Yii::$app->language),
     rawurlencode($model->uuid),
@@ -65,7 +64,7 @@ if ($s3ImgGenUrl !== null) {
   $this->registerMetaTag(['name' => 'twitter:card', 'content' => 'summary']);
 }
 
-if ($prevBattle) {
+if ($prevBattle !== null) {
   $this->registerLinkTag([
     'rel' => 'prev',
     'href' => Url::to(
@@ -75,7 +74,7 @@ if ($prevBattle) {
   ]);
 }
 
-if ($nextBattle) {
+if ($nextBattle !== null) {
   $this->registerLinkTag([
     'rel' => 'next',
     'href' => Url::to(
@@ -143,7 +142,6 @@ $waves = SalmonWave3::find()
     </div>
     <div class="col-xs-12 col-sm-4 col-lg-3">
       <?= SalmonUserInfo3::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

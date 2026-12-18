@@ -35,13 +35,14 @@ class Migration extends BaseMigration
 {
     /**
      * @inheritdoc
+     * @return bool
      */
     #[Override]
     public function up()
     {
         $this->beforeUp();
-        $result = parent::up();
-        if ($result !== false) {
+        $result = parent::up() !== false;
+        if ($result) {
             $this->doVacuumTables();
             $this->afterUp();
         }
@@ -50,13 +51,14 @@ class Migration extends BaseMigration
 
     /**
      * @inheritdoc
+     * @return bool
      */
     #[Override]
     public function down()
     {
         $this->beforeDown();
-        $result = parent::down();
-        if ($result !== false) {
+        $result = parent::down() !== false;
+        if ($result) {
             $this->afterDown();
         }
         return $result;
@@ -88,7 +90,7 @@ class Migration extends BaseMigration
 
     protected function doVacuumTables(): void
     {
-        if (!$tables = $this->vacuumTables()) {
+        if (($tables = $this->vacuumTables()) === []) {
             return;
         }
 
@@ -216,7 +218,7 @@ class Migration extends BaseMigration
             }
         }
 
-        if ($alter) {
+        if ($alter !== []) {
             $sql = 'ALTER TABLE ' . $db->quoteTableName($table) . ' ' . implode(', ', $alter);
             $db->createCommand($sql)->execute();
         }
@@ -225,7 +227,7 @@ class Migration extends BaseMigration
             $db->createCommand($comment)->execute();
         }
 
-        if ($alter || $comments) {
+        if ($alter !== [] || $comments !== []) {
             $db->getSchema()->refreshTableSchema($table);
         }
 

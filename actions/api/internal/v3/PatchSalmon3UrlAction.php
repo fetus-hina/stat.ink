@@ -89,7 +89,7 @@ final class PatchSalmon3UrlAction extends Action
             ])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             throw new NotFoundHttpException();
         }
 
@@ -102,7 +102,7 @@ final class PatchSalmon3UrlAction extends Action
     public function run(): array
     {
         $form = Yii::createObject(PatchBattle3UrlForm::class);
-        $form->load($_POST, '');
+        $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors());
         }
@@ -110,7 +110,7 @@ final class PatchSalmon3UrlAction extends Action
         $model = $this->model;
         foreach ($form->attributes as $key => $value) {
             if ($value !== null) {
-                $model->$key = $value === '' ? null : $value;
+                Yii::configure($model, [$key => $value === '' ? null : $value]);
             }
         }
         if (!$model->save()) {

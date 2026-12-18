@@ -7,7 +7,8 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
+use app\components\helpers\DetailViewHelper;
 use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\components\widgets\FA;
@@ -19,7 +20,6 @@ use app\models\SalmonSchedule2;
 use app\models\SalmonTitle2;
 use app\models\User;
 use yii\bootstrap\Progress;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 use yii\widgets\DetailView;
@@ -64,10 +64,10 @@ $widget = Yii::createObject([
           $labels[] = Label::widget([
             'color' => 'danger',
             'content' => Yii::t('app-salmon2', 'Failed in wave {waveNumber}', [
-              'waveNumber' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asInteger($model->clear_waves + 1),
+              'waveNumber' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asInteger(($model->clear_waves ?? 0) + 1),
             ]),
           ]);
-          if ($model->fail_reason_id) {
+          if ($model->fail_reason_id !== null) {
             $labels[] = Label::widget([
               'color' => 'warning',
               'content' => Yii::t('app-salmon2', $model->failReason->name ?? ''),
@@ -81,7 +81,7 @@ $widget = Yii::createObject([
       'label' => Yii::t('app', 'Title'),
       'format' => 'raw',
       'value' => static function (Salmon2 $model, DetailView $widget): ?string {
-        if (!$model->title_before_id && !$model->title_after_id) {
+        if ($model->title_before_id === null && $model->title_after_id === null) {
           return null;
         }
 
@@ -119,7 +119,8 @@ $widget = Yii::createObject([
         ]);
         $this->registerCss("#{$widget->id} .progress{margin-bottom:0}");
 
-        if ($quota = $model->quota) {
+        $quota = $model->quota;
+        if (($quota ?? []) !== []) {
           $parts[] = Html::encode(sprintf(
             '(%s)',
             Yii::t('app-salmon2', 'Quota: {wave1} - {wave2} - {wave3}', [
@@ -134,7 +135,7 @@ $widget = Yii::createObject([
             'user' => $user,
             'current' => $model,
         ]);
-        if ($graph) {
+        if ($graph !== '') {
             $parts[] = $graph;
         }
 
@@ -157,7 +158,7 @@ $widget = Yii::createObject([
             ->limit(1)
             ->one();
 
-        if (!$schedule) {
+        if ($schedule === null) {
           // 正規のスケジュールデータが見つからない場合、
           // 持っているデータを元になんとなく表示する
           $period = $model->shift_period;
@@ -188,8 +189,8 @@ $widget = Yii::createObject([
             [
               'class' => 'auto-tooltip',
               'title' => Yii::t('app', 'Search {from} - {to}', [
-                'from' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asDateTime($schedule->start_at, 'short'),
-                'to' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asDateTime($schedule->end_at, 'short'),
+                'from' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asDatetime($schedule->start_at, 'short'),
+                'to' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asDatetime($schedule->end_at, 'short'),
               ]),
             ],
           ),
@@ -212,18 +213,18 @@ $widget = Yii::createObject([
       'attribute' => 'agent_id',
       'format' => 'raw',
       'value' => static function (Salmon2 $model, DetailView $widget): ?string {
-        if (!$model->agent) {
+        if ($model->agent === null) {
           return null;
         }
         return implode(' / ', [
-          $model->agent->productUrl
+          !TypeHelper::isBlank($model->agent->productUrl)
             ? Html::a(
               Html::encode($model->agent->name),
               $model->agent->productUrl,
               ['target' => '_blank', 'rel' => 'nofollow'],
             )
             : Html::encode($model->agent->name),
-          $model->agent->versionUrl
+          !TypeHelper::isBlank($model->agent->versionUrl)
             ? Html::a(
               Html::encode($model->agent->version),
               $model->agent->versionUrl,
@@ -260,27 +261,8 @@ $widget = Yii::createObject([
   // Override \yii\widgets\DetailView::renderAttribute() to skip empty cell
   // https://github.com/yiisoft/yii2/blob/558cd482d8a0525fceec8646ea20ccc9b7c3fdf4/framework/widgets/DetailView.php#L167-L187
   'template' => static function (array $attribute, int $index, DetailView $widget): string {
-    $format = $attribute['format'];
-    if (!is_string($format) && !is_array($format) && !$format instanceof Closure) {
-      throw new LogicException('Unexpected format');
-    }
-    $value = TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format);
-    if ($value === '') {
-      return '';
-    }
-
-    $captionOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
-    );
-    $contentOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
-    );
-    return strtr('<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>', [
-      '{label}' => $attribute['label'],
-      '{value}' => $value,
-      '{captionOptions}' => $captionOptions,
-      '{contentOptions}' => $contentOptions,
-    ]);
+    $value = DetailViewHelper::formatValue($attribute, TypeHelper::instanceOf($widget->formatter, Formatter::class));
+    return $value === '' ? '' : DetailViewHelper::renderTemplate($attribute, $value);
   },
 ]);
 

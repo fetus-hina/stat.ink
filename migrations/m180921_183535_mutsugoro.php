@@ -23,6 +23,8 @@ final class m180921_183535_mutsugoro extends Migration
             ],
             ['key' => 'mutsugoro'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -37,5 +39,7 @@ final class m180921_183535_mutsugoro extends Migration
             ],
             ['key' => 'mutsugoro'],
         );
+
+        return true;
     }
 }

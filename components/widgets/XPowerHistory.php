@@ -48,7 +48,7 @@ final class XPowerHistory extends Widget
     #[Override]
     public function run(): string
     {
-        if (!$history = $this->getHistory()) {
+        if ((($history = $this->getHistory()) ?? []) === []) {
             return '';
         }
 
@@ -106,20 +106,20 @@ final class XPowerHistory extends Widget
      */
     public function getHistory(): ?array
     {
-        if (!$rankX = Rank2::findOne(['key' => 'x'])) {
+        if (($rankX = Rank2::findOne(['key' => 'x'])) === null) {
             return null;
         }
-        if (!$standardLobby = Lobby2::findOne(['key' => 'standard'])) {
+        if (($standardLobby = Lobby2::findOne(['key' => 'standard'])) === null) {
             return null;
         }
-        if (!$modeGachi = Mode2::findOne(['key' => 'gachi'])) {
+        if (($modeGachi = Mode2::findOne(['key' => 'gachi'])) === null) {
             return null;
         }
 
         if (
             $this->current->rule_id === null ||
-            (!$this->current->x_power_after &&
-            !$this->current->estimate_x_power) ||
+            ($this->current->x_power_after === null &&
+            ($this->current->estimate_x_power ?? 0) === 0) ||
             $this->current->rank_id !== $rankX->id ||
             // not Rank X
             $this->current->lobby_id !== $standardLobby->id ||

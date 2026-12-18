@@ -40,11 +40,6 @@ use function count;
  * When the first argument is not an array, $keepKeys is not a constant, or the value type
  * cannot be inferred, is never (a closure that never returns) or contains mixed, the declared
  * return type (array) is kept.
- *
- * The declared type is kept for Yii::$app->params too, whose type depends on the config files of
- * the environment. Only Yii::$app->params passed directly is covered, as in
- * YiiParamsGetValueReturnTypeExtension; its elements or a variable holding it are still typed by
- * the config.
  */
 final class ArrayHelperGetColumnReturnTypeExtension implements DynamicStaticMethodReturnTypeExtension
 {
@@ -77,11 +72,6 @@ final class ArrayHelperGetColumnReturnTypeExtension implements DynamicStaticMeth
             if ($arg->unpack || $arg->name !== null) {
                 return null;
             }
-        }
-
-        // The params depend on the config files of the environment (see YiiParamsGetValueReturnTypeExtension)
-        if (YiiParamsGetValueReturnTypeExtension::isYiiParams($args[0]->value)) {
-            return null;
         }
 
         $keepKeys = isset($args[2]) ? self::constantBool($scope->getType($args[2]->value)) : true;

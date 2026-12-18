@@ -24,11 +24,15 @@ final class m171229_121402_spygadget extends Migration
             'trap',
             'chakuchi',
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('spygadget');
+
+        return true;
     }
 }

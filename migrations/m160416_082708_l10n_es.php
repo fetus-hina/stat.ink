@@ -18,11 +18,15 @@ final class m160416_082708_l10n_es extends Migration
             [ 'es-ES', 'Español (EU)', 'Spanish (EU)' ],
             [ 'es-MX', 'Español (LA)', 'Spanish (LA)' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('language', ['lang' => ['es-ES', 'es-MX']]);
+
+        return true;
     }
 }

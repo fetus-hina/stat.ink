@@ -13,6 +13,7 @@ use app\assets\ColorSchemeAsset;
 use app\assets\RatioAsset;
 use app\models\StatBigrunDistribUserAbstract3;
 use app\models\StatEggstraWorkDistribUserAbstract3;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\JsExpression;
 use yii\web\View;
@@ -27,7 +28,9 @@ use yii\web\View;
  * @var int|null $chartMax
  */
 
-if (!$histogram || !$abstract) {
+// The steps of the histogram need its width, or the loop below would not end
+$histogramWidth = $abstract?->histogram_width;
+if ($histogram === [] || $abstract === null || $histogramWidth === null || $histogramWidth < 1) {
   return;
 }
 
@@ -42,7 +45,7 @@ if ($totalUsers < 1) {
 
 $keyMax = $histogram |> array_keys(...) |> max(...);
 $totalHistogram = [];
-for ($x = $abstract->histogram_width / 2; $x <= $keyMax; $x += (int)$abstract->histogram_width) {
+for ($x = $histogramWidth / 2; $x <= $keyMax; $x += $histogramWidth) {
   $totalHistogram[] = [
     'x' => $x,
     'y' => array_sum(
@@ -82,7 +85,7 @@ $makeDistributionData = static function (NormalDistribution $nd) use ($chartMax)
 };
 
 $datasetNormalDistrib = null;
-if ($normalDistrib && $chartMax > 0) {
+if ($normalDistrib !== null && $chartMax > 0) {
   $datasetNormalDistrib = [
     'backgroundColor' => [ new JsExpression('window.colorScheme.graph1') ],
     'borderColor' => [ new JsExpression('window.colorScheme.graph1') ],
@@ -95,7 +98,7 @@ if ($normalDistrib && $chartMax > 0) {
 }
 
 $datasetEstimatedDistrib = null;
-if ($estimatedDistrib && $chartMax > 0) {
+if ($estimatedDistrib !== null && $chartMax > 0) {
   $datasetEstimatedDistrib = [
     'backgroundColor' => [ new JsExpression('window.colorScheme.moving1') ],
     'borderColor' => [ new JsExpression('window.colorScheme.moving1') ],
@@ -108,7 +111,7 @@ if ($estimatedDistrib && $chartMax > 0) {
 }
 
 $datasetRuleOfThumbDistrib = null;
-if (!$datasetEstimatedDistrib && $ruleOfThumbDistrib && $chartMax > 0) {
+if (($datasetEstimatedDistrib ?? []) === [] && $ruleOfThumbDistrib !== null && $chartMax > 0) {
   $datasetRuleOfThumbDistrib = [
     'backgroundColor' => [ new JsExpression('window.colorScheme.moving1') ],
     'borderColor' => [ new JsExpression('window.colorScheme.moving1') ],
@@ -172,7 +175,7 @@ if ($chartMax > 0) {
   'data' => [
     'chart' => [
       'data' => [
-        'datasets' => [
+        'datasets' => array_values(ArrayHelper::withoutNulls([
           $dataset50pct,
           $dataset80pct,
           $dataset95pct,
@@ -180,9 +183,7 @@ if ($chartMax > 0) {
           $datasetEstimatedDistrib,
           $datasetNormalDistrib,
           $datasetHistogram,
-        ]
-          |> array_filter(...)
-          |> array_values(...),
+        ])),
       ],
       'options' => [
         'animation' => ['duration' => 0],

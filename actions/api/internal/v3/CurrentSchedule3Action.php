@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\actions\api\internal\v3;
 
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\models\Lobby3;
 use app\models\Schedule3;
@@ -75,7 +75,7 @@ final class CurrentSchedule3Action extends Action
             ->groupBy(['lobby_id'])
             ->column();
 
-        if (!$lobbyIds) {
+        if ($lobbyIds === []) {
             return [];
         }
 
@@ -103,7 +103,7 @@ final class CurrentSchedule3Action extends Action
             ->limit(1)
             ->one();
 
-        if (!$schedule) {
+        if ($schedule === null) {
             return [
                 'rule' => null,
                 'stages' => [],
@@ -121,7 +121,7 @@ final class CurrentSchedule3Action extends Action
                     $map = $entry->map;
                     return [
                         'key' => $map?->key,
-                        'name' => $map ? Yii::t('app-map3', $map->name) : null,
+                        'name' => $map !== null ? Yii::t('app-map3', $map->name) : null,
                     ];
                 },
                 $schedule->scheduleMap3s,

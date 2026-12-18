@@ -39,14 +39,14 @@ $this->title = implode(' | ', [
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-<?php if ($battle->battleImageJudge || $battle->battleImageResult) : ?>
+<?php if ($battle->battleImageJudge !== null || $battle->battleImageResult !== null) : ?>
   <div class="row">
-<?php if ($battle->battleImageJudge) : ?>
+<?php if ($battle->battleImageJudge !== null) : ?>
     <div class="col-xs-12 col-md-6 image-container">
       <?= Html::img($battle->battleImageJudge->url, ['style' => 'max-width:100%;height:auto']) . "\n" ?>
     </div>
 <?php endif ?>
-<?php if ($battle->battleImageResult) : ?>
+<?php if ($battle->battleImageResult !== null) : ?>
     <div class="col-xs-12 col-md-6 image-container">
       <?= Html::img($battle->battleImageResult->url, ['style' => 'max-width:100%;height:auto']) . "\n" ?>
     </div>
@@ -85,14 +85,14 @@ $this->title = implode(' | ', [
           <th><?= Html::encode(Yii::t('app', 'Note (public)')) ?></th>
           <td><?= $_->field($form, 'note')
             ->label(false)
-            ->textArea(['rows' => 7])
+            ->textarea(['rows' => 7])
           ?></td>
         </tr>
         <tr>
           <th><?= Html::encode(Yii::t('app', 'Note (private)')) ?></th>
           <td><?= $_->field($form, 'private_note')
             ->label(false)
-            ->textArea(['rows' => 7])
+            ->textarea(['rows' => 7])
           ?></td>
         </tr>
       </tbody>

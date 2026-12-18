@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\api\internal\schedule;
 
 use DateTime;
+use DateTimeImmutable;
 use Yii;
 use app\models\BigrunMap3;
 use app\models\Map3;
@@ -20,7 +21,6 @@ use app\models\SalmonScheduleWeapon3;
 use yii\helpers\ArrayHelper;
 
 use function array_merge;
-use function strtotime;
 
 use const SORT_ASC;
 
@@ -71,8 +71,8 @@ trait Salmon3
                         ->all(),
                     fn (SalmonSchedule3 $sc): array => [
                         'time' => [
-                            strtotime($sc->start_at),
-                            strtotime($sc->end_at),
+                            new DateTimeImmutable($sc->start_at)->getTimestamp(),
+                            new DateTimeImmutable($sc->end_at)->getTimestamp(),
                         ],
                         'maps' => [
                             $this->salmonMap3($sc->map ?? $sc->bigMap),
@@ -84,7 +84,7 @@ trait Salmon3
                                 static fn (SalmonScheduleWeapon3 $a, SalmonScheduleWeapon3 $b): int => $a->id <=> $b->id,
                             ),
                             static function (SalmonScheduleWeapon3 $info): array {
-                                $w = $info->weapon ?: $info->random;
+                                $w = $info->weapon ?? $info->random;
                                 return [
                                     'key' => $w?->key,
                                     'name' => Yii::t('app-weapon3', $w->name ?? ''),
@@ -104,7 +104,7 @@ trait Salmon3
      */
     private function salmonMap3(SalmonMap3|Map3|BigrunMap3|null $info): ?array
     {
-        if (!$info) {
+        if ($info === null) {
             return null;
         }
 
@@ -120,7 +120,7 @@ trait Salmon3
      */
     private function salmonKing3(SalmonKing3|null $king): ?array
     {
-        if (!$king) {
+        if ($king === null) {
             return null;
         }
 

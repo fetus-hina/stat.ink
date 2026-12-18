@@ -32,6 +32,8 @@ final class m171015_194127_add_timezone extends Migration
             'timezone_id' => $tz,
             'country_id' => $countryUS,
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -41,5 +43,7 @@ final class m171015_194127_add_timezone extends Migration
 
         $this->delete('timezone_country', ['timezone_id' => $tz]);
         $this->delete('timezone', ['id' => $tz]);
+
+        return true;
     }
 }

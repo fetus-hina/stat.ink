@@ -23,7 +23,7 @@ $json = UserExportJson3::find()
   ->limit(1)
   ->one();
 
-echo $json && $json->last_battle_id > 0
+echo $json !== null && $json->last_battle_id > 0
   ? Html::a(
     implode(' ', [
       Icon::fileJson(),

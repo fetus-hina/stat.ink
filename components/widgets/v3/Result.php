@@ -15,8 +15,8 @@ use app\components\widgets\Label;
 use app\models\Result3;
 use app\models\Rule3;
 use yii\base\Widget;
+use yii\helpers\ArrayHelper;
 
-use function array_filter;
 use function implode;
 
 final class Result extends Widget
@@ -27,20 +27,20 @@ final class Result extends Widget
     public string $separator = ' ';
 
     #[Override]
-    public function run(): ?string
+    public function run(): string
     {
         $result = $this->result;
         if ($result === null) {
-            return null;
+            return '';
         }
 
         if ($result->key === 'draw') {
             return $this->renderResult($result);
         }
 
-        return implode($this->separator, array_filter([
+        return implode($this->separator, ArrayHelper::withoutBlanks([
             $this->renderResult($result),
-            $this->renderTimeKO($result, $this->isKnockout, $this->rule),
+            $this->renderTimeKO($this->isKnockout, $this->rule),
         ]));
     }
 
@@ -52,11 +52,11 @@ final class Result extends Widget
         ]);
     }
 
-    private function renderTimeKO(Result3 $result, ?bool $isKnockout, ?Rule3 $rule): ?string
+    private function renderTimeKO(?bool $isKnockout, ?Rule3 $rule): ?string
     {
         if (
             $isKnockout === null ||
-            ($rule && $rule->key === 'nawabari')
+            ($rule !== null && $rule->key === 'nawabari')
         ) {
             return null;
         }

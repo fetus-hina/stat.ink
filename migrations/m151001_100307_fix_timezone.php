@@ -19,6 +19,8 @@ final class m151001_100307_fix_timezone extends Migration
             ['name' => 'Hawaii Time'],
             ['identifier' => 'Pacific/Honolulu'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m151001_100307_fix_timezone extends Migration
             ['name' => 'Hawaii'],
             ['identifier' => 'Pacific/Honolulu'],
         );
+
+        return true;
     }
 }

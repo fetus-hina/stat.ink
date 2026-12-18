@@ -22,6 +22,8 @@ final class m170709_184454_mode2_fest extends Migration
             'mode_id' => $this->key2id('mode2', 'fest'),
             'rule_id' => $this->key2id('rule2', 'nawabari'),
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -30,5 +32,7 @@ final class m170709_184454_mode2_fest extends Migration
         $modeId = $this->key2id('mode2', 'fest');
         $this->delete('mode_rule2', ['mode_id' => $modeId]);
         $this->delete('mode2', ['id' => $modeId]);
+
+        return true;
     }
 }

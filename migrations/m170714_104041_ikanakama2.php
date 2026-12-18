@@ -15,11 +15,15 @@ final class m170714_104041_ikanakama2 extends Migration
     public function up()
     {
         $this->addColumn('user', 'ikanakama2', $this->integer());
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropColumn('user', 'ikanakama2');
+
+        return true;
     }
 }

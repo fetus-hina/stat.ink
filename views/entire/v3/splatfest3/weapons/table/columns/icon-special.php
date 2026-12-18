@@ -20,5 +20,5 @@ return [
     'data-sort-value' => Yii::t('app-special3', $model->weapon->special->name ?? ''),
   ],
   'format' => 'raw',
-  'value' => static fn (Splatfest3StatsWeapon $model): string => Icon::s3special($model->weapon->special) ?? '',
+  'value' => static fn (Splatfest3StatsWeapon $model): string => Icon::s3Special($model->weapon->special) ?? '',
 ];

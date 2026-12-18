@@ -77,7 +77,7 @@ final class PasswordForm extends Model
             return;
         }
         $user = User::findOne(['screen_name' => $this->screen_name]);
-        if (!$user || !$user->validatePassword($this->password)) {
+        if ($user === null || !$user->validatePassword($this->password)) {
             $this->addError(
                 $attribute,
                 Yii::t('yii', '{attribute} is invalid.', ['attribute' => $this->getAttributeLabel('password')]),

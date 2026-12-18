@@ -19,7 +19,7 @@ use yii\web\Request as WebRequest;
 final class RemoteHostBehavior extends AttributeBehavior
 {
     /**
-     * @var array<string, string[]>
+     * @var array<string, string|list<string>>
      */
     #[Override]
     public $attributes = [

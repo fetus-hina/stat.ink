@@ -30,6 +30,8 @@ final class m160725_063530_utf16le extends Migration
             [ TypeHelper::instanceOf(Language::findOne(['lang' => 'es-MX']), Language::class)->id, $id, false ],
             [ TypeHelper::instanceOf(Language::findOne(['lang' => 'ja-JP']), Language::class)->id, $id, false ],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -38,5 +40,7 @@ final class m160725_063530_utf16le extends Migration
         $id = TypeHelper::instanceOf(Charset::findOne(['php_name' => 'UTF-16LE']), Charset::class)->id;
         $this->delete('language_charset', ['charset_id' => $id]);
         $this->delete('charset', ['id' => $id]);
+
+        return true;
     }
 }

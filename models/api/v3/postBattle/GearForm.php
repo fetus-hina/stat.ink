@@ -15,6 +15,8 @@ use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\helpers\CriticalSection;
 use app\components\helpers\GearConfiguration3Fingerprint;
+use app\components\helpers\TypeHelper;
+use app\components\validators\ArrayValidator;
 use app\components\validators\KeyValidator;
 use app\models\Ability3;
 use app\models\GearConfiguration3;
@@ -53,12 +55,13 @@ final class GearForm extends Model
                 'modelClass' => Ability3::class,
             ],
 
-            [['secondary_abilities'], 'each',
+            [['secondary_abilities'], ArrayValidator::class,
                 'message' => '{attribute} must be an array',
                 'rule' => Yii::createObject([
                     'class' => KeyValidator::class,
                     'modelClass' => Ability3::class,
                 ]),
+                'max' => 3,
             ],
         ];
     }
@@ -70,7 +73,7 @@ final class GearForm extends Model
         }
 
         $fingerprint = $this->calcFingerprint();
-        if (!$fingerprint) {
+        if ($fingerprint === '') {
             return null;
         }
 
@@ -81,7 +84,7 @@ final class GearForm extends Model
     {
         return GearConfiguration3Fingerprint::calc(
             null,
-            $this->primary_ability ? $this->findAbility($this->primary_ability) : null,
+            !TypeHelper::isBlank($this->primary_ability) ? $this->findAbility($this->primary_ability) : null,
             array_map(
                 fn (mixed $key): ?Ability3 => $this->findAbility($key),
                 array_values($this->getSecondaryAbilities()),
@@ -111,14 +114,14 @@ final class GearForm extends Model
     private function findOrCreateConfiguration(string $fingerprint): ?GearConfiguration3
     {
         $model = $this->findByFingerprint($fingerprint);
-        if ($model) {
+        if ($model !== null) {
             return $model;
         }
 
         $lock = CriticalSection::lock(__METHOD__, 60);
         try {
             $model = $this->findByFingerprint($fingerprint);
-            if ($model) {
+            if ($model !== null) {
                 return $model;
             }
 
@@ -127,7 +130,7 @@ final class GearForm extends Model
                     $model = Yii::createObject([
                         'class' => GearConfiguration3::class,
                         'fingerprint' => $fingerprint,
-                        'ability_id' => ($ability = $this->findAbility($this->primary_ability))
+                        'ability_id' => (($ability = $this->findAbility($this->primary_ability)) !== null)
                             ? $ability->id
                             : null,
                     ]);
@@ -142,7 +145,7 @@ final class GearForm extends Model
                         $model2 = Yii::createObject([
                             'class' => GearConfigurationSecondary3::class,
                             'config_id' => $model->id,
-                            'ability_id' => ($ability = $this->findAbility($key))
+                            'ability_id' => (($ability = $this->findAbility($key)) !== null)
                                 ? $ability->id
                                 : null,
                         ]);

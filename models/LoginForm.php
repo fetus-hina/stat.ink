@@ -71,7 +71,7 @@ final class LoginForm extends Model
         }
 
         $user = $this->getUser();
-        if (!$user || !$user->validatePassword($this->password)) {
+        if ($user === null || !$user->validatePassword($this->password)) {
             $this->addError(
                 $attribute,
                 Yii::t('app-user', 'Invalid {0} or {1}.', [
@@ -88,7 +88,7 @@ final class LoginForm extends Model
             return false;
         }
 
-        if (!$user = $this->getUser()) {
+        if (($user = $this->getUser()) === null) {
             return false;
         }
 
@@ -108,7 +108,7 @@ final class LoginForm extends Model
 
         return $appUser->login(
             $user,
-            $this->remember_me
+            (bool)$this->remember_me
                 ? UserAuthKey::VALID_PERIOD
                 : 0,
         );

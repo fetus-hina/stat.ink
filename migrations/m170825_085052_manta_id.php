@@ -15,11 +15,15 @@ final class m170825_085052_manta_id extends Migration
     public function safeUp()
     {
         $this->update('map2', ['splatnet' => 6], ['key' => 'manta']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('map2', ['splatnet' => null], ['key' => 'manta']);
+
+        return true;
     }
 }

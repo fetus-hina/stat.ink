@@ -34,6 +34,7 @@ use function preg_last_error_msg;
 use function preg_match;
 use function preg_replace;
 use function sprintf;
+use function str_starts_with;
 use function strcmp;
 use function strpos;
 use function strtolower;
@@ -51,7 +52,7 @@ final class CloudflareController extends Controller
 {
     public function actionUpdateIpRanges(): int
     {
-        if (!$addrList = $this->downloadIpRanges()) {
+        if ((($addrList = $this->downloadIpRanges()) ?? []) === []) {
             return 1;
         }
 
@@ -81,8 +82,8 @@ final class CloudflareController extends Controller
     private function downloadIpRanges(): ?array
     {
         $list = array_merge(
-            $this->downloadIpRangesFile('https://www.cloudflare.com/ips-v4', FILTER_FLAG_IPV4) ?: [],
-            $this->downloadIpRangesFile('https://www.cloudflare.com/ips-v6', FILTER_FLAG_IPV6) ?: [],
+            $this->downloadIpRangesFile('https://www.cloudflare.com/ips-v4', FILTER_FLAG_IPV4) ?? [],
+            $this->downloadIpRangesFile('https://www.cloudflare.com/ips-v6', FILTER_FLAG_IPV6) ?? [],
         );
 
         $removeNetmask = static fn (string $cidr): string => (($pos = strpos($cidr, '/')) === false)
@@ -111,7 +112,7 @@ final class CloudflareController extends Controller
                 ?: strcmp($a, $b);
         });
 
-        return $list ? ($list |> array_unique(...) |> array_values(...)) : null;
+        return $list !== [] ? ($list |> array_unique(...) |> array_values(...)) : null;
     }
 
     /**
@@ -147,9 +148,9 @@ final class CloudflareController extends Controller
             $text = $response->content;
             // With redirects, the headers of all the responses are collected; use the last one
             $contentTypes = (array)$response->headers->get('Content-Type', [], false);
-            $contentType = (string)(end($contentTypes) ?: '');
+            $contentType = TypeHelper::stringOrEmpty(end($contentTypes));
             $contentType = strtolower($contentType);
-            if (substr($contentType, 0, 10) !== 'text/plain') {
+            if (!str_starts_with($contentType, 'text/plain')) {
                 fwrite(STDERR, "Downloaded data looks not a plain text\n");
                 return null;
             }
@@ -159,11 +160,11 @@ final class CloudflareController extends Controller
                 ?? throw new RuntimeException(preg_last_error_msg());
             foreach (explode("\n", $text) as $line) {
                 $line = trim($line);
-                if (!$line) {
+                if ($line === '') {
                     continue;
                 }
 
-                if (!preg_match('#^([0-9a-f.:]+)/#i', $line, $match)) {
+                if (preg_match('#^([0-9a-f.:]+)/#i', $line, $match) !== 1) {
                     continue;
                 }
 

@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\EntireKnockoutAsset;
 use app\components\helpers\OgpHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Knockout3;
 use app\models\Lobby3;
@@ -43,7 +42,6 @@ EntireKnockoutAsset::register($this);
   <h1>
     <?= Html::encode($title) . "\n" ?>
   </h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <aside>

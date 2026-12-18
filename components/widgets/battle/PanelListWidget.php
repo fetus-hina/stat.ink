@@ -12,6 +12,7 @@ namespace app\components\widgets\battle;
 use Override;
 use RuntimeException;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use yii\base\Widget;
 use yii\bootstrap\Html;
@@ -99,7 +100,7 @@ final class PanelListWidget extends Widget
                 $ret[] = $tmp;
             }
         }
-        if ($ret) {
+        if ($ret !== []) {
             return Html::tag(
                 'table',
                 implode('', $ret),
@@ -111,7 +112,12 @@ final class PanelListWidget extends Widget
 
     protected function renderTitleLink(): string
     {
-        if (!$this->titleLink || !$this->titleLinkText) {
+        if (
+            $this->titleLink === null ||
+            $this->titleLink === '' ||
+            $this->titleLink === [] ||
+            TypeHelper::isBlank($this->titleLinkText)
+        ) {
             return '';
         }
         return Html::a(
@@ -131,7 +137,7 @@ final class PanelListWidget extends Widget
 
     protected function renderFeedLink(): string
     {
-        if (!$this->feedLink) {
+        if (TypeHelper::isBlankOrEmptyArray($this->feedLink)) {
             return '';
         }
         return Html::a(

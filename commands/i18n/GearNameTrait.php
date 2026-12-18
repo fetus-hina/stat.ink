@@ -9,17 +9,17 @@ declare(strict_types=1);
 
 namespace app\commands\i18n;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use app\components\helpers\I18n as I18nHelper;
 use app\models\Gear2;
 
 use function array_filter;
 use function dirname;
 use function file_put_contents;
-use function gmdate;
 use function implode;
 use function str_replace;
 use function strcmp;
-use function time;
 use function uksort;
 use function vsprintf;
 
@@ -67,7 +67,8 @@ trait GearNameTrait
         $file[] = '<?php';
         $file[] = '';
         $file[] = '/**';
-        $file[] = ' * @copyright Copyright (C) 2015-' . gmdate('Y', time() + 9 * 3600) . ' AIZAWA Hina';
+        $year = new DateTimeImmutable('now', new DateTimeZone('Asia/Tokyo'))->format('Y');
+        $file[] = ' * @copyright Copyright (C) 2015-' . $year . ' AIZAWA Hina';
         $file[] = ' * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT';
         $file[] = ' */';
         $file[] = '';

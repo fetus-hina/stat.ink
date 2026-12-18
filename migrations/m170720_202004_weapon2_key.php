@@ -22,6 +22,8 @@ final class m170720_202004_weapon2_key extends Migration
             'ALTER TABLE {{death_reason2}} ' .
             'ALTER COLUMN [[key]] SET DATA TYPE VARCHAR(32)',
         );
+
+        return true;
     }
 
     #[Override]
@@ -35,5 +37,7 @@ final class m170720_202004_weapon2_key extends Migration
             'ALTER TABLE {{death_reason2}} ' .
             'ALTER COLUMN [[key]] SET DATA TYPE VARCHAR(16)',
         );
+
+        return true;
     }
 }

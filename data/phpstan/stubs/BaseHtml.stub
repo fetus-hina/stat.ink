@@ -1,0 +1,37 @@
+<?php
+
+namespace yii\helpers;
+
+// Types the options of cssFile() and jsFile() as the tag attributes, and cssStyleFromArray() as its
+// description says: the properties to their values, and null for no style. yii\helpers\Html of the
+// app overrides them, which strict-rules wants to take the same types (#2193).
+//
+// See Connection.stub for why the class has neither a PHPDoc nor a parent.
+class BaseHtml
+{
+    /**
+     * @param array<mixed>|string $url
+     * @param array<string, mixed> $options
+     * @return string
+     */
+    public static function cssFile($url, $options = [])
+    {
+    }
+
+    /**
+     * @param string $url
+     * @param array<string, mixed> $options
+     * @return string
+     */
+    public static function jsFile($url, $options = [])
+    {
+    }
+
+    /**
+     * @param array<string, string> $style
+     * @return string|null
+     */
+    public static function cssStyleFromArray(array $style)
+    {
+    }
+}

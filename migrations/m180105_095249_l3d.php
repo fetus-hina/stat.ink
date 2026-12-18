@@ -27,11 +27,15 @@ final class m180105_095249_l3d extends Migration
             null,
             301,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('l3reelgun_d');
+
+        return true;
     }
 }

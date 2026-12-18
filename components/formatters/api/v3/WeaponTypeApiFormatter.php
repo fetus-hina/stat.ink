@@ -18,7 +18,7 @@ final class WeaponTypeApiFormatter
      */
     public static function toJson(?WeaponType3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

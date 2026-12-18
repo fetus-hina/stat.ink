@@ -9,27 +9,30 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use DateInterval;
+use DateTimeImmutable;
+use DateTimeZone;
 use Override;
-use RuntimeException;
+use UnexpectedValueException;
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\DateTimeLocal;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
 use yii\db\ActiveRecord;
+use yii\helpers\ArrayHelper;
 
 use function array_filter;
 use function array_map;
 use function array_merge;
-use function date;
 use function in_array;
 use function is_array;
 use function is_scalar;
-use function mktime;
 use function preg_match;
 use function sprintf;
-use function strtotime;
+use function str_starts_with;
 use function substr;
 use function trim;
 
@@ -110,10 +113,10 @@ final class BattleFilterForm extends Model
             [['rule'], 'exist',
                 'targetClass' => Rule::class,
                 'targetAttribute' => 'key',
-                'when' => fn (): bool => substr($this->rule ?? '', 0, 1) !== '@',
+                'when' => fn (): bool => !str_starts_with(TypeHelper::stringOrEmpty($this->rule), PrefixedKey::GAME_MODE),
             ],
             [['rule'], 'validateGameMode',
-                'when' => fn (): bool => substr($this->rule ?? '', 0, 1) === '@',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->rule), PrefixedKey::GAME_MODE),
             ],
             [['map'], 'exist',
                 'targetClass' => Map::class,
@@ -122,35 +125,35 @@ final class BattleFilterForm extends Model
             [['weapon'], 'exist',
                 'targetClass' => Weapon::class,
                 'targetAttribute' => 'key',
-                'when' => fn (): bool => !in_array(substr($this->weapon ?? '', 0, 1), ['@', '+', '*', '~'], true),
+                'when' => fn (): bool => PrefixedKey::split(TypeHelper::stringOrEmpty($this->weapon), ...PrefixedKey::WEAPON_PREFIXES)[0] === '',
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => WeaponType::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '@',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->weapon), PrefixedKey::WEAPON_TYPE),
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Subweapon::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '+',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->weapon), PrefixedKey::SUB_WEAPON),
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Special::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '*',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->weapon), PrefixedKey::SPECIAL_WEAPON),
             ],
             [['weapon'], 'validateRepresentativeWeapon',
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '~',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->weapon), PrefixedKey::MAIN_WEAPON),
             ],
             [['rank'], 'exist',
                 'targetClass' => Rank::class, 'targetAttribute' => 'key',
-                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) !== '~',
+                'when' => fn (): bool => !str_starts_with(TypeHelper::stringOrEmpty($this->rank), PrefixedKey::RANK_GROUP),
             ],
             [['rank'], 'validateRankGroup',
-                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) === '~',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->rank), PrefixedKey::RANK_GROUP),
             ],
             [['result'], 'boolean', 'trueValue' => 'win', 'falseValue' => 'lose'],
             [['term'], 'in',
@@ -169,7 +172,7 @@ final class BattleFilterForm extends Model
                         'term',
                     ],
                     array_map(
-                        static fn (SplatoonVersion $a): string => 'v' . $a->tag,
+                        static fn (SplatoonVersion $a): string => PrefixedKey::join(PrefixedKey::VERSION, $a->tag),
                         SplatoonVersion::find()->all(),
                     ),
                 ),
@@ -242,8 +245,8 @@ final class BattleFilterForm extends Model
 
     public function validateGameMode(string $attr, mixed $params): void
     {
-        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
-        $isExist = !!GameMode::findOne(['key' => $value]);
+        $value = substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)), 1);
+        $isExist = GameMode::findOne(['key' => $value]) !== null;
         if (!$isExist) {
             $this->addError(
                 $attr,
@@ -259,8 +262,8 @@ final class BattleFilterForm extends Model
      */
     public function validateWeapon(string $attr, mixed $params): void
     {
-        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
-        $isExist = !!$params['modelClass']::findOne(['key' => $value]);
+        $value = substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)), 1);
+        $isExist = $params['modelClass']::findOne(['key' => $value]) !== null;
         if (!$isExist) {
             $this->addError(
                 $attr,
@@ -273,7 +276,7 @@ final class BattleFilterForm extends Model
 
     public function validateRepresentativeWeapon(string $attr, mixed $params): void
     {
-        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
+        $value = substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)), 1);
         $count = Weapon::find()
             ->andWhere('{{weapon}}.[[id]] = {{weapon}}.[[main_group_id]]')
             ->andWhere(['key' => $value])
@@ -290,7 +293,7 @@ final class BattleFilterForm extends Model
 
     public function validateRankGroup(string $attr, mixed $params): void
     {
-        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
+        $value = substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)), 1);
         $count = RankGroup::find()
             ->andWhere(['key' => $value])
             ->count();
@@ -306,14 +309,14 @@ final class BattleFilterForm extends Model
 
     public function validateTimezone(string $attr, mixed $params): void
     {
-        $value = $this->$attr;
+        $value = ArrayHelper::getValue($this, $attr);
         if (is_scalar($value) && !TypeHelper::isBlank($value)) {
-            $c = Timezone::find()->where(['identifier' => $value])->orderBy(null)->count();
+            $c = Timezone::find()->where(['identifier' => $value])->count();
             if ((int)$c === 1) {
                 return;
             }
         }
-        $this->$attr = Yii::$app->timeZone;
+        Yii::configure($this, [$attr => Yii::$app->timeZone]);
     }
 
     /**
@@ -340,73 +343,76 @@ final class BattleFilterForm extends Model
             }
         }
 
-        $now = DateTimeHelper::requestTime();
+        $now = DateTimeHelper::now();
         $tz = Yii::$app->timeZone;
+        // The query reads the terms in the filter's time zone; the permalink writes them in the application's
+        $filterTz = Timezone::findDateTimeZone($this->timezone);
+        $filterNow = $now->setTimezone($filterTz);
+        $format = static fn (DateTimeImmutable $time): string => $time
+            ->setTimezone(new DateTimeZone($tz))
+            ->format('Y-m-d H:i:s');
+        $parse = static fn (?string $value): DateTimeImmutable => (
+            DateTimeHelper::parse($value) ?? throw new UnexpectedValueException('Invalid date')
+        )->setTimezone(new DateTimeZone($tz));
         switch ($this->term) {
             case 'this-period':
-                $t = BattleHelper::periodToRange(BattleHelper::calcPeriod($now), 180);
+                $t = BattleHelper::periodToRange(BattleHelper::calcPeriod($now->getTimestamp()), 180);
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d H:i:s', $t[0]));
-                $push('term_to', date('Y-m-d H:i:s', $now));
+                $push('term_from', $format(DateTimeHelper::fromTimestamp($t[0])));
+                $push('term_to', $format($now));
                 $push('timezone', $tz);
                 break;
 
             case 'last-period':
-                $t = BattleHelper::periodToRange(BattleHelper::calcPeriod($now - 14400), 180);
+                $t = BattleHelper::periodToRange(BattleHelper::calcPeriod($now->getTimestamp() - 14400), 180);
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d H:i:s', $t[0]));
-                $push('term_to', date('Y-m-d H:i:s', $t[1] - 1));
+                $push('term_from', $format(DateTimeHelper::fromTimestamp($t[0])));
+                $push('term_to', $format(DateTimeHelper::fromTimestamp($t[1] - 1)));
                 $push('timezone', $tz);
                 break;
 
             case '24h':
-                $push('term', 'term');
-                $push('term_from', date('Y-m-d H:i:s', $now - 86400));
-                $push('term_to', date('Y-m-d H:i:s', $now));
-                $push('timezone', $tz);
-                break;
-
             case 'today':
+                // Up to now
+                [$from] = DateTimeHelper::termRange($this->term === '24h' ? '24h' : 'today', $filterNow);
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d 00:00:00', $now));
-                $push('term_to', date('Y-m-d H:i:s', $now));
+                $push('term_from', $format($from));
+                $push('term_to', $format($now));
                 $push('timezone', $tz);
                 break;
 
             case 'yesterday':
-                $t = TypeHelper::int(mktime(12, 0, 0, (int)date('n', $now), (int)date('j', $now) - 1, (int)date('Y', $now)));
+                // The term filter includes term_to, so the day ends one second before the next day
+                [$from, $to] = DateTimeHelper::termRange('yesterday', $filterNow);
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d 00:00:00', $t));
-                $push('term_to', date('Y-m-d 23:59:59', $t));
+                $push('term_from', $format($from));
+                $push('term_to', $format($to->sub(new DateInterval('PT1S'))));
                 $push('timezone', $tz);
                 break;
 
             case 'term':
+                // Either end may be blank; the query ignores a missing end
                 $push('term', 'term');
-                $push(
-                    'term_from',
-                    date('Y-m-d H:i:s', ($this->term_from ?? '') |> strtotime(...) |> TypeHelper::int(...)),
-                );
-                $push(
-                    'term_to',
-                    date('Y-m-d H:i:s', ($this->term_to ?? '') |> strtotime(...) |> TypeHelper::int(...)),
-                );
+                foreach (['term_from' => $this->term_from, 'term_to' => $this->term_to] as $key => $value) {
+                    $time = DateTimeHelper::parse(TypeHelper::stringOrNull($value), $filterTz);
+                    if ($time !== null) {
+                        $push($key, $format($time));
+                    }
+                }
                 $push('timezone', $tz);
                 break;
 
             default:
-                if (preg_match('/^last-(\d+)-battles/', $this->term ?? '', $match)) {
+                if (preg_match('/^last-(\d+)-battles/', $this->term ?? '', $match) === 1) {
                     $range = BattleHelper::getNBattlesRange($this, (int)$match[1]);
-                    if (!$range || $range['min_id'] < 1 || $range['max_id'] < 1) {
+                    if ($range === null || !$range->hasValidIds()) {
                         break;
                     }
                     $push('term', 'term');
-                    $minAt = strtotime($range['min_at']) ?: throw new RuntimeException('Invalid min_at');
-                    $maxAt = strtotime($range['max_at']) ?: throw new RuntimeException('Invalid max_at');
-                    $push('term_from', date('Y-m-d H:i:s', $minAt));
-                    $push('term_to', date('Y-m-d H:i:s', $maxAt));
+                    $push('term_from', $format($parse($range->minAt)));
+                    $push('term_to', $format($parse($range->maxAt)));
                     $push('timezone', $tz);
-                } elseif (preg_match('/^v\d+/', $this->term ?? '')) {
+                } elseif (preg_match('/^v\d+/', $this->term ?? '') === 1) {
                     $push('term', $this->term);
                 }
                 break;

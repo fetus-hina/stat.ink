@@ -22,6 +22,7 @@ use app\models\Species3;
 use app\models\Weapon3;
 use app\models\Weapon3Alias;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 
 use function array_keys;
@@ -132,7 +133,7 @@ final class PlayerForm extends Model
                 [
                     'class' => $isTricolor ? BattleTricolorPlayer3::class : BattlePlayer3::class,
                     'battle_id' => $battle->id,
-                    'is_me' => (bool)($isOurTeam && self::boolVal($this->me)),
+                    'is_me' => $isOurTeam && self::boolVal($this->me) === true,
                     'rank_in_team' => self::intVal($this->rank_in_team),
                     'name' => self::strVal($this->name),
                     'number' => self::hashNumberVal($this->number),
@@ -145,9 +146,9 @@ final class PlayerForm extends Model
                     'special' => self::intVal($this->special),
                     'is_disconnected' => self::boolVal($this->disconnected),
                     'splashtag_title_id' => self::splashtagTitle($this->splashtag_title),
-                    'headgear_id' => $this->gearConfiguration($this->gearsForm ? $this->gearsForm->headgearForm : null),
-                    'clothing_id' => $this->gearConfiguration($this->gearsForm ? $this->gearsForm->clothingForm : null),
-                    'shoes_id' => $this->gearConfiguration($this->gearsForm ? $this->gearsForm->shoesForm : null),
+                    'headgear_id' => $this->gearConfiguration($this->gearsForm !== null ? $this->gearsForm->headgearForm : null),
+                    'clothing_id' => $this->gearConfiguration($this->gearsForm !== null ? $this->gearsForm->clothingForm : null),
+                    'shoes_id' => $this->gearConfiguration($this->gearsForm !== null ? $this->gearsForm->shoesForm : null),
                     'is_crowned' => self::boolVal($this->crown),
                     'crown_id' => self::key2id($this->crown_type, Crown3::class),
                     'species_id' => self::key2id($this->species, Species3::class),
@@ -164,12 +165,12 @@ final class PlayerForm extends Model
         );
 
         // If only having a crown is specified, it is considered to be the crown of X
-        if ($model->is_crowned && !$model->crown_id) {
+        if ($model->is_crowned === true && $model->crown_id === null) {
             $model->crown_id = self::key2id('x', Crown3::class);
         }
 
         // If the crown is specified, it is crowned
-        if ($model->crown_id) {
+        if ($model->crown_id !== null) {
             $model->is_crowned = true;
         }
 
@@ -189,7 +190,7 @@ final class PlayerForm extends Model
             return;
         }
 
-        $data = $this->$attribute;
+        $data = ArrayHelper::getValue($this, $attribute);
         if ($data === null || $data === '') {
             return;
         }
@@ -215,8 +216,8 @@ final class PlayerForm extends Model
 
     private function gearConfiguration(?GearForm $form): ?int
     {
-        $model = $form ? $form->save() : null;
-        return $model ? (int)$model->id : null;
+        $model = $form !== null ? $form->save() : null;
+        return $model !== null ? (int)$model->id : null;
     }
 
     private static function isTricolor(Battle3 $battle): bool
@@ -226,7 +227,7 @@ final class PlayerForm extends Model
             ->limit(1)
             ->one();
 
-        return $tricolor &&
+        return $tricolor !== null &&
             $battle->rule_id !== null &&
             (int)$tricolor->id === (int)$battle->rule_id;
     }

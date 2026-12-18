@@ -27,6 +27,8 @@ final class m190729_120625_user_email extends Migration
                 ])),
             'email_lang_id' => (string)$this->pkRef('language')->null(),
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -36,5 +38,7 @@ final class m190729_120625_user_email extends Migration
             'email',
             'email_lang_id',
         ]);
+
+        return true;
     }
 }

@@ -9,14 +9,13 @@ declare(strict_types=1);
 
 namespace tests\actions\entire\weapons2;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\actions\entire\weapons2\WeaponEntry;
 
 final class WeaponEntryTest extends Unit
 {
-    /**
-     * @dataProvider inkPerformanceProvider
-     */
+    #[DataProvider('inkPerformanceProvider')]
     public function testInkPerformance(float $avgInked, float $avgDeath, ?float $expected): void
     {
         $actual = WeaponEntry::inkPerformance($avgInked, $avgDeath);

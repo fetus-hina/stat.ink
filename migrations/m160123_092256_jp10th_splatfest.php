@@ -24,6 +24,8 @@ final class m160123_092256_jp10th_splatfest extends Migration
 
         $this->update('splatfest_team', ['color_hue' => 110], ['fest_id' => $festId, 'team_id' => 1]);
         $this->update('splatfest_team', ['color_hue' => 22], ['fest_id' => $festId, 'team_id' => 2]);
+
+        return true;
     }
 
     #[Override]
@@ -35,5 +37,7 @@ final class m160123_092256_jp10th_splatfest extends Migration
         ]), Splatfest::class)->id;
 
         $this->update('splatfest_team', ['color_hue' => null], ['fest_id' => $festId]);
+
+        return true;
     }
 }

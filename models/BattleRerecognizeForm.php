@@ -10,15 +10,16 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\IntegerRange;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function array_find;
 use function array_keys;
 use function array_merge;
 use function count;
-use function gmdate;
 use function is_array;
 use function is_string;
 use function json_decode;
@@ -82,17 +83,18 @@ final class BattleRerecognizeForm extends Model
 
     public function validateArrayOfPlayers(string $attr, mixed $params): void
     {
-        if (!is_array($this->$attr)) {
+        $value = ArrayHelper::getValue($this, $attr);
+        if (!is_array($value)) {
             $this->addError($attr, "{$attr} should be array");
             return;
         }
 
-        if (!$this->$attr || count($this->$attr) > 8) {
+        if ($value === [] || count($value) > 8) {
             $this->addError($attr, "{$attr} size error");
             return;
         }
 
-        foreach ($this->$attr as $i => $row) {
+        foreach ($value as $i => $row) {
             if (!is_array($row)) {
                 $this->addError($attr, "{$attr}.{$i} is not an object");
                 return;
@@ -135,9 +137,9 @@ final class BattleRerecognizeForm extends Model
         $my = new BattleRerecognizePlayerForm();
         $my->attributes = $this->getMyData() ?? [];
         $weapon = $my->weaponModel;
-        $rank = $my->rank ? Rank::findOne(['key' => $my->rank]) : null;
+        $rank = !TypeHelper::isBlank($my->rank) ? Rank::findOne(['key' => $my->rank]) : null;
 
-        if (!$battle = $this->getBattle()) {
+        if (($battle = $this->getBattle()) === null) {
             return false;
         }
 
@@ -152,27 +154,32 @@ final class BattleRerecognizeForm extends Model
             'my_point' => $my->point,
         ];
 
-        if (!$battle->dirtyAttributes && !$this->playersChanged) {
+        if ($battle->dirtyAttributes === [] && !$this->playersChanged) {
             return true;
         }
 
-        $uaVariables = $battle->ua_variables;
+        // ua_variables of Splatoon 1 holds a JSON string in the jsonb column, so it is read and written as mixed
+        $uaVariables = $battle->getAttribute('ua_variables');
         $uaVariables = is_string($uaVariables) ? json_decode($uaVariables, true) : $uaVariables;
-        $battle->ua_variables = json_encode(
+        $battle->setAttribute('ua_variables', json_encode(
             array_merge(
                 is_array($uaVariables) ? $uaVariables : [],
                 [
-                    'rerecognized_agent' => sprintf('%s/%s', $this->agent ?: 'unknown', $this->agent_version ?: 'unknown'),
-                    'rerecognized_at' => gmdate('Y-m-d\TH:i:sP', TypeHelper::int($this->recognition_at)),
+                    'rerecognized_agent' => sprintf(
+                        '%s/%s',
+                        TypeHelper::nonEmptyStringOrNull($this->agent) ?? 'unknown',
+                        TypeHelper::nonEmptyStringOrNull($this->agent_version) ?? 'unknown',
+                    ),
+                    'rerecognized_at' => DateTimeFormatter::unixTimeToString(TypeHelper::int($this->recognition_at)),
                 ],
             ),
             JSON_THROW_ON_ERROR,
-        );
+        ));
 
         foreach (array_keys($battle->dirtyAttributes) as $k) {
             if ($k === 'weapon_id') {
                 printf(
-                    "[%d] %s = %s(%d) -> %s(%d)\n",
+                    "[%s] %s = %s(%s) -> %s(%s)\n",
                     $this->id,
                     $k,
                     Weapon::findOne(['id' => $battle->getOldAttribute($k)])->key ?? null,
@@ -182,11 +189,11 @@ final class BattleRerecognizeForm extends Model
                 );
             } else {
                 printf(
-                    "[%d]  %s = %s -> %s\n",
+                    "[%s]  %s = %s -> %s\n",
                     $this->id,
                     $k,
                     TypeHelper::stringOrNull($battle->getOldAttribute($k)) ?? '',
-                    TypeHelper::stringOrEmpty($battle->$k),
+                    TypeHelper::stringOrEmpty(ArrayHelper::getValue($battle, $k)),
                 );
             }
         }
@@ -210,8 +217,8 @@ final class BattleRerecognizeForm extends Model
             $form = new BattleRerecognizePlayerForm();
             $form->attributes = $player;
 
-            $weapon = $form->weapon ? Weapon::findOne(['key' => $form->weapon]) : null;
-            $rank = $form->rank ? Rank::findOne(['key' => $form->rank]) : null;
+            $weapon = !TypeHelper::isBlank($form->weapon) ? Weapon::findOne(['key' => $form->weapon]) : null;
+            $rank = !TypeHelper::isBlank($form->rank) ? Rank::findOne(['key' => $form->rank]) : null;
             $model = BattlePlayer::findOne([
                 'battle_id' => $this->id,
                 'is_my_team' => $form->team === 'my',
@@ -230,14 +237,14 @@ final class BattleRerecognizeForm extends Model
                 'point' => $form->point,
             ];
 
-            if (!$model->dirtyAttributes) {
+            if ($model->dirtyAttributes === []) {
                 continue;
             }
 
             foreach (array_keys($model->dirtyAttributes) as $k) {
                 if ($k === 'weapon_id') {
                     printf(
-                        "<%d:%d> %s = %s(%d) -> %s(%d)\n",
+                        "<%s:%s> %s = %s(%s) -> %s(%s)\n",
                         $this->id,
                         $i,
                         $k,
@@ -248,12 +255,12 @@ final class BattleRerecognizeForm extends Model
                     );
                 } else {
                     printf(
-                        "<%d:%d> %s = %s -> %s\n",
+                        "<%s:%s> %s = %s -> %s\n",
                         $this->id,
                         $i,
                         $k,
                         TypeHelper::stringOrNull($model->getOldAttribute($k)) ?? '',
-                        TypeHelper::stringOrEmpty($model->$k),
+                        TypeHelper::stringOrEmpty(ArrayHelper::getValue($model, $k)),
                     );
                 }
             }

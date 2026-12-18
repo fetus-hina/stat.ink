@@ -35,10 +35,15 @@ final class BowserAsset extends AssetBundle
     public function init(): void
     {
         parent::init();
-        $this->publishOptions['filter'] = [$this, 'filterIsUsableAssets'];
+        $this->publishOptions['beforeCopy'] = $this->isUsableAsset(...);
     }
 
-    public function filterIsUsableAssets(string $path): bool
+    /**
+     * The license and the JavaScript files at the top of the package, but no hidden files
+     *
+     * This replaces the beforeCopy of AssetManager, which skips the files whose names start with a dot.
+     */
+    private function isUsableAsset(string $path): bool
     {
         $prefix = Yii::getAlias(TypeHelper::string($this->sourcePath));
         if (!str_starts_with($path, $prefix)) {
@@ -50,6 +55,6 @@ final class BowserAsset extends AssetBundle
             return true;
         }
 
-        return (bool)preg_match('![^/]+\.js$!i', $path);
+        return (bool)preg_match('!^[^/.][^/]*\.js$!i', $path);
     }
 }

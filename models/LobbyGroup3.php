@@ -58,6 +58,9 @@ final class LobbyGroup3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Lobby3>
+     */
     public function getLobby3s(): ActiveQuery
     {
         return $this->hasMany(Lobby3::class, ['group_id' => 'id']);

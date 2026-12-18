@@ -27,6 +27,8 @@ final class m170811_110211_weapon2_parashelter extends Migration
             'parashelter',
             'parashelter',
         );
+
+        return true;
     }
 
     #[Override]
@@ -34,5 +36,7 @@ final class m170811_110211_weapon2_parashelter extends Migration
     {
         $this->downWeapon('heroshelter_replica');
         $this->downWeapon('parashelter');
+
+        return true;
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace tests\helpers;
 
 use Codeception\Test\Unit;
+use DateTimeImmutable;
 use DateTimeZone;
 use app\components\helpers\DateTimeFormatter;
 
@@ -34,24 +35,45 @@ final class DateTimeFormatterTest extends Unit
         );
     }
 
-    public function testJsonArrayShape(): void
+    public function testUnixTimeToJsonTime(): void
     {
-        $arr = DateTimeFormatter::unixTimeToJsonArray(1609556645);
         $this->assertSame(
             [
                 'time' => 1609556645,
                 'iso8601' => '2021-01-02T03:04:05+00:00',
             ],
-            $arr,
+            DateTimeFormatter::unixTimeToJsonTime(1609556645)->jsonSerialize(),
+        );
+        $this->assertSame(
+            [
+                'time' => 1609556645,
+                'iso8601' => '2021-01-02T12:04:05+09:00',
+            ],
+            DateTimeFormatter::unixTimeToJsonTime(1609556645, new DateTimeZone('Asia/Tokyo'))->jsonSerialize(),
         );
     }
 
-    public function testJsonArrayDropsFractionalPartFromTime(): void
+    public function testDateTimeToJsonTimeDropsFractionalSeconds(): void
     {
-        // The "time" field is documented as integer seconds even when the input is a float.
-        $arr = DateTimeFormatter::unixTimeToJsonArray(1609556645.987);
-        $this->assertSame(1609556645, $arr['time']);
-        // unixTimeToJsonArray casts to int before formatting, so iso8601 has no fractional part.
-        $this->assertSame('2021-01-02T03:04:05+00:00', $arr['iso8601']);
+        $time = new DateTimeImmutable('2021-01-02T12:04:05.5+09:00');
+        $this->assertSame(
+            [
+                'time' => 1609556645,
+                'iso8601' => '2021-01-02T03:04:05+00:00',
+            ],
+            DateTimeFormatter::dateTimeToJsonTime($time)->jsonSerialize(),
+        );
+        $this->assertSame(
+            [
+                'time' => 1609556645,
+                'iso8601' => '2021-01-02T12:04:05+09:00',
+            ],
+            DateTimeFormatter::dateTimeToJsonTime($time, new DateTimeZone('Asia/Tokyo'))->jsonSerialize(),
+        );
+    }
+
+    public function testDateTimeToJsonTimeKeepsNull(): void
+    {
+        $this->assertNull(DateTimeFormatter::dateTimeToJsonTime(null));
     }
 }

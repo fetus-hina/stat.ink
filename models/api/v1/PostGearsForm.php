@@ -10,7 +10,9 @@ declare(strict_types=1);
 namespace app\models\api\v1;
 
 use Override;
+use Yii;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 final class PostGearsForm extends Model
 {
@@ -30,31 +32,31 @@ final class PostGearsForm extends Model
 
     public function validateHeadgear(string $attribute, mixed $params): void
     {
-        $this->validateGear(PostHeadgearForm::class, $attribute, $params);
+        $this->validateGear(PostHeadgearForm::class, $attribute);
     }
 
     public function validateClothing(string $attribute, mixed $params): void
     {
-        $this->validateGear(PostClothingForm::class, $attribute, $params);
+        $this->validateGear(PostClothingForm::class, $attribute);
     }
 
     public function validateShoes(string $attribute, mixed $params): void
     {
-        $this->validateGear(PostShoesForm::class, $attribute, $params);
+        $this->validateGear(PostShoesForm::class, $attribute);
     }
 
     /**
      * @param class-string<BaseGearForm> $klass
      */
-    private function validateGear(string $klass, string $attribute, mixed $params): void
+    private function validateGear(string $klass, string $attribute): void
     {
         if ($this->hasErrors($attribute)) {
             return;
         }
         $form = new $klass();
-        $form->load(InputValueHelper::attributesOf($this->$attribute), '');
+        $form->load(InputValueHelper::attributesOf(ArrayHelper::getValue($this, $attribute)), '');
         if ($form->validate()) {
-            $this->$attribute = $form;
+            Yii::configure($this, [$attribute => $form]);
             return;
         }
         foreach ($form->getErrors() as $key => $values) {

@@ -41,7 +41,7 @@ final class UserStatMonthlyReportAction extends BaseAction
         $db->createCommand("SET TIMEZONE TO 'Etc/UTC'")->execute();
 
         $user = User::findOne(['screen_name' => Yii::$app->request->get('screen_name')]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
         $this->user = $user;
@@ -113,9 +113,7 @@ final class UserStatMonthlyReportAction extends BaseAction
         $prev = $from->sub(new DateInterval('P1M'));
 
         // クエリ可能な最大日時
-        $upperBound = new DateTimeImmutable()
-            ->setTimezone($tz)
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $upperBound = DateTimeHelper::now()->setTimezone($tz);
 
         // クエリ可能な最小日時
         $lowerBound = new DateTimeImmutable()

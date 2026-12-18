@@ -20,12 +20,9 @@ use function sprintf;
 
 trait AbstractTrait
 {
-    /**
-     * @return array<string, mixed>
-     */
-    private function getStats(Connection $db, User $user, ?SalmonSchedule3 $schedule): array
+    private function getStats(Connection $db, User $user, ?SalmonSchedule3 $schedule): Salmon3Summary
     {
-        $waves = $schedule?->is_eggstra_work ? 5 : 3;
+        $waves = $schedule?->is_eggstra_work === true ? 5 : 3;
         // An aggregate query without GROUP BY always returns a row
         $row = new Query()
             ->select([
@@ -115,17 +112,19 @@ trait AbstractTrait
                 ['not', ['{{%salmon3}}.[[clear_waves]]' => null]],
             ])
             ->andWhere(
-                $schedule
+                $schedule !== null
                     ? ['{{%salmon3}}.[[schedule_id]]' => $schedule->id]
                     : ['{{%salmon3}}.[[is_eggstra_work]]' => false],
             )
             ->andWhere(
-                $schedule?->is_eggstra_work
+                $schedule?->is_eggstra_work === true
                     ? 'TRUE'
                     : ['not', ['{{%salmon3}}.[[danger_rate]]' => null]],
             )
             ->one($db);
 
-        return $row !== false ? $row : throw new LogicException('The aggregate query returned no rows');
+        return Salmon3Summary::fromRow(
+            $row !== false ? $row : throw new LogicException('The aggregate query returned no rows'),
+        );
     }
 }

@@ -29,7 +29,7 @@ AppAsset::register($this);
 Yii::$app->theme->registerAssets($this);
 
 $flashes = Yii::$app->getSession()->getAllFlashes();
-if ($flashes) {
+if ($flashes !== []) {
   BootstrapNotifyAsset::register($this);
   foreach ($flashes as $key => $messages) {
     if (is_array($messages)) {
@@ -128,7 +128,7 @@ $isApple = str_contains($ua, 'iPad') || str_contains($ua, 'iPhone') || str_conta
         'id' => 'timezone-dialog',
       ]) . "\n" ?>
       <?= CookieAlert::widget() . "\n" ?>
-<?php if (Yii::$app->user->identity) { ?>
+<?php if (Yii::$app->user->identity !== null) { ?>
       <?= CreateBattleWidget::widget([
         'id' => 'create-battle3-modal',
       ]) . "\n" ?>

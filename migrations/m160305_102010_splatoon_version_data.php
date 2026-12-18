@@ -26,11 +26,15 @@ final class m160305_102010_splatoon_version_data extends Migration
             [ '2.5.0', '2.5.0', '2016-01-20T10:00:00+09:00' ],
             [ '2.6.0', '2.6.0', '2016-03-09T10:00:00+09:00' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('splatoon_version');
+
+        return true;
     }
 }

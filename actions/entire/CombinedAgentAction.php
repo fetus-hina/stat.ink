@@ -9,13 +9,11 @@ declare(strict_types=1);
 
 namespace app\actions\entire;
 
-use DateInterval;
-use DateTime;
-use DateTimeZone;
 use Override;
 use ParagonIE\ConstantTime\Base32;
 use RangeException;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\AgentGroup;
 use app\models\EntireCombinedAgentForm;
@@ -69,6 +67,9 @@ final class CombinedAgentAction extends Action
 
         return $this->controller->render('combined-agent', [
             'group' => $this->agentGroup,
+            'maps' => $this->agentGroup->getAgentGroupMaps()
+                ->orderBy(['{{agent_group_map}}.[[agent_name]]' => SORT_ASC])
+                ->all(),
             'name' => $name,
             'posts' => $this->postStats,
         ]);
@@ -106,21 +107,15 @@ final class CombinedAgentAction extends Action
         }
 
         // 歯抜けデータの処理
-        $minDate = $ret ? ($ret |> array_keys(...) |> min(...)) : '1970-01-01';
-        $maxDate = $ret ? ($ret |> array_keys(...) |> max(...)) : '1970-01-01';
+        $minDate = $ret !== [] ? ($ret |> array_keys(...) |> min(...)) : '1970-01-01';
+        $maxDate = $ret !== [] ? ($ret |> array_keys(...) |> max(...)) : '1970-01-01';
         if ($minDate !== $maxDate) {
-            $min = new DateTime($minDate, new DateTimeZone('Etc/GMT-6'));
-            $max = new DateTime($maxDate, new DateTimeZone('Etc/GMT-6'));
-            while ($min->format('U') < $max->format('U')) {
-                $min->add(new DateInterval('P1D'));
-                $d = $min->format('Y-m-d');
-                if (!isset($ret[$d])) {
-                    $ret[$d] = [
-                        'date' => $d,
-                        'battle' => 0,
-                        'user' => 0,
-                    ];
-                }
+            foreach (DateTimeHelper::dateRange($minDate, $maxDate) as $d) {
+                $ret[$d] ??= [
+                    'date' => $d,
+                    'battle' => 0,
+                    'user' => 0,
+                ];
             }
         }
         ksort($ret);

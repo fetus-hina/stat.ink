@@ -25,11 +25,15 @@ final class m151002_070646_carbon_roller_deco extends Migration
             'subweapon_id' => TypeHelper::instanceOf(Subweapon::findOne(['key' => 'chasebomb']), Subweapon::class)->id,
             'special_id' => TypeHelper::instanceOf(Special::findOne(['key' => 'bombrush']), Special::class)->id,
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('weapon', 'key = :key', [':key' => 'carbon_deco']);
+
+        return true;
     }
 }

@@ -28,11 +28,11 @@ trait SplashtagTrait
 
         // Find with Double-checked locking pattern
         $model = SplashtagTitle3::findOne(['name' => $title]);
-        if (!$model) {
+        if ($model === null) {
             $lock = CriticalSection::lock(SplashtagTitle3::class, 60);
             try {
                 $model = SplashtagTitle3::findOne(['name' => $title]);
-                if (!$model) {
+                if ($model === null) {
                     // Not registered. Create it!
                     $model = Yii::createObject([
                         'class' => SplashtagTitle3::class,
@@ -54,7 +54,7 @@ trait SplashtagTrait
     {
         // もし3桁以下の数字だったら0埋めする
         $intVal = self::intVal($value);
-        if ($intVal && $intVal < 1000) {
+        if (($intVal ?? 0) !== 0 && $intVal < 1000) {
             return sprintf('%04d', $intVal);
         }
 

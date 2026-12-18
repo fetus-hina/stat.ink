@@ -31,6 +31,8 @@ final class m180616_103147_octo_gears extends Migration
             ];
             $this->update('gear2', $update, ['key' => $key]);
         }
+
+        return true;
     }
 
     #[Override]
@@ -44,6 +46,8 @@ final class m180616_103147_octo_gears extends Migration
             ];
             $this->update('gear2', $update, ['key' => $key]);
         }
+
+        return true;
     }
 
     /**

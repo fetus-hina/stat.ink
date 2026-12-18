@@ -12,6 +12,7 @@ namespace app\models;
 use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "user_badge3_series_win".
@@ -19,8 +20,10 @@ use yii\db\ActiveRecord;
  * @property int $user_id
  * @property int $lobby_id
  * @property int $count
- * @property string $created_at
- * @property string $updated_at
+ * @property-read string $created_at
+ * @property-write string|ExpressionInterface $created_at
+ * @property-read string $updated_at
+ * @property-write string|ExpressionInterface $updated_at
  *
  * @property Lobby3 $lobby
  * @property User $user
@@ -59,11 +62,17 @@ final class UserBadge3SeriesWin extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Lobby3>
+     */
     public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby3::class, ['id' => 'lobby_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

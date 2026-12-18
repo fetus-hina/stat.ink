@@ -22,6 +22,8 @@ final class m180330_181021_pit_splatnet extends Migration
             ],
             ['key' => 'shottsuru'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -35,5 +37,7 @@ final class m180330_181021_pit_splatnet extends Migration
             ],
             ['key' => 'shottsuru'],
         );
+
+        return true;
     }
 }

@@ -54,6 +54,9 @@ final class Map3Alias extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Map3>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map3::class, ['id' => 'map_id']);

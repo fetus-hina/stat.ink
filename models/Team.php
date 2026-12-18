@@ -20,8 +20,8 @@ use yii\db\ActiveRecord;
  * @property string $name
  * @property string $leader
  *
- * @property SplatfestTeam[] $splatfestTeams
  * @property Splatfest[] $fests
+ * @property SplatfestTeam[] $splatfestTeams
  */
 final class Team extends ActiveRecord
 {
@@ -31,22 +31,18 @@ final class Team extends ActiveRecord
         return 'team';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['id', 'name', 'leader'], 'required'],
+            [['id'], 'default', 'value' => null],
             [['id'], 'integer'],
             [['name', 'leader'], 'string', 'max' => 8],
+            [['id'], 'unique'],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -57,14 +53,19 @@ final class Team extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Splatfest>
+     */
+    public function getFests(): ActiveQuery
+    {
+        return $this->hasMany(Splatfest::class, ['id' => 'fest_id'])->viaTable('splatfest_team', ['team_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<SplatfestTeam>
+     */
     public function getSplatfestTeams(): ActiveQuery
     {
         return $this->hasMany(SplatfestTeam::class, ['team_id' => 'id']);
-    }
-
-    public function getFests(): ActiveQuery
-    {
-        return $this->hasMany(Splatfest::class, ['id' => 'fest_id'])
-            ->viaTable('splatfest_team', ['team_id' => 'id']);
     }
 }

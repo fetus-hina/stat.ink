@@ -11,6 +11,7 @@ namespace app\components\helpers;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use NoDiscard;
 use RuntimeException;
 use TypeError;
 use Yii;
@@ -18,6 +19,8 @@ use app\models\Language;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
+use function array_intersect_key;
+use function array_keys;
 use function array_merge;
 use function implode;
 use function setlocale;
@@ -34,13 +37,13 @@ final class I18n
     {
         $controller = Yii::$app->controller;
         $request = Yii::$app->request;
-        if (!$controller || !$request || !$request->isGet) {
+        if ($controller === null || !$request->isGet) {
             return '';
         }
         $params = $request->get();
         unset($params['_lang_']);
 
-        if (!$route = $controller->route) {
+        if (($route = $controller->route) === '') {
             return '';
         }
 
@@ -79,6 +82,24 @@ final class I18n
         }
 
         return $table;
+    }
+
+    /**
+     * Brings the keys of a translated catalog in line with the source catalog (Japanese): adds the missing keys
+     * with an empty translation and removes the keys that the source no longer has
+     *
+     * @param array<array-key, string> $source
+     * @param array<array-key, string> $current
+     * @return array{array<array-key, string>, bool} the synchronized catalog, and whether it differs from $current
+     */
+    public static function syncTranslateTable(array $source, array $current): array
+    {
+        $table = array_intersect_key($current, $source);
+        foreach (array_keys($source) as $key) {
+            $table[$key] ??= '';
+        }
+
+        return [$table, $table !== $current];
     }
 
     /**
@@ -122,10 +143,14 @@ final class I18n
     /**
      * @return Resource<array{int, string}>
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     private static function switchSystemLocale(int $category, string $locale): Resource
     {
-        $oldLocale = setlocale($category, '0') // get current locale
-            ?: throw new RuntimeException('Could not get the current locale');
+        $oldLocale = setlocale($category, '0'); // get current locale
+        if ($oldLocale === false) {
+            throw new RuntimeException('Could not get the current locale');
+        }
+
         setlocale($category, $locale);
         return new Resource(
             [$category, $oldLocale],

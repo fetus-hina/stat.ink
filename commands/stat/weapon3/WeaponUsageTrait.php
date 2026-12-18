@@ -13,8 +13,8 @@ use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
-use Exception;
 use LogicException;
+use UnexpectedValueException;
 use Yii;
 use app\models\Lobby3;
 use app\models\Rule3;
@@ -30,7 +30,6 @@ use yii\db\Query;
 use yii\db\Transaction;
 use yii\helpers\ArrayHelper;
 
-use function array_filter;
 use function array_keys;
 use function array_map;
 use function array_merge;
@@ -192,8 +191,8 @@ trait WeaponUsageTrait
             )
             ->limit(1)
             ->one($db);
-        if (!$minModel) {
-            throw new Exception();
+        if ($minModel === null) {
+            throw new UnexpectedValueException('Could not find the season of the date');
         }
 
         return Season3::find()
@@ -280,17 +279,17 @@ trait WeaponUsageTrait
             ->andWhere(['key' => 'tricolor'])
             ->limit(1)
             ->one();
-        if (!$tricolor) {
-            throw new Exception();
+        if ($tricolor === null) {
+            throw new UnexpectedValueException('Could not find the tricolor rule');
         }
 
-        $selectPkey = array_filter(
+        $selectPkey = ArrayHelper::withoutNulls(
             [
                 'season_id' => $seasons !== null ? '{{%season3}}.[[id]]' : null,
-                'version_id' => $versions && $versions[0] instanceof SplatoonVersion3
+                'version_id' => ($versions ?? []) !== [] && $versions[0] instanceof SplatoonVersion3
                     ? '{{%battle3}}.[[version_id]]'
                     : null,
-                'version_group_id' => $versions && $versions[0] instanceof SplatoonVersionGroup3
+                'version_group_id' => ($versions ?? []) !== [] && $versions[0] instanceof SplatoonVersionGroup3
                     ? '{{%splatoon_version3}}.[[group_id]]'
                     : null,
                 'lobby_id' => $xUsage
@@ -310,7 +309,6 @@ trait WeaponUsageTrait
                     : null,
                 'weapon_id' => '{{%battle_player3}}.[[weapon_id]]',
             ],
-            static fn (mixed $v): bool => $v !== null,
         );
 
         $select = new Query()
@@ -379,7 +377,7 @@ trait WeaponUsageTrait
         }
 
         if ($versions !== null) {
-            if (!$versions) {
+            if ($versions === []) {
                 $select->andWhere('1 = 0');
             } elseif ($versions[0] instanceof SplatoonVersionGroup3) {
                 $select->innerJoin(

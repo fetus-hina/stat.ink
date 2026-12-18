@@ -16,15 +16,19 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$attack = $battle->weaponAttack) {
+if (($attack = $battle->weaponAttack) === null) {
   return '';
 }
 
-if (!$effects = $battle->abilityEffects) {
+if (($effects = $battle->abilityEffects) === null) {
   return '';
 }
 
 $attackPct = $effects->attackPct;
+if ($attackPct === null) {
+  return '';
+}
+
 $baseHit2Kill = $attack->getHitToKill();
 $damageCap = $attack->getDamageCap();
 

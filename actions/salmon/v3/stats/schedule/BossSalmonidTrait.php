@@ -45,7 +45,7 @@ trait BossSalmonidTrait
                     '{{%salmon3}}.[[is_private]]' => false,
                     '{{%salmon3}}.[[user_id]]' => $user->id,
                 ],
-                $schedule
+                $schedule !== null
                     ? ['{{%salmon3}}.[[schedule_id]]' => $schedule->id]
                     : ['{{%salmon3}}.[[is_eggstra_work]]' => false],
             ])
@@ -78,7 +78,7 @@ trait BossSalmonidTrait
     private function getBosses(Connection $db): array
     {
         return ArrayHelper::index(
-            SalmonBoss3::find()->orderBy(['id' => SORT_ASC])->all(),
+            SalmonBoss3::find()->orderBy(['id' => SORT_ASC])->all($db),
             'id',
         );
     }

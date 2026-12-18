@@ -21,11 +21,15 @@ final class m170507_114730_battle_image2 extends Migration
             'filename' => $this->string(64)->notNull()->unique(),
             'UNIQUE ([[battle_id]], [[type_id]])',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('battle_image2');
+
+        return true;
     }
 }

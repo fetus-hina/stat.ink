@@ -12,11 +12,11 @@ namespace app\actions\entire\users;
 use DateInterval;
 use DateTime;
 use DateTimeImmutable;
-use DateTimeZone;
+use NoDiscard;
 use Yii;
 use app\actions\entire\UsersAction;
-use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\JsonTerm;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
 use app\models\Battle3;
@@ -71,7 +71,7 @@ trait Splatoon3
                     ->groupBy('{{%battle3}}.[[created_at]]::date')
                     ->orderBy(['date' => SORT_ASC]);
 
-                if ($lastSummariedDate) {
+                if ($lastSummariedDate !== null) {
                     // The summary has every day up to $lastSummariedDate, so start on the next day
                     $query->andWhere([
                         '>=',
@@ -108,24 +108,16 @@ trait Splatoon3
     }
 
     /**
-     * @return array{term: array{s: array<string, mixed>, e: array<string, mixed>}, agents: list<AgentStats>}
+     * @return array{term: JsonTerm, agents: list<AgentStats>}
      */
     protected function getAgentStats3(): array
     {
         $tz = $this->utc3();
         try {
-            $endAt = new DateTimeImmutable()
-                ->setTimeZone(new DateTimeZone('Etc/UTC'))
-                ->setTimestamp(DateTimeHelper::requestTime());
+            $endAt = DateTimeHelper::utcNow();
             $startAt = $endAt->sub(new DateInterval('PT24H'));
-            $list = array_map(
-                static fn (array $row): array => [
-                    'name' => TypeHelper::string($row['name']),
-                    'battles' => TypeHelper::int($row['battles']),
-                    'users' => TypeHelper::int($row['users']),
-                    'min_id' => TypeHelper::int($row['min_id']),
-                    'max_id' => TypeHelper::int($row['max_id']),
-                ],
+            $list = AgentTotal::sort(array_map(
+                static fn (array $row): AgentTotal => AgentTotal::fromRow($row),
                 Battle3::find()
                     ->innerJoinWith(['agent'], false)
                     ->where(['and',
@@ -143,28 +135,20 @@ trait Splatoon3
                     ->groupBy(['{{agent}}.[[name]]'])
                     ->asArray()
                     ->all(),
-            );
-            usort(
-                $list,
-                static fn (array $a, array $b): int => [$b['battles'], $b['users'], $b['min_id']]
-                    <=> [$a['battles'], $a['users'], $a['min_id']],
-            );
+            ));
             return [
-                'term' => [
-                    's' => DateTimeFormatter::unixTimeToJsonArray($startAt->getTimestamp()),
-                    'e' => DateTimeFormatter::unixTimeToJsonArray($endAt->getTimestamp() - 1),
-                ],
+                'term' => JsonTerm::fromHalfOpen($startAt, $endAt),
                 'agents' => array_map(
-                    fn (array $row): array => [
-                        'name' => $row['name'],
-                        'battles' => $row['battles'],
-                        'users' => $row['users'],
+                    fn (AgentTotal $agent): array => [
+                        'name' => $agent->name,
+                        'battles' => $agent->battles,
+                        'users' => $agent->users,
                         'versions' => $this->getAgentVersion3(
-                            $row['name'],
+                            $agent->name,
                             $startAt,
                             $endAt,
-                            $row['min_id'],
-                            $row['max_id'],
+                            $agent->minId,
+                            $agent->maxId,
                         ),
                     ],
                     $list,
@@ -223,6 +207,7 @@ trait Splatoon3
     /**
      * @return Resource<string>
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     private function utc3(): Resource
     {
         $conn = Yii::$app->db;

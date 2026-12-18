@@ -23,7 +23,7 @@ use yii\helpers\StringHelper;
  * @var string|null $extraCode
  */
 
-$inTransaction = (isset($inTransaction) && $inTransaction);
+$inTransaction = ($inTransaction ?? false) === true;
 $upFuncName = $inTransaction ? 'safeUp' : 'up';
 $downFuncName = $inTransaction ? 'safeDown' : 'down';
 
@@ -57,7 +57,7 @@ $uses = array_unique($uses);
 echo "<?php\n";
 echo "\n";
 echo "/**\n";
-echo ' * @copyright Copyright (C) 2015-' . gmdate('Y', time() + 9 * 3600) . " AIZAWA Hina\n";
+echo ' * @copyright Copyright (C) 2015-' . new DateTimeImmutable('now', new DateTimeZone('Asia/Tokyo'))->format('Y') . " AIZAWA Hina\n";
 echo " * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT\n";
 echo " */\n";
 echo "\n";
@@ -75,7 +75,7 @@ use <?= $use ?>;
 
 final class <?= $className ?> extends Migration
 {
-<?php if (isset($traits) && $traits) { ?>
+<?php if (isset($traits) && $traits !== []) { ?>
 <?php foreach ($traits as $trait) { ?>
     use <?= StringHelper::basename($trait) ?>;
 <?php } ?>

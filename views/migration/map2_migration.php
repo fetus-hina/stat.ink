@@ -35,10 +35,14 @@ use yii\base\View;
         "    'splatnet' => null,",
         "    'release_at' => 'YYYY-MM-01T00:00:00+00:00',",
         ']);',
+        '',
+        'return true;',
     ]),
     'downCode' => implode("\n", [
         "\$this->delete('map2', [",
         "    'key' => '',",
         ']);',
+        '',
+        'return true;',
     ]),
 ]) ?>

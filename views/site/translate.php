@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\AboutAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Language;
@@ -43,7 +42,6 @@ $languages = ArrayHelper::sort(
     <?= Html::encode(Yii::t('app-translate', 'About Translation')) . "\n" ?>
   </h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <h2>
@@ -58,7 +56,7 @@ $languages = ArrayHelper::sort(
 <?php foreach ($languages as $lang) { ?>
     <?= Html::tag(
       'li',
-      implode(' ', array_filter([
+      implode(' ', ArrayHelper::withoutBlanks([
         Html::tag('span', Html::encode($lang->name), ['lang' => $lang->lang]),
         $lang->name !== $lang->name_en
           ? Html::tag('span', Html::encode(sprintf('(%s)', $lang->name_en)), ['lang' => 'en-US'])

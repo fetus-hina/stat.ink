@@ -53,7 +53,7 @@ final class Ability3Power
 
         foreach ($gears as [$mainKey, $subKeys]) {
             $main = $get($mainKey);
-            if ($main) {
+            if ($main !== null) {
                 $main->main++;
             }
 
@@ -61,7 +61,7 @@ final class Ability3Power
             $count = $mainKey === 'ability_doubler' ? 2 : 1;
             foreach ($subKeys as $subKey) {
                 $sub = $get($subKey);
-                if ($sub && !$sub->ability->primary_only) {
+                if ($sub !== null && !$sub->ability->primary_only) {
                     $sub->sub += $count;
                 }
             }

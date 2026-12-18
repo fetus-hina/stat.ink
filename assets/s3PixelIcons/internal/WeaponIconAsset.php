@@ -14,15 +14,9 @@ use app\assets\s3PixelIcons\AssetBundle;
 
 abstract class WeaponIconAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@s3-pixel-icons/Weapons';
 
-    /**
-     * @var array<string, string>
-     */
     #[Override]
     public array $fileNameMap = [
         '52 Gal Deco.png' => '52gal_deco.png',

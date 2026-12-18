@@ -11,7 +11,6 @@ namespace app\components\helpers;
 
 use function array_filter;
 use function array_values;
-use function basename;
 use function count;
 use function implode;
 use function in_array;
@@ -19,7 +18,6 @@ use function is_array;
 use function is_int;
 use function is_string;
 use function ksort;
-use function parse_url;
 use function sprintf;
 use function str_replace;
 use function strcmp;
@@ -27,8 +25,6 @@ use function strtolower;
 use function strtoupper;
 use function trim;
 use function usort;
-
-use const PHP_URL_PATH;
 
 /**
  * Builds the "security audit" part of the dependency-update PR body
@@ -256,7 +252,7 @@ final class DepsAuditReport
         } elseif ($old === null) {
             $lines[] = '- :warning: Comparison unavailable (audit of the previous lock file failed) / '
                 . '更新前の監査に失敗したため比較できません';
-            if ($new) {
+            if ($new !== []) {
                 $lines[] = '';
                 $lines[] = self::renderTable(self::sort($new));
             } else {
@@ -264,25 +260,25 @@ final class DepsAuditReport
             }
         } else {
             $result = self::compare($old, $new);
-            if (!$result['fixed'] && !$result['introduced'] && !$result['remaining']) {
+            if ($result['fixed'] === [] && $result['introduced'] === [] && $result['remaining'] === []) {
                 $lines[] = '- No known vulnerabilities / 既知の脆弱性はありません';
             } else {
                 $lines[] = sprintf('- Fixed / 解消: %d', count($result['fixed']));
                 $lines[] = sprintf('- Introduced / 新規: %d', count($result['introduced']));
                 $lines[] = sprintf('- Remaining / 残存: %d', count($result['remaining']));
-                if ($result['fixed']) {
+                if ($result['fixed'] !== []) {
                     $lines[] = '';
                     $lines[] = '#### Fixed / 解消';
                     $lines[] = '';
                     $lines[] = self::renderTable($result['fixed']);
                 }
-                if ($result['introduced']) {
+                if ($result['introduced'] !== []) {
                     $lines[] = '';
                     $lines[] = '#### Introduced / 新規';
                     $lines[] = '';
                     $lines[] = self::renderTable($result['introduced']);
                 }
-                if ($result['remaining']) {
+                if ($result['remaining'] !== []) {
                     $lines[] = '';
                     $lines[] = sprintf(
                         '<details><summary>Remaining / 残存 (%d)</summary>',
@@ -296,7 +292,7 @@ final class DepsAuditReport
             }
         }
 
-        if ($ignored) {
+        if ($ignored !== []) {
             $lines[] = '';
             $lines[] = sprintf('<details><summary>Ignored / 除外 (%d)</summary>', count($ignored));
             $lines[] = '';
@@ -305,7 +301,7 @@ final class DepsAuditReport
             $lines[] = '</details>';
         }
 
-        if ($abandoned) {
+        if ($abandoned !== []) {
             $lines[] = '';
             $lines[] = 'Abandoned packages / 放棄されたパッケージ:';
             $lines[] = '';
@@ -378,13 +374,8 @@ final class DepsAuditReport
 
     private static function extractLinkedId(?string $url): ?string
     {
-        if ($url === null) {
-            return null;
-        }
-        $path = parse_url($url, PHP_URL_PATH);
-        return is_string($path) && $path !== '' && $path !== '/'
-            ? strtoupper(basename($path))
-            : null;
+        $id = $url !== null ? UrlHelper::lastPathSegment($url) : null;
+        return $id !== null ? strtoupper($id) : null;
     }
 
     private static function escapeCell(string $text): string
@@ -420,11 +411,7 @@ final class DepsAuditReport
     private static function extractNpmAdvisoryId(?string $url, mixed $source): ?string
     {
         if ($url !== null) {
-            $path = parse_url($url, PHP_URL_PATH);
-            if (is_string($path) && $path !== '' && $path !== '/') {
-                return basename($path);
-            }
-            return $url;
+            return UrlHelper::lastPathSegment($url) ?? $url;
         }
         return is_int($source) ? sprintf('npm-%d', $source) : null;
     }

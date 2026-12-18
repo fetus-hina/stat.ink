@@ -19,23 +19,14 @@ use yii\web\JqueryAsset;
 
 final class SalmonStatsHistoryAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
 
-    /**
-     * @var list<string>
-     */
     #[Override]
     public $js = [
         'salmon-stats-history.js',
     ];
 
-    /**
-     * @var list<class-string<AssetBundle>>
-     */
     #[Override]
     public $depends = [
         ApiFetchAsset::class,

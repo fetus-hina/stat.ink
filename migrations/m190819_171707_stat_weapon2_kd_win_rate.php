@@ -41,11 +41,15 @@ final class m190819_171707_stat_weapon2_kd_win_rate extends Migration
                 ['rule_id', $key],
             );
         }
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropTable('stat_weapon2_kd_win_rate');
+
+        return true;
     }
 }

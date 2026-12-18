@@ -22,6 +22,8 @@ final class m170719_180753_results_screen2 extends Migration
             'ADD COLUMN [[kill_or_assist]] INTEGER',
             'ADD COLUMN [[special]] INTEGER',
         ]));
+
+        return true;
     }
 
     #[Override]
@@ -35,5 +37,7 @@ final class m170719_180753_results_screen2 extends Migration
             'DROP COLUMN [[kill_or_assist]]',
             'DROP COLUMN [[special]]',
         ]));
+
+        return true;
     }
 }

@@ -11,6 +11,7 @@ namespace app\models;
 
 use Override;
 use Yii;
+use app\components\helpers\db\DeleteResult;
 use app\components\helpers\db\IntegerRange;
 use yii\base\Model;
 use yii\web\ServerErrorHttpException;
@@ -59,12 +60,12 @@ final class Battle2DeleteForm extends Model
         if (!$this->validate()) {
             return false;
         }
-        if (!$model = Battle2::findOne(['id' => $this->battle])) {
+        if (($model = Battle2::findOne(['id' => $this->battle])) === null) {
             return false;
         }
         if ($model->user_id !== Yii::$app->user->id) {
             throw new ServerErrorHttpException('User mismatch and logic error');
         }
-        return !!$model->delete();
+        return DeleteResult::isDeleted($model->delete());
     }
 }

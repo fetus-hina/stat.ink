@@ -10,6 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\ColumnSchemaBuilder;
 use yii\db\Query;
+use yii\helpers\ArrayHelper;
 
 final class m231129_122649_stat_weapon3_x_usage extends Migration
 {
@@ -97,7 +98,7 @@ final class m231129_122649_stat_weapon3_x_usage extends Migration
         int $precision2 = 1,
         bool $hasMode = true,
     ): array {
-        return array_filter(
+        return ArrayHelper::withoutNulls(
             [
                 "avg_{$columnName}" => $this->double()->notNull(),
                 "sd_{$columnName}" => $this->double()->null(),
@@ -110,7 +111,6 @@ final class m231129_122649_stat_weapon3_x_usage extends Migration
                 "max_{$columnName}" => $this->integer()->notNull(),
                 "mode_{$columnName}" => $hasMode ? $this->integer()->null() : null,
             ],
-            static fn (mixed $v): bool => $v !== null,
         );
     }
 

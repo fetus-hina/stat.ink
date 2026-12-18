@@ -16,6 +16,7 @@ use app\actions\entire\weapons\RuleStats;
 use app\actions\entire\weapons\RuleWeapons;
 use app\actions\entire\weapons\UserWeapon;
 use app\actions\entire\weapons\WeaponEntry;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\models\GameMode;
 use app\models\Rule;
@@ -70,7 +71,7 @@ final class WeaponsAction extends ViewAction
                 );
             }
             usort($tmp, static fn (RuleStats $a, RuleStats $b): int => strnatcasecmp($a->name, $b->name));
-            while ($tmp) {
+            while ($tmp !== []) {
                 $rules[] = array_shift($tmp);
             }
         }
@@ -111,7 +112,7 @@ final class WeaponsAction extends ViewAction
                         ? $model->total_death / $model->players
                         : null,
                     sum_death: $model->total_death,
-                    kr: WeaponEntry::killRatio($model->total_kill, $model->total_death),
+                    kr: KillRatio::fromCounts($model->total_kill, $model->total_death),
                     wp: $model->players > 0
                         ? $model->win_count / $model->players
                         : null,
@@ -137,7 +138,7 @@ final class WeaponsAction extends ViewAction
         $battleCount = StatWeaponBattleCount::findOne(['rule_id' => $rule->id]);
 
         return new RuleWeapons(
-            battle_count: $battleCount ? $battleCount->count : 0,
+            battle_count: $battleCount !== null ? $battleCount->count : 0,
             player_count: $totalPlayers,
             weapons: $list,
         );

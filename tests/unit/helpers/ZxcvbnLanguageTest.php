@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\assets\zxcvbn\ZxcvbnLanguageDeAsset;
 use app\assets\zxcvbn\ZxcvbnLanguageEsEsAsset;
@@ -15,9 +16,7 @@ use app\components\helpers\ZxcvbnLanguage;
 
 final class ZxcvbnLanguageTest extends Unit
 {
-    /**
-     * @dataProvider provideCases
-     */
+    #[DataProvider('provideCases')]
     public function testGetAdditionalAssetClass(string $language, ?string $expected): void
     {
         $this->assertSame($expected, ZxcvbnLanguage::getAdditionalAssetClass($language));
@@ -26,7 +25,7 @@ final class ZxcvbnLanguageTest extends Unit
     /**
      * @return array<string, array{string, class-string|null}>
      */
-    public function provideCases(): array
+    public static function provideCases(): array
     {
         return [
             'de-DE' => ['de-DE', ZxcvbnLanguageDeAsset::class],
@@ -47,9 +46,7 @@ final class ZxcvbnLanguageTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider provideTranslationsCases
-     */
+    #[DataProvider('provideTranslationsCases')]
     public function testGetTranslationsPackageName(string $language, string $expected): void
     {
         $this->assertSame($expected, ZxcvbnLanguage::getTranslationsPackageName($language));
@@ -58,7 +55,7 @@ final class ZxcvbnLanguageTest extends Unit
     /**
      * @return array<string, array{string, string}>
      */
-    public function provideTranslationsCases(): array
+    public static function provideTranslationsCases(): array
     {
         return [
             'de-DE' => ['de-DE', 'language-de'],

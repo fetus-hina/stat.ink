@@ -46,7 +46,7 @@ final class ActiveRelativeTimeWidget extends Widget
             [
                 'class' => 'active-reltime',
                 'data' => [
-                    'time' => (string)(int)$this->datetime->getTimestamp(),
+                    'time' => (string)$this->datetime->getTimestamp(),
                     'mode' => $this->mode === 'short' ? 'short' : 'long',
                 ],
             ],
@@ -74,7 +74,7 @@ final class ActiveRelativeTimeWidget extends Widget
         } elseif ($diff >= 60) {
             return Yii::t('app-reltime', '{delta} m', ['delta' => (int)floor($diff / 60)]);
         } elseif ($diff >= 15) {
-            return Yii::t('app-reltime', '{delta} s', ['delta' => (int)$diff]);
+            return Yii::t('app-reltime', '{delta} s', ['delta' => $diff]);
         } else {
             return Yii::t('app-reltime', 'now');
         }

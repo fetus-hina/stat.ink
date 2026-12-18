@@ -11,7 +11,6 @@ use app\actions\entire\KeyName;
 use app\actions\entire\weapons2\Distribution;
 use app\assets\EntireWeapon2Asset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\WinLoseLegend;
@@ -93,7 +92,6 @@ $this->registerCss(implode('', [
     ]) . "\n" ?>
   </h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <p class="form-inline">
@@ -245,7 +243,7 @@ $normalizedSeconds = ($rule->key === 'nawabari' ? 3 : 5) * 60;
         $row = array_map(TypeHelper::int(...), TypeHelper::array($row));
         return [
           'date' => new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
+            ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
             ->setISODate($row['isoyear'], $row['isoweek'])
             ->format('Y-m-d'),
           'use_pct' => $row['total_battles'] > 0
@@ -386,7 +384,7 @@ $normalizedSeconds = ($rule->key === 'nawabari' ? 3 : 5) * 60;
           'json' => Json::encode($dist->rows),
         ],
       ]),
-      Html::tag('div', implode('<br>', array_filter(array_map(
+      Html::tag('div', implode('<br>', ArrayHelper::withoutBlanks(array_map(
         static function (string $key, int|float|null $value): ?string {
           if ($value === null || is_nan($value)) {
             return null;
@@ -461,7 +459,7 @@ $normalizedSeconds = ($rule->key === 'nawabari' ? 3 : 5) * 60;
           'headerOptions' => ['data' => ['sort' => 'float']],
           'contentOptions' => static function (KeyName $map) use ($winRate): array {
             $data = $winRate[$map->key] ?? null;
-            if (!$data || $data['win'] + $data['lose'] < 1) {
+            if ($data === null || $data['win'] + $data['lose'] < 1) {
               return ['data' => ['sort-value' => '-1.0']];
             }
             return ['data' => [

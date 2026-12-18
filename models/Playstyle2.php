@@ -30,29 +30,19 @@ final class Playstyle2 extends ActiveRecord
         return 'playstyle2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['ns_mode_id', 'controller_mode_id'], 'required'],
+            [['ns_mode_id', 'controller_mode_id'], 'default', 'value' => null],
             [['ns_mode_id', 'controller_mode_id'], 'integer'],
-            [['controller_mode_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => ControllerMode2::class,
-                'targetAttribute' => ['controller_mode_id' => 'id'],
-            ],
-            [['ns_mode_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => NsMode2::class,
-                'targetAttribute' => ['ns_mode_id' => 'id'],
-            ],
+            [['ns_mode_id', 'controller_mode_id'], 'unique', 'targetAttribute' => ['ns_mode_id', 'controller_mode_id']],
+            [['controller_mode_id'], 'exist', 'skipOnError' => true, 'targetClass' => ControllerMode2::class, 'targetAttribute' => ['controller_mode_id' => 'id']],
+            [['ns_mode_id'], 'exist', 'skipOnError' => true, 'targetClass' => NsMode2::class, 'targetAttribute' => ['ns_mode_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -62,11 +52,17 @@ final class Playstyle2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<ControllerMode2>
+     */
     public function getControllerMode(): ActiveQuery
     {
         return $this->hasOne(ControllerMode2::class, ['id' => 'controller_mode_id']);
     }
 
+    /**
+     * @return ActiveQuery<NsMode2>
+     */
     public function getNsMode(): ActiveQuery
     {
         return $this->hasOne(NsMode2::class, ['id' => 'ns_mode_id']);

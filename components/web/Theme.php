@@ -25,7 +25,6 @@ use yii\web\View;
 
 use function preg_match;
 use function sprintf;
-use function time;
 use function vsprintf;
 
 /**
@@ -41,7 +40,7 @@ final class Theme extends Component
     {
         parent::init();
 
-        if (!$this->theme) {
+        if (TypeHelper::isBlank($this->theme)) {
             $this->loadFromCookie();
         }
     }
@@ -95,7 +94,7 @@ final class Theme extends Component
             return true;
         }
 
-        if (preg_match('/^bootswatch-([a-z]+)$/', $themeId, $match)) {
+        if (preg_match('/^bootswatch-([a-z]+)$/', $themeId, $match) === 1) {
             $value = BootswatchAsset::isValidTheme($match[1]);
             Yii::debug(
                 vsprintf('isValidTheme() returns %s via BootswatchAsset::isValidTheme', [
@@ -121,7 +120,7 @@ final class Theme extends Component
             View::POS_HEAD,
         );
 
-        if (preg_match('/^bootswatch-([a-z]+)$/', $themeId, $match)) {
+        if (preg_match('/^bootswatch-([a-z]+)$/', $themeId, $match) === 1) {
             BootswatchAsset::register($view)->setTheme($match[1]);
             return;
         }
@@ -131,14 +130,14 @@ final class Theme extends Component
 
     protected function loadFromCookie(): self
     {
-        if (!$this->cookieName) {
+        if ($this->cookieName === '') {
             Yii::debug('No cookie name set', __METHOD__);
             return $this;
         }
 
         $theme = TypeHelper::stringOrNull(Yii::$app->request->cookies->getValue($this->cookieName));
         Yii::debug(sprintf('Theme %s loaded from cookie', Json::encode($theme)), __METHOD__);
-        if (!$theme || !$this->isValidTheme($theme)) {
+        if (TypeHelper::isBlank($theme) || !$this->isValidTheme($theme)) {
             $theme = 'default';
             Yii::debug('Fallback to default theme', __METHOD__);
         }
@@ -148,13 +147,11 @@ final class Theme extends Component
 
     protected function sendCookie(): self
     {
-        if (!$this->cookieName) {
+        if ($this->cookieName === '') {
             return $this;
         }
 
-        $expires = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(time())
+        $expires = new DateTimeImmutable('now', new DateTimeZone('Etc/UTC'))
             ->add(new DateInterval('P1Y1D'))
             ->setTime(0, 0, 0);
 

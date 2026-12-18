@@ -30,7 +30,7 @@ final class ModalFooter extends Widget
     #[Override]
     public function run(): string
     {
-        if (!$model = $this->model) {
+        if (($model = $this->model) === null) {
             throw new LogicException();
         }
 

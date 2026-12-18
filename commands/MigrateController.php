@@ -67,7 +67,7 @@ final class MigrateController extends BaseController
     }
 
     /**
-     * @param array<string, mixed> $params
+     * @param array<mixed> $params
      */
     #[Override]
     protected function generateMigrationSourceCode($params): string

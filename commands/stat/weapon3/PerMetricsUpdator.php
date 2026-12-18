@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\commands\stat\weapon3;
 
-use Exception;
 use LogicException;
+use UnexpectedValueException;
 use Yii;
 use app\models\Lobby3;
 use app\models\Rule3;
@@ -31,7 +31,6 @@ use yii\db\Query;
 use yii\db\Transaction;
 use yii\helpers\ArrayHelper;
 
-use function array_filter;
 use function array_keys;
 use function array_map;
 use function array_merge;
@@ -138,11 +137,11 @@ final class PerMetricsUpdator
             ->andWhere(['key' => 'tricolor'])
             ->limit(1)
             ->one($db);
-        if (!$tricolor) {
-            throw new Exception();
+        if ($tricolor === null) {
+            throw new UnexpectedValueException('Could not find the tricolor rule');
         }
 
-        $selectPkey = array_filter(
+        $selectPkey = ArrayHelper::withoutNulls(
             [
                 'season_id' => $period === 'season' ? '{{%season3}}.[[id]]' : null,
                 'version_id' => $period === 'version' ? '{{%battle3}}.[[version_id]]' : null,
@@ -159,7 +158,6 @@ final class PerMetricsUpdator
                 'weapon_id' => '{{%battle_player3}}.[[weapon_id]]',
                 $attr => $sqlAttr,
             ],
-            static fn (mixed $v): bool => $v !== null,
         );
 
         return new Query()

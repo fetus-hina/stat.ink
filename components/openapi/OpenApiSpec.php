@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\base\Component;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 use yii\helpers\Url;
 
@@ -61,7 +62,7 @@ final class OpenApiSpec extends Component
     {
         parent::init();
 
-        if (!$this->info) {
+        if (($this->info ?? []) === []) {
             $this->info = [
                 'title' => (string)$this->title,
                 'version' => '1.0.0',
@@ -78,7 +79,7 @@ final class OpenApiSpec extends Component
             ];
         }
 
-        if (!$this->servers) {
+        if (($this->servers ?? []) === []) {
             $this->servers = [
                 [
                     'url' => rtrim(Url::to('/', true), '/'),
@@ -102,7 +103,7 @@ final class OpenApiSpec extends Component
             'components' => array_filter([
                 'securitySchemes' => $this->renderSecuritySchemes(),
                 'schemas' => $this->renderSchemas(),
-            ]),
+            ], static fn (mixed $v): bool => !TypeHelper::isBlankOrEmptyArray($v)),
             'tags' => $this->renderTags(),
         ];
         return Json::encode(
@@ -165,7 +166,7 @@ final class OpenApiSpec extends Component
 
         $result = [];
         foreach ($tags as $key => $description) {
-            $result[] = array_filter([
+            $result[] = ArrayHelper::withoutBlanks([
                 'name' => $key,
                 'description' => $description,
             ]);

@@ -17,7 +17,7 @@ use yii\db\ActiveRecord;
  * This is the model class for table "user_badge3_adjust".
  *
  * @property int $user_id
- * @property array<string, mixed> $data
+ * @property array<mixed> $data
  *
  * @property User $user
  */
@@ -51,6 +51,9 @@ final class UserBadge3Adjust extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

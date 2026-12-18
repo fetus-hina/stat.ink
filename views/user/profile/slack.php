@@ -95,7 +95,7 @@ echo GridView::widget([
           return Html::encode(Yii::t('app-user', '(default)'));
         }
 
-        if (strtolower(substr($value, 0, 4)) === 'http' || substr($value, 0, 2) === '//') {
+        if (Slack::isIconUrl($value)) {
           return Html::img($value, ['class' => 'emoji emoji-url']);
         }
 

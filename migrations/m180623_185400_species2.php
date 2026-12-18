@@ -34,6 +34,8 @@ final class m180623_185400_species2 extends Migration
             'ALTER TABLE {{battle_player2}} ' .
             'ADD COLUMN [[species_id]] INTEGER NULL REFERENCES {{species2}}([[id]]) ',
         );
+
+        return true;
     }
 
     #[Override]
@@ -42,5 +44,7 @@ final class m180623_185400_species2 extends Migration
         $this->execute('ALTER TABLE {{battle2}} DROP COLUMN [[species_id]]');
         $this->execute('ALTER TABLE {{battle_player2}} DROP COLUMN [[species_id]]');
         $this->dropTable('{{species2}}');
+
+        return true;
     }
 }

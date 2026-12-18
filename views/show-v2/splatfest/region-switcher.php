@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Region2;
 use app\models\User;
 use app\models\UserStatSplatfest2Form;
@@ -65,7 +66,7 @@ $this->registerJs(sprintf(
         $regions,
       )) . "\n" ?>
     </select>
-<?php if (!$input->region) { ?>
+<?php if (TypeHelper::isBlank($input->region)) { ?>
     <span>
       <?= Html::encode(Yii::t('app-show-v2', 'Guessed:')) . "\n" ?>
       <?= Html::encode(Yii::t('app-region', $region->name)) . "\n" ?>

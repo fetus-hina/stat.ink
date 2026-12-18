@@ -108,4 +108,11 @@ final class SfItemTest extends Unit
         $this->assertEmpty($model->params);
         $this->assertEquals(':' . $b64 . ':', (string)$model);
     }
+
+    public function testInvalidBinary(): void
+    {
+        // A lone character is not Base64, and must not read as a value like false (?0)
+        $this->assertNull(SfItem::create(':a:'));
+        $this->assertNull(SfItem::create('?1;b=:a:'));
+    }
 }

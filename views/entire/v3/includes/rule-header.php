@@ -19,7 +19,7 @@ use yii\web\View;
  * @var string|true|null $id
  */
 
-if (!$rule) {
+if ($rule === null) {
   return;
 }
 

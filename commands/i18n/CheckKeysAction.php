@@ -142,7 +142,7 @@ final class CheckKeysAction extends Action
 
         $icuIssueCount = $this->checkIcuMessages($root, $this->collectArguments($calls, $dynamicCalls));
 
-        return $missing || $icuIssueCount > 0 ? ExitCode::DATAERR : ExitCode::OK;
+        return $missing !== [] || $icuIssueCount > 0 ? ExitCode::DATAERR : ExitCode::OK;
     }
 
     /**
@@ -188,8 +188,8 @@ final class CheckKeysAction extends Action
             $exceptions = self::ICU_CHECK_EXCEPTIONS[$language . '/' . basename((string)$path)] ?? [];
             $fileArguments = $arguments[basename((string)$path)] ?? [];
             $locale = str_replace('-', '_', $language);
-            foreach ($catalog as $source => $translation) {
-                $source = (string)$source;
+            foreach ($catalog as $key => $translation) {
+                $source = (string)$key;
                 if (
                     !is_string($translation) ||
                     $translation === '' ||

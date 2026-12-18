@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\KillRatio;
+use app\components\helpers\TypeHelper;
 use app\models\Ability3;
 use app\models\Battle3;
 use app\models\Battle3PlayedWith;
@@ -15,6 +17,7 @@ use app\models\BattleTricolorPlayer3;
 use app\models\Splatfest3Theme;
 use app\models\TricolorRole3;
 use app\models\XMatchingGroup3;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -39,7 +42,7 @@ $f = Yii::$app->formatter;
 $total = static fn (string $attrName): ?int => array_reduce(
   array_map(
     static function (BattlePlayer3|BattleTricolorPlayer3 $model) use ($attrName): ?int {
-      $v = filter_var($model->{$attrName} ?? null, FILTER_VALIDATE_INT);
+      $v = filter_var($model->getAttribute($attrName), FILTER_VALIDATE_INT);
       return is_int($v) ? $v : null;
     },
     $players,
@@ -75,8 +78,8 @@ if ($useXMatchingRange && count($players) > 0) {
   }
 }
 
-$colorClass = $color ? "bg-{$color}" : null;
-if ($colorClass) {
+$colorClass = !TypeHelper::isBlank($color) ? "bg-{$color}" : null;
+if ($colorClass !== null) {
   $this->registerCss(vsprintf('.%s{%s}', [
     $colorClass,
     Html::cssStyleFromArray([
@@ -91,7 +94,7 @@ if ($colorClass) {
 <?= Html::beginTag(
   'tr',
   [
-    'class' => array_filter(['bg-warning', $colorClass]),
+    'class' => ArrayHelper::withoutNulls(['bg-warning', $colorClass]),
   ],
 ) . "\n" ?>
   <?= Html::tag(
@@ -107,13 +110,8 @@ if ($colorClass) {
   <td class="text-right"><?= $f->asInteger($totalD) ?></td>
   <td class="text-right"><?php
     if ($totalK !== null && $totalD !== null) {
-      if ($totalD > 0) {
-        echo $f->asDecimal($totalK / $totalD, 2);
-      } elseif ($totalK > 0) {
-        echo $f->asDecimal(99.99, 2);
-      } else {
-        echo '-';
-      }
+      $ratio = KillRatio::fromCounts($totalK, $totalD);
+      echo $ratio === null ? '-' : $f->asDecimal($ratio, 2);
     }
   ?></td>
   <td class="text-right"><?= $f->asInteger($total('special')) ?></td>

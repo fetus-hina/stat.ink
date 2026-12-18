@@ -97,6 +97,8 @@ final class m170507_103656_death_reason_data extends Migration
                     ->all(),
             ),
         );
+
+        return true;
     }
 
     #[Override]
@@ -104,6 +106,8 @@ final class m170507_103656_death_reason_data extends Migration
     {
         $this->delete('death_reason2');
         $this->delete('death_reason_type2');
+
+        return true;
     }
 
     /**

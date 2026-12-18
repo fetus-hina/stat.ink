@@ -54,11 +54,17 @@ final class UserBadge3KingSalmonid extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonKing3>
+     */
     public function getKing(): ActiveQuery
     {
         return $this->hasOne(SalmonKing3::class, ['id' => 'king_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

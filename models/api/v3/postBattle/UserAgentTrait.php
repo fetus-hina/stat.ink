@@ -27,11 +27,11 @@ trait UserAgentTrait
 
         // Find with Double-checked locking pattern
         $model = self::findAgent($agentName, $agentVersion);
-        if (!$model) {
+        if ($model === null) {
             $lock = CriticalSection::lock(Agent::class, 60);
             try {
                 $model = self::findAgent($agentName, $agentVersion);
-                if (!$model) {
+                if ($model === null) {
                     $model = Yii::createObject([
                         'class' => Agent::class,
                         'name' => $agentName,

@@ -52,14 +52,14 @@ final class KDWinRate3Action extends Action
     private function makeStats(Connection $db): bool
     {
         $transaction = $db->transaction;
-        if (!$transaction) {
+        if ($transaction === null) {
             throw new LogicException();
         }
 
         fwrite(STDERR, "Updating stat_kd_win_rate3\n");
         $t1 = microtime(true);
         try {
-            if (!$db->createCommand($this->makeSQL($db))->execute()) {
+            if ($db->createCommand($this->makeSQL($db))->execute() === 0) {
                 $transaction->rollBack();
                 return false;
             }
@@ -80,7 +80,7 @@ final class KDWinRate3Action extends Action
     {
         $private = Lobby3::find()->andWhere(['key' => 'private'])->limit(1)->one($db);
         $tricolor = Rule3::find()->andWhere(['key' => 'tricolor'])->limit(1)->one($db);
-        if (!$private || !$tricolor) {
+        if ($private === null || $tricolor === null) {
             throw new LogicException();
         }
 

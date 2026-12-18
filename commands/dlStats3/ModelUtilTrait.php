@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\commands\dlStats3;
 
+use DateTimeImmutable;
+use app\components\helpers\DateTimeHelper;
 use app\models\Battle3;
 use app\models\BattlePlayer3;
 use app\models\GearConfigurationSecondary3;
@@ -27,7 +29,6 @@ use function is_float;
 use function is_int;
 use function ksort;
 use function sprintf;
-use function strtotime;
 use function uasort;
 
 use const FILTER_VALIDATE_FLOAT;
@@ -37,7 +38,7 @@ use const SORT_STRING;
 trait ModelUtilTrait
 {
     /**
-     * @var list<array{start: int|false, end: int|false, name: string}>|null
+     * @var list<array{start: DateTimeImmutable, end: DateTimeImmutable, name: string}>|null
      */
     private static ?array $seasons = null;
 
@@ -45,17 +46,21 @@ trait ModelUtilTrait
     {
         if (self::$seasons === null) {
             $seasons = [];
-            foreach (Season3::find()->orderBY(['start_at' => SORT_ASC])->all() as $model) {
+            foreach (Season3::find()->orderBy(['start_at' => SORT_ASC])->all() as $model) {
                 $seasons[] = [
-                    'start' => strtotime($model->start_at),
-                    'end' => strtotime($model->end_at),
+                    'start' => new DateTimeImmutable($model->start_at),
+                    'end' => new DateTimeImmutable($model->end_at),
                     'name' => $model->name,
                 ];
             }
             self::$seasons = $seasons;
         }
 
-        $t = strtotime($battle->start_at ?? '');
+        $t = DateTimeHelper::parse($battle->start_at);
+        if ($t === null) {
+            return '';
+        }
+
         foreach (self::$seasons as $season) {
             if ($season['start'] <= $t && $t < $season['end']) {
                 return $season['name'];
@@ -82,7 +87,7 @@ trait ModelUtilTrait
 
     private static function gearAbilities(?BattlePlayer3 $player): string
     {
-        if (!$player) {
+        if ($player === null) {
             return '';
         }
 
@@ -92,7 +97,10 @@ trait ModelUtilTrait
             $player->shoes,
         ];
 
-        $results = [];
+        // Points of the abilities, a main one counting 10 and a sub one 3 (6 with Ability Doubler)
+        $points = [];
+        // The abilities that only a main can have, which have no points
+        $primaryOnly = [];
         foreach ($gears as $gear) {
             if ($gear?->ability === null) {
                 return '';
@@ -101,9 +109,11 @@ trait ModelUtilTrait
             // メイン
             $key = $gear->ability->key;
             $double = $key === 'ability_doubler';
-            $results[$key] = $gear->ability->primary_only
-                ? true
-                : ($results[$key] ?? 0) + 10;
+            if ($gear->ability->primary_only) {
+                $primaryOnly[$key] = true;
+            } else {
+                $points[$key] = ($points[$key] ?? 0) + 10;
+            }
 
             // サブ
             $subs = ArrayHelper::sort(
@@ -113,12 +123,13 @@ trait ModelUtilTrait
 
             foreach (array_slice($subs, 0, 3) as $sub) {
                 $key = $sub->ability?->key;
-                if ($key) {
-                    $results[$key] = ($results[$key] ?? 0) + ($double ? 6 : 3);
+                if ($key !== null) {
+                    $points[$key] = ($points[$key] ?? 0) + ($double ? 6 : 3);
                 }
             }
         }
 
+        $results = $points + $primaryOnly;
         ksort($results, SORT_STRING);
         uasort(
             $results,

@@ -53,6 +53,9 @@ final class SalmonTitle3Alias extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonTitle3>
+     */
     public function getTitle(): ActiveQuery
     {
         return $this->hasOne(SalmonTitle3::class, ['id' => 'title_id']);

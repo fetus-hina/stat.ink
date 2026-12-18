@@ -369,7 +369,7 @@ $list = [
 
 // An entry is an empty array for a divider, or has a name, a URL and optionally the sub entries
 $renderEntry = static function (array $entry) use (&$renderEntry): string {
-  if (!$entry) {
+  if ($entry === []) {
     return Html::tag('li', '', ['class' => 'divider']);
   }
 
@@ -386,9 +386,9 @@ $renderEntry = static function (array $entry) use (&$renderEntry): string {
       Html::a(
         TypeHelper::string($entry['name']),
         $url,
-        $sub ? ['data-toggle' => 'dropdown'] : [],
+        $sub !== [] ? ['data-toggle' => 'dropdown'] : [],
       ),
-      $sub
+      $sub !== []
         ? Html::tag(
           'ul',
           implode('', array_map(
@@ -399,7 +399,7 @@ $renderEntry = static function (array $entry) use (&$renderEntry): string {
         )
         : '',
     ]),
-    ['class' => $sub ? 'dropdown-submenu' : ''],
+    ['class' => $sub !== [] ? 'dropdown-submenu' : ''],
   );
 };
 ?>

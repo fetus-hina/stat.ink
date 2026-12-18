@@ -46,6 +46,8 @@ final class m200829_210631_traditional_chinese extends Migration
             ['zh-mo', $chinese],
             ['zh-tw', $chinese],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -60,6 +62,8 @@ final class m200829_210631_traditional_chinese extends Migration
             $this->getChineseCharsetIds(),
         ),
         ]);
+
+        return true;
     }
 
     public function getChineseLanguageId(): int

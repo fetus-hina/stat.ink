@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use DateInterval;
+use DateTimeInterface;
 use LogicException;
 use Override;
 use Yii;
@@ -34,13 +36,11 @@ use function array_merge;
 use function array_reduce;
 use function array_unique;
 use function array_values;
-use function gmdate;
 use function implode;
 use function sprintf;
 use function str_starts_with;
 use function vsprintf;
 
-use const DATE_ATOM;
 use const SORT_ASC;
 
 final class Splatfest3Controller extends Controller
@@ -58,7 +58,7 @@ final class Splatfest3Controller extends Controller
         $status = Yii::$app->db->transaction(
             function (Connection $db) use ($force): int {
                 $fests = $this->getUpdateTargetFests($db, $force);
-                if (!$fests) {
+                if ($fests === []) {
                     $this->stderr("No target fests\n");
                     return ExitCode::OK;
                 }
@@ -84,14 +84,15 @@ final class Splatfest3Controller extends Controller
      */
     private function getUpdateTargetFests(Connection $db, bool $force): array
     {
-        $threshold = DateTimeHelper::requestTime() - Battle3Helper::ENTIRE_STATS_RECALC_DAYS * 86400;
+        $threshold = DateTimeHelper::utcNow()
+            ->sub(new DateInterval(sprintf('P%dD', Battle3Helper::ENTIRE_STATS_RECALC_DAYS)));
 
         return Splatfest3::find()
             ->orderBy(['id' => SORT_ASC])
             ->andWhere(['and',
                 $force
                     ? '1 = 1'
-                    : ['>=', 'end_at', gmdate(DATE_ATOM, $threshold)],
+                    : ['>=', 'end_at', $threshold->format(DateTimeInterface::ATOM)],
             ])
             ->all($db);
     }
@@ -133,7 +134,7 @@ final class Splatfest3Controller extends Controller
             ->cache(86400)
             ->one($db);
 
-        if (!$lobby || !$rule) {
+        if ($lobby === null || $rule === null) {
             throw new LogicException('Lobby or Rule not found');
         }
 
@@ -246,7 +247,7 @@ final class Splatfest3Controller extends Controller
             ->cache(86400)
             ->one($db);
 
-        if (!$lobby || !$rule) {
+        if ($lobby === null || $rule === null) {
             throw new LogicException('Lobby or Rule not found');
         }
 
@@ -328,7 +329,7 @@ final class Splatfest3Controller extends Controller
     private function getTeamNames(Connection $db, Splatfest3 $fest): array
     {
         $langs = ArrayHelper::getColumn(
-            Language::find()->standard()->cache(86400)->all(),
+            Language::find()->standard()->cache(86400)->all($db),
             'lang',
         );
 

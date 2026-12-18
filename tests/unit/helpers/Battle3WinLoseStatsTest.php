@@ -1,15 +1,18 @@
 <?php
 
+/**
+ * @copyright Copyright (C) 2026 AIZAWA Hina
+ * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
+ */
+
 declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\Battle3WinLoseStats;
 
-/**
- * @phpstan-import-type WinLoseStats from Battle3WinLoseStats
- */
 final class Battle3WinLoseStatsTest extends Unit
 {
     private const array COUNTS = [
@@ -23,31 +26,32 @@ final class Battle3WinLoseStatsTest extends Unit
 
     public function testFromCountsForRankedRule(): void
     {
-        $this->assertSame(
-            [
-                'canKnockout' => true,
-                'battles' => 21,
-                'wins' => 6,
-                ...self::COUNTS,
-            ],
+        $this->assertEquals(
+            new Battle3WinLoseStats(
+                canKnockout: true,
+                winKnockout: 1,
+                winTime: 2,
+                winUnknown: 3,
+                loseKnockout: 4,
+                loseTime: 5,
+                loseUnknown: 6,
+            ),
             Battle3WinLoseStats::fromCounts(self::COUNTS, 'gachi'),
         );
     }
 
     public function testFromCountsForTurfWarMovesEverythingToTime(): void
     {
-        $this->assertSame(
-            [
-                'canKnockout' => false,
-                'battles' => 21,
-                'wins' => 6,
-                'winKnockout' => 0,
-                'winTime' => 6,
-                'winUnknown' => 0,
-                'loseKnockout' => 0,
-                'loseTime' => 15,
-                'loseUnknown' => 0,
-            ],
+        $this->assertEquals(
+            new Battle3WinLoseStats(
+                canKnockout: false,
+                winKnockout: 0,
+                winTime: 6,
+                winUnknown: 0,
+                loseKnockout: 0,
+                loseTime: 15,
+                loseUnknown: 0,
+            ),
             Battle3WinLoseStats::fromCounts(self::COUNTS, 'nawabari'),
         );
     }
@@ -57,26 +61,32 @@ final class Battle3WinLoseStatsTest extends Unit
      */
     public function testFromCountsForTricolorKeepsCounts(): void
     {
-        $this->assertSame(
-            [
-                'canKnockout' => false,
-                'battles' => 21,
-                'wins' => 6,
-                ...self::COUNTS,
-            ],
+        $this->assertEquals(
+            new Battle3WinLoseStats(
+                canKnockout: false,
+                winKnockout: 1,
+                winTime: 2,
+                winUnknown: 3,
+                loseKnockout: 4,
+                loseTime: 5,
+                loseUnknown: 6,
+            ),
             Battle3WinLoseStats::fromCounts(self::COUNTS, 'tricolor'),
         );
     }
 
     public function testFromCountsForUnknownRuleKeepsCounts(): void
     {
-        $this->assertSame(
-            [
-                'canKnockout' => false,
-                'battles' => 21,
-                'wins' => 6,
-                ...self::COUNTS,
-            ],
+        $this->assertEquals(
+            new Battle3WinLoseStats(
+                canKnockout: false,
+                winKnockout: 1,
+                winTime: 2,
+                winUnknown: 3,
+                loseKnockout: 4,
+                loseTime: 5,
+                loseUnknown: 6,
+            ),
             Battle3WinLoseStats::fromCounts(self::COUNTS, null),
         );
     }
@@ -86,38 +96,50 @@ final class Battle3WinLoseStatsTest extends Unit
         $turf = Battle3WinLoseStats::fromCounts(self::COUNTS, 'nawabari');
         $ranked = Battle3WinLoseStats::fromCounts(self::COUNTS, 'gachi');
 
-        $this->assertSame(
-            [
-                'canKnockout' => true,
-                'battles' => 42,
-                'wins' => 12,
-                'winKnockout' => 1,
-                'winTime' => 8,
-                'winUnknown' => 3,
-                'loseKnockout' => 4,
-                'loseTime' => 20,
-                'loseUnknown' => 6,
-            ],
+        $this->assertEquals(
+            new Battle3WinLoseStats(
+                canKnockout: true,
+                winKnockout: 1,
+                winTime: 8,
+                winUnknown: 3,
+                loseKnockout: 4,
+                loseTime: 20,
+                loseUnknown: 6,
+            ),
             Battle3WinLoseStats::sum([$turf, $ranked]),
         );
 
-        $this->assertFalse(Battle3WinLoseStats::sum([$turf, $turf])['canKnockout']);
+        $this->assertFalse(Battle3WinLoseStats::sum([$turf, $turf])->canKnockout);
+    }
+
+    public function testBattlesAndWinsComeFromTheBreakdown(): void
+    {
+        $stats = new Battle3WinLoseStats(
+            canKnockout: true,
+            winKnockout: 1,
+            winTime: 2,
+            winUnknown: 3,
+            loseKnockout: 4,
+            loseTime: 5,
+            loseUnknown: 6,
+        );
+
+        $this->assertSame(21, $stats->battles);
+        $this->assertSame(6, $stats->wins);
     }
 
     public function testSumOfEmptyList(): void
     {
-        $this->assertSame(
-            [
-                'canKnockout' => false,
-                'battles' => 0,
-                'wins' => 0,
-                'winKnockout' => 0,
-                'winTime' => 0,
-                'winUnknown' => 0,
-                'loseKnockout' => 0,
-                'loseTime' => 0,
-                'loseUnknown' => 0,
-            ],
+        $this->assertEquals(
+            new Battle3WinLoseStats(
+                canKnockout: false,
+                winKnockout: 0,
+                winTime: 0,
+                winUnknown: 0,
+                loseKnockout: 0,
+                loseTime: 0,
+                loseUnknown: 0,
+            ),
             Battle3WinLoseStats::sum([]),
         );
     }
@@ -125,8 +147,8 @@ final class Battle3WinLoseStatsTest extends Unit
     /**
      * @param array{int, int} $a
      * @param array{int, int} $b
-     * @dataProvider provideCompareByWinRate
      */
+    #[DataProvider('provideCompareByWinRate')]
     public function testCompareByWinRate(int $expected, array $a, array $b): void
     {
         $this->assertSame(
@@ -138,7 +160,7 @@ final class Battle3WinLoseStatsTest extends Unit
     /**
      * @return array<string, array{int, array{int, int}, array{int, int}}>
      */
-    public function provideCompareByWinRate(): array
+    public static function provideCompareByWinRate(): array
     {
         return [
             'higher win rate first' => [-1, [2, 3], [1, 3]],
@@ -150,10 +172,7 @@ final class Battle3WinLoseStatsTest extends Unit
         ];
     }
 
-    /**
-     * @return WinLoseStats
-     */
-    private static function makeStats(int $wins, int $battles): array
+    private static function makeStats(int $wins, int $battles): Battle3WinLoseStats
     {
         return Battle3WinLoseStats::fromCounts(
             [

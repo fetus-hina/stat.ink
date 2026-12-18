@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\entire\weapons2;
 
 use app\actions\entire\KeyName;
+use app\components\helpers\KillRatio;
 
 use function array_values;
 use function pow;
@@ -86,9 +87,7 @@ final class GroupStats
                     $o->encounter_4 = 100 * (1 - pow(1 - $encounterRate, 4));
                     $o->encounter_r = $encounterRate * 100;
                 }
-                $o->kill_ratio = $o->sum_death === 0
-                    ? ($o->sum_kill > 0 ? 99.99 : null)
-                    : $o->sum_kill / $o->sum_death;
+                $o->kill_ratio = KillRatio::fromCounts($o->sum_kill, $o->sum_death);
             }
         }
 

@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\widgets\AdWidget;
 use app\enums\RegisterMethod;
 use app\models\RegisterForm;
 use yii\helpers\Html;
@@ -53,7 +52,6 @@ $this->title = implode(' | ', [
       ) . "\n" ?>
     </div>
     <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6" style="padding:0 5%">
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

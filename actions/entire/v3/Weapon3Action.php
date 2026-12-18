@@ -86,18 +86,18 @@ final class Weapon3Action extends Action
         ?string $weaponKey,
     ): Response|array {
         $version = $this->getVersion($db, TypeHelper::stringOrNull(Yii::$app->request->get('version')) ?? '');
-        $season = $version ? null : Season3Helper::getUrlTargetSeason('season');
+        $season = $version !== null ? null : Season3Helper::getUrlTargetSeason('season');
         $lobby = $this->getLobby($db, $lobbyKey);
         $rule = $this->getRule($db, $ruleKey);
         $weapon = $this->getWeapon($db, $weaponKey);
         if (
-            !($season || $version) ||
-            !$lobby ||
-            !$rule ||
-            !$weapon
+            !($season !== null || $version !== null) ||
+            $lobby === null ||
+            $rule === null ||
+            $weapon === null
         ) {
             $season = $season ?? Season3Helper::getCurrentSeason();
-            if (!$version && !$season) {
+            if ($version === null && $season === null) {
                 throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
             }
 
@@ -205,7 +205,7 @@ final class Weapon3Action extends Action
 
     private function getLobby(Connection $db, ?string $key): ?Lobby3
     {
-        if (!$key) {
+        if (TypeHelper::isBlank($key)) {
             return null;
         }
 
@@ -217,7 +217,7 @@ final class Weapon3Action extends Action
 
     private function getRule(Connection $db, ?string $key): ?Rule3
     {
-        if (!$key) {
+        if (TypeHelper::isBlank($key)) {
             return null;
         }
 
@@ -229,7 +229,7 @@ final class Weapon3Action extends Action
 
     private function getVersion(Connection $db, ?string $key): ?SplatoonVersion3
     {
-        if (!$key) {
+        if (TypeHelper::isBlank($key)) {
             return null;
         }
 
@@ -241,7 +241,7 @@ final class Weapon3Action extends Action
 
     private function getWeapon(Connection $db, ?string $key): ?Weapon3
     {
-        if (!$key) {
+        if (TypeHelper::isBlank($key)) {
             return null;
         }
 
@@ -262,16 +262,16 @@ final class Weapon3Action extends Action
                 '{{%weapon_type3}}.[[rank]]' => SORT_ASC,
                 '{{%weapon3}}.[[name]]' => SORT_ASC,
             ])
-            ->all();
+            ->all($db);
     }
 
     private function getDefaultLobbyKey(?Season3 $season, ?SplatoonVersion3 $version): string
     {
-        if ($version) {
+        if ($version !== null) {
             return version_compare($version->tag, '2.0.0', '>=') ? 'xmatch' : 'bankara_challenge';
         }
 
-        if ($season) {
+        if ($season !== null) {
             return $season->key === 'season202209' ? 'bankara_challenge' : 'xmatch';
         }
 
@@ -316,7 +316,7 @@ final class Weapon3Action extends Action
         Rule3 $rule,
         Weapon3 $weapon,
     ): array {
-        if ($season) {
+        if ($season !== null) {
             return StatWeapon3Assist::find()
                 ->andWhere([
                     'season_id' => $season->id,
@@ -325,10 +325,10 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['assist' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
-        if ($version) {
+        if ($version !== null) {
             return StatWeapon3AssistPerVersion::find()
                 ->andWhere([
                     'version_id' => $version->id,
@@ -337,7 +337,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['assist' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         throw new LogicException();
@@ -357,7 +357,7 @@ final class Weapon3Action extends Action
         Rule3 $rule,
         Weapon3 $weapon,
     ): array {
-        if ($season) {
+        if ($season !== null) {
             return StatWeapon3Death::find()
                 ->andWhere([
                     'season_id' => $season->id,
@@ -366,10 +366,10 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['death' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
-        if ($version) {
+        if ($version !== null) {
             return StatWeapon3DeathPerVersion::find()
                 ->andWhere([
                     'version_id' => $version->id,
@@ -378,7 +378,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['death' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         throw new LogicException();
@@ -398,7 +398,7 @@ final class Weapon3Action extends Action
         Rule3 $rule,
         Weapon3 $weapon,
     ): array {
-        if ($season) {
+        if ($season !== null) {
             return StatWeapon3Inked::find()
                 ->andWhere([
                     'season_id' => $season->id,
@@ -407,10 +407,10 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['inked' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
-        if ($version) {
+        if ($version !== null) {
             return StatWeapon3InkedPerVersion::find()
                 ->andWhere([
                     'version_id' => $version->id,
@@ -419,7 +419,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['inked' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         throw new LogicException();
@@ -439,7 +439,7 @@ final class Weapon3Action extends Action
         Rule3 $rule,
         Weapon3 $weapon,
     ): array {
-        if ($season) {
+        if ($season !== null) {
             return StatWeapon3KillOrAssist::find()
                 ->andWhere([
                     'season_id' => $season->id,
@@ -448,10 +448,10 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['kill_or_assist' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
-        if ($version) {
+        if ($version !== null) {
             return StatWeapon3KillOrAssistPerVersion::find()
                 ->andWhere([
                     'version_id' => $version->id,
@@ -460,7 +460,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['kill_or_assist' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         throw new LogicException();
@@ -480,7 +480,7 @@ final class Weapon3Action extends Action
         Rule3 $rule,
         Weapon3 $weapon,
     ): array {
-        if ($season) {
+        if ($season !== null) {
             return StatWeapon3Kill::find()
                 ->andWhere([
                     'season_id' => $season->id,
@@ -489,10 +489,10 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['kill' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
-        if ($version) {
+        if ($version !== null) {
             return StatWeapon3KillPerVersion::find()
                 ->andWhere([
                     'version_id' => $version->id,
@@ -501,7 +501,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['kill' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         throw new LogicException();
@@ -521,7 +521,7 @@ final class Weapon3Action extends Action
         Rule3 $rule,
         Weapon3 $weapon,
     ): array {
-        if ($season) {
+        if ($season !== null) {
             return StatWeapon3Special::find()
                 ->andWhere([
                     'season_id' => $season->id,
@@ -530,10 +530,10 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['special' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
-        if ($version) {
+        if ($version !== null) {
             return StatWeapon3SpecialPerVersion::find()
                 ->andWhere([
                     'version_id' => $version->id,
@@ -542,7 +542,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['special' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         throw new LogicException();
@@ -563,7 +563,7 @@ final class Weapon3Action extends Action
                     ],
                 ])
                 ->orderBy(['rank' => SORT_ASC])
-                ->all(),
+                ->all($db),
             'key',
         );
     }
@@ -594,6 +594,6 @@ final class Weapon3Action extends Action
         return SplatoonVersion3::find()
             ->andWhere(['<=', 'release_at', $ts->format(DateTimeInterface::ATOM)])
             ->orderBy(['release_at' => SORT_DESC])
-            ->all();
+            ->all($db);
     }
 }

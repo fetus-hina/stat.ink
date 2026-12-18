@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151130_110619_ikalog extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -27,12 +30,19 @@ final class m151130_110619_ikalog extends Migration
             'build_at' => 'TIMESTAMP(0) WITH TIME ZONE NOT NULL',
         ]);
         $this->addForeignKey('fk_winikalog_version_1', 'winikalog_version', 'revision_id', 'ikalog_version', 'id');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('winikalog_version');
         $this->dropTable('ikalog_version');
+
+        return true;
     }
 }

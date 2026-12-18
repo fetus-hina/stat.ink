@@ -18,6 +18,8 @@ final class m171006_081850_engawa_splatnet extends Migration
             'splatnet' => 9,
             'release_at' => '2017-10-06T23:00:00+09:00',
         ], ['key' => 'engawa']);
+
+        return true;
     }
 
     #[Override]
@@ -27,5 +29,7 @@ final class m171006_081850_engawa_splatnet extends Migration
             'splatnet' => null,
             'release_at' => null,
         ], ['key' => 'engawa']);
+
+        return true;
     }
 }

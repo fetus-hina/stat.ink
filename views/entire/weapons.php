@@ -13,13 +13,13 @@ use app\actions\entire\weapons\UserWeapon;
 use app\actions\entire\weapons\WeaponEntry;
 use app\assets\InlineListAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
 use statink\yii2\sortableTable\SortableTableAsset;
 use yii\bootstrap\Progress;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\Controller;
 use yii\web\View;
@@ -46,7 +46,6 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <aside>
@@ -125,7 +124,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     'tableOptions' => [
       'class' => 'table table-striped table-condensed table-sortable',
     ],
-    'columns' => array_filter([
+    'columns' => ArrayHelper::withoutNulls([
       [
         'label' => Yii::t('app', 'Weapon'),
         'headerOptions' => ['data-sort' => 'string'],
@@ -159,7 +158,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         'headerOptions' => ['data-sort' => 'int'],
         'contentOptions' => static fn (WeaponEntry $w): array => [
           'class' => 'text-right',
-          'data-sort-value' => (string)(int)$w->count,
+          'data-sort-value' => (string)$w->count,
         ],
         'format' => 'raw',
         'value' => static function (WeaponEntry $w) use ($rule): string {
@@ -258,7 +257,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         'headerOptions' => ['data-sort' => 'int'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
-          'data-sort-value' => (string)(int)$w->count,
+          'data-sort-value' => (string)$w->count,
         ],
         'format' => 'raw',
         'value' => static function (GroupStats $w) use ($rule): string {
@@ -355,7 +354,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         'headerOptions' => ['data-sort' => 'int'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
-          'data-sort-value' => (string)(int)$w->count,
+          'data-sort-value' => (string)$w->count,
         ],
         'format' => 'raw',
         'value' => static function (GroupStats $w) use ($rule): string {

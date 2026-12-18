@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 final class m231204_065936_bigrun_official_results extends Migration
@@ -26,7 +27,7 @@ final class m231204_065936_bigrun_official_results extends Migration
             ->limit(1)
             ->scalar();
 
-        if ($id) {
+        if (!TypeHelper::isBlank($id)) {
             $this->insert('{{%bigrun_official_result3}}', [
                 'schedule_id' => $id,
                 'gold' => 165,
@@ -52,7 +53,7 @@ final class m231204_065936_bigrun_official_results extends Migration
             ->limit(1)
             ->scalar();
 
-        if ($id) {
+        if (!TypeHelper::isBlank($id)) {
             $this->delete('{{%bigrun_official_result3}}', ['schedule_id' => $id]);
         }
 

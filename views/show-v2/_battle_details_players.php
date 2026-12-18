@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\AppAsset;
+use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\BattlePlayer2;
 use yii\bootstrap\Html;
@@ -21,7 +22,7 @@ use yii\web\View;
  */
 
 $assetMgr = Yii::$app->assetManager;
-if ($battle->my_team_color_rgb && $battle->his_team_color_rgb) {
+if (!TypeHelper::isBlank($battle->my_team_color_rgb) && !TypeHelper::isBlank($battle->his_team_color_rgb)) {
   $this->registerCss(implode('', [
     sprintf('#players .bg-my{%s}', Html::cssStyleFromArray([
       'background' => '#' . $battle->my_team_color_rgb,
@@ -41,12 +42,12 @@ $hideRank = true;
 $hidePoint = true;
 $hasKD = false;
 $hasRankedInked = false;
-if (!$battle->rule || $battle->rule->key !== 'nawabari') {
+if ($battle->rule === null || $battle->rule->key !== 'nawabari') {
   $hideRank = false;
 }
 if (
-  !$battle->rule ||
-  ($battle->rule->key === 'nawabari' && (!$battle->lobby || $battle->lobby->key !== 'fest'))
+  $battle->rule === null ||
+  ($battle->rule->key === 'nawabari' && ($battle->lobby === null || $battle->lobby->key !== 'fest'))
 ) {
   $hidePoint = false;
 }
@@ -60,7 +61,7 @@ $playerIds = ArrayHelper::getColumn(
     array_merge($battle->myTeamPlayers, $battle->hisTeamPlayers),
     static fn (BattlePlayer2 $player): bool => !$player->is_me &&
       is_string($player->splatnet_id) &&
-      preg_match('/^[0-9a-f]{16}$/', $player->splatnet_id),
+      preg_match('/^[0-9a-f]{16}$/', $player->splatnet_id) === 1,
   ),
   'splatnet_id',
 );

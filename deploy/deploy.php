@@ -12,10 +12,13 @@ require 'recipe/yii.php';
 set('repository', 'git@github.com:fetus-hina/stat.ink.git');
 set('shared_dirs', [
     'runtime/logs',
+    // The serial number of the C-MDS copy (passkey-aaguid/update)
+    'runtime/passkey-aaguid',
 ]);
 set('writable_dirs', [
     'runtime',
     'runtime/logs',
+    'runtime/passkey-aaguid',
 ]);
 add('shared_files', []);
 

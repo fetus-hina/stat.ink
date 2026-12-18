@@ -12,7 +12,7 @@ namespace app\components\widgets;
 use Override;
 use Yii;
 use app\assets\LeaguePowerHistoryAsset;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\User;
@@ -51,7 +51,7 @@ final class LeaguePowerHistory extends Widget
     #[Override]
     public function run(): string
     {
-        if (!$history = $this->getHistory()) {
+        if ((($history = $this->getHistory()) ?? []) === []) {
             return '';
         }
 
@@ -93,7 +93,7 @@ final class LeaguePowerHistory extends Widget
                         ])),
                         $max[1],
                     ),
-                    'highestEver' => $maxEver
+                    'highestEver' => ($maxEver ?? []) !== []
                         ? Html::a(
                             Html::encode(vsprintf('%s: %s', [
                                 Yii::t('app', 'Highest (this teammates)'),
@@ -162,11 +162,11 @@ final class LeaguePowerHistory extends Widget
         $model = $this->current;
 
         if (
-            !$model->my_team_id ||
-            !$model->lobby_id ||
-            !$model->mode_id ||
-            !$model->rule_id ||
-            !$model->period ||
+            TypeHelper::isBlank($model->my_team_id) ||
+            $model->lobby_id === null ||
+            $model->mode_id === null ||
+            $model->rule_id === null ||
+            $model->period === null ||
             !in_array($model->lobby->key ?? '', ['squad_2', 'squad_4'], true) ||
             ($model->mode->key ?? '') !== 'gachi' ||
             !in_array($model->rule->key ?? '', ['area', 'yagura', 'hoko', 'asari'], true)
@@ -184,7 +184,7 @@ final class LeaguePowerHistory extends Widget
                 'my_team_id' => $model->my_team_id,
             ])
             ->andWhere(['not', ['is_win' => null]]);
-        if ($model->splatnet_number) {
+        if ($model->splatnet_number !== null) {
             $query->andWhere(['not', ['splatnet_number' => null]])
                 ->orderBy(['splatnet_number' => SORT_ASC]);
         } else {
@@ -203,10 +203,10 @@ final class LeaguePowerHistory extends Widget
         $model = $this->current;
 
         if (
-            !$model->my_team_id ||
-            !$model->lobby_id ||
-            !$model->mode_id ||
-            !$model->rule_id ||
+            TypeHelper::isBlank($model->my_team_id) ||
+            $model->lobby_id === null ||
+            $model->mode_id === null ||
+            $model->rule_id === null ||
             !in_array($model->lobby->key ?? '', ['squad_2', 'squad_4'], true) ||
             ($model->mode->key ?? '') !== 'gachi' ||
             !in_array($model->rule->key ?? '', ['area', 'yagura', 'hoko', 'asari'], true)
@@ -245,7 +245,7 @@ final class LeaguePowerHistory extends Widget
             ->orderBy(['id' => SORT_DESC])
             ->limit(1)
             ->one();
-        if (!$maxData) {
+        if ($maxData === null) {
             return null;
         }
 

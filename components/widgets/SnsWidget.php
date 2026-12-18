@@ -11,8 +11,10 @@ namespace app\components\widgets;
 
 use Closure;
 use Override;
+use RuntimeException;
 use Yii;
 use app\assets\PermalinkDialogAsset;
+use app\components\helpers\TypeHelper;
 use jp3cki\yii2\twitter\widget\TweetButton;
 use yii\base\Widget;
 use yii\helpers\Html;
@@ -21,6 +23,7 @@ use yii\helpers\Url;
 use function implode;
 use function lcfirst;
 use function pathinfo;
+use function preg_last_error_msg;
 use function preg_match;
 use function preg_replace_callback;
 use function strtolower;
@@ -103,16 +106,16 @@ final class SnsWidget extends Widget
     public function __set($key, $value): void
     {
         $this->init();
-        if (preg_match('/^tweet(.+)$/', $key, $match)) {
+        if (preg_match('/^tweet(.+)$/', $key, $match) === 1) {
             $attr = lcfirst($match[1]);
-            $this->tweetButton->$attr = $value;
+            Yii::configure($this->tweetButton, [$attr => $value]);
         } else {
             parent::__set($key, $value);
         }
     }
 
     #[Override]
-    public function run(): ?string
+    public function run(): string
     {
         $replace = [
             'feed' => fn (): ?string => $this->procFeed(),
@@ -133,7 +136,7 @@ final class SnsWidget extends Widget
                 return $match[0];
             },
             $this->template,
-        );
+        ) ?? throw new RuntimeException(preg_last_error_msg());
     }
 
     protected function procPermaLink(): ?string
@@ -172,7 +175,7 @@ final class SnsWidget extends Widget
     protected function procFeed(): ?string
     {
         $id = $this->id . '-feed';
-        if (!$this->feedUrl) {
+        if (TypeHelper::isBlankOrEmptyArray($this->feedUrl)) {
             return null;
         }
         $this->view->registerCss(
@@ -204,7 +207,7 @@ final class SnsWidget extends Widget
     protected function procJson(): ?string
     {
         $id = $this->id . '-json';
-        if (!$this->jsonUrl) {
+        if (TypeHelper::isBlankOrEmptyArray($this->jsonUrl)) {
             return null;
         }
         return Html::tag(
@@ -224,7 +227,7 @@ final class SnsWidget extends Widget
     protected function procImage(): ?string
     {
         $id = $this->id . '-image';
-        if (!$this->imageUrl) {
+        if (TypeHelper::isBlankOrEmptyArray($this->imageUrl)) {
             return null;
         }
 

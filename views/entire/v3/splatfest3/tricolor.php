@@ -36,7 +36,7 @@ $errInfo = StandardError::winpct($totalWins, $totalBattles);
     ]) . "\n" ?>
   </div>
   <div class="panel-body pb-0">
-<?php if ($totalWins < 10 || $totalBattles < 100 || !$errInfo) { ?>
+<?php if ($totalWins < 10 || $totalBattles < 100 || ($errInfo ?? []) === []) { ?>
     <p class="text-muted mb-3">
       <?= Html::encode(
         Yii::t('app', 'Not enough data is available.'),

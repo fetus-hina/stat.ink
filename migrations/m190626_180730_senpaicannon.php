@@ -19,6 +19,8 @@ final class m190626_180730_senpaicannon extends Migration
             ['name' => 'Princess Cannon'],
             ['key' => 'senpaicannon'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m190626_180730_senpaicannon extends Migration
             ['name' => 'Senpai Cannon'],
             ['key' => 'senpaicannon'],
         );
+
+        return true;
     }
 }

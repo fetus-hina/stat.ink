@@ -8,8 +8,8 @@
 declare(strict_types=1);
 
 use app\assets\InlineListAsset;
+use app\components\helpers\AppParams;
 use app\components\helpers\DateTimeHelper;
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -21,44 +21,31 @@ use yii\web\View;
 
 InlineListAsset::register($this);
 
-$params = Yii::$app->params;
-
 $ver = Yii::$app->version;
-// config/git-revision.php is generated at deployment and may be absent, so the values are checked
-// whether PHPStan knows the file or not
-$revL = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.longHash'));
-$revS = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.shortHash'));
-if ($tmp = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.lastCommitted'))) {
-  $committed = new DateTimeImmutable($tmp)->setTimeZone(new DateTimeZone(Yii::$app->timeZone));
-} else {
-  $committed = null;
-}
-
-$discordInviteCode = ArrayHelper::getValue(Yii::$app->params, 'discordInviteCode');
-if (!is_string($discordInviteCode)) {
-  $discordInviteCode = null;
-}
+$revision = AppParams::gitRevision();
+$committed = $revision?->lastCommitted?->setTimezone(new DateTimeZone(Yii::$app->timeZone));
+$discordInviteCode = AppParams::discordInviteCode();
 
 ?>
 <footer class="footer">
   <div class="container text-muted">
     <div class="footer-version">
       <?= Html::encode(Yii::$app->name) . "\n" ?>
-      <?= implode(', ', array_filter([
+      <?= implode(', ', ArrayHelper::withoutBlanks([
         sprintf(
           'Version %s',
           Html::encode($ver),
         ),
-        ($revL && $revS)
+        $revision !== null
           ? sprintf(
             'Revision %s',
             Html::a(
-              Html::encode($revS),
-              'https://github.com/fetus-hina/stat.ink/tree/' . $revL,
+              Html::encode($revision->shortHash),
+              'https://github.com/fetus-hina/stat.ink/tree/' . $revision->longHash,
             ),
           )
           : null,
-        $committed
+        $committed !== null
           ? Html::tag(
             'time',
             Html::encode(
@@ -68,7 +55,7 @@ if (!is_string($discordInviteCode)) {
               ),
             ),
             [
-              'datetime' => $committed->setTimeZone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
+              'datetime' => $committed->setTimezone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
             ],
           )
           : null,
@@ -77,8 +64,8 @@ if (!is_string($discordInviteCode)) {
     <div class="footer-author">
       <?= implode(' ', [
         Html::encode(sprintf(
-          'Copyright © 2015-%d AIZAWA Hina.',
-          $committed ? $committed->format('Y') : 2017,
+          'Copyright © 2015-%s AIZAWA Hina.',
+          $committed !== null ? $committed->format('Y') : 2017,
         )),
         Html::a(
           Icon::github(),
@@ -146,7 +133,7 @@ if (!is_string($discordInviteCode)) {
                   Html::encode(Yii::t('app-site', 'Open Source Licenses')),
                   ['/site/license'],
                 ),
-                $discordInviteCode
+                $discordInviteCode !== null
                   ? Html::a(
                     Html::img(
                       'https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white',

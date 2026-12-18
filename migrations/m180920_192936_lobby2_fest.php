@@ -18,11 +18,15 @@ final class m180920_192936_lobby2_fest extends Migration
             'key' => 'fest_normal',
             'name' => 'Splatfest (Normal)',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('lobby2', ['key' => 'fest_normal']);
+
+        return true;
     }
 }

@@ -46,6 +46,8 @@ final class m170924_143044_type_reelgun extends Migration
         $transaction->commit();
         $this->execute('ALTER TABLE {{weapon_type2}} ALTER COLUMN [[rank]] SET NOT NULL');
         $this->createIndex('ix_weapon_type2_1', 'weapon_type2', ['category_id', 'rank'], true);
+
+        return true;
     }
 
     #[Override]
@@ -63,5 +65,7 @@ final class m170924_143044_type_reelgun extends Migration
         $this->dropIndex('ix_weapon_type2_1', 'weapon_type2');
         $this->delete('weapon_type2', ['key' => 'reelgun']);
         $this->execute('ALTER TABLE {{weapon_type2}} DROP COLUMN [[rank]]');
+
+        return true;
     }
 }

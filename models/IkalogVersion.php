@@ -10,11 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\IkalogVersionTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-
-use function preg_quote;
-use function sprintf;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "ikalog_version".
@@ -22,19 +21,14 @@ use function sprintf;
  * @property int $id
  * @property string $revision
  * @property string|null $summary
- * @property string $at
+ * @property-read string $at
+ * @property-write string|ExpressionInterface $at
  *
  * @property WinikalogVersion[] $winikalogVersions
  */
 final class IkalogVersion extends ActiveRecord
 {
-    public static function findOneByRevision(string $rev): ?static
-    {
-        $regex = sprintf('^%s.+', preg_quote($rev, ''));
-        return static::find()
-            ->andWhere(['~*', '{{ikalog_version}}.[[revision]]', $regex])
-            ->one();
-    }
+    use IkalogVersionTrait;
 
     #[Override]
     public static function tableName(): string
@@ -42,13 +36,11 @@ final class IkalogVersion extends ActiveRecord
         return 'ikalog_version';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['summary'], 'default', 'value' => null],
             [['revision', 'at'], 'required'],
             [['summary'], 'string'],
             [['at'], 'safe'],
@@ -57,9 +49,6 @@ final class IkalogVersion extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -71,6 +60,9 @@ final class IkalogVersion extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<WinikalogVersion>
+     */
     public function getWinikalogVersions(): ActiveQuery
     {
         return $this->hasMany(WinikalogVersion::class, ['revision_id' => 'id']);

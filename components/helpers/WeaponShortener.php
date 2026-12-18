@@ -38,7 +38,7 @@ final class WeaponShortener extends Component
     public function init(): void
     {
         parent::init();
-        if (!$this->dictionary || !is_array($this->dictionary)) {
+        if (!is_array($this->dictionary) || $this->dictionary === []) {
             $this->dictionary = $this->setupDictionary();
         }
     }
@@ -54,7 +54,7 @@ final class WeaponShortener extends Component
      */
     protected function setupDictionary(): array
     {
-        if (!preg_match('/^([[:alnum:]]+)/', (string)Yii::$app->language, $match)) {
+        if (preg_match('/^([[:alnum:]]+)/', (string)Yii::$app->language, $match) !== 1) {
             return [];
         }
 

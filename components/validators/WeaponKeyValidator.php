@@ -11,6 +11,7 @@ namespace app\components\validators;
 
 use Override;
 use Yii;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\models\Special;
 use app\models\Subweapon;
@@ -18,14 +19,12 @@ use app\models\Weapon;
 use app\models\WeaponType;
 use yii\validators\Validator;
 
-use function substr;
-
 final class WeaponKeyValidator extends Validator
 {
-    public const string PREFIX_WEAPON_GROUP = '@';
-    public const string PREFIX_MAIN_WEAPON = '~';
-    public const string PREFIX_SUB_WEAPON = '+';
-    public const string PREFIX_SPECIAL_WEAPON = '*';
+    public const string PREFIX_WEAPON_GROUP = PrefixedKey::WEAPON_TYPE;
+    public const string PREFIX_MAIN_WEAPON = PrefixedKey::MAIN_WEAPON;
+    public const string PREFIX_SUB_WEAPON = PrefixedKey::SUB_WEAPON;
+    public const string PREFIX_SPECIAL_WEAPON = PrefixedKey::SPECIAL_WEAPON;
 
     public bool $enableWeaponGroup = true;
     public bool $enableMainWeapon = true;
@@ -60,28 +59,29 @@ final class WeaponKeyValidator extends Validator
             return false;
         }
 
-        return match (substr($value, 0, 1)) {
+        [$prefix, $key] = PrefixedKey::split($value, ...PrefixedKey::WEAPON_PREFIXES);
+        return match ($prefix) {
             static::PREFIX_WEAPON_GROUP => $this->enableWeaponGroup &&
                 ((int)(WeaponType::find()
-                    ->where(['key' => substr($value, 1)])
+                    ->where(['key' => $key])
                     ->count()) === 1),
             static::PREFIX_MAIN_WEAPON => $this->enableMainWeapon &&
                 ((int)(Weapon::find()
                     ->where(['and',
-                        ['key' => substr($value, 1)],
+                        ['key' => $key],
                         '[[id]] = [[main_group_id]]',
                     ])
                     ->count()) === 1),
             static::PREFIX_SUB_WEAPON => $this->enableSubWeapon &&
                 ((int)(Subweapon::find()
-                    ->where(['key' => substr($value, 1)])
+                    ->where(['key' => $key])
                     ->count()) === 1),
             static::PREFIX_SPECIAL_WEAPON => $this->enableSpecialWeapon &&
                 ((int)(Special::find()
-                    ->where(['key' => substr($value, 1)])
+                    ->where(['key' => $key])
                     ->count()) === 1),
             default => (int)(Weapon::find()
-                ->where(['key' => $value])
+                ->where(['key' => $key])
                 ->count()) === 1,
         };
     }

@@ -29,7 +29,7 @@ $eventStats = array_values(
     ),
 );
 
-if (!$eventStats) {
+if ($eventStats === []) {
   return;
 }
 

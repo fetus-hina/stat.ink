@@ -24,11 +24,15 @@ final class m171006_082501_bamboo14mk1 extends Migration
             'curlingbomb',
             'missile',
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('bamboo14mk1');
+
+        return true;
     }
 }

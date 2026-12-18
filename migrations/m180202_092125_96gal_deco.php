@@ -27,11 +27,15 @@ final class m180202_092125_96gal_deco extends Migration
             null,
             81,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('96gal_deco');
+
+        return true;
     }
 }

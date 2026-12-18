@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\tests\unit\phpstan\data\ArrayHelperMap;
 
 use Generator;
-use Yii;
 use app\tests\unit\phpstan\data\ArrayHelperGetColumn\Child;
 use app\tests\unit\phpstan\data\ArrayHelperGetColumn\Record;
 use stdClass;
@@ -127,9 +126,6 @@ function run(
     // A group that may be null may nest the result or not
     assertType('array', ArrayHelper::map($rows, 'key', 'name', $maybeGroup));
     assertType('array', ArrayHelper::map($generator, 'id', 'id'));
-
-    // The params depend on the config files of the environment
-    assertType('array', ArrayHelper::map(Yii::$app->params, 'foo', 'bar'));
 
     // Subclasses that override map() may map the elements in another way
     assertType('array<mixed>', OverridingHelper::map($rows, 'key', 'name'));

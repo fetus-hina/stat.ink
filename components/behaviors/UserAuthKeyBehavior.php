@@ -9,9 +9,12 @@ declare(strict_types=1);
 
 namespace app\components\behaviors;
 
+use DateInterval;
+use DateTimeInterface;
 use LogicException;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\UserAuthKey;
 use yii\base\Behavior;
@@ -23,6 +26,7 @@ use function defined;
 use function hash;
 use function password_hash;
 use function rtrim;
+use function sprintf;
 
 use const PASSWORD_ARGON2I;
 use const PASSWORD_ARGON2ID;
@@ -51,6 +55,9 @@ final class UserAuthKeyBehavior extends Behavior
         ];
     }
 
+    /**
+     * Issues a new key, and fills its hint, its hash and its expiry
+     */
     public function fillAuthKeyAttributes(): void
     {
         $owner = TypeHelper::instanceOf($this->owner, UserAuthKey::class);
@@ -67,6 +74,10 @@ final class UserAuthKeyBehavior extends Behavior
 
         // hashed token
         $owner->auth_key_hash = password_hash($raw_key, $algo, $algoOptions);
+
+        $owner->expires_at = DateTimeHelper::now()
+            ->add(new DateInterval(sprintf('PT%dS', UserAuthKey::VALID_PERIOD)))
+            ->format(DateTimeInterface::ATOM);
     }
 
     protected function generateRawKey(): string

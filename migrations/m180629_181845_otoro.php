@@ -21,11 +21,15 @@ final class m180629_181845_otoro extends Migration
             'splatnet' => 19,
             'release_at' => '2018-07-01T09:00:00+09:00',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'otoro']);
+
+        return true;
     }
 }

@@ -25,6 +25,8 @@ final class m180101_071652_garden_gear extends Migration
             null,
             21003,
         );
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m180101_071652_garden_gear extends Migration
         $this->downGear2(
             static::name2key('Garden Gear'),
         );
+
+        return true;
     }
 }

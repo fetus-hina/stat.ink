@@ -18,7 +18,7 @@ final class SalmonFailReasonApiFormatter
      */
     public static function toJson(?SalmonFailReason2 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

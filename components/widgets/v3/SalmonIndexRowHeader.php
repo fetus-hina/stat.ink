@@ -35,7 +35,7 @@ final class SalmonIndexRowHeader extends Widget
     private static bool|null $lastIsPrivate = null;
 
     #[Override]
-    public function run(): ?string
+    public function run(): string
     {
         $widget = TypeHelper::instanceOf($this->gridView, GridView::class);
         $model = TypeHelper::instanceOf($this->model, Salmon3::class);
@@ -43,7 +43,7 @@ final class SalmonIndexRowHeader extends Widget
             self::$lastScheduleId === $model->schedule_id &&
             self::$lastIsPrivate === $model->is_private
         ) {
-            return null;
+            return '';
         }
 
         self::$lastScheduleId = $model->schedule_id;
@@ -53,7 +53,6 @@ final class SalmonIndexRowHeader extends Widget
             $model->is_private => $this->renderPrivate($widget),
             $model->schedule_id === null => $this->renderUnknown($widget),
             default => $this->renderSchedule(
-                $model,
                 TypeHelper::instanceOf($model->schedule, SalmonSchedule3::class),
                 $widget,
             ),
@@ -76,7 +75,7 @@ final class SalmonIndexRowHeader extends Widget
         );
     }
 
-    private function renderSchedule(Salmon3 $model, SalmonSchedule3 $schedule, GridView $widget): string
+    private function renderSchedule(SalmonSchedule3 $schedule, GridView $widget): string
     {
         return $this->decorateRow(
             implode(
@@ -121,7 +120,7 @@ final class SalmonIndexRowHeader extends Widget
     private function renderStats(SalmonSchedule3 $schedule): string
     {
         $user = $this->model?->user;
-        if (!$user) {
+        if ($user === null) {
             return '';
         }
 

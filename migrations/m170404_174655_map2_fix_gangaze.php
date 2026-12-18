@@ -24,6 +24,8 @@ final class m170404_174655_map2_fix_gangaze extends Migration
                 'key' => 'gangaze',
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m170404_174655_map2_fix_gangaze extends Migration
                 'key' => 'gangaze',
             ],
         );
+
+        return true;
     }
 }

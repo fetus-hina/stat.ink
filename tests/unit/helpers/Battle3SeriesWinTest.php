@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\Battle3SeriesWin;
 use app\enums\SeriesWinLobby3;
@@ -27,9 +28,7 @@ final class Battle3SeriesWinTest extends Unit
         $this->assertStringNotContainsString("'bankara_challenge'", $sql);
     }
 
-    /**
-     * @dataProvider provideLobbies
-     */
+    #[DataProvider('provideLobbies')]
     public function testMinVersionRequired(SeriesWinLobby3 $lobby): void
     {
         $sql = self::buildSql(Battle3SeriesWin::condition([$lobby]));
@@ -40,7 +39,7 @@ final class Battle3SeriesWinTest extends Unit
     /**
      * @return array<string, array{SeriesWinLobby3}>
      */
-    public function provideLobbies(): array
+    public static function provideLobbies(): array
     {
         return [
             'Anarchy Battle (Series)' => [SeriesWinLobby3::BankaraChallenge],

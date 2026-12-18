@@ -26,7 +26,7 @@ return [
     }
 
     $schedule = $model->schedule;
-    if (!$schedule) {
+    if ($schedule === null) {
       return null;
     }
 
@@ -35,7 +35,7 @@ return [
       ->andWhere(['schedule_id' => $schedule->id])
       ->orderBy(['id' => SORT_ASC])
       ->all();
-    if (!$weapons) {
+    if ($weapons === []) {
       return null;
     }
 
@@ -51,8 +51,8 @@ return [
             default => 'normal',
           },
           'term' => 'term',
-          'term_from' => sprintf('@%d', (int)strtotime($schedule->start_at)),
-          'term_to' => sprintf('@%d', (int)strtotime($schedule->end_at) - 1),
+          'term_from' => sprintf('@%d', new DateTimeImmutable($schedule->start_at)->getTimestamp()),
+          'term_to' => sprintf('@%d', new DateTimeImmutable($schedule->end_at)->getTimestamp() - 1),
         ],
       ],
     );
@@ -61,7 +61,7 @@ return [
       $parts[] = Icon::s3Eggstra();
     }
 
-    if ($schedule->big_map_id) {
+    if ($schedule->big_map_id !== null) {
       $parts[] = Icon::s3BigRun();
     }
 
@@ -73,7 +73,7 @@ return [
         ])
         ->limit(1)
         ->one();
-      if ($eggstraStats && $eggstraStats->golden_eggs > 0) {
+      if ($eggstraStats !== null && $eggstraStats->golden_eggs > 0) {
         $parts[] = vsprintf('%s %s', [
           Icon::goldenEgg(),
           Yii::$app->formatter->asInteger($eggstraStats->golden_eggs),
@@ -85,7 +85,7 @@ return [
       }
     }
 
-    if ($schedule->big_map_id) {
+    if ($schedule->big_map_id !== null) {
       $bigrunStats = UserStatBigrun3::find()
         ->andWhere([
           'user_id' => $model->user_id,
@@ -93,7 +93,7 @@ return [
         ])
         ->limit(1)
         ->one();
-      if ($bigrunStats && $bigrunStats->golden_eggs > 0) {
+      if ($bigrunStats !== null && $bigrunStats->golden_eggs > 0) {
         $parts[] = implode(' ', [
           Icon::goldenEgg(),
           Yii::$app->formatter->asInteger($bigrunStats->golden_eggs),

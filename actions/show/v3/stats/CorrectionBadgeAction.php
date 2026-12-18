@@ -20,12 +20,10 @@ use yii\db\Connection;
 use yii\db\Transaction;
 use yii\web\Controller;
 use yii\web\ForbiddenHttpException;
-use yii\web\Request;
 use yii\web\Response;
 
 use function array_merge;
 use function filter_var;
-use function is_array;
 use function is_int;
 use function is_scalar;
 use function is_string;
@@ -39,12 +37,12 @@ final class CorrectionBadgeAction extends Action
 
     public function run(): Response|string
     {
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             throw new ForbiddenHttpException();
         }
 
         $user = TypeHelper::instanceOf($user, User::class);
-        $req = TypeHelper::instanceOf(Yii::$app->request, Request::class);
+        $req = Yii::$app->request;
         if ($req->get('screen_name') !== $user->screen_name) {
             return TypeHelper::instanceOf($this->controller, Controller::class)
                 ->redirect(
@@ -56,14 +54,13 @@ final class CorrectionBadgeAction extends Action
 
         if ($req->isPost) {
             $newData = [];
-            $params = $req->post();
-            foreach (is_array($params) ? $params : [] as $k => $v) {
+            foreach ($req->getBodyParamsAsArray() as $k => $v) {
                 $v = is_scalar($v) ? filter_var($v, FILTER_VALIDATE_INT) : false;
                 if (
                     is_int($v) &&
                     $v !== 0 &&
                     is_string($k) &&
-                    preg_match('/^(?:rule|series|special|salmon)-/', $k)
+                    preg_match('/^(?:rule|series|special|salmon)-/', $k) === 1
                 ) {
                     $newData[$k] = $v;
                 }
@@ -71,7 +68,7 @@ final class CorrectionBadgeAction extends Action
 
             Yii::$app->db->transaction(
                 static function (Connection $db) use ($newData, $user): void {
-                    if (!$newData) {
+                    if ($newData === []) {
                         UserBadge3Adjust::deleteAll(['user_id' => $user->id]);
                         return;
                     }

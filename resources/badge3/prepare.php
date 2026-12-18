@@ -118,7 +118,7 @@ foreach ($list as $dstRelPath => $srcUrl) {
     }
 
     try {
-        $tmpPath = __DIR__ . '/tmp-' . uniqid('', true) . '.png';
+        $tmpPath = __DIR__ . '/tmp-' . bin2hex(random_bytes(8)) . '.png';
         echo "Downloading {$srcUrl}\n";
         cmdexec(
             vsprintf('/usr/bin/curl -fsSL %s | convert - -resize 40x40 %s', [

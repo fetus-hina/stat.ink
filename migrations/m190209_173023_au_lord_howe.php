@@ -26,6 +26,8 @@ final class m190209_173023_au_lord_howe extends Migration
             'timezone_id' => $this->queryId('timezone', ['identifier' => 'Australia/Lord_Howe']),
             'country_id' => $this->queryId('country', ['key' => 'au']),
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -34,6 +36,8 @@ final class m190209_173023_au_lord_howe extends Migration
         $id = $this->queryId('timezone', ['identifier' => 'Australia/Lord_Howe']);
         $this->delete('timezone_country', ['timezone_id' => $id]);
         $this->delete('timezone', ['id' => $id]);
+
+        return true;
     }
 
     /**

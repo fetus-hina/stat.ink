@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\commands\asset;
 
 use DateTimeImmutable;
-use DateTimeZone;
 use FilesystemIterator;
 use SplFileInfo;
 use Yii;
@@ -31,7 +30,6 @@ use function is_dir;
 use function is_readable;
 use function sprintf;
 use function str_starts_with;
-use function substr;
 use function uasort;
 
 use const STDERR;
@@ -53,7 +51,7 @@ final class CleanupAction extends Action
         $directories = $this->getCleanupTargets(
             $this->findDirectories($baseDir),
         );
-        if (!$directories) {
+        if ($directories === []) {
             fwrite(STDERR, "No cleanup targets.\n");
             return ExitCode::OK;
         }
@@ -85,11 +83,11 @@ final class CleanupAction extends Action
             $entry = TypeHelper::instanceOf($entry, SplFileInfo::class);
             if (
                 $entry->isDir() &&
-                substr($entry->getBasename(), 0, 1) !== '.'
+                !str_starts_with($entry->getBasename(), '.')
             ) {
-                $results[$entry->getPathname()] = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZOne('Etc/UTC'))
-                    ->setTimestamp(TypeHelper::int($entry->getMTime()));
+                $results[$entry->getPathname()] = DateTimeImmutable::createFromTimestamp(
+                    TypeHelper::int($entry->getMTime()),
+                );
             }
         }
         unset($it, $entry);
@@ -108,9 +106,7 @@ final class CleanupAction extends Action
      */
     private function getCleanupTargets(array $directories): array
     {
-        $threshold = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(DateTimeHelper::requestTime())
+        $threshold = DateTimeHelper::utcNow()
             ->modify(sprintf('-%d second', self::ASSET_PRESERVE_SECONDS));
 
         $directories = array_slice(

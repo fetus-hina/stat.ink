@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\seasonXPower\DailyXPower;
 use app\assets\ChartJsLuxonAsset;
 use app\assets\ColorSchemeAsset;
 use app\assets\JqueryEasyChartjsAsset;
@@ -20,7 +21,7 @@ use yii\web\View;
 
 /**
  *
- * @var DailyData[] $dailyData
+ * @var list<DailyXPower> $dailyData
  * @var Rule3[] $rules
  * @var Season3 $season,
  * @var View $this
@@ -29,10 +30,10 @@ use yii\web\View;
 $makeLineDataset = static function (Rule3 $rule) use ($dailyData): array {
   $data = [];
   foreach ($dailyData as $current) {
-    if ($current['rule_id'] === $rule->id) {
+    if ($current->ruleId === $rule->id) {
       $data[] = [
-        'x' => $current['date'],
-        'y' => $current['final'],
+        'x' => $current->date,
+        'y' => $current->final,
       ];
     }
   }

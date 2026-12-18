@@ -55,7 +55,7 @@ final class MapAction extends BaseAction
         }
 
         $map = Map::findOne(['key' => $model->map]);
-        if (!$map) {
+        if ($map === null) {
             self::http404();
         }
         $this->map = $map;

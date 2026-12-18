@@ -31,7 +31,8 @@ final class EditEmailVerifyAction extends ViewAction
         $form = Yii::createObject(EmailVerifyForm::class);
         $params = $request->bodyParams;
         $form->load(is_array($params) ? $params : []);
-        if (!$realEmail = $form->realEmail) {
+        $realEmail = $form->realEmail;
+        if (TypeHelper::isBlank($realEmail)) {
             throw new BadRequestHttpException('Bad request');
         }
 
@@ -49,12 +50,12 @@ final class EditEmailVerifyAction extends ViewAction
         $form->validVerifyCode = $code;
 
         if ($form->validate()) {
-            if (!$user = Yii::$app->user->identity) {
+            if (($user = Yii::$app->user->identity) === null) {
                 throw new ServerErrorHttpException();
             }
             $oldEmail = null;
             $oldEmailLang = null;
-            if ($user->email) {
+            if (!TypeHelper::isBlank($user->email)) {
                 $oldEmail = $user->email;
                 $oldEmailLang = $user->emailLang;
             }

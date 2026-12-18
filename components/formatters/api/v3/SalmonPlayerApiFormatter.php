@@ -34,7 +34,7 @@ final class SalmonPlayerApiFormatter
      */
     public static function toJson(?SalmonPlayer3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

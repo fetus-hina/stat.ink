@@ -63,7 +63,7 @@ final class StatWeapon2KdWinRateQuery extends ActiveQuery
             ]);
         } else {
             $model = Map2::findOne(['key' => $key]);
-            if (!$model) {
+            if ($model === null) {
                 return $this->alwaysFalse();
             }
             $this->andWhere(['map_id' => $model->id]);
@@ -79,13 +79,13 @@ final class StatWeapon2KdWinRateQuery extends ActiveQuery
         }
 
         $model = RankGroup2::findOne(['key' => $key]);
-        if (!$model) {
+        if ($model === null) {
             return $this->alwaysFalse();
         }
         $this->andWhere(['rank_group_id' => $model->id]);
 
         $model = Rule2::findOne(['key' => 'nawabari']);
-        if ($model) {
+        if ($model !== null) {
             $this->andWhere(['<>', 'rule_id', $model->id]);
         }
 
@@ -99,7 +99,7 @@ final class StatWeapon2KdWinRateQuery extends ActiveQuery
         }
 
         $model = WeaponType2::findOne(['key' => $key]);
-        if (!$model) {
+        if ($model === null) {
             return $this->alwaysFalse();
         }
         $this->andWhere(['weapon_type_id' => $model->id]);
@@ -114,7 +114,7 @@ final class StatWeapon2KdWinRateQuery extends ActiveQuery
         }
 
         $v = SplatoonVersionGroup2::findOne(['tag' => $vstr]);
-        if (!$v) {
+        if ($v === null) {
             return $this->alwaysFalse();
         }
 

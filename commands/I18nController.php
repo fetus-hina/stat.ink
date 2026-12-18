@@ -20,8 +20,6 @@ use app\components\helpers\I18n as I18nHelper;
 use app\models\Language;
 use yii\console\Controller;
 
-use function array_diff;
-use function array_keys;
 use function count;
 use function dirname;
 use function file_exists;
@@ -74,14 +72,14 @@ final class I18nController extends Controller
         $status |= $this->kickSupportActions($strongUpdate);
         $status |= $this->actionShortWeapon();
 
-        return $status ? 1 : 0;
+        return $status !== 0 ? 1 : 0;
     }
 
     public function actionMessage(string $locale): int
     {
         Yii::$app->timeZone = 'Asia/Tokyo';
 
-        if (!preg_match('/^[a-z]{2}-[A-Z]{2}$/', $locale)) {
+        if (preg_match('/^[a-z]{2}-[A-Z]{2}$/', $locale) !== 1) {
             // Note: locale may have 3 characters part, but we currently unsupported yet
             // (They used for minor languages/regions)
             $this->stderr("Invalid or unsupported locale: $locale\n");
@@ -105,7 +103,7 @@ final class I18nController extends Controller
             $this->stderr("Processing {$fileName} of $locale ...\n");
             $inPath = Yii::getAlias('@messages/ja') . '/' . $fileName;
             $outPath = Yii::getAlias('@messages') . '/' . $locale . '/' . $fileName;
-            $status &= $this->createTranslateFile($inPath, $outPath);
+            $status = $this->createTranslateFile($inPath, $outPath) && $status;
         }
         return $status ? 0 : 1;
     }
@@ -121,8 +119,8 @@ final class I18nController extends Controller
                 // skip weapon-*** files because it includes by weapon.php
                 // skip gear-*** files because it includes by gear.php
                 if (
-                    !preg_match('/^weapon-\w+\.php$/', $item->getBasename()) &&
-                    !preg_match('/^gear-\w+\.php$/', $item->getBasename())
+                    preg_match('/^weapon-\w+\.php$/', $item->getBasename()) !== 1 &&
+                    preg_match('/^gear-\w+\.php$/', $item->getBasename()) !== 1
                 ) {
                     yield $item->getBasename();
                 }
@@ -136,20 +134,10 @@ final class I18nController extends Controller
             mkdir(dirname($outPath), 0755, true);
         }
 
-        $changed = false;
-        $inData = I18nHelper::loadTranslateTable($inPath);
-        $current = file_exists($outPath) ? I18nHelper::loadTranslateTable($outPath) : [];
-        foreach (array_keys($inData) as $enText) {
-            if (!isset($current[$enText])) {
-                $current[$enText] = '';
-                $changed = true;
-            }
-        }
-        $deleteKeys = array_diff(array_keys($current), array_keys($inData));
-        foreach ($deleteKeys as $k) {
-            unset($current[$k]);
-            $changed = true;
-        }
+        [$current, $changed] = I18nHelper::syncTranslateTable(
+            I18nHelper::loadTranslateTable($inPath),
+            file_exists($outPath) ? I18nHelper::loadTranslateTable($outPath) : [],
+        );
 
         // $changed |= str_contains($outPath, '/fr/');
 
@@ -192,7 +180,11 @@ final class I18nController extends Controller
             ]);
         }
         $file[] = '];';
-        file_put_contents($outPath, implode("\n", $file) . "\n");
+        if (file_put_contents($outPath, implode("\n", $file) . "\n") === false) {
+            $this->stderr("  => FAILED!\n");
+            return false;
+        }
+
         $this->stderr("  => SAVED!\n");
         return true;
     }

@@ -15,6 +15,7 @@ use app\components\validators\NotArrayValidator;
 use app\models\Ability;
 use app\models\Gear;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function count;
 use function is_array;
@@ -56,7 +57,7 @@ abstract class BaseGearForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        if (!$loaded = $this->getGearModel()) {
+        if (($loaded = $this->getGearModel()) === null) {
             return;
         }
         if ($loaded->type->key !== $this->getType()) {
@@ -74,7 +75,7 @@ abstract class BaseGearForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        if (!$loaded = $this->getGearModel()) {
+        if (($loaded = $this->getGearModel()) === null) {
             return;
         }
         $this->primary_ability = $loaded->ability->key;
@@ -88,7 +89,7 @@ abstract class BaseGearForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        $values = $this->$attribute;
+        $values = ArrayHelper::getValue($this, $attribute);
         if (!is_array($values)) {
             $this->addError($attribute, "{$attribute} must be an array of key-string.");
             return;
@@ -108,7 +109,7 @@ abstract class BaseGearForm extends Model
                 continue;
             }
             $ability = Ability::findOne(['key' => $value]);
-            if (!$ability) {
+            if ($ability === null) {
                 $this->addError($attribute, "[{$i}] {$value} is invalid key-string.");
             }
         }

@@ -22,6 +22,8 @@ final class m190731_102032_fest_tee_replica_fix extends Migration
             ['splatnet' => 23000],
             ['key' => static::name2key('Splatfest Tee Replica')],
         );
+
+        return true;
     }
 
     #[Override]
@@ -32,5 +34,7 @@ final class m190731_102032_fest_tee_replica_fix extends Migration
             ['splatnet' => 26001], // wrong
             ['key' => static::name2key('Splatfest Tee Replica')],
         );
+
+        return true;
     }
 }

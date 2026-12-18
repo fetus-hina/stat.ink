@@ -39,7 +39,7 @@ return [
     ]);
 
     $parts = [];
-    if ($festDragon) {
+    if ($festDragon !== null) {
       $parts[] = Label::widget([
         'content' => Yii::t('app', $festDragon->name),
         'color' => $festDragon->key === '333x' ? 'danger' : 'default',
@@ -68,7 +68,7 @@ return [
       }
     }
 
-    if ($conchClash) {
+    if ($conchClash !== null) {
       $parts[] = Label::widget([
         'content' => Yii::t('app-conch-clash3', $conchClash->name),
         'color' => match ($conchClash->key) {

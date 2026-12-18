@@ -63,7 +63,7 @@ final class StealthJump3Action extends Action
         try {
             fwrite(STDERR, "Updating Stealth Jump usage\n");
 
-            if (!$seasons = $this->getTargetSeasons($db)) {
+            if (($seasons = $this->getTargetSeasons($db)) === []) {
                 fwrite(STDERR, "No target seasons\n");
                 return true;
             }

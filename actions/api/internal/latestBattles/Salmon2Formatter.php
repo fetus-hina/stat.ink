@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\latestBattles;
 
+use DateTimeImmutable;
 use Yii;
 use app\assets\GameModeIconsAsset;
 use app\models\Salmon2;
@@ -16,7 +17,6 @@ use statink\yii2\stages\spl2\StagesAsset;
 use yii\helpers\Url;
 
 use function sprintf;
-use function strtotime;
 
 trait Salmon2Formatter
 {
@@ -41,7 +41,7 @@ trait Salmon2Formatter
                 'key' => 'salmon',
                 'name' => Yii::t('app-salmon2', 'Salmon Run'),
             ],
-            'stage' => $battle->stage
+            'stage' => $battle->stage !== null
                 ? [
                     'name' => Yii::t('app-salmon-map2', $battle->stage->name),
                     'key' => $battle->stage->key,
@@ -62,13 +62,13 @@ trait Salmon2Formatter
                 ]
                 : null,
             'summary' => (static function () use ($battle): ?string {
-                if (!$battle->stage && $battle->clear_waves === null) {
+                if ($battle->stage === null && $battle->clear_waves === null) {
                     return null;
                 }
 
                 $map = '?';
                 $result = '?';
-                if ($battle->stage) {
+                if ($battle->stage !== null) {
                     $map = Yii::t('app-salmon-map2', $battle->stage->name);
                 }
 
@@ -85,7 +85,7 @@ trait Salmon2Formatter
                 return sprintf('%s @%s', $result, $map);
             })(),
             'summary2' => Yii::t('app-salmon2', 'Salmon Run'),
-            'time' => strtotime($battle->end_at ?: $battle->created_at),
+            'time' => new DateTimeImmutable($battle->end_at ?? $battle->created_at)->getTimestamp(),
             'rule' => null,
             'url' => Url::to(
                 ['salmon/view',

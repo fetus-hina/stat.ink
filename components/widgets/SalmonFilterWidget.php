@@ -209,7 +209,7 @@ final class SalmonFilterWidget extends Widget
         $now = new DateTimeImmutable()
             ->setTimezone($utc)
             ->setTimestamp(DateTimeHelper::requestTime());
-        $firstCreatedAt = TypeHelper::stringOrNull(Salmon2::find()->min('created_at')) ?: $now->format(DateTime::ATOM);
+        $firstCreatedAt = TypeHelper::stringOrNull(Salmon2::find()->min('created_at')) ?? $now->format(DateTime::ATOM);
         $minDate = new DateTimeImmutable($firstCreatedAt, $utc);
         $minDate = $minDate
             ->setTime(0, 0, 0)

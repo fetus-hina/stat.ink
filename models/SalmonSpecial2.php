@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\Translator;
+use app\models\traits\SalmonSpecial2JsonTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -23,39 +23,34 @@ use yii\db\ActiveRecord;
  * @property int|null $splatnet
  * @property int $special_id
  *
+ * @property SalmonPlayer2[] $salmonPlayer2s
  * @property Special2 $special
  */
 final class SalmonSpecial2 extends ActiveRecord
 {
+    use SalmonSpecial2JsonTrait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'salmon_special2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['splatnet'], 'default', 'value' => null],
             [['key', 'name', 'special_id'], 'required'],
             [['splatnet', 'special_id'], 'default', 'value' => null],
             [['splatnet', 'special_id'], 'integer'],
             [['key'], 'string', 'max' => 16],
             [['name'], 'string', 'max' => 32],
             [['key'], 'unique'],
-            [['special_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Special2::class,
-                'targetAttribute' => ['special_id' => 'id'],
-            ],
+            [['special_id'], 'exist', 'skipOnError' => true, 'targetClass' => Special2::class, 'targetAttribute' => ['special_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -68,20 +63,19 @@ final class SalmonSpecial2 extends ActiveRecord
         ];
     }
 
-    public function getSpecial(): ActiveQuery
+    /**
+     * @return ActiveQuery<SalmonPlayer2>
+     */
+    public function getSalmonPlayer2s(): ActiveQuery
     {
-        return $this->hasOne(Special2::class, ['id' => 'special_id']);
+        return $this->hasMany(SalmonPlayer2::class, ['special_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Special2>
      */
-    public function toJsonArray(): array
+    public function getSpecial(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'splatnet' => $this->splatnet,
-            'name' => Translator::translateToAll('app-special2', $this->name),
-        ];
+        return $this->hasOne(Special2::class, ['id' => 'special_id']);
     }
 }

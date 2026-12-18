@@ -34,7 +34,7 @@ final class UserLanguage
             ];
 
             foreach ($methods as $method) {
-                if ($ret = $method()) {
+                if (($ret = $method()) !== null) {
                     return $ret;
                 }
             }
@@ -68,7 +68,7 @@ final class UserLanguage
                 ->orderBy(null)
                 ->limit(1)
                 ->one();
-            if ($lang) {
+            if ($lang !== null) {
                 Yii::info(
                     'Detected language by parameter, ' . $lang->lang,
                     __METHOD__,
@@ -86,7 +86,7 @@ final class UserLanguage
         try {
             Yii::beginProfile(__FUNCTION__, __METHOD__);
             $cookie = Yii::$app->request->cookies->get(self::COOKIE_KEY);
-            if (!$cookie) {
+            if ($cookie === null) {
                 return null;
             }
 
@@ -95,7 +95,7 @@ final class UserLanguage
                 ->orderBy(null)
                 ->limit(1)
                 ->one();
-            if ($lang) {
+            if ($lang !== null) {
                 Yii::info(
                     'Detected language by cookie, ' . $lang->lang,
                     __METHOD__,
@@ -114,13 +114,13 @@ final class UserLanguage
             Yii::beginProfile(__FUNCTION__, __METHOD__);
             $request = Yii::$app->request;
             $userLangs = $request->acceptableLanguages;
-            if (!$userLangs || self::isUABot((string)trim($request->userAgent ?? ''))) {
+            if ($userLangs === [] || self::isUABot(trim($request->userAgent ?? ''))) {
                 return null;
             }
 
             foreach ($userLangs as $userLang) {
                 $userLang = TypeHelper::string($userLang);
-                if ($model = AcceptLanguage::findMatched($userLang)) {
+                if (($model = AcceptLanguage::findMatched($userLang)) !== null) {
                     $lang = $model->language;
                     Yii::info(
                         sprintf(

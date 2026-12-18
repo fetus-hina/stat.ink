@@ -11,7 +11,7 @@ namespace app\components\helpers\salmonStatsV3;
 
 use LogicException;
 use Throwable;
-use Yii;
+use app\components\helpers\db\TransactionFailure;
 use app\models\StatEggstraWorkDistribUserAbstract3;
 use app\models\StatEggstraWorkDistribUserHistogram3;
 use yii\db\Connection;
@@ -31,16 +31,7 @@ trait EggstraWorkHistogramTrait
             return self::eggstraWorkHistogramAbstract($db) &&
                 self::eggstraWorkHistogramDistrib($db);
         } catch (Throwable $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            return TransactionFailure::rollBack($db, $e, __METHOD__);
         }
     }
 

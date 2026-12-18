@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151224_081303_splatfest_battle_summary extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -25,11 +28,18 @@ final class m151224_081303_splatfest_battle_summary extends Migration
         ]);
         $this->addPrimaryKey('pk_splatfest_battle_summary', 'splatfest_battle_summary', ['fest_id', 'timestamp']);
         $this->addForeignKey('fk_splatfest_battle_summary_1', 'splatfest_battle_summary', 'fest_id', 'splatfest', 'id');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('splatfest_battle_summary');
+
+        return true;
     }
 }

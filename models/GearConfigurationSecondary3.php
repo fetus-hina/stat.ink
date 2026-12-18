@@ -35,6 +35,7 @@ final class GearConfigurationSecondary3 extends ActiveRecord
     public function rules(): array
     {
         return [
+            [['ability_id'], 'default', 'value' => null],
             [['config_id'], 'required'],
             [['config_id', 'ability_id'], 'default', 'value' => null],
             [['config_id', 'ability_id'], 'integer'],
@@ -53,11 +54,17 @@ final class GearConfigurationSecondary3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Ability3>
+     */
     public function getAbility(): ActiveQuery
     {
         return $this->hasOne(Ability3::class, ['id' => 'ability_id']);
     }
 
+    /**
+     * @return ActiveQuery<GearConfiguration3>
+     */
     public function getConfig(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration3::class, ['id' => 'config_id']);

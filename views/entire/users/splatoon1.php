@@ -34,7 +34,7 @@ use yii\web\View;
     ],
   ],
 ) . "\n" ?>
-<?php if ($combineds) { ?>
+<?php if ($combineds !== []) { ?>
 <p>
   <?= implode(' | ', array_map(
     static fn (string $name): string => Html::a(
@@ -45,7 +45,7 @@ use yii\web\View;
   )) . "\n" ?>
 </p>
 <?php } ?>
-<?php if ($agentNames) { ?>
+<?php if ($agentNames !== []) { ?>
 <p>
   <?= implode(' | ', array_map(
     static fn (string $name): string => Html::a(
@@ -88,10 +88,10 @@ use yii\web\View;
       'format' => 'raw',
       'value' => static fn (AgentStatsRow $model): string => sprintf(
         '%s / %s',
-        $model->agent_prod_url
+        $model->agent_prod_url !== ''
           ? Html::a(Html::encode($model->agent_name), $model->agent_prod_url)
           : Html::encode($model->agent_name),
-        $model->agent_rev_url
+        $model->agent_rev_url !== ''
           ? Html::a(Html::encode($model->agent_version), $model->agent_rev_url)
           : Html::encode($model->agent_version),
       ),

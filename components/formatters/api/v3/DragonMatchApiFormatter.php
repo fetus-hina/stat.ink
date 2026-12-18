@@ -18,7 +18,7 @@ final class DragonMatchApiFormatter
      */
     public static function toJson(?DragonMatch3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

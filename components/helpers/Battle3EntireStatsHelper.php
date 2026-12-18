@@ -15,7 +15,6 @@ use app\models\BattleTricolorPlayer3;
 
 use function array_sum;
 use function in_array;
-use function strtotime;
 
 /**
  * バトルが全体統計に使用されない理由を推定する
@@ -64,8 +63,8 @@ final class Battle3EntireStatsHelper
 
         return self::detectExclusionReasons(
             isAutomated: (bool)$model->is_automated,
-            startAt: $model->start_at !== null ? (strtotime($model->start_at) ?: null) : null,
-            uploadedAt: strtotime($model->created_at) ?: 0,
+            startAt: DateTimeHelper::parse($model->start_at)?->getTimestamp(),
+            uploadedAt: DateTimeHelper::parse($model->created_at)?->getTimestamp() ?? 0,
             lobbyKey: $model->lobby?->key,
             ruleKey: $rule?->key,
             eventInternalId: $model->event?->internal_id,
@@ -100,7 +99,9 @@ final class Battle3EntireStatsHelper
             $reasons[] = EntireStatsExclusionReason3::IncompleteData;
         }
 
-        $delay = null;
+        // 以前は最大許容遅延時間が 24 時間だったため、その頃に投稿されたバトルは
+        // 他に理由が見当たらなければ投稿が遅かったためと推定する
+        $isLateForLegacyLimit = false;
         if ($startAt === null) {
             $reasons[] = EntireStatsExclusionReason3::NoStartTime;
         } elseif ($startAt > $uploadedAt) {
@@ -110,6 +111,7 @@ final class Battle3EntireStatsHelper
             if ($delay > Battle3Helper::ENTIRE_STATS_MAX_DELAY_DAYS * 86400) {
                 $reasons[] = EntireStatsExclusionReason3::UploadedTooLate;
             }
+            $isLateForLegacyLimit = $delay > self::LEGACY_MAX_DELAY;
         }
 
         if ($lobbyKey === 'event' && $eventInternalId === null) {
@@ -129,9 +131,7 @@ final class Battle3EntireStatsHelper
             $reasons[] = EntireStatsExclusionReason3::InvalidPlayers;
         }
 
-        // 以前は最大許容遅延時間が 24 時間だったため、その頃に投稿されたバトルは
-        // 他に理由が見当たらなければ投稿が遅かったためと推定する
-        if (!$reasons && $delay !== null && $delay > self::LEGACY_MAX_DELAY) {
+        if ($reasons === [] && $isLateForLegacyLimit) {
             $reasons[] = EntireStatsExclusionReason3::UploadedTooLate;
         }
 
@@ -139,9 +139,14 @@ final class Battle3EntireStatsHelper
     }
 
     /**
-     * @param array{int, int, int} $teamPlayerCounts
+     * Whether the players make a complete battle of the lobby and the rule: the number of the players of each team
+     * and in all, with the uploader only once and in our team
+     *
+     * @param array{int, int, int} $teamPlayerCounts players of our team, the other team and the third team
+     * @param int $ourTeamMeCount players of our team marked as the uploader
+     * @param int $otherTeamsMeCount players of the other teams marked as the uploader
      */
-    private static function isValidPlayers(
+    public static function isValidPlayers(
         string $lobbyKey,
         string $ruleKey,
         ?string $eventInternalId,

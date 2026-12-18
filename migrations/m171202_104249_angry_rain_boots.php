@@ -25,6 +25,8 @@ final class m171202_104249_angry_rain_boots extends Migration
             null,
             21001,
         );
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m171202_104249_angry_rain_boots extends Migration
         $this->downGear2(
             static::name2key('Angry Rain Boots'),
         );
+
+        return true;
     }
 }

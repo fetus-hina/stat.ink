@@ -17,6 +17,8 @@ final class m190623_162603_battle_created_at_index extends Migration
         $this->createIndex('battle_at', 'battle', 'at');
         $this->createIndex('battle2_created_at', 'battle2', 'created_at');
         $this->createIndex('salmon2_created_at', 'salmon2', 'created_at');
+
+        return true;
     }
 
     #[Override]
@@ -25,5 +27,7 @@ final class m190623_162603_battle_created_at_index extends Migration
         $this->dropIndex('battle_at', 'battle');
         $this->dropIndex('battle2_created_at', 'battle2');
         $this->dropIndex('salmon2_created_at', 'salmon2');
+
+        return true;
     }
 }

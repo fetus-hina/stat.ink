@@ -21,7 +21,7 @@ use yii\web\View;
 
 echo $this->render('../includes/rule-header', ['id' => true, 'rule' => $rule]);
 
-if (!$data) {
+if ($data === []) {
   echo Html::tag('p', Html::encode(Yii::t('app', 'No Data')), ['class' => 'mb-3']);
   return;
 }

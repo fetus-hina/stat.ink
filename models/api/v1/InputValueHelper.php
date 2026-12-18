@@ -13,10 +13,9 @@ use app\components\helpers\TypeHelper;
 
 use function array_filter;
 use function array_map;
+use function clamp;
 use function is_array;
 use function is_string;
-use function max;
-use function min;
 use function sprintf;
 use function vsprintf;
 
@@ -100,6 +99,6 @@ final class InputValueHelper
      */
     public static function colorComponent(mixed $value): int
     {
-        return max(0, min(255, (int)TypeHelper::stringOrEmpty($value)));
+        return clamp((int)TypeHelper::stringOrEmpty($value), 0, 255);
     }
 }

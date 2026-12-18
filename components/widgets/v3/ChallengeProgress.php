@@ -17,9 +17,8 @@ use yii\base\Widget;
 use yii\helpers\Html;
 use yii\web\View;
 
+use function clamp;
 use function implode;
-use function max;
-use function min;
 use function str_repeat;
 use function vsprintf;
 
@@ -56,13 +55,13 @@ class ChallengeProgress extends Widget
     protected function getNormalizedWin(): int
     {
         $maxWin = $this->getMaxWin();
-        return min(max($this->win, 0), $maxWin);
+        return clamp($this->win, 0, $maxWin);
     }
 
     protected function getNormalizedLose(): int
     {
         $maxLose = $this->getMaxLose();
-        return min(max($this->lose, 0), $maxLose);
+        return clamp($this->lose, 0, $maxLose);
     }
 
     protected function getMaxWin(): int

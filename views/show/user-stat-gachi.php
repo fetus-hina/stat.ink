@@ -11,9 +11,9 @@ use app\actions\show\userStatGachi\UserRankStat;
 use app\assets\InlineListAsset;
 use app\assets\UserStatGachiAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\User;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\Controller;
@@ -57,7 +57,7 @@ UserStatGachiAsset::register($this);
         <div class="row">
           <div class="col-xs-4 col-sm-4 col-md-2 col-lg-2">
             <div class="user-label"><?= Html::encode(Yii::t('app-show', 'Current')) ?></div>
-            <div class="user-number"><?= $userRankStat
+            <div class="user-number"><?= $userRankStat !== null
               ? Html::encode(sprintf('%s %s', $userRankStat->rank, $userRankStat->rankExp))
               : Html::encode(Yii::t('app', 'N/A'))
             ?></div>
@@ -141,7 +141,7 @@ UserStatGachiAsset::register($this);
 <?php foreach ([null, 200] as $limit) { ?>
       <?= Html::tag('div', '', [
         'class' => 'graph stat-wp',
-        'data' => array_filter([
+        'data' => ArrayHelper::withoutBlanks([
           'map' => $mapKey,
           'limit' => $limit,
         ]),
@@ -163,7 +163,6 @@ UserStatGachiAsset::register($this);
     </div>
     <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
       <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

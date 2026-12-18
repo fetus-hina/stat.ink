@@ -18,7 +18,7 @@ final class RuleApiFormatter
      */
     public static function toJson(?Rule3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

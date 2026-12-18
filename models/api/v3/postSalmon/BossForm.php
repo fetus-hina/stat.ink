@@ -66,7 +66,7 @@ final class BossForm extends Model
     public function save(Salmon3 $salmon, string $bossKey): ?SalmonBossAppearance3
     {
         $bossId = self::key2id($bossKey, SalmonBoss3::class, SalmonBoss3Alias::class, 'salmonid_id');
-        if (!$bossId) {
+        if ($bossId === null) {
             return null;
         }
 

@@ -64,11 +64,17 @@ final class Salmon3UserStatsWeapon extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWeapon3>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(SalmonWeapon3::class, ['id' => 'weapon_id']);

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\ability\effect\Base as AbilityEffect;
+use app\components\helpers\DetailViewHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use yii\helpers\ArrayHelper;
@@ -21,7 +22,7 @@ use yii\widgets\DetailView;
  * @var View $this
  */
 
-if (!$effects = $battle->abilityEffects) {
+if (($effects = $battle->abilityEffects) === null) {
   return '';
 }
 
@@ -39,21 +40,16 @@ $percent = static function ($value, $number = 1) use ($f): string {
 <?= DetailView::widget([
   'model' => $effects,
   'template' => static function (array $attribute, int $index, DetailView $widget): string {
-    // Every attribute of this view has a string format
-    $value = TypeHelper::instanceOf($widget->formatter, Formatter::class)
-      ->format($attribute['value'], TypeHelper::string($attribute['format']));
+    $value = DetailViewHelper::formatValue($attribute, TypeHelper::instanceOf($widget->formatter, Formatter::class));
     if (trim($value) === '') {
       return '';
     }
-    $captionOptions = Html::renderTagAttributes(TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])));
-    $contentOptions = Html::renderTagAttributes(TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])));
-    $template = '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>';
-    return strtr($template, [
-      '{label}' => Html::encode(TypeHelper::string($attribute['label'])),
-      '{value}' => $value,
-      '{captionOptions}' => $captionOptions,
-      '{contentOptions}' => $contentOptions,
-    ]);
+
+    // The labels of this view are plain text
+    return DetailViewHelper::renderTemplate(
+      ['label' => Html::encode(TypeHelper::string($attribute['label']))] + $attribute,
+      $value,
+    );
   },
   'options' => ['class' => ['table table-striped detail-view']],
   'attributes' => [
@@ -99,7 +95,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
           return '';
         }
 
-        if (!$weapon = $battle->weapon) {
+        if (($weapon = $battle->weapon) === null) {
           return $f->asPercent($pct, 1);
         }
 
@@ -114,7 +110,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
           return '';
         }
 
-        if (!$weapon = $battle->weapon) {
+        if (($weapon = $battle->weapon) === null) {
           return $f->asInteger($value);
         }
 
@@ -131,7 +127,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
 
         $value2 = $effects->specialDurationCount;
         $weapon = $battle->weapon;
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
           $value2 === null
             ? Yii::t('app-show', '{sec} seconds', [
               'sec' => $f->asDecimal($value, 2),
@@ -140,7 +136,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
               'sec' => $f->asDecimal($value, 2),
               'cnt' => $f->asInteger($value2),
             ]),
-          $weapon
+          $weapon !== null
             ? '(' . Yii::t('app-special', $weapon->special->name) . ')'
             : null,
         ]));
@@ -155,11 +151,11 @@ $percent = static function ($value, $number = 1) use ($f): string {
         }
 
         $weapon = $battle->weapon;
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
           Yii::t('app-show', '{pct} % loss', [
             'pct' => $f->asDecimal($value * 100, 1),
           ]),
-          $weapon
+          $weapon !== null
             ? '(' . Yii::t('app-weapon', $weapon->name) . ')'
             : null,
         ]));

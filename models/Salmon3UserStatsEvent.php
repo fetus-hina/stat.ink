@@ -46,7 +46,6 @@ final class Salmon3UserStatsEvent extends ActiveRecord
             [['user_id', 'map_id', 'tide_id', 'waves', 'cleared', 'total_quota', 'total_delivered'], 'required'],
             [['user_id', 'map_id', 'tide_id', 'event_id', 'waves', 'cleared', 'total_quota', 'total_delivered'], 'default', 'value' => null],
             [['user_id', 'map_id', 'tide_id', 'event_id', 'waves', 'cleared', 'total_quota', 'total_delivered'], 'integer'],
-            [['user_id', 'map_id', 'tide_id'], 'unique', 'targetAttribute' => ['user_id', 'map_id', 'tide_id']],
             [['user_id', 'map_id', 'tide_id', 'event_id'], 'unique', 'targetAttribute' => ['user_id', 'map_id', 'tide_id', 'event_id']],
             [['event_id'], 'exist', 'skipOnError' => true, 'targetClass' => SalmonEvent3::class, 'targetAttribute' => ['event_id' => 'id']],
             [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => SalmonMap3::class, 'targetAttribute' => ['map_id' => 'id']],
@@ -70,21 +69,33 @@ final class Salmon3UserStatsEvent extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonEvent3>
+     */
     public function getEvent(): ActiveQuery
     {
         return $this->hasOne(SalmonEvent3::class, ['id' => 'event_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap3>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(SalmonMap3::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWaterLevel2>
+     */
     public function getTide(): ActiveQuery
     {
         return $this->hasOne(SalmonWaterLevel2::class, ['id' => 'tide_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

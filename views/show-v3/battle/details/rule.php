@@ -14,7 +14,7 @@ use app\models\Rule3;
 use yii\helpers\Html;
 
 $render = static function (Lobby3|Rule3|null $model, string $catalog): string {
-  if (!$model) {
+  if ($model === null) {
     return Html::encode('?');
   }
 
@@ -35,13 +35,13 @@ return [
   'value' => static function (Battle3 $model) use ($render): ?string {
     $rule = $model->rule;
     $lobby = $model->lobby;
-    if (!$rule && !$lobby) {
+    if ($rule === null && $lobby === null) {
       return null;
     }
 
     return trim(
       vsprintf('%s %s', [
-        ($rule && $lobby)
+        ($rule !== null && $lobby !== null)
           ? Html::a(
             Icon::search(),
             ['/show-v3/user',

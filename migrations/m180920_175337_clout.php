@@ -16,12 +16,16 @@ final class m180920_175337_clout extends Migration
     public function up()
     {
         $this->addColumns('battle2', $this->getColumns());
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropColumns('battle2', array_keys($this->getColumns()));
+
+        return true;
     }
 
     /**

@@ -62,7 +62,7 @@ final class SalmonStatsV3
             'createUserGoldenEggStats' => static fn (): bool => self::createUserGoldenEggStats($db, $user, $now),
             'createBigrunStats' => static fn (): bool => self::createBigrunStats($db, $user, $now),
             'createEggstraWorkStats' => static fn (): bool => self::createEggstraWorkStats($db, $user, $now),
-            'createBadgeProgress' => static fn (): bool => self::createBadgeProgress($db, $user, $now),
+            'createBadgeProgress' => static fn (): bool => self::createBadgeProgress($db, $user),
             'createUserEventStats' => static fn (): bool => self::createUserEventStats($db, $user),
             'createUserSpecialStats' => static fn (): bool => self::createUserSpecialStats($db, $user),
             'createUserWeaponStats' => static fn (): bool => self::createUserWeaponStats($db, $user),

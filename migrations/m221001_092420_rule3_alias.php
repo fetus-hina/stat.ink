@@ -24,7 +24,7 @@ final class m221001_092420_rule3_alias extends Migration
     {
         $this->createTable('{{%rule3_alias}}', [
             'id' => $this->primaryKey(),
-            'key' => $this->apikey3()->notNull()->unique(),
+            'key' => $this->apiKey3()->notNull()->unique(),
             'rule_id' => $this->pkRef('{{%rule3}}')->notNull(),
         ]);
 

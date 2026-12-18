@@ -42,12 +42,16 @@ final class m190506_195521_accept_language extends Migration
             ['ru*', $lang['ru-RU']],
             ['*', $lang['en-US']],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropTable('accept_language');
+
+        return true;
     }
 
     /**

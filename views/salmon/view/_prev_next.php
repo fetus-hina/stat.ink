@@ -21,11 +21,11 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$prev && !$next) {
+if ($prev === null && $next === null) {
   return;
 }
 
-if ($prev) {
+if ($prev !== null) {
   $this->registerLinkTag([
     'rel' => 'prev',
     'href' => Url::to(
@@ -35,7 +35,7 @@ if ($prev) {
   ]);
 }
 
-if ($next) {
+if ($next !== null) {
   $this->registerLinkTag([
     'rel' => 'next',
     'href' => Url::to(
@@ -47,7 +47,7 @@ if ($next) {
 ?>
 <div class="row" style="margin-bottom:15px">
   <div class="col-xs-6 text-left">
-<?php if ($prev) { ?>
+<?php if ($prev !== null) { ?>
     <?= Html::a(
       implode(' ', [
         Icon::prevPage(),
@@ -61,7 +61,7 @@ if ($next) {
 <?php } ?>
   </div>
   <div class="col-xs-6 text-right">
-<?php if ($next) { ?>
+<?php if ($next !== null) { ?>
     <?= Html::a(
       implode(' ', [
         Yii::t('app-salmon2', 'Next Job'),

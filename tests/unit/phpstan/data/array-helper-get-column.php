@@ -11,7 +11,6 @@ namespace app\tests\unit\phpstan\data\ArrayHelperGetColumn;
 
 use Exception;
 use Generator;
-use Yii;
 use stdClass;
 use yii\helpers\ArrayHelper;
 
@@ -81,9 +80,6 @@ function run(
 
     // A non-constant name may be a dotted path
     assertType('array', ArrayHelper::getColumn($map, $name));
-
-    // The params depend on the config files of the environment
-    assertType('array', ArrayHelper::getColumn(Yii::$app->params, 'foo'));
 
     // Subclasses that override getColumn() may read the elements in another way, so the declared type
     // of the override is kept

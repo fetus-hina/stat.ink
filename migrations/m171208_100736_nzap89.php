@@ -27,11 +27,15 @@ final class m171208_100736_nzap89 extends Migration
             null,
             61,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('nzap89');
+
+        return true;
     }
 }

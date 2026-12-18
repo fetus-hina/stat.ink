@@ -11,10 +11,10 @@ namespace app\components\helpers;
 
 use GeoIp2\Record\AbstractNamedRecord;
 use Yii;
+use yii\helpers\ArrayHelper;
 use yii\web\Request as WebRequest;
 
 use function array_column;
-use function array_filter;
 use function array_map;
 use function array_merge;
 use function dns_get_record;
@@ -33,7 +33,7 @@ final class IPHelper
         ?string $ipAddr = null,
         ?string $language = null,
     ): ?string {
-        $ipAddr = $ipAddr ?: static::getCurrentIP();
+        $ipAddr = TypeHelper::nonEmptyStringOrNull($ipAddr) ?? static::getCurrentIP();
         if ($ipAddr === null) {
             return null;
         }
@@ -45,16 +45,16 @@ final class IPHelper
         ) ?? $obj->name;
 
         $city = $geoIP->city($ipAddr);
-        if (!$city) {
+        if ($city === null) {
             return null;
         }
 
-        $info = array_filter([
+        $info = ArrayHelper::withoutBlanks([
             $get($city->city),
             $get($city->mostSpecificSubdivision),
             $get($city->country),
         ]);
-        if (!$info) {
+        if ($info === []) {
             return null;
         }
 
@@ -63,7 +63,7 @@ final class IPHelper
 
     public static function reverseLookup(?string $ipAddr): ?string
     {
-        $ipAddr = $ipAddr ?: static::getCurrentIP();
+        $ipAddr = TypeHelper::nonEmptyStringOrNull($ipAddr) ?? static::getCurrentIP();
         if ($ipAddr === null) {
             return null;
         }
@@ -74,7 +74,7 @@ final class IPHelper
         }
 
         $hostName = gethostbyaddr($ipAddr);
-        if (!$hostName) {
+        if (TypeHelper::isBlank($hostName)) {
             return null;
         }
 
@@ -100,7 +100,7 @@ final class IPHelper
         $results = [];
         foreach ($tasks as $task) {
             // phpcs:ignore Generic.PHP.NoSilencedErrors -- a failed DNS query warns; the result tells it
-            if ($records = @dns_get_record($hostName, $task[0])) {
+            if (($records = @dns_get_record($hostName, $task[0])) !== false) {
                 $results = array_merge(
                     $results,
                     array_map(TypeHelper::string(...), array_column($records, $task[1])),
@@ -118,6 +118,7 @@ final class IPHelper
      */
     public static function getRemotePort(): ?int
     {
+        // yii\web\Request has no accessor for it
         return TypeHelper::intOrNull($_SERVER['REMOTE_PORT'] ?? null);
     }
 
@@ -129,6 +130,6 @@ final class IPHelper
         }
 
         $ipAddr = $request->getUserIP();
-        return $ipAddr ?: null;
+        return TypeHelper::nonEmptyStringOrNull($ipAddr);
     }
 }

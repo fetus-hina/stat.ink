@@ -43,14 +43,14 @@ final class IndexAction extends Action
         ]);
         $form->load(Yii::$app->getRequest()->get(), '');
         if ($this->isAuthMode) {
-            if (!$user = Yii::$app->getUser()->getIdentity()) {
+            if (($user = Yii::$app->getUser()->getIdentity()) === null) {
                 throw new UnauthorizedHttpException('Unauthorized');
             }
 
             $form->screen_name = $user->screen_name;
         }
 
-        if (!$query = $form->find()) {
+        if (($query = $form->find()) === null) {
             $resp->statusCode = 400; // bad request
             return $form->getErrors();
         }

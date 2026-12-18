@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\grid;
 
 use Override;
+use app\components\helpers\KillRatio;
 use app\models\Battle3;
 use yii\base\Model;
 
@@ -30,13 +31,7 @@ final class CalcKillRatioColumn extends KillRatioColumn
     protected function getKillRatio(Model $model): ?float
     {
         [$k, $d] = $this->getKD($model);
-        if ($k === null || $d === null) {
-            return null;
-        }
-
-        return $d < 1
-            ? ($k < 1 ? 1.0 : 99.99)
-            : (float)($k / $d);
+        return $k === null || $d === null ? null : KillRatio::fromCounts($k, $d);
     }
 
     /**

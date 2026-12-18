@@ -10,7 +10,8 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\Translator;
+use app\models\traits\SpecialBattle2JsonTrait;
+use app\models\traits\SpecialBattle2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -21,19 +22,19 @@ use yii\db\ActiveRecord;
  * @property string $key
  * @property string $name
  *
- * @property Battle2[] $battles
+ * @property Battle2[] $battle2s
  */
 final class SpecialBattle2 extends ActiveRecord
 {
+    use SpecialBattle2JsonTrait;
+    use SpecialBattle2Trait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'special_battle2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -45,9 +46,6 @@ final class SpecialBattle2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -58,19 +56,11 @@ final class SpecialBattle2 extends ActiveRecord
         ];
     }
 
-    public function getBattles(): ActiveQuery
+    /**
+     * @return ActiveQuery<Battle2>
+     */
+    public function getBattle2s(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['special_battle_id' => 'id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app', $this->name),
-        ];
     }
 }

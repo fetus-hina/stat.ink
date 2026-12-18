@@ -10,9 +10,9 @@ declare(strict_types=1);
 use app\commands\AssetController;
 use app\commands\CacheController;
 use app\commands\MigrateController;
+use app\components\gii\model\Generator as GiiModelGenerator;
 use yii\db\Connection;
 use yii\gii\Module as GiiModule;
-use yii\gii\generators\model\Generator as GiiModelGenerator;
 use yii\helpers\ArrayHelper;
 use yii\log\FileTarget as FileLogTarget;
 use yii\mutex\PgsqlMutex;
@@ -55,6 +55,7 @@ return [
             'generators' => [
                 'model' => [
                     'class' => GiiModelGenerator::class,
+                    'useClassConstant' => true,
                     'templates' => [
                         'default' => '@app/views/gii/model',
                     ],

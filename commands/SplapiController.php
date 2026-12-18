@@ -9,10 +9,13 @@ declare(strict_types=1);
 
 namespace app\commands;
 
-use Exception;
+use DateTimeImmutable;
+use DateTimeInterface;
 use Override;
+use RuntimeException;
+use UnexpectedValueException;
 use Yii;
-use app\components\helpers\Battle;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\GameMode;
@@ -32,11 +35,9 @@ use yii\httpclient\Exception as HttpClientException;
 use function array_map;
 use function array_values;
 use function count;
-use function gmdate;
+use function intdiv;
 use function printf;
 use function sprintf;
-use function strtotime;
-use function time;
 use function usort;
 
 final class SplapiController extends Controller
@@ -88,7 +89,7 @@ final class SplapiController extends Controller
         $latestPeriod = $this->getLatestPeriod(
             TypeHelper::instanceOf(GameMode::findOne(['key' => 'regular']), GameMode::class),
         );
-        $currntPeriod = Battle::calcPeriod(time());
+        $currntPeriod = BattleHelper::calcPeriod(DateTimeHelper::requestTime());
         $futureOnly = ($latestPeriod >= $currntPeriod);
         $json = $this->parseSchedules(
             $this->queryJson(
@@ -99,7 +100,7 @@ final class SplapiController extends Controller
             $latestPeriod,
         );
 
-        if (!$json) {
+        if ($json === []) {
             echo "no data updated.\n";
             return;
         }
@@ -138,7 +139,7 @@ final class SplapiController extends Controller
         echo "gachi...\n";
         $gameMode = TypeHelper::instanceOf(GameMode::findOne(['key' => 'gachi']), GameMode::class);
         $latestPeriod = $this->getLatestPeriod($gameMode);
-        $currntPeriod = Battle::calcPeriod(time());
+        $currntPeriod = BattleHelper::calcPeriod(DateTimeHelper::requestTime());
         $futureOnly = ($latestPeriod >= $currntPeriod);
         $json = $this->parseSchedules(
             $this->queryJson(
@@ -149,7 +150,7 @@ final class SplapiController extends Controller
             $latestPeriod,
         );
 
-        if (!$json) {
+        if ($json === []) {
             echo "no data updated.\n";
             return;
         }
@@ -158,7 +159,7 @@ final class SplapiController extends Controller
 
         echo "Converting to insert data...\n";
         $map = $this->getMapTable();
-        $rule = $this->getRuleTable($gameMode);
+        $rule = $this->getRuleTable();
         $insert = [];
         foreach ($json as $item) {
             $ruleName = $item['rule'] ?? '';
@@ -201,7 +202,7 @@ final class SplapiController extends Controller
             stdClass::class,
         );
         foreach ($items as $item) {
-            $period = Battle::calcPeriod(self::parseTime($item->start));
+            $period = BattleHelper::calcPeriod(self::parseTime($item->start)->getTimestamp());
             if ($period > $latestPeriod) {
                 $results[] = [
                     'period' => $period,
@@ -216,13 +217,12 @@ final class SplapiController extends Controller
     }
 
     /**
-     * Converts a time of splapi to a timestamp, throwing for a time that cannot be parsed
+     * Parses a time of splapi, throwing for a time that cannot be parsed
      */
-    private static function parseTime(mixed $value): int
+    private static function parseTime(mixed $value): DateTimeImmutable
     {
         $time = TypeHelper::string($value);
-        $timestamp = strtotime($time);
-        return $timestamp !== false ? $timestamp : throw new Exception("Invalid time: {$time}");
+        return DateTimeHelper::parse($time) ?? throw new UnexpectedValueException("Invalid time: {$time}");
     }
 
     private function getLatestPeriod(GameMode $gameMode): int
@@ -239,7 +239,7 @@ final class SplapiController extends Controller
             ->orderBy('{{period_map}}.[[period]] DESC')
             ->limit(1)
             ->one();
-        return $o ? $o->period : 0;
+        return $o !== null ? $o->period : 0;
     }
 
     private function mapUpdateSplatfest(): void
@@ -254,7 +254,8 @@ final class SplapiController extends Controller
         foreach (TypeHelper::arrayOf($json->result ?? null, stdClass::class) as $data) {
             $start_at = self::parseTime($data->start);
             $end_at = self::parseTime($data->end);
-            $t = gmdate('Y-m-d\TH:i:sP', (int)(($start_at + $end_at) / 2));
+            $t = DateTimeHelper::fromTimestamp(intdiv($start_at->getTimestamp() + $end_at->getTimestamp(), 2))
+                ->format(DateTimeInterface::ATOM);
             $fest = Splatfest::find()
                 ->innerJoinWith('region', false)
                 ->andWhere(['and',
@@ -263,14 +264,14 @@ final class SplapiController extends Controller
                     ['>', '{{splatfest}}.[[end_at]]', $t],
                 ])
                 ->one();
-            if (!$fest) {
+            if ($fest === null) {
                 continue;
             }
             if ($fest->getSplatfestMaps()->count() > 0) {
                 continue;
             }
             echo 'new data for [' . $fest->name . "]\n";
-            if (!$maps = SplapiMap::findAll(['name' => $data->maps])) {
+            if (($maps = SplapiMap::findAll(['name' => $data->maps])) === []) {
                 echo "  no map data available...\n";
                 continue;
             }
@@ -281,7 +282,7 @@ final class SplapiController extends Controller
                     'map_id' => $map->map_id,
                 ];
                 if (!$o->save()) {
-                    throw new Exception('Save failed');
+                    throw new RuntimeException('Save failed');
                 }
             }
         }
@@ -299,10 +300,7 @@ final class SplapiController extends Controller
         }
 
         // 今がフェス中でなければ不要
-        $now = gmdate(
-            'Y-m-d\TH:i:sP',
-            DateTimeHelper::requestTime(),
-        );
+        $now = DateTimeHelper::isoUtcNow();
         $fest = Splatfest::find()
             ->innerJoinWith('region', false)
             ->andWhere(['and',
@@ -311,7 +309,7 @@ final class SplapiController extends Controller
                 ['>', '{{splatfest}}.[[end_at]]', $now],
             ])
             ->one();
-        if (!$fest) {
+        if ($fest === null) {
             return false;
         }
 
@@ -350,10 +348,10 @@ final class SplapiController extends Controller
                 ->setData($data)
                 ->send();
         } catch (HttpClientException $e) {
-            throw new Exception("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
+            throw new RuntimeException("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
         }
         if (!$response->isOk) {
-            throw new Exception("Request failed: url={$url}, code={$response->statusCode}");
+            throw new RuntimeException("Request failed: url={$url}, code={$response->statusCode}");
         }
         return Json::decode($response->content, false);
     }
@@ -373,7 +371,7 @@ final class SplapiController extends Controller
     /**
      * @return array<string, int>
      */
-    private function getRuleTable(GameMode $gameMode): array
+    private function getRuleTable(): array
     {
         $ret = [];
         foreach (SplapiRule::find()->all() as $a) {

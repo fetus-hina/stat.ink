@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160211_092602_batttle_events extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -27,8 +30,13 @@ final class m160211_092602_batttle_events extends Migration
         $this->execute(
             'ALTER TABLE {{battle}} DROP COLUMN [[events]]',
         );
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
@@ -46,5 +54,7 @@ final class m160211_092602_batttle_events extends Migration
         $this->execute(
             'DROP TABLE {{battle_events}}',
         );
+
+        return true;
     }
 }

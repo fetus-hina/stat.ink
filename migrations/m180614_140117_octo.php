@@ -50,6 +50,8 @@ final class m180614_140117_octo extends Migration
                 );
             }
         }
+
+        return true;
     }
 
     #[Override]
@@ -73,5 +75,7 @@ final class m180614_140117_octo extends Migration
         foreach ($list as $name) {
             $this->downGear2(static::name2key($name));
         }
+
+        return true;
     }
 }

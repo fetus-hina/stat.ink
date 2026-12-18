@@ -18,11 +18,15 @@ final class m170507_093805_battle_events2 extends Migration
             'id' => $this->bigPkRef('battle2'),
             'events' => $this->text()->notNull(),
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('battle_events2');
+
+        return true;
     }
 }

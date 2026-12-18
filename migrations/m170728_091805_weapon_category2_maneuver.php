@@ -30,6 +30,8 @@ final class m170728_091805_weapon_category2_maneuver extends Migration
                 ],
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -45,5 +47,7 @@ final class m170728_091805_weapon_category2_maneuver extends Migration
             ],
         );
         $this->delete('weapon_type2', ['key' => 'maneuver']);
+
+        return true;
     }
 }

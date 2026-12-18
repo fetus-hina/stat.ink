@@ -46,9 +46,7 @@ final class m160121_090220_jp10th_splatfest extends Migration
             'team_id' => 2,
             'name' => 'カンペキな頭脳',
         ];
-        if (!$team->save()) {
-            return false;
-        }
+        return $team->save();
     }
 
     #[Override]
@@ -58,12 +56,10 @@ final class m160121_090220_jp10th_splatfest extends Migration
             'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id,
             'order' => 10,
         ]);
-        if (!$fest) {
+        if ($fest === null) {
             return false;
         }
         SplatfestTeam::deleteAll(['fest_id' => $fest->id]);
-        if (!$fest->delete()) {
-            return false;
-        }
+        return (int)$fest->delete() > 0;
     }
 }

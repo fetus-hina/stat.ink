@@ -1,0 +1,17 @@
+<?php
+
+namespace yii\behaviors;
+
+// Types $attributes as its description says: the events, each with the attribute or the list of
+// attributes to fill. Its PHPDoc type in Yii is a bare array, which the behaviors that override
+// it can neither narrow (strict-rules wants the same PHPDoc type) nor repeat (level max wants the
+// value type).
+//
+// See Connection.stub for why the class has neither a PHPDoc nor a parent.
+class AttributeBehavior
+{
+    /**
+     * @var array<string, string|list<string>>
+     */
+    public $attributes = [];
+}

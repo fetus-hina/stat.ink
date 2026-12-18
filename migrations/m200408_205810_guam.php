@@ -51,6 +51,8 @@ final class m200408_205810_guam extends Migration
             'timezone_id' => $guam,
             'country_id' => $this->key2id('country', 'gu'),
         ]);
+
+        return true;
     }
 
     #[Override]

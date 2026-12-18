@@ -58,11 +58,17 @@ final class Subweapon3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Subweapon3Alias>
+     */
     public function getSubweapon3Aliases(): ActiveQuery
     {
         return $this->hasMany(Subweapon3Alias::class, ['subweapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapon3s(): ActiveQuery
     {
         return $this->hasMany(Weapon3::class, ['subweapon_id' => 'id']);

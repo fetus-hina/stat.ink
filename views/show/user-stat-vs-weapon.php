@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\actions\show\userStatVsWeapon\VersusRow;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\SnsWidget;
 use app\enums\FilterWidgetAction;
@@ -82,7 +81,7 @@ SortableTableAsset::register($this);
             'value' => static fn (VersusRow $row): string => $row->weapon_name,
             'contentOptions' => static function (VersusRow $row): array {
               $subSp = null;
-              if ($row->sub_name && $row->special_name) {
+              if (!TypeHelper::isBlank($row->sub_name) && !TypeHelper::isBlank($row->special_name)) {
                 $subSp = implode(' / ', [
                   Yii::t('app-subweapon', $row->sub_name),
                   Yii::t('app-special', $row->special_name),
@@ -92,7 +91,7 @@ SortableTableAsset::register($this);
               return [
                 'data-sort-value' => $row->weapon_name,
                 'class' => [
-                  $subSp ? 'auto-tooltip' : '',
+                  $subSp !== null ? 'auto-tooltip' : '',
                 ],
                 'title' => $subSp,
               ];
@@ -170,7 +169,6 @@ SortableTableAsset::register($this);
         'result' => false,
       ]) . "\n" ?>
       <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

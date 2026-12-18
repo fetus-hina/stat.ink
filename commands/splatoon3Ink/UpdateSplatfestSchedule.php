@@ -10,18 +10,17 @@ declare(strict_types=1);
 namespace app\commands\splatoon3Ink;
 
 use DateTimeInterface;
-use Exception;
 use LogicException;
+use RuntimeException;
+use UnexpectedValueException;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Splatfest3;
 use app\models\SplatfestTeam3;
 use yii\console\ExitCode;
 use yii\db\Connection;
 use yii\db\Transaction;
-
-use function gmdate;
-use function strtotime;
 
 /**
  * @phpstan-import-type Festival from ScheduleParser
@@ -74,7 +73,7 @@ trait UpdateSplatfestSchedule
             ->andWhere(['key' => $key])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             $model = Yii::createObject([
                 'class' => Splatfest3::class,
                 'key' => $key,
@@ -85,17 +84,17 @@ trait UpdateSplatfestSchedule
             $model->name = $festData['title'];
         }
 
-        if (!$model->start_at || strtotime($model->start_at) !== $festData['startAt']) {
-            $model->start_at = gmdate(DateTimeInterface::ATOM, $festData['startAt']);
+        if (DateTimeHelper::parse($model->start_at)?->getTimestamp() !== $festData['startAt']) {
+            $model->start_at = DateTimeHelper::fromTimestamp($festData['startAt'])->format(DateTimeInterface::ATOM);
         }
 
-        if (!$model->end_at || strtotime($model->end_at) !== $festData['endAt']) {
-            $model->end_at = gmdate(DateTimeInterface::ATOM, $festData['endAt']);
+        if (DateTimeHelper::parse($model->end_at)?->getTimestamp() !== $festData['endAt']) {
+            $model->end_at = DateTimeHelper::fromTimestamp($festData['endAt'])->format(DateTimeInterface::ATOM);
         }
 
-        if ($model->dirtyAttributes) {
+        if ($model->dirtyAttributes !== []) {
             if (!$model->save()) {
-                throw new Exception('Failed to save Splatfest3');
+                throw new RuntimeException('Failed to save Splatfest3');
             }
         }
 
@@ -111,7 +110,7 @@ trait UpdateSplatfestSchedule
             'alpha' => 1,
             'bravo' => 2,
             'charlie' => 3,
-            default => throw new Exception('Unknown team key: ' . $teamKey),
+            default => throw new UnexpectedValueException('Unknown team key: ' . $teamKey),
         };
 
         $model = SplatfestTeam3::find()
@@ -121,7 +120,7 @@ trait UpdateSplatfestSchedule
             ])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             $model = Yii::createObject([
                 'class' => SplatfestTeam3::class,
                 'fest_id' => $fest->id,
@@ -137,9 +136,9 @@ trait UpdateSplatfestSchedule
             $model->color = $teamData['color'];
         }
 
-        if ($model->dirtyAttributes) {
+        if ($model->dirtyAttributes !== []) {
             if (!$model->save()) {
-                throw new Exception('Failed to save SplatfestTeam3');
+                throw new RuntimeException('Failed to save SplatfestTeam3');
             }
         }
 

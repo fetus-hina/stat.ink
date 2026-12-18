@@ -15,11 +15,15 @@ final class m180301_045820_ajifry extends Migration
     public function safeUp()
     {
         $this->update('map2', ['splatnet' => 18], ['key' => 'ajifry']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('map2', ['splatnet' => 16], ['key' => 'ajifry']); // wrong
+
+        return true;
     }
 }

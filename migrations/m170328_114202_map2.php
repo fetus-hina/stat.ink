@@ -45,11 +45,15 @@ final class m170328_114202_map2 extends Migration
                 null,
             ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('map2');
+
+        return true;
     }
 }

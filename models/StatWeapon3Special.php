@@ -66,21 +66,33 @@ final class StatWeapon3Special extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Lobby3>
+     */
     public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby3::class, ['id' => 'lobby_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule3>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule3::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Season3>
+     */
     public function getSeason(): ActiveQuery
     {
         return $this->hasOne(Season3::class, ['id' => 'season_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon3::class, ['id' => 'weapon_id']);

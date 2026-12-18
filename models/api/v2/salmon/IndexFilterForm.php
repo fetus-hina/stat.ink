@@ -144,7 +144,7 @@ final class IndexFilterForm extends Model
         }
 
         $user = User::findOne(['screen_name' => $this->screen_name]);
-        if ($user) {
+        if ($user !== null) {
             $query->andWhere(['user_id' => $user->id]);
         } else {
             $query->andWhere('0 = 1');
@@ -171,7 +171,7 @@ final class IndexFilterForm extends Model
             return;
         }
 
-        if ($stage = SalmonMap2::findOne(['key' => $this->stage])) {
+        if (($stage = SalmonMap2::findOne(['key' => $this->stage])) !== null) {
             $query->andWhere(['stage_id' => $stage->id]);
         } else {
             $query->andWhere('0 = 1');

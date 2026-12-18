@@ -19,7 +19,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$model) {
+if ($model === null) {
   return;
 }
 

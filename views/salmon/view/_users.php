@@ -18,7 +18,7 @@ use yii\web\View;
  */
 
 $players = $model->players;
-if (!$players) {
+if ($players === []) {
   return;
 }
 

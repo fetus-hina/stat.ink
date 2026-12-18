@@ -18,7 +18,7 @@ final class SalmonEventApiFormatter
      */
     public static function toJson(?SalmonEvent3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

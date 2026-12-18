@@ -51,12 +51,16 @@ final class m190622_180334_shifty_map2 extends Migration
                 iterator_to_array($this->getLayouts()),
             ),
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropTable('shifty_map2');
+
+        return true;
     }
 
     /**
@@ -81,7 +85,7 @@ final class m190622_180334_shifty_map2 extends Migration
      */
     public function getLayouts(): Generator
     {
-        if (!$fh = fopen(__FILE__, 'rt')) {
+        if (($fh = fopen(__FILE__, 'rt')) === false) {
             throw new Exception('Could not open the file');
         }
 
@@ -91,7 +95,11 @@ final class m190622_180334_shifty_map2 extends Migration
             if ($line === '' || $line[0] === '#') {
                 continue;
             }
-            $items = preg_split('/\s+/', $line, 3) ?: throw new RuntimeException(preg_last_error_msg());
+            $items = preg_split('/\s+/', $line, 3);
+            if ($items === false) {
+                throw new RuntimeException(preg_last_error_msg());
+            }
+
             yield [
                 new DateTimeImmutable($items[0]),
                 new DateTimeImmutable($items[1]),

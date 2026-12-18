@@ -17,7 +17,7 @@ use yii\web\View;
  * @var list<string> $imageUrls
  */
 
-if ($imageUrls) {
+if ($imageUrls !== []) {
   BattleImageLazyLoadAsset::register($this);
   PhotoSwipeAsset::register($this);
 

@@ -9,9 +9,13 @@ declare(strict_types=1);
 
 namespace app\actions\entire;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use Yii;
+use app\actions\entire\weaponsUse\WeekUses;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
-use app\components\validators\WeaponKeyValidator;
 use app\models\Event;
 use app\models\GameMode;
 use app\models\Rule;
@@ -30,14 +34,10 @@ use function array_map;
 use function array_merge;
 use function array_values;
 use function count;
-use function date;
 use function implode;
 use function range;
 use function sprintf;
-use function str_starts_with;
 use function strnatcasecmp;
-use function strtotime;
-use function substr;
 use function uasort;
 
 use const SORT_ASC;
@@ -52,11 +52,11 @@ final class WeaponsUseAction extends Action
     public function run(): string
     {
         $form = Yii::createObject(WeaponCompareForm::class);
-        if (!$form->load($_GET) || !$form->validate()) {
+        if (!$form->load(Yii::$app->request->getQueryParams()) || !$form->validate()) {
             $form = Yii::createObject(WeaponCompareForm::class);
         }
         // 意味のある情報がセットされていないとき、デモ用表示にする
-        if (!$form->toQueryParams()) {
+        if ($form->toQueryParams() === []) {
             $form->weapon1 = '@shooter';
             $form->weapon2 = '@roller';
             $form->weapon3 = '@charger';
@@ -97,7 +97,9 @@ final class WeaponsUseAction extends Action
         foreach (WeaponType::find()->orderBy('[[id]] ASC')->all() as $type) {
             $typeName = Yii::t('app-weapon', $type->name);
             $ret[$typeName] = array_merge(
-                ["@{$type->key}" => Yii::t('app-weapon', 'All of {0}', [$typeName])],
+                [
+                    PrefixedKey::join(PrefixedKey::WEAPON_TYPE, $type->key) => Yii::t('app-weapon', 'All of {0}', [$typeName]),
+                ],
                 (static function (WeaponType $type): array {
                     $ret = [];
                     foreach ($type->weapons as $weapon) {
@@ -124,7 +126,7 @@ final class WeaponsUseAction extends Action
                 ->andWhere('[[id]] = [[main_group_id]]')
                 ->all();
             foreach ($models as $weapon) {
-                $weapons[sprintf('~%s', $weapon->key)] = Yii::t('app', '{0} etc.', [
+                $weapons[PrefixedKey::join(PrefixedKey::MAIN_WEAPON, $weapon->key)] = Yii::t('app', '{0} etc.', [
                     Yii::t('app-weapon', $weapon->name),
                 ]);
             }
@@ -141,7 +143,7 @@ final class WeaponsUseAction extends Action
     {
         $results = [];
         foreach (Subweapon::find()->all() as $model) {
-            $results[sprintf('+%s', $model->key)] = Yii::t('app-subweapon', $model->name);
+            $results[PrefixedKey::join(PrefixedKey::SUB_WEAPON, $model->key)] = Yii::t('app-subweapon', $model->name);
         }
 
         return ArrayHelper::asortStrings($results, SORT_NATURAL);
@@ -154,7 +156,7 @@ final class WeaponsUseAction extends Action
     {
         $results = [];
         foreach (Special::find()->all() as $model) {
-            $results[sprintf('*%s', $model->key)] = Yii::t('app-special', $model->name);
+            $results[PrefixedKey::join(PrefixedKey::SPECIAL_WEAPON, $model->key)] = Yii::t('app-special', $model->name);
         }
 
         return ArrayHelper::asortStrings($results, SORT_NATURAL);
@@ -178,7 +180,7 @@ final class WeaponsUseAction extends Action
             $results[Yii::t('app-rule', $mode->name)] = array_merge(
                 count($mode->rules) > 1
                     ? [
-                        "@{$mode->key}" => Yii::t('app-rule', 'All of {0}', [
+                        PrefixedKey::join(PrefixedKey::GAME_MODE, $mode->key) => Yii::t('app-rule', 'All of {0}', [
                             Yii::t('app-rule', $mode->name),
                         ]),
                     ]
@@ -195,120 +197,112 @@ final class WeaponsUseAction extends Action
      */
     public function getData(WeaponCompareForm $form): array
     {
-        $list = $this->queryData($form);
+        $weeks = $this->queryData($form);
+        $first = array_first($weeks);
+        $last = array_last($weeks);
         $ret = [
             'data' => [],
-            'events' => count($list) ? $this->getEventData(array_first($list), array_last($list)) : [],
+            'events' => $first !== null && $last !== null
+                ? $this->getEventData($first->weekStart, $last->weekStart)
+                : [],
         ];
         foreach (range(1, WeaponCompareForm::NUMBER) as $i) {
-            $columnKey = "w{$i}";
-            $bColumnKey = "b{$i}";
-            if (!isset($list[0][$columnKey])) {
+            if (!isset($first?->weapons[$i])) {
                 continue;
             }
             $ret['data'][] = [
                 'legend' => $this->makeLegend($form->{"weapon{$i}"}, $form->{"rule{$i}"}),
-                'data' => array_values(array_map(
-                    static function (array $row) use ($columnKey, $bColumnKey): array {
-                        $battles = TypeHelper::int($row[$bColumnKey]);
-                        return [
-                            date('Y-m-d', TypeHelper::int(strtotime(sprintf(
-                                '%04d-W%02d',
-                                TypeHelper::int($row['isoyear']),
-                                TypeHelper::int($row['isoweek']),
-                            )))),
-                            $battles > 0 ? TypeHelper::int($row[$columnKey]) * 100 / $battles : null,
-                        ];
-                    },
-                    $list,
-                )),
+                'data' => array_map(
+                    static fn (WeekUses $week): array => [
+                        $week->weekStart->format('Y-m-d'),
+                        $week->usePct($i),
+                    ],
+                    $weeks,
+                ),
             ];
         }
         return $ret;
     }
 
     /**
-     * @param array<string, mixed> $firstData
-     * @param array<string, mixed> $lastData
      * @return list<array{string, string, string}>
      */
-    protected function getEventData(array $firstData, array $lastData): array
+    protected function getEventData(DateTimeImmutable $first, DateTimeImmutable $last): array
     {
-        $first = TypeHelper::int(strtotime(sprintf(
-            '%04d-W%02d',
-            TypeHelper::int($firstData['isoyear']),
-            TypeHelper::int($firstData['isoweek']),
-        )));
-        $last = TypeHelper::int(strtotime(sprintf(
-            '%04d-W%02d',
-            TypeHelper::int($lastData['isoyear']),
-            TypeHelper::int($lastData['isoweek']),
-        )));
-
         $query = Event::find()
             ->andWhere(['between',
                 'date',
-                date('Y-m-d\TH:i:sO', $first),
-                date('Y-m-d\TH:i:sO', $last),
+                $first->format('Y-m-d\TH:i:sO'),
+                $last->format('Y-m-d\TH:i:sO'),
             ])
             ->orderBy('[[date]] ASC');
 
-        return array_values(array_map(static fn (Event $event): array => [
-            date('Y-m-d', TypeHelper::int(strtotime(date('o-\WW', TypeHelper::int(strtotime($event->date)))))),
-            Yii::t('app-event', $event->name),
-            $event->icon,
-        ], $query->all()));
+        return array_values(array_map(
+            static function (Event $event): array {
+                $date = new DateTimeImmutable($event->date)
+                    ->setTimezone(new DateTimeZone(Yii::$app->timeZone));
+                return [
+                    DateTimeHelper::isoWeekStart((int)$date->format('o'), (int)$date->format('W'))->format('Y-m-d'),
+                    Yii::t('app-event', $event->name),
+                    $event->icon,
+                ];
+            },
+            $query->all(),
+        ));
     }
 
     protected function makeLegend(?string $weapon, ?string $rule): string
     {
-        $weaponName = (static function ($key): string {
-            switch (substr($key ?? '', 0, 1)) {
-                case WeaponKeyValidator::PREFIX_WEAPON_GROUP:
-                    $type = WeaponType::findOne(['key' => substr($key, 1)]);
+        $weaponName = (static function (string $value): string {
+            [$prefix, $key] = PrefixedKey::split($value, ...PrefixedKey::WEAPON_PREFIXES);
+            switch ($prefix) {
+                case PrefixedKey::WEAPON_TYPE:
+                    $type = WeaponType::findOne(['key' => $key]);
                     return Yii::t('app-weapon', 'All of {0}', [
-                        Yii::t('app-weapon', $type->name ?? $key),
+                        Yii::t('app-weapon', $type->name ?? $value),
                     ]);
 
-                case WeaponKeyValidator::PREFIX_MAIN_WEAPON:
-                    $weapon = Weapon::findOne(['key' => substr($key, 1)]);
-                    return Yii::t('app', '{0} etc.', [Yii::t('app-weapon', $weapon->name ?? $key)]);
+                case PrefixedKey::MAIN_WEAPON:
+                    $weapon = Weapon::findOne(['key' => $key]);
+                    return Yii::t('app', '{0} etc.', [Yii::t('app-weapon', $weapon->name ?? $value)]);
 
-                case WeaponKeyValidator::PREFIX_SUB_WEAPON:
-                    $sub = Subweapon::findOne(['key' => substr($key, 1)]);
-                    return Yii::t('app-subweapon', $sub->name ?? $key);
+                case PrefixedKey::SUB_WEAPON:
+                    $sub = Subweapon::findOne(['key' => $key]);
+                    return Yii::t('app-subweapon', $sub->name ?? $value);
 
-                case WeaponKeyValidator::PREFIX_SPECIAL_WEAPON:
-                    $special = Special::findOne(['key' => substr($key, 1)]);
-                    return Yii::t('app-special', $special->name ?? $key);
+                case PrefixedKey::SPECIAL_WEAPON:
+                    $special = Special::findOne(['key' => $key]);
+                    return Yii::t('app-special', $special->name ?? $value);
 
                 default:
                     $weapon = Weapon::findOne(['key' => $key]);
-                    return Yii::t('app-weapon', $weapon->name ?? $key ?? '');
+                    return Yii::t('app-weapon', $weapon->name ?? $value);
             }
-        })($weapon);
+        })($weapon ?? '');
 
-        $ruleName = (static function ($key): string {
-            if (($key ?? '') === '') {
+        $ruleName = (static function (string $value): string {
+            if ($value === '') {
                 return '';
             }
-            if (str_starts_with($key, '@')) {
-                $mode = GameMode::findOne(['key' => substr($key, 1)]);
-                return Yii::t('app-rule', $mode->name ?? $key);
+
+            [$prefix, $key] = PrefixedKey::split($value, PrefixedKey::GAME_MODE);
+            if ($prefix === PrefixedKey::GAME_MODE) {
+                $mode = GameMode::findOne(['key' => $key]);
+                return Yii::t('app-rule', $mode->name ?? $value);
             }
 
             $rule = Rule::findOne(['key' => $key]);
-            return Yii::t('app-rule', $rule->name ?? $key);
-        })($rule);
+            return Yii::t('app-rule', $rule->name ?? $value);
+        })($rule ?? '');
 
         if ($ruleName !== '') {
             return sprintf('%s (%s)', $weaponName, $ruleName);
         }
-        return (string)$weaponName;
+        return $weaponName;
     }
 
     /**
-     * @return array<array<string, mixed>>
+     * @return list<WeekUses>
      */
     protected function queryData(WeaponCompareForm $form): array
     {
@@ -344,40 +338,38 @@ final class WeaponsUseAction extends Action
             if (TypeHelper::isBlank($weapon)) {
                 continue;
             }
-            switch (substr($weapon, 0, 1)) {
-                case WeaponKeyValidator::PREFIX_WEAPON_GROUP:
-                    $when[] = '{{weapon_type}}.[[key]] = ' . $db->quoteValue(substr($weapon, 1));
+            [$prefix, $key] = PrefixedKey::split($weapon, ...PrefixedKey::WEAPON_PREFIXES);
+            switch ($prefix) {
+                case PrefixedKey::WEAPON_TYPE:
+                    $when[] = '{{weapon_type}}.[[key]] = ' . $db->quoteValue($key);
                     break;
 
-                case WeaponKeyValidator::PREFIX_MAIN_WEAPON:
-                    $when[] = '{{w_group}}.[[key]] = ' . $db->quoteValue(substr($weapon, 1));
+                case PrefixedKey::MAIN_WEAPON:
+                    $when[] = '{{w_group}}.[[key]] = ' . $db->quoteValue($key);
                     break;
 
-                case WeaponKeyValidator::PREFIX_SUB_WEAPON:
-                    $when[] = '{{subweapon}}.[[key]] = ' . $db->quoteValue(substr($weapon, 1));
+                case PrefixedKey::SUB_WEAPON:
+                    $when[] = '{{subweapon}}.[[key]] = ' . $db->quoteValue($key);
                     break;
 
-                case WeaponKeyValidator::PREFIX_SPECIAL_WEAPON:
-                    $when[] = '{{special}}.[[key]] = ' . $db->quoteValue(substr($weapon, 1));
+                case PrefixedKey::SPECIAL_WEAPON:
+                    $when[] = '{{special}}.[[key]] = ' . $db->quoteValue($key);
                     break;
 
                 default:
-                    $when[] = '{{weapon}}.[[key]] = ' . $db->quoteValue($weapon);
+                    $when[] = '{{weapon}}.[[key]] = ' . $db->quoteValue($key);
                     break;
             }
 
             $rule = $form->{"rule{$i}"};
             if (!TypeHelper::isBlank($rule)) {
-                if (substr($rule, 0, 1) === '@') {
-                    $when[] = '{{game_mode}}.[[key]] = ' . $db->quoteValue(substr($rule, 1));
-                    $whenRule[] = '{{game_mode}}.[[key]] = ' . $db->quoteValue(substr($rule, 1));
-                } else {
-                    $when[] = '{{rule}}.[[key]] = ' . $db->quoteValue($rule);
-                    $whenRule[] = '{{rule}}.[[key]] = ' . $db->quoteValue($rule);
-                }
+                [$prefix, $key] = PrefixedKey::split($rule, PrefixedKey::GAME_MODE);
+                $condition = ($prefix === PrefixedKey::GAME_MODE ? '{{game_mode}}' : '{{rule}}') . '.[[key]] = ' . $db->quoteValue($key);
+                $when[] = $condition;
+                $whenRule[] = $condition;
             }
 
-            if (!$whenRule) {
+            if ($whenRule === []) {
                 $whenRule[] = '1 = 1';
             }
             $query->select['w' . $i] = sprintf(
@@ -389,6 +381,9 @@ final class WeaponsUseAction extends Action
                 implode(' AND ', $whenRule),
             );
         }
-        return $query->all();
+        return array_values(array_map(
+            static fn (array $row): WeekUses => WeekUses::fromRow($row),
+            $query->all(),
+        ));
     }
 }

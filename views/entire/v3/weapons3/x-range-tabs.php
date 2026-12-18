@@ -19,7 +19,7 @@ use yii\web\View;
  * @var callable(StatWeapon3XUsageRange|null): string $xRangeUrl
  */
 
-if (!$xRanges) {
+if ($xRanges === []) {
   return;
 }
 

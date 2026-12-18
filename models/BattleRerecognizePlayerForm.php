@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\components\helpers\TypeHelper;
 use yii\base\Model;
 
 /**
@@ -75,7 +76,7 @@ final class BattleRerecognizePlayerForm extends Model
 
     public function getWeaponModel(): ?Weapon
     {
-        return $this->weapon
+        return !TypeHelper::isBlank($this->weapon)
             ? Weapon::findOne(['key' => $this->weapon])
             : null;
     }

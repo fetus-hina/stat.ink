@@ -10,13 +10,9 @@ declare(strict_types=1);
 namespace app\commands;
 
 use DateTimeInterface;
-use Exception;
-use GuzzleHttp\Client as GuzzleHttpClient;
 use Laminas\Feed\Reader\Entry\EntryInterface;
-use Laminas\Feed\Reader\Http\ClientInterface as FeedReaderHttpClientInterface;
-use Laminas\Feed\Reader\Http\Psr7ResponseDecorator;
 use Laminas\Feed\Reader\Reader as FeedReader;
-use Override;
+use RuntimeException;
 use TypeError;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -24,22 +20,24 @@ use app\models\BlogEntry;
 use jp3cki\uuid\NS as UuidNS;
 use jp3cki\uuid\Uuid;
 use yii\console\Controller;
+use yii\httpclient\Client as HttpClient;
+use yii\httpclient\CurlTransport;
 
 use function count;
 use function preg_match;
 use function printf;
+use function sprintf;
 use function usort;
 
 final class BlogFeedController extends Controller
 {
     public function actionCrawl(): void
     {
-        $transaction = Yii::$app->db->beginTransaction();
-        $entries = $this->fetchFeed();
-        foreach ($entries as $entry) {
-            $this->processEntry($entry);
-        }
-        $transaction->commit();
+        Yii::$app->db->transaction(function (): void {
+            foreach ($this->fetchFeed() as $entry) {
+                $this->processEntry($entry);
+            }
+        });
     }
 
     /**
@@ -48,22 +46,31 @@ final class BlogFeedController extends Controller
     private function fetchFeed(): array
     {
         echo "Fetching feed...\n";
-        FeedReader::setHttpClient(
-            new class () implements FeedReaderHttpClientInterface {
-                #[Override]
-                public function get($uri): Psr7ResponseDecorator
-                {
-                    return new Psr7ResponseDecorator(
-                        new GuzzleHttpClient()->request('GET', $uri),
-                    );
-                }
-            },
-        );
-        $feed = FeedReader::import('https://blog.fetus.jp/category/website/stat-ink/feed');
+        $client = Yii::createObject([
+            'class' => HttpClient::class,
+            'transport' => Yii::createObject(['class' => CurlTransport::class]),
+        ]);
+        $response = $client->createRequest()
+            ->setOptions([
+                'timeout' => 30,
+                'userAgent' => sprintf(
+                    'stat.ink/%s (+https://github.com/fetus-hina/stat.ink)',
+                    Yii::$app->version,
+                ),
+                'followLocation' => true,
+                'maxRedirects' => 5,
+            ])
+            ->setMethod('GET')
+            ->setUrl('https://blog.fetus.jp/category/website/stat-ink/feed')
+            ->send();
+        if (!$response->isOk) {
+            throw new RuntimeException(sprintf('Could not fetch the feed, HTTP %s', $response->statusCode));
+        }
+        $feed = FeedReader::importString($response->content);
         echo "done.\n";
         $ret = [];
         foreach ($feed as $entry) {
-            if (!$entry->getDateCreated()) {
+            if ($entry->getDateCreated() === null) {
                 continue;
             }
             $ret[] = $entry;
@@ -82,7 +89,7 @@ final class BlogFeedController extends Controller
     {
         // The interface declares string, but the readers return null when the value is missing
         $id = TypeHelper::stringOrNull($entry->getId()) ?? TypeHelper::stringOrNull($entry->getLink());
-        if (!$id) {
+        if (TypeHelper::isBlank($id)) {
             return;
         }
         $uuid = TypeHelper::string(
@@ -96,7 +103,7 @@ final class BlogFeedController extends Controller
             return;
         }
 
-        if (BlogEntry::find()->andWhere(['uuid' => $uuid])->count()) {
+        if (BlogEntry::find()->andWhere(['uuid' => $uuid])->exists()) {
             return;
         }
 
@@ -111,7 +118,7 @@ final class BlogFeedController extends Controller
         ];
         if (!$model->save()) {
             echo "Could not create new blog entry\n";
-            throw new Exception('Could not create new blog entry');
+            throw new RuntimeException('Could not create new blog entry');
         }
         echo "Registered new blog entry\n";
         printf("  #%d, %s %s\n", $model->id, $model->url, $model->title);

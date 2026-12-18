@@ -18,7 +18,7 @@ final class RankApiFormatter
      */
     public static function toJson(?Rank3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

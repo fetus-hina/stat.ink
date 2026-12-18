@@ -27,11 +27,15 @@ final class m171123_150115_hydra extends Migration
             null,
             4020,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('hydra');
+
+        return true;
     }
 }

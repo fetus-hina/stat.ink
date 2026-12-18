@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\actions\salmon\v3\stats\schedule;
 
-use app\components\helpers\TypeHelper;
 use app\models\SalmonSchedule3;
 use app\models\SalmonScheduleWeapon3;
 use app\models\SalmonWeapon3;
@@ -18,6 +17,7 @@ use yii\db\Connection;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
+use function array_reduce;
 use function implode;
 use function sprintf;
 use function vsprintf;
@@ -108,14 +108,8 @@ trait WeaponTrait
 
         $stats = [];
         foreach ($rows as $row) {
-            $weaponId = TypeHelper::int($row['weapon_id']);
-            $stats[$weaponId] = [
-                'weapon_id' => $weaponId,
-                'normal_waves' => TypeHelper::int($row['normal_waves']),
-                'normal_cleared' => TypeHelper::int($row['normal_cleared']),
-                'xtra_waves' => TypeHelper::int($row['xtra_waves']),
-                'xtra_cleared' => TypeHelper::int($row['xtra_cleared']),
-            ];
+            $stat = WeaponStats::fromRow($row);
+            $stats[$stat->weaponId] = $stat;
         }
 
         return $stats;
@@ -130,12 +124,12 @@ trait WeaponTrait
             SalmonWeapon3::find()
                 ->andWhere(['not', ['key' => ['splatscope', 'liter4k_scope']]])
                 ->orderBy(['id' => SORT_ASC])
-                ->all(),
+                ->all($db),
             'id',
         );
     }
 
-    private function isRandomWeaponSchedule(Connection $connection, SalmonSchedule3 $schedule): bool
+    private function isRandomWeaponSchedule(SalmonSchedule3 $schedule): bool
     {
         return array_reduce(
             $schedule->salmonScheduleWeapon3s,

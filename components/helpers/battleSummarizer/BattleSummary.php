@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\helpers\battleSummarizer;
 
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 
 /**
@@ -185,6 +186,59 @@ final readonly class BattleSummary
     public static function fromRow(array $row): self
     {
         return new self($row);
+    }
+
+    /**
+     * Returns the kills per battle of the battles that have the kills and deaths, or null without them
+     */
+    public function averageKills(): ?float
+    {
+        return $this->perBattleWithKillsAndDeaths($this->total_kill);
+    }
+
+    /**
+     * Returns the deaths per battle of the battles that have the kills and deaths, or null without them
+     */
+    public function averageDeaths(): ?float
+    {
+        return $this->perBattleWithKillsAndDeaths($this->total_death);
+    }
+
+    /**
+     * @see KillRatio::fromCounts()
+     */
+    public function killRatio(): ?float
+    {
+        [$kill, $death] = $this->killsAndDeaths();
+        return KillRatio::fromCounts($kill, $death);
+    }
+
+    /**
+     * Returns the share of the kills in the kills and deaths, or null for neither of them
+     */
+    public function killRate(): ?float
+    {
+        [$kill, $death] = $this->killsAndDeaths();
+        return $kill + $death === 0 ? null : $kill / ($kill + $death);
+    }
+
+    private function perBattleWithKillsAndDeaths(?int $total): ?float
+    {
+        return ($this->kd_present ?? 0) > 0
+            ? ($total ?? 0) / $this->kd_present
+            : null;
+    }
+
+    /**
+     * Returns the total kills and deaths, both 0 when no battle has them
+     *
+     * @return array{int, int}
+     */
+    private function killsAndDeaths(): array
+    {
+        return ($this->kd_present ?? 0) > 0
+            ? [$this->total_kill ?? 0, $this->total_death ?? 0]
+            : [0, 0];
     }
 
     /**

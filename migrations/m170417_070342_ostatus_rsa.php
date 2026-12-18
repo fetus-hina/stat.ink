@@ -24,11 +24,15 @@ final class m170417_070342_ostatus_rsa extends Migration
             'created_at' => $this->timestampTZ()->notNull(),
             'updated_at' => $this->timestampTZ()->notNull(),
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('ostatus_rsa');
+
+        return true;
     }
 }

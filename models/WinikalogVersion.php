@@ -12,13 +12,15 @@ namespace app\models;
 use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "winikalog_version".
  *
  * @property int $id
  * @property int|null $revision_id
- * @property string $build_at
+ * @property-read string $build_at
+ * @property-write string|ExpressionInterface $build_at
  *
  * @property IkalogVersion|null $revision
  */
@@ -30,22 +32,19 @@ final class WinikalogVersion extends ActiveRecord
         return 'winikalog_version';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['revision_id'], 'default', 'value' => null],
+            [['revision_id'], 'default', 'value' => null],
             [['revision_id'], 'integer'],
             [['build_at'], 'required'],
             [['build_at'], 'safe'],
+            [['revision_id'], 'exist', 'skipOnError' => true, 'targetClass' => IkalogVersion::class, 'targetAttribute' => ['revision_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -56,6 +55,9 @@ final class WinikalogVersion extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<IkalogVersion>
+     */
     public function getRevision(): ActiveQuery
     {
         return $this->hasOne(IkalogVersion::class, ['id' => 'revision_id']);

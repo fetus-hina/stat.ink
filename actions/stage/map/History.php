@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\stage\map;
 
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 
 use function array_slice;
 use function rsort;

@@ -54,11 +54,17 @@ final class UserBadge3BossSalmonid extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonBoss3>
+     */
     public function getBoss(): ActiveQuery
     {
         return $this->hasOne(SalmonBoss3::class, ['id' => 'boss_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

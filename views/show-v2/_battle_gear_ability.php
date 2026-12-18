@@ -18,8 +18,8 @@ use yii\web\View;
 
 $this->registerCss('.ability{width:auto;height:3.5em}.sub-ability .ability{height:1.667em}');
 
-if (!$ability) {
-  if (isset($lockedIfNull) && $lockedIfNull) {
+if ($ability === null) {
+  if (($lockedIfNull ?? false) === true) {
     echo AbilityIcon::spl2('locked', [
       'title' => Yii::t('app-ability2', '(Locked)'),
       'class' => ['auto-tooltip'],

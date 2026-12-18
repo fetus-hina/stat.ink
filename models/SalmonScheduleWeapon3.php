@@ -58,16 +58,25 @@ final class SalmonScheduleWeapon3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonRandom3>
+     */
     public function getRandom(): ActiveQuery
     {
         return $this->hasOne(SalmonRandom3::class, ['id' => 'random_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonSchedule3>
+     */
     public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(SalmonSchedule3::class, ['id' => 'schedule_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWeapon3>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(SalmonWeapon3::class, ['id' => 'weapon_id']);

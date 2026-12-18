@@ -44,7 +44,7 @@ if ($model->clear_waves < $expectWaves) {
         'Failed<br><small>in wave {waveNumber}</small>',
         ['waveNumber' => $model->clear_waves + 1],
       ),
-      $model->fail_reason_id
+      $model->fail_reason_id !== null
         ? Html::tag(
           'div',
           Label::widget([
@@ -72,7 +72,7 @@ if ($model->clear_waves < $expectWaves) {
 }
 
 // Cleared, King Salmonid appearances
-if (!$model->is_eggstra_work && $model->kingSalmonid) {
+if (!$model->is_eggstra_work && $model->kingSalmonid !== null) {
   echo Html::tag(
     'div',
     implode('<br>', [

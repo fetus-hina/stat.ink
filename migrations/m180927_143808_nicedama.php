@@ -18,6 +18,8 @@ final class m180927_143808_nicedama extends Migration
             'key' => 'nicedama',
             'name' => 'Booyah Bomb',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -26,5 +28,7 @@ final class m180927_143808_nicedama extends Migration
         $this->delete('special2', [
             'key' => 'nicedama',
         ]);
+
+        return true;
     }
 }

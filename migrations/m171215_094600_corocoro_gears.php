@@ -18,7 +18,7 @@ final class m171215_094600_corocoro_gears extends Migration
     public function safeUp()
     {
         $this->upGear2(
-            $this->name2key('Imperial Kaiser'),
+            self::name2key('Imperial Kaiser'),
             'Imperial Kaiser',
             'shoes',
             'enperry',
@@ -26,7 +26,7 @@ final class m171215_094600_corocoro_gears extends Migration
             2021,
         );
         $this->upGear2(
-            $this->name2key('Kaiser Cuff'),
+            self::name2key('Kaiser Cuff'),
             'Kaiser Cuff',
             'headgear',
             'enperry',
@@ -34,25 +34,29 @@ final class m171215_094600_corocoro_gears extends Migration
             10000,
         );
         $this->upGear2(
-            $this->name2key('King Bench Kaiser'),
+            self::name2key('King Bench Kaiser'),
             'King Bench Kaiser',
             'clothing',
             'enperry',
             'run_speed_up',
             5032,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $list = [
-            $this->name2key('Imperial Kaiser'),
-            $this->name2key('Kaiser Cuff'),
-            $this->name2key('King Bench Kaiser'),
+            self::name2key('Imperial Kaiser'),
+            self::name2key('Kaiser Cuff'),
+            self::name2key('King Bench Kaiser'),
         ];
         foreach ($list as $key) {
             $this->downGear2($key);
         }
+
+        return true;
     }
 }

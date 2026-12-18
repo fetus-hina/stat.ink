@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 use app\assets\StatByMapRuleAsset;
 use app\assets\TableResponsiveForceAsset;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Battle2FilterWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo2;
@@ -85,11 +85,11 @@ $ruleMap = [
 $fmt = Yii::$app->formatter;
 
 $_renderKD = static function (int $kill, int $death, int $battles) use ($fmt): string {
-  $kr = $death > 0 ? $kill / $death : ($kill > 0 ? 99.99 : 1.00);
+  $kr = KillRatio::fromCounts($kill, $death);
   return implode('', [
     Html::tag(
       'div',
-      Html::tag('span', $fmt->asDecimal($kr, 2), [
+      Html::tag('span', $kr === null ? Html::encode(Yii::t('app', 'N/A')) : $fmt->asDecimal($kr, 2), [
         'title' => Yii::t('app-results', 'Kill Ratio'),
         'class' => 'auto-tooltip',
       ]),
@@ -239,7 +239,6 @@ $_renderKD = static function (int $kill, int $death, int $battles) use ($fmt): s
         'result' => false,
       ]) . "\n" ?>
       <?= UserMiniInfo2::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

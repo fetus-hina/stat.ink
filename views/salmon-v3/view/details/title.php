@@ -16,7 +16,7 @@ return [
   'label' => Yii::t('app', 'Title'),
   'format' => 'raw',
   'value' => static function (Salmon3 $model): ?string {
-    if (!$model->titleBefore && !$model->titleAfter) {
+    if ($model->titleBefore === null && $model->titleAfter === null) {
       return null;
     }
 

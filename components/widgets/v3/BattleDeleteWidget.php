@@ -43,6 +43,6 @@ final class BattleDeleteWidget extends Widget
         $model = $this->model;
         $user = Yii::$app->user->identity;
 
-        return $model && $user && (int)$model->user_id === (int)$user->id;
+        return $model !== null && $user !== null && (int)$model->user_id === (int)$user->id;
     }
 }

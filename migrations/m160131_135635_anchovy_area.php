@@ -19,6 +19,8 @@ final class m160131_135635_anchovy_area extends Migration
         ], [
             'key' => 'anchovy',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m160131_135635_anchovy_area extends Migration
         ], [
             'key' => 'anchovy',
         ]);
+
+        return true;
     }
 }

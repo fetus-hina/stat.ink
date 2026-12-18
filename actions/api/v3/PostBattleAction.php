@@ -13,6 +13,8 @@ use Override;
 use Yii;
 use app\actions\api\v3\traits\ApiInitializerTrait;
 use app\components\formatters\api\v3\BattleApiFormatter;
+use app\components\helpers\AppParams;
+use app\components\helpers\TypeHelper;
 use app\components\jobs\BattlePlayedWith3Job;
 use app\components\jobs\S3ImgGenPrefetchJob;
 use app\components\jobs\SlackJob;
@@ -45,16 +47,15 @@ final class PostBattleAction extends Action
     public function run(): Response
     {
         $form = Yii::createObject(PostBattleForm::class);
-        $params = Yii::$app->request->getBodyParams();
-        $form->load(is_array($params) ? $params : [], '');
+        $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
         foreach (['image_judge', 'image_result', 'image_gear'] as $key) {
-            if (!$form->$key) {
+            if (TypeHelper::isBlank($form->$key)) {
                 $form->$key = UploadedFile::getInstanceByName($key);
             }
         }
 
         $battle = $form->save();
-        if (!$battle) {
+        if ($battle === null) {
             if ($form->hasErrors('weapon')) {
                 Yii::warning(
                     'Weapon Error: ' . json_encode($form->getErrors('weapon')) . ' ' .
@@ -65,7 +66,7 @@ final class PostBattleAction extends Action
 
             $attrs = ['our_team_players', 'their_team_players', 'third_team_players'];
             foreach ($attrs as $attr) {
-                if (is_array($form->$attr) && $form->$attr) {
+                if (is_array($form->$attr) && $form->$attr !== []) {
                     foreach ($form->$attr as $player) {
                         $playerModel = Yii::createObject(PlayerForm::class);
                         if (is_array($player)) {
@@ -120,13 +121,13 @@ final class PostBattleAction extends Action
             ->andWhere(['uuid' => $uuid])
             ->limit(1)
             ->one();
-        if (!$battle) {
+        if ($battle === null) {
             throw new ServerErrorHttpException('Could not load the saved battle');
         }
 
         // バックグラウンドジョブの登録
         // (Slack への push のタスク登録など)
-        if ($form->isCreated) {
+        if ($form->isCreated === true) {
             $this->registerBackgroundJob($battle);
         }
 
@@ -189,7 +190,7 @@ final class PostBattleAction extends Action
         // Prefetch s3-img-gen
         if (
             !$user->hide_data_on_toppage &&
-            ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') &&
+            AppParams::useS3ImgGen() &&
             false // disabled for now
         ) {
             Yii::$app->queue

@@ -27,7 +27,7 @@ use yii\web\View;
 
 foreach ($medals as $medalKey => $medal) {
   $medalStats = $stats[$medalKey] ?? null;
-  if (!$medalStats) {
+  if (($medalStats ?? []) === []) {
     continue;
   }
 

@@ -52,6 +52,9 @@ final class Splatfest3StatsPowerHistogram extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Splatfest3>
+     */
     public function getSplatfest(): ActiveQuery
     {
         return $this->hasOne(Splatfest3::class, ['id' => 'splatfest_id']);

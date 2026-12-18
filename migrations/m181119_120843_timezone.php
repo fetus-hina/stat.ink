@@ -34,6 +34,8 @@ final class m181119_120843_timezone extends Migration
             ['timezone_id' => $this->timezone('Asia/Shanghai')],
             ['country_id' => $this->country('tw')],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -64,6 +66,8 @@ final class m181119_120843_timezone extends Migration
             'timezone_id' => $this->timezone('Asia/Shanghai'),
             'country_id' => $this->country('tw'),
         ]);
+
+        return true;
     }
 
     /**

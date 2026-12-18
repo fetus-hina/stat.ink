@@ -76,36 +76,57 @@ final class Map3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<EventMap3>
+     */
     public function getEventMap3s(): ActiveQuery
     {
         return $this->hasMany(EventMap3::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Knockout3Histogram>
+     */
     public function getKnockout3Histograms(): ActiveQuery
     {
         return $this->hasMany(Knockout3Histogram::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Knockout3>
+     */
     public function getKnockout3s(): ActiveQuery
     {
         return $this->hasMany(Knockout3::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Map3Alias>
+     */
     public function getMap3Aliases(): ActiveQuery
     {
         return $this->hasMany(Map3Alias::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<ScheduleMap3>
+     */
     public function getScheduleMap3s(): ActiveQuery
     {
         return $this->hasMany(ScheduleMap3::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<EventSchedule3>
+     */
     public function getSchedules(): ActiveQuery
     {
         return $this->hasMany(EventSchedule3::class, ['id' => 'schedule_id'])->viaTable('event_map3', ['map_id' => 'id']);

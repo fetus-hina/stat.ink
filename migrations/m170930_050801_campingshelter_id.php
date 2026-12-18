@@ -15,11 +15,15 @@ final class m170930_050801_campingshelter_id extends Migration
     public function safeUp()
     {
         $this->update('weapon2', ['splatnet' => 6010], ['key' => 'campingshelter']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('weapon2', ['splatnet' => null], ['key' => 'campingshelter']);
+
+        return true;
     }
 }

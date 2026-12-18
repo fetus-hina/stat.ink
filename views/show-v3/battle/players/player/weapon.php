@@ -19,7 +19,7 @@ use yii\web\View;
 
 ?>
 <div class="flex-grow-1">
-<?php if ($weapon) { ?>
+<?php if ($weapon !== null) { ?>
   <?= implode(' ', [
     Icon::s3Weapon($weapon),
     Html::encode(Yii::t('app-weapon3', $weapon->name)),

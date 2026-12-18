@@ -15,7 +15,7 @@ final class SplatfestThemeApiFormatter
 {
     public static function toJson(?Splatfest3Theme $model, bool $fullTranslate = false): ?string
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

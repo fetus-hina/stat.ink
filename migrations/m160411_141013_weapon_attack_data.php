@@ -76,12 +76,16 @@ final class m160411_141013_weapon_attack_data extends Migration
         $this->batchInsert('weapon_attack', ['version_id', 'main_weapon_id', 'damage'], [
             [ $version, $w['96gal'], 52.0 ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('weapon_attack');
+
+        return true;
     }
 
     /**

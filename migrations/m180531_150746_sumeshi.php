@@ -22,6 +22,8 @@ final class m180531_150746_sumeshi extends Migration
             ],
             ['key' => 'sumeshi'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -35,5 +37,7 @@ final class m180531_150746_sumeshi extends Migration
             ],
             ['key' => 'sumeshi'],
         );
+
+        return true;
     }
 }

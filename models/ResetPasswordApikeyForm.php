@@ -13,10 +13,10 @@ use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\UserNotifier;
 use yii\base\Model;
-use yii\helpers\ArrayHelper;
 use yii\httpclient\Client;
 use yii\httpclient\CurlTransport;
 
@@ -88,7 +88,7 @@ final class ResetPasswordApikeyForm extends Model
 
         $user = $this->getUser();
         if (
-            !$user ||
+            $user === null ||
             $user->api_key !== $this->api_key
         ) {
             $this->addError(
@@ -108,9 +108,7 @@ final class ResetPasswordApikeyForm extends Model
         }
 
         $cfData = [
-            'secret' => TypeHelper::string(
-                ArrayHelper::getValue(Yii::$app->params, 'cloudflareTurnstile.secretKey'),
-            ),
+            'secret' => AppParams::cloudflareTurnstile()->secretKey,
             'response' => $this->cf_turnstile_response,
         ];
 
@@ -129,8 +127,8 @@ final class ResetPasswordApikeyForm extends Model
                 ->setData($cfData)
                 ->send();
             if ($response->isOk) {
-                $isSuccess = ArrayHelper::getValue(TypeHelper::array($response->data), 'success');
-                if ($isSuccess) {
+                $isSuccess = TypeHelper::array($response->data)['success'] ?? null;
+                if ($isSuccess === true) {
                     return;
                 }
             }
@@ -150,7 +148,7 @@ final class ResetPasswordApikeyForm extends Model
             return false;
         }
 
-        if (!$user = $this->getUser()) {
+        if (($user = $this->getUser()) === null) {
             return false;
         }
 
@@ -193,7 +191,7 @@ final class ResetPasswordApikeyForm extends Model
     public function sendEmail(): void
     {
         $user = $this->getUser();
-        if ($user) {
+        if ($user !== null) {
             UserNotifier::passwordChanged($user);
         }
     }

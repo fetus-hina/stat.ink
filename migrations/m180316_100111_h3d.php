@@ -27,11 +27,15 @@ final class m180316_100111_h3d extends Migration
             null,
             311,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('h3reelgun_d');
+
+        return true;
     }
 }

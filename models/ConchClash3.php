@@ -50,6 +50,9 @@ final class ConchClash3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['conch_clash_id' => 'id']);

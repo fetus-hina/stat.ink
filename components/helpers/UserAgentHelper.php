@@ -14,7 +14,6 @@ use Yii;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 
-use function array_filter;
 use function escapeshellarg;
 use function fclose;
 use function fwrite;
@@ -35,17 +34,17 @@ final class UserAgentHelper
         ?string $defaultValue = null,
         ?string $language = null,
     ): ?string {
-        if (!$bowser = static::bowser($userAgent)) {
+        if ((($bowser = static::bowser($userAgent)) ?? []) === []) {
             return $defaultValue;
         }
 
-        $result = array_filter([
+        $result = ArrayHelper::withoutBlanks([
             static::browserSummary($bowser),
             static::osSummary($bowser),
             static::platformSummary($bowser, $language),
         ]);
 
-        return $result ? implode(' / ', $result) : $defaultValue;
+        return $result !== [] ? implode(' / ', $result) : $defaultValue;
     }
 
     /**
@@ -57,7 +56,7 @@ final class UserAgentHelper
             return null;
         }
 
-        $userAgent = trim((string)mb_convert_encoding((string)$userAgent, 'ASCII', 'ASCII'));
+        $userAgent = trim((string)mb_convert_encoding($userAgent, 'ASCII', 'ASCII'));
         if ($userAgent === '') {
             return null;
         }
@@ -73,7 +72,7 @@ final class UserAgentHelper
         $pipes = null;
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- proc_open() warns when it cannot start the process; the result tells it
         $handle = @proc_open($cmdline, $descSpec, $pipes);
-        if (!$handle) {
+        if ($handle === false) {
             return null;
         }
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- a process that ends early breaks the pipe; its status tells it
@@ -112,7 +111,7 @@ final class UserAgentHelper
         }
 
         $name = TypeHelper::stringOrNull(ArrayHelper::getValue($data, 'platform.model'));
-        return $name
+        return !TypeHelper::isBlank($name)
             ? sprintf('%s (%s)', $name, $type)
             : $type;
     }
@@ -123,7 +122,7 @@ final class UserAgentHelper
     protected static function osSummary(array $data): ?string
     {
         $name = TypeHelper::stringOrNull(ArrayHelper::getValue($data, 'os.name'));
-        if (!$name) {
+        if (TypeHelper::isBlank($name)) {
             return null;
         }
 
@@ -134,7 +133,7 @@ final class UserAgentHelper
                 ArrayHelper::getValue($data, 'os.version'),
             ),
         );
-        return $version
+        return !TypeHelper::isBlank($version)
             ? ($name . ' ' . $version)
             : $name;
     }

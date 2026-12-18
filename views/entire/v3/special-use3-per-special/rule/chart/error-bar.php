@@ -19,7 +19,7 @@ return [
   'data' => array_filter(
     array_map(
       static function (int $uses, array $row): ?array {
-        if (!$err = StandardError::winpct($row['wins'], $row['battles'])) {
+        if ((($err = StandardError::winpct($row['wins'], $row['battles'])) ?? []) === []) {
           return null;
         }
 

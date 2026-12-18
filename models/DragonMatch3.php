@@ -52,11 +52,17 @@ final class DragonMatch3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['fest_dragon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<DragonMatch3Alias>
+     */
     public function getDragonMatch3Aliases(): ActiveQuery
     {
         return $this->hasMany(DragonMatch3Alias::class, ['dragon_id' => 'id']);

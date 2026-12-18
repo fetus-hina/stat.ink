@@ -22,7 +22,7 @@ final class GearConfigurationApiFormatter
      */
     public static function toJson(?GearConfiguration3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

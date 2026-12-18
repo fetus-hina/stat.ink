@@ -22,6 +22,8 @@ final class m180713_194549_anocho_bit_games extends Migration
             'splatnet' => 21,
             'release_at' => null,
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -30,5 +32,7 @@ final class m180713_194549_anocho_bit_games extends Migration
         $this->delete('map2', [
             'key' => 'anchovy',
         ]);
+
+        return true;
     }
 }

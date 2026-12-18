@@ -33,6 +33,8 @@ final class m180316_071837_nike_gears extends Migration
             'ink_saver_sub',
             3018,
         );
+
+        return true;
     }
 
     #[Override]
@@ -40,5 +42,7 @@ final class m180316_071837_nike_gears extends Migration
     {
         $this->downGear2(static::name2key('Sesame Salt 270s'));
         $this->downGear2(static::name2key('Sea Slug Volt 950s'));
+
+        return true;
     }
 }

@@ -10,8 +10,8 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
+use app\models\traits\DeathReason2JsonTrait;
+use app\models\traits\DeathReason2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -26,53 +26,41 @@ use yii\db\ActiveRecord;
  * @property int|null $special_id
  * @property string $name
  *
- * @property DeathReasonType2|null $type
+ * @property BattleDeathReason2[] $battleDeathReason2s
+ * @property Battle2[] $battles
  * @property Special2|null $special
  * @property Subweapon2|null $subweapon
+ * @property DeathReasonType2|null $type
  * @property Weapon2|null $weapon
  */
 final class DeathReason2 extends ActiveRecord
 {
+    use DeathReason2JsonTrait;
+    use DeathReason2Trait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'death_reason2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['type_id', 'weapon_id', 'subweapon_id', 'special_id'], 'default', 'value' => null],
             [['key', 'name'], 'required'],
+            [['type_id', 'weapon_id', 'subweapon_id', 'special_id'], 'default', 'value' => null],
             [['type_id', 'weapon_id', 'subweapon_id', 'special_id'], 'integer'],
-            [['key'], 'string', 'max' => 32],
-            [['name'], 'string', 'max' => 32],
+            [['key', 'name'], 'string', 'max' => 32],
             [['key'], 'unique'],
-            [['type_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => DeathReasonType2::class,
-                'targetAttribute' => ['type_id' => 'id'],
-            ],
-            [['special_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Special2::class,
-                'targetAttribute' => ['special_id' => 'id'],
-            ],
-            [['subweapon_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Subweapon2::class,
-                'targetAttribute' => ['subweapon_id' => 'id'],
-            ],
-            [['weapon_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Weapon2::class,
-                'targetAttribute' => ['weapon_id' => 'id'],
-            ],
+            [['type_id'], 'exist', 'skipOnError' => true, 'targetClass' => DeathReasonType2::class, 'targetAttribute' => ['type_id' => 'id']],
+            [['special_id'], 'exist', 'skipOnError' => true, 'targetClass' => Special2::class, 'targetAttribute' => ['special_id' => 'id']],
+            [['subweapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Subweapon2::class, 'targetAttribute' => ['subweapon_id' => 'id']],
+            [['weapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Weapon2::class, 'targetAttribute' => ['weapon_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -87,63 +75,51 @@ final class DeathReason2 extends ActiveRecord
         ];
     }
 
-    public function getType(): ActiveQuery
+    /**
+     * @return ActiveQuery<BattleDeathReason2>
+     */
+    public function getBattleDeathReason2s(): ActiveQuery
     {
-        return $this->hasOne(DeathReasonType2::class, ['id' => 'type_id']);
+        return $this->hasMany(BattleDeathReason2::class, ['reason_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
+    public function getBattles(): ActiveQuery
+    {
+        return $this->hasMany(Battle2::class, ['id' => 'battle_id'])->viaTable('battle_death_reason2', ['reason_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Special2>
+     */
     public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special2::class, ['id' => 'special_id']);
     }
 
+    /**
+     * @return ActiveQuery<Subweapon2>
+     */
     public function getSubweapon(): ActiveQuery
     {
         return $this->hasOne(Subweapon2::class, ['id' => 'subweapon_id']);
     }
 
+    /**
+     * @return ActiveQuery<DeathReasonType2>
+     */
+    public function getType(): ActiveQuery
+    {
+        return $this->hasOne(DeathReasonType2::class, ['id' => 'type_id']);
+    }
+
+    /**
+     * @return ActiveQuery<Weapon2>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'key' => $this->key,
-            'name' => $this->getTranslatedNameList(),
-            'type' => $this->type
-                ? $this->type->toJsonArray()
-                : [
-                    'key' => null,
-                    'name' => Translator::translateToAll('app-death2', 'Unknown'),
-                ],
-        ];
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    public function getTranslatedNameList(): array
-    {
-        return match ($this->type?->key) {
-            'main' => Translator::translateToAll('app-weapon2', $this->name),
-            'sub' => Translator::translateToAll('app-subweapon2', $this->name),
-            'special' => Translator::translateToAll('app-special2', $this->name),
-            default => Translator::translateToAll('app-death2', $this->name),
-        };
-    }
-
-    public function getTranslatedName(?string $language = null): string
-    {
-        return match ($this->type?->key) {
-            'main' => Yii::t('app-weapon2', $this->name, [], $language),
-            'sub' => Yii::t('app-subweapon2', $this->name, [], $language),
-            'special' => Yii::t('app-special2', $this->name, [], $language),
-            default => Yii::t('app-death2', $this->name, [], $language),
-        };
     }
 }

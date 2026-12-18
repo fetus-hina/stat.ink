@@ -57,16 +57,25 @@ final class Schedule3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Lobby3>
+     */
     public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby3::class, ['id' => 'lobby_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule3>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule3::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<ScheduleMap3>
+     */
     public function getScheduleMap3s(): ActiveQuery
     {
         return $this->hasMany(ScheduleMap3::class, ['schedule_id' => 'id']);

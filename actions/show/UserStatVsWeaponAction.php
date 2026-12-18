@@ -38,13 +38,13 @@ final class UserStatVsWeaponAction extends BaseAction
 
         $request = Yii::$app->getRequest();
         $user = User::findOne(['screen_name' => $request->get('screen_name')]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }
         $this->user = $user;
 
         $this->filter = new BattleFilterForm();
-        $this->filter->load($_GET);
+        $this->filter->load(Yii::$app->request->getQueryParams());
         $this->filter->screen_name = $this->user->screen_name;
         $this->filter->validate();
     }

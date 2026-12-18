@@ -17,6 +17,8 @@ final class m171103_185043_gear2 extends Migration
         foreach ($this->getData() as $d) {
             $this->update('gear2', ['key' => $d[1]], ['key' => $d[0]]);
         }
+
+        return true;
     }
 
     #[Override]
@@ -25,6 +27,8 @@ final class m171103_185043_gear2 extends Migration
         foreach ($this->getData() as $d) {
             $this->update('gear2', ['key' => $d[0]], ['key' => $d[1]]);
         }
+
+        return true;
     }
 
     /**

@@ -25,11 +25,15 @@ final class m170915_102639_barrelspinner_deco extends Migration
             'bubble',
             'barrelspinner',
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('barrelspinner_deco');
+
+        return true;
     }
 }

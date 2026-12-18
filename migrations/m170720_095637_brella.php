@@ -23,6 +23,8 @@ final class m170720_095637_brella extends Migration
             'name' => 'Brellas',
             'category_id' => $this->key2id('weapon_category2', 'brella'),
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -30,5 +32,7 @@ final class m170720_095637_brella extends Migration
     {
         $this->delete('weapon_type2', ['key' => 'brella']);
         $this->delete('weapon_category2', ['key' => 'brella']);
+
+        return true;
     }
 }

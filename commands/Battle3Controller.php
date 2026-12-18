@@ -54,14 +54,14 @@ final class Battle3Controller extends Controller
             ])
             ->limit(1)
             ->one();
-        if (!$battle) {
+        if ($battle === null) {
             fwrite(STDERR, "Battle not found\n");
 
             return ExitCode::UNSPECIFIED_ERROR;
         }
 
-        $players = $battle->battlePlayer3s ?: $battle->battleTricolorPlayer3s;
-        if (!$players) {
+        $players = $battle->battlePlayer3s !== [] ? $battle->battlePlayer3s : $battle->battleTricolorPlayer3s;
+        if ($players === []) {
             fwrite(STDERR, "No players\n");
 
             return ExitCode::UNSPECIFIED_ERROR;
@@ -175,7 +175,7 @@ final class Battle3Controller extends Controller
                     echo "Query...\n";
                     echo $thisQuery->createCommand()->rawSql . "\n";
 
-                    if (!$players = $thisQuery->all()) {
+                    if (($players = $thisQuery->all()) === []) {
                         echo "No players!\n";
                         return false;
                     }
@@ -185,7 +185,7 @@ final class Battle3Controller extends Controller
                         echo "Player #{$player->id}\n";
                         $minimumId = (int)$player->id;
 
-                        if (!$gpData = Battle3Helper::calcGPs($player)) {
+                        if ((($gpData = Battle3Helper::calcGPs($player)) ?? []) === []) {
                             continue;
                         }
 

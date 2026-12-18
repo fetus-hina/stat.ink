@@ -73,31 +73,49 @@ final class BigrunMap3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<BigrunMap3Alias>
+     */
     public function getBigrunMap3Aliases(): ActiveQuery
     {
         return $this->hasMany(BigrunMap3Alias::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
     public function getSalmon3s(): ActiveQuery
     {
         return $this->hasMany(Salmon3::class, ['big_stage_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonSchedule3>
+     */
     public function getSalmonSchedule3s(): ActiveQuery
     {
         return $this->hasMany(SalmonSchedule3::class, ['big_map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSalmon3MapKingTide>
+     */
     public function getStatSalmon3MapKingTides(): ActiveQuery
     {
         return $this->hasMany(StatSalmon3MapKingTide::class, ['big_map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSalmon3MapKing>
+     */
     public function getStatSalmon3MapKings(): ActiveQuery
     {
         return $this->hasMany(StatSalmon3MapKing::class, ['big_map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSalmon3TideEvent>
+     */
     public function getStatSalmon3TideEvents(): ActiveQuery
     {
         return $this->hasMany(StatSalmon3TideEvent::class, ['big_stage_id' => 'id']);

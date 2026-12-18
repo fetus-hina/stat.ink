@@ -11,12 +11,13 @@ namespace app\commands;
 
 use DateTime;
 use DateTimeImmutable;
-use DateTimeZone;
-use Exception;
 use Override;
+use RuntimeException;
 use Throwable;
+use UnexpectedValueException;
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Map2;
 use app\models\Rule2;
@@ -41,7 +42,6 @@ use function array_values;
 use function count;
 use function preg_match;
 use function sprintf;
-use function strtotime;
 use function usort;
 
 use const SORT_ASC;
@@ -76,7 +76,7 @@ final class Splatoon2InkController extends Controller
         $transaction = Yii::$app->db->beginTransaction();
         try {
             foreach ((array)TypeHelper::instanceOf($json, stdClass::class) as $modeKey => $json_) {
-                if (!$mode = ScheduleMode2::findOne(['key' => $modeKey])) {
+                if (($mode = ScheduleMode2::findOne(['key' => $modeKey])) === null) {
                     $this->stderr("Unknown mode \"$modeKey\", skip...\n");
                     continue;
                 }
@@ -127,7 +127,7 @@ final class Splatoon2InkController extends Controller
         );
 
         $period = BattleHelper::calcPeriod2(TypeHelper::int($info->start_time));
-        if (!$schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) {
+        if (($schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) === null) {
             $schedule = Yii::createObject([
                 'class' => Schedule2::class,
                 'period' => $period,
@@ -135,18 +135,18 @@ final class Splatoon2InkController extends Controller
             ]);
         }
         $ruleKey = TypeHelper::string(TypeHelper::instanceOf($info->rule, stdClass::class)->key);
-        $schedule->rule_id = $rules[$ruleKey] ?? throw new Exception("Unknown rule: {$ruleKey}");
-        if ($schedule->isNewRecord || $schedule->dirtyAttributes) {
+        $schedule->rule_id = $rules[$ruleKey] ?? throw new UnexpectedValueException("Unknown rule: {$ruleKey}");
+        if ($schedule->isNewRecord || $schedule->dirtyAttributes !== []) {
             if (!$schedule->save()) {
                 $this->stderr('Schedule insert/update error at line ' . __LINE__ . "\n");
-                throw new Exception();
+                throw new RuntimeException('Could not save the schedule');
             }
             echo 'Created or updated schedule ' . Json::encode($schedule) . "\n";
         }
 
         $exists = $schedule->getScheduleMaps()->count();
         $stages = TypeHelper::arrayOf(
-            array_filter([
+            ArrayHelper::withoutBlanks([
                 $info->stage_a ?? null,
                 $info->stage_b ?? null,
                 $info->stage_c ?? null,
@@ -189,7 +189,7 @@ final class Splatoon2InkController extends Controller
 
             if (!$stage->save()) {
                 $this->stderr('Could not insert to schedule_map2. ' . Json::encode($stage) . "\n");
-                throw new Exception();
+                throw new RuntimeException('Could not save the stage of the schedule');
             }
         }
 
@@ -230,8 +230,8 @@ final class Splatoon2InkController extends Controller
 
     private function importCoopSchedule(stdClass $json): bool
     {
-        $startTime = $this->dateTimeFromTimestamp(TypeHelper::int($json->start_time));
-        $endTime = $this->dateTimeFromTimestamp(TypeHelper::int($json->end_time));
+        $startTime = DateTimeHelper::fromTimestamp(TypeHelper::int($json->start_time));
+        $endTime = DateTimeHelper::fromTimestamp(TypeHelper::int($json->end_time));
 
         echo 'Schedule: ' . $startTime->format(DateTime::ATOM) . ' - ' . $endTime->format(DateTime::ATOM) . "\n";
 
@@ -243,11 +243,11 @@ final class Splatoon2InkController extends Controller
             ])
             ->all();
         $schedule = null; // 開始・終了が一致するスケジュール
-        if ($schedules) {
+        if ($schedules !== []) {
             foreach ($schedules as $_) {
                 if (
-                    strtotime($_->start_at) === $startTime->getTimestamp() &&
-                    strtotime($_->end_at) === $endTime->getTimestamp()
+                    new DateTimeImmutable($_->start_at)->getTimestamp() === $startTime->getTimestamp() &&
+                    new DateTimeImmutable($_->end_at)->getTimestamp() === $endTime->getTimestamp()
                 ) {
                     $schedule = $_;
                     echo 'Found same term schedule data, id = ' . $_->id . "\n";
@@ -262,7 +262,7 @@ final class Splatoon2InkController extends Controller
             }
         }
 
-        if (!$schedule) {
+        if ($schedule === null) {
             $schedule = Yii::createObject([
                 'class' => SalmonSchedule2::class,
                 'start_at' => $startTime->format(DateTime::ATOM),
@@ -273,7 +273,7 @@ final class Splatoon2InkController extends Controller
         $stage = $json->stage ?? null;
         $stageName = $stage instanceof stdClass ? TypeHelper::stringOrNull($stage->name ?? null) : null;
         $map = SalmonMap2::findOne(['name' => $stageName ?? '?']);
-        if (!$map) {
+        if ($map === null) {
             echo 'Unknown stage: ' . ($stageName ?? '??') . "\n";
             return false;
         }
@@ -293,7 +293,7 @@ final class Splatoon2InkController extends Controller
                     $id = $weapon instanceof stdClass
                         ? TypeHelper::stringOrNull($weapon->id ?? null)
                         : null;
-                    return $id !== null && preg_match('/^\d+$/', $id)
+                    return $id !== null && preg_match('/^\d+$/', $id) === 1
                         ? (int)$id
                         : null;
                 },
@@ -321,7 +321,7 @@ final class Splatoon2InkController extends Controller
 
         foreach ($jsonWeapons as $weaponId) {
             $weapon = Weapon2::findOne(['splatnet' => $weaponId]);
-            if (!$weapon) {
+            if ($weapon === null) {
                 echo "Weapon not found (splatnet id = {$weaponId})\n";
                 return false;
             }
@@ -371,18 +371,11 @@ final class Splatoon2InkController extends Controller
                 ->setData($data)
                 ->send();
         } catch (HttpClientException $e) {
-            throw new Exception("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
+            throw new RuntimeException("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
         }
         if (!$response->isOk) {
-            throw new Exception("Request failed: url={$url}, code={$response->statusCode}");
+            throw new RuntimeException("Request failed: url={$url}, code={$response->statusCode}");
         }
         return Json::decode($response->content, false);
-    }
-
-    private function dateTimeFromTimestamp(int $timestamp): DateTimeImmutable
-    {
-        return new DateTimeImmutable()
-            ->setTimestamp($timestamp)
-            ->setTimeZone(new DateTimeZone(Yii::$app->timeZone));
     }
 }

@@ -97,6 +97,8 @@ final class m170329_132216_battle2 extends Migration
             'end_at' => $this->timestampTZ(),
             'at' => $this->timestampTZ()->notNull(),
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -104,5 +106,7 @@ final class m170329_132216_battle2 extends Migration
     {
         $this->dropTable('battle2');
         $this->execute('DROP DOMAIN {{rgb}}, {{hue}}, {{httpurl}}');
+
+        return true;
     }
 }

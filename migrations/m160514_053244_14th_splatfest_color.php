@@ -27,6 +27,8 @@ final class m160514_053244_14th_splatfest_color extends Migration
             ['color_hue' => 33],
             ['fest_id' => $this->getFestIdList(), 'team_id' => 2],
         );
+
+        return true;
     }
 
     #[Override]
@@ -37,6 +39,8 @@ final class m160514_053244_14th_splatfest_color extends Migration
             ['color_hue' => null],
             ['fest_id' => $this->getFestIdList()],
         );
+
+        return true;
     }
 
     /**

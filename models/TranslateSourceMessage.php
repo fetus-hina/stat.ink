@@ -50,6 +50,9 @@ final class TranslateSourceMessage extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<TranslateMessage>
+     */
     public function getTranslateMessages(): ActiveQuery
     {
         return $this->hasMany(TranslateMessage::class, ['id' => 'id']);

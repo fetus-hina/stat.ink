@@ -55,6 +55,8 @@ final class m200405_202903_mongolia extends Migration
                 ->where(['identifier' => ['Asia/Ulaanbaatar', 'Asia/Hovd']])
                 ->all(),
         ));
+
+        return true;
     }
 
     #[Override]
@@ -65,5 +67,7 @@ final class m200405_202903_mongolia extends Migration
         $this->delete('timezone_country', ['country_id' => $country]);
         $this->delete('timezone', ['identifier' => ['Asia/Ulaanbaatar', 'Asia/Hovd']]);
         $this->delete('country', ['id' => $country]);
+
+        return true;
     }
 }

@@ -14,7 +14,6 @@ use RuntimeException;
 use Yii;
 use app\components\helpers\TypeHelper;
 use stdClass;
-use yii\helpers\ArrayHelper;
 use yii\helpers\FileHelper;
 use yii\helpers\Json;
 
@@ -62,12 +61,8 @@ trait LicenseExtractTrait
             escapeshellarg(Yii::getAlias('@app/composer.phar')),
             escapeshellarg('json'),
         ]);
-        return TypeHelper::array(
-            ArrayHelper::getValue(
-                TypeHelper::array(Json::decode($this->execCommand($cmdline) ?? '')),
-                'dependencies',
-            ),
-        );
+        $json = TypeHelper::array(Json::decode($this->execCommand($cmdline) ?? ''));
+        return TypeHelper::array($json['dependencies'] ?? null);
     }
 
     /**
@@ -94,7 +89,7 @@ trait LicenseExtractTrait
             return false;
         }
 
-        if (!$path = $this->findLicense($packageName, $baseDir)) {
+        if (($path = $this->findLicense($packageName, $baseDir)) === null) {
             fwrite(STDERR, "license/extract: license file does not exists: $baseDir\n");
             return false;
         }
@@ -136,7 +131,7 @@ trait LicenseExtractTrait
             $filename = pathinfo($basename, PATHINFO_FILENAME);
 
             foreach ($precedence as $i => $regexp) {
-                if (preg_match($regexp, $filename)) {
+                if (preg_match($regexp, $filename) === 1) {
                     $files[] = (object)[
                         'precedence' => $i,
                         'basename' => $basename,
@@ -146,7 +141,7 @@ trait LicenseExtractTrait
             }
         }
 
-        if (!$files) {
+        if ($files === []) {
             fwrite(STDERR, "license/extract: no license file detected on {$name}\n");
             return null;
         }
@@ -156,7 +151,7 @@ trait LicenseExtractTrait
                 ?: strcasecmp($a->basename, $b->basename)
                 ?: strcmp($a->basename, $b->basename));
 
-        while ($files) {
+        while ($files !== []) {
             $info = array_shift($files);
             if ($this->hasLicense($info->path)) {
                 return $info->path;
@@ -168,7 +163,7 @@ trait LicenseExtractTrait
     private function hasLicense(string $path): bool
     {
         $text = file_get_contents($path, false);
-        return $text !== false && preg_match('/license|copyright/i', $text);
+        return $text !== false && preg_match('/license|copyright/i', $text) === 1;
     }
 
     private function sanitize(string $packageName): string

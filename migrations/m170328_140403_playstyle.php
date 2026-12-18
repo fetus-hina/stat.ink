@@ -19,6 +19,8 @@ final class m170328_140403_playstyle extends Migration
         $this->upNSMode();
         $this->upControllerMode();
         $this->upPlaystyle();
+
+        return true;
     }
 
     protected function upNSMode(): void
@@ -84,5 +86,7 @@ final class m170328_140403_playstyle extends Migration
         $this->dropTable('playstyle2');
         $this->dropTable('controller_mode2');
         $this->dropTable('ns_mode2');
+
+        return true;
     }
 }

@@ -9,27 +9,13 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTimeZone;
 use Override;
-use Yii;
-use app\components\helpers\DateTimeFormatter;
-use app\components\helpers\Translator;
 use app\models\query\Map2Query;
+use app\models\traits\Map2JsonTrait;
+use app\models\traits\Map2Trait;
+use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_map;
-use function array_merge;
-use function array_values;
-use function call_user_func;
-use function count;
-use function is_callable;
-use function sprintf;
-use function str_starts_with;
-use function strcmp;
-use function strnatcasecmp;
-use function strtotime;
-use function substr;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "map2".
@@ -39,18 +25,25 @@ use function substr;
  * @property string $name
  * @property string $short_name
  * @property int|null $area
- * @property string|null $release_at
+ * @property-read string|null $release_at
+ * @property-write string|ExpressionInterface|null $release_at
  * @property int|null $splatnet
+ *
+ * @property Battle2[] $battle2s
+ * @property Knockout2[] $knockout2s
+ * @property ScheduleMap2[] $scheduleMap2s
+ * @property Schedule2[] $schedules
+ * @property ShiftyMap2[] $shiftyMap2s
+ * @property StatWeapon2KdWinRate[] $statWeapon2KdWinRates
+ * @property StatWeapon2Result[] $statWeapon2Results
+ * @property StatWeapon2UseCountPerMonth[] $statWeapon2UseCountPerMonths
+ * @property StatWeapon2UseCountPerWeek[] $statWeapon2UseCountPerWeeks
+ * @property StatWeapon2UseCount[] $statWeapon2UseCounts
  */
 final class Map2 extends ActiveRecord
 {
-    use openapi\Util;
-
-    #[Override]
-    public static function find(): Map2Query
-    {
-        return new Map2Query(static::class);
-    }
+    use Map2JsonTrait;
+    use Map2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -58,57 +51,23 @@ final class Map2 extends ActiveRecord
         return 'map2';
     }
 
-    /**
-     * @return array<string, string>
-     */
-    public static function getSortedMap(mixed $callback = null): array
-    {
-        Yii::beginProfile(__METHOD__, self::class);
-        try {
-            $query = self::find();
-            if ($callback && is_callable($callback)) {
-                call_user_func($callback, $query);
-            }
-
-            return Yii::$app->cache->getOrSet(
-                [
-                    __METHOD__,
-                    Yii::$app->language,
-                    $query->createCommand()->rawSql,
-                ],
-                static fn (): array => ArrayHelper::map(
-                    self::sort($query->all()),
-                    'key',
-                    static fn (self $row): string => Yii::t('app-map2', $row->name),
-                ),
-                86400,
-            );
-        } finally {
-            Yii::endProfile(__METHOD__, self::class);
-        }
-    }
-
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['area', 'release_at', 'splatnet'], 'default', 'value' => null],
             [['key', 'name', 'short_name'], 'required'],
+            [['area', 'splatnet'], 'default', 'value' => null],
             [['area', 'splatnet'], 'integer'],
             [['release_at'], 'safe'],
             [['key', 'short_name'], 'string', 'max' => 16],
-            [['name'], 'string', 'max' => 32],
+            [['name'], 'string', 'max' => 48],
             [['key'], 'unique'],
             [['name'], 'unique'],
             [['short_name'], 'unique'],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -119,134 +78,93 @@ final class Map2 extends ActiveRecord
             'short_name' => 'Short Name',
             'area' => 'Area',
             'release_at' => 'Release At',
-            'splatnet' => 'SplatNet ID',
+            'splatnet' => 'Splatnet',
         ];
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Battle2>
      */
-    public function toJsonArray(): array
+    public function getBattle2s(): ActiveQuery
     {
-        $t = $this->release_at ? strtotime($this->release_at) : null;
-        return [
-            'key' => $this->key,
-            'splatnet' => $this->splatnet,
-            'name' => Translator::translateToAll('app-map2', $this->name),
-            'short_name' => Translator::translateToAll('app-map2', $this->short_name),
-            'area' => $this->area,
-            'release_at' => $t
-                ? DateTimeFormatter::unixTimeToJsonArray(
-                    $t,
-                    new DateTimeZone('Etc/UTC'),
-                )
-                : null,
-        ];
+        return $this->hasMany(Battle2::class, ['map_id' => 'id']);
     }
 
     /**
-     * @param self[] $list
-     * @return self[]
+     * @return ActiveQuery<Knockout2>
      */
-    public static function sort(array $list): array
+    public function getKnockout2s(): ActiveQuery
     {
-        $profile = sprintf('Sort %d elements', count($list));
-        Yii::beginProfile($profile, __METHOD__);
-        try {
-            return ArrayHelper::sort(
-                $list,
-                static fn (self $a, self $b): int => self::compare($a, $b),
-            );
-        } finally {
-            Yii::endProfile($profile, __METHOD__);
-        }
-    }
-
-    public static function compare(self $a, self $b): int
-    {
-        return self::getCompareClass($a) <=> self::getCompareClass($b)
-            ?: strnatcasecmp(Yii::t('app-map2', $a->name), Yii::t('app-map2', $b->name))
-            ?: strnatcasecmp($a->name, $b->name)
-            ?: strcmp($a->key, $b->key);
-    }
-
-    private static function getCompareClass(self $self): int
-    {
-        if (str_starts_with($self->key, 'mystery')) {
-            if ($self->key === 'mystery') {
-                return 1;
-            }
-
-            return 1 + (int)substr($self->key, 8);
-        }
-
-        return 0;
+        return $this->hasMany(Knockout2::class, ['map_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<ScheduleMap2>
      */
-    public static function openApiSchema(): array
+    public function getScheduleMap2s(): ActiveQuery
     {
-        $values = static::sort(static::find()->all());
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc2', 'Stage information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc2', 'Stage'),
-                        'app-map2',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'splatnet' => static::oapiRef(openapi\SplatNet2ID::class),
-                'name' => static::oapiRef(openapi\Name::class),
-                'short_name' => static::oapiRef(openapi\ShortName::class),
-                'area' => [
-                    'type' => 'integer',
-                    'format' => 'int32',
-                    'nullable' => true,
-                    'description' => Yii::t('app-apidoc2', 'Total area'),
-                ],
-                'release_at' => array_merge(openapi\DateTime::openApiSchema(), [
-                    'description' => Yii::t('app-apidoc2', 'Date and time when ready to play'),
-                    'nullable' => true,
-                ]),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
+        return $this->hasMany(ScheduleMap2::class, ['map_id' => 'id']);
     }
 
     /**
-     * @return class-string[]
+     * @return ActiveQuery<Schedule2>
      */
-    public static function openApiDepends(): array
+    public function getSchedules(): ActiveQuery
     {
-        return [
-            openapi\Name::class,
-            openapi\ShortName::class,
-        ];
+        return $this->hasMany(Schedule2::class, ['id' => 'schedule_id'])->viaTable('schedule_map2', ['map_id' => 'id']);
     }
 
     /**
-     * @return list<array<string, mixed>>
+     * @return ActiveQuery<ShiftyMap2>
      */
-    public static function openapiExample(): array
+    public function getShiftyMap2s(): ActiveQuery
     {
-        return array_values(array_map(
-            static fn (self $model): array => $model->toJsonArray(),
-            static::sort(
-                static::find()
-                    ->andWhere([
-                        'key' => [
-                            'battera',
-                            'kombu',
-                        ],
-                    ])
-                    ->all(),
-            ),
-        ));
+        return $this->hasMany(ShiftyMap2::class, ['map_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2KdWinRate>
+     */
+    public function getStatWeapon2KdWinRates(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2KdWinRate::class, ['map_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2Result>
+     */
+    public function getStatWeapon2Results(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2Result::class, ['map_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2UseCountPerMonth>
+     */
+    public function getStatWeapon2UseCountPerMonths(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2UseCountPerMonth::class, ['map_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2UseCountPerWeek>
+     */
+    public function getStatWeapon2UseCountPerWeeks(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2UseCountPerWeek::class, ['map_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2UseCount>
+     */
+    public function getStatWeapon2UseCounts(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2UseCount::class, ['map_id' => 'id']);
+    }
+
+    #[Override]
+    public static function find(): Map2Query
+    {
+        return new Map2Query(self::class);
     }
 }

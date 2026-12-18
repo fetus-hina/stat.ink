@@ -61,6 +61,8 @@ final class m170922_201548_russian_time extends Migration
                     ->all(),
             ),
         );
+
+        return true;
     }
 
     #[Override]
@@ -84,6 +86,8 @@ final class m170922_201548_russian_time extends Migration
             ],
         ]);
         $this->delete('country', ['id' => $russia]);
+
+        return true;
     }
 
     private function getRussiaId(): int

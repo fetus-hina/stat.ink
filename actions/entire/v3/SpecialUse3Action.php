@@ -41,9 +41,9 @@ final class SpecialUse3Action extends Action
         $controller = $this->controller;
         assert($controller instanceof Controller);
 
-        if (!$season = Season3Helper::getUrlTargetSeason(self::PARAM_SEASON_ID)) {
+        if (($season = Season3Helper::getUrlTargetSeason(self::PARAM_SEASON_ID)) === null) {
             $season = Season3Helper::getCurrentSeason();
-            return $season
+            return $season !== null
                 ? $controller->redirect(['entire/special-use3',
                     self::PARAM_SEASON_ID => $season->id,
                 ])
@@ -72,7 +72,7 @@ final class SpecialUse3Action extends Action
             ->andWhere(['key' => 'xmatch'])
             ->limit(1)
             ->one();
-        if (!$xMatch) {
+        if ($xMatch === null) {
             throw new ServerErrorHttpException();
         }
 

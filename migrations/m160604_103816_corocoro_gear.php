@@ -35,6 +35,8 @@ final class m160604_103816_corocoro_gear extends Migration
                 TypeHelper::instanceOf(Ability::findOne(['key' => 'cold_blooded']), Ability::class)->id,
             ],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -46,5 +48,7 @@ final class m160604_103816_corocoro_gear extends Migration
                 'corocoro_parka',
             ],
         ]);
+
+        return true;
     }
 }

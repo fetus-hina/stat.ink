@@ -98,11 +98,17 @@ final class Salmon3UserStatsGoldenEgg extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap3>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(SalmonMap3::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

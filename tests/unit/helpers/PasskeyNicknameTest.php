@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use DateTimeImmutable;
 use Yii;
@@ -14,9 +15,7 @@ use function str_repeat;
 
 final class PasskeyNicknameTest extends Unit
 {
-    /**
-     * @dataProvider isKnownAaguidDataProvider
-     */
+    #[DataProvider('isKnownAaguidDataProvider')]
     public function testIsKnownAaguid(string $aaguid, bool $expected): void
     {
         $this->assertSame($expected, PasskeyNickname::isKnownAaguid($aaguid));
@@ -25,7 +24,7 @@ final class PasskeyNicknameTest extends Unit
     /**
      * @return array<string, array{string, bool}>
      */
-    public function isKnownAaguidDataProvider(): array
+    public static function isKnownAaguidDataProvider(): array
     {
         return [
             'real aaguid (lowercase)' => [
@@ -43,6 +42,46 @@ final class PasskeyNicknameTest extends Unit
             'all-zero (with whitespace)' => [
                 '  00000000-0000-0000-0000-000000000000  ',
                 false,
+            ],
+        ];
+    }
+
+    #[DataProvider('providerNameDataProvider')]
+    public function testProviderName(string $aaguid, ?string $aaguidName, ?string $expected): void
+    {
+        $this->assertSame($expected, PasskeyNickname::providerName($aaguid, $aaguidName));
+    }
+
+    /**
+     * @return array<string, array{string, ?string, ?string}>
+     */
+    public static function providerNameDataProvider(): array
+    {
+        return [
+            'known name' => [
+                'cb69481e-8ff7-4039-93ec-0a2729a154a8',
+                '1Password',
+                '1Password',
+            ],
+            'trimmed' => [
+                'cb69481e-8ff7-4039-93ec-0a2729a154a8',
+                '  1Password  ',
+                '1Password',
+            ],
+            'no name' => [
+                'cb69481e-8ff7-4039-93ec-0a2729a154a8',
+                null,
+                null,
+            ],
+            'blank name' => [
+                'cb69481e-8ff7-4039-93ec-0a2729a154a8',
+                '   ',
+                null,
+            ],
+            'all-zero AAGUID' => [
+                '00000000-0000-0000-0000-000000000000',
+                'Unknown',
+                null,
             ],
         ];
     }

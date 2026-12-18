@@ -23,13 +23,11 @@ use yii\db\ActiveQuery;
 
 use function array_merge;
 use function array_slice;
-use function call_user_func;
 use function ceil;
 use function count;
 use function filter_var;
 use function is_int;
 use function is_string;
-use function strtotime;
 use function usort;
 
 use const FILTER_VALIDATE_INT;
@@ -96,9 +94,9 @@ final class CombinedBattles
                 Yii::beginProfile($_['query']->modelClass, __METHOD__);
                 $query = clone $_['query'];
                 if (isset($_['callback'])) {
-                    call_user_func($_['callback'], $query, $threshold);
+                    $_['callback']($query, $threshold);
                 }
-                if ($list = $query->all()) {
+                if (($list = $query->all()) !== []) {
                     $merged = array_merge($merged, $list);
                     usort($merged, static fn ($a, $b): int => $timeOf($b) <=> $timeOf($a));
                     if (count($merged) >= $num) {
@@ -162,13 +160,8 @@ final class CombinedBattles
             return $intVal;
         }
 
-        if (is_string($value)) {
-            $intVal = strtotime($value);
-            if (is_int($intVal)) {
-                return $intVal;
-            }
-        }
-
-        return null;
+        return is_string($value)
+            ? DateTimeHelper::parse($value)?->getTimestamp()
+            : null;
     }
 }

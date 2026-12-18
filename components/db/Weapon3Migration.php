@@ -101,7 +101,7 @@ trait Weapon3Migration
                                 return $carry;
                             }
 
-                            if (preg_match('/^\d+$/', $alias)) {
+                            if (preg_match('/^\d+$/', $alias) === 1) {
                                 return intval($alias, 10);
                             }
 
@@ -127,7 +127,7 @@ trait Weapon3Migration
                 'key' => $alias,
             ]);
 
-            if ($salmon && $salmonWeaponId) {
+            if ($salmon && $salmonWeaponId !== 0) {
                 $this->insert('{{%salmon_weapon3_alias}}', [
                     'weapon_id' => $salmonWeaponId,
                     'key' => $alias,
@@ -135,7 +135,7 @@ trait Weapon3Migration
             }
         }
 
-        if ($xGroup) {
+        if ($xGroup !== null) {
             $this->insert('{{%x_matching_group_weapon3}}', [
                 'version_id' => $this->key2id(
                     '{{%x_matching_group_version3}}',
@@ -151,7 +151,7 @@ trait Weapon3Migration
             ]);
         }
 
-        if ($xGroup2) {
+        if ($xGroup2 !== null) {
             $this->insert('{{%x_matching_group_weapon3}}', [
                 'version_id' => $this->key2id(
                     '{{%x_matching_group_version3}}',

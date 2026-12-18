@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\actions\showUser;
 
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\TypeHelper;
 use app\models\User;
 use yii\base\Action;
@@ -26,7 +26,7 @@ final class ProfileAction extends Action
     {
         $request = Yii::$app->request;
         $user = User::findOne(['screen_name' => $request->get('screen_name')]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 

@@ -37,7 +37,7 @@ final class m181025_130916_salmon_player extends Migration
         $this->createTable('salmon_player_weapon2', [
             'player_id' => $this->pkRef('salmon_player2')->notNull(),
             'wave' => $this->integer()->notNull()->check('[[wave]] BETWEEN 1 AND 3'),
-            'weapon_id' => $this->pkref('salmon_main_weapon2')->notNull(),
+            'weapon_id' => $this->pkRef('salmon_main_weapon2')->notNull(),
             'PRIMARY KEY ([[player_id]], [[wave]])',
         ]);
         $this->createTable('salmon_player_boss_kill2', [
@@ -46,6 +46,8 @@ final class m181025_130916_salmon_player extends Migration
             'count' => $this->integer()->notNull()->check('[[count]] > 0'),
             'PRIMARY KEY ([[player_id]], [[boss_id]])',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -57,5 +59,7 @@ final class m181025_130916_salmon_player extends Migration
             'salmon_player_weapon2',
             'salmon_player_boss_kill2',
         ]));
+
+        return true;
     }
 }

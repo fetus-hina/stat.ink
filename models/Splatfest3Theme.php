@@ -50,16 +50,25 @@ final class Splatfest3Theme extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['our_team_theme_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s0(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['their_team_theme_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s1(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['third_team_theme_id' => 'id']);

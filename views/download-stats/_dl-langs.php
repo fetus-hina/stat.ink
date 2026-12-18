@@ -11,6 +11,7 @@ use app\assets\DownloadsPageAsset;
 use app\components\widgets\FlagIcon;
 use app\components\widgets\Icon;
 use app\models\Language;
+use yii\db\ActiveQuery;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -23,13 +24,18 @@ DownloadsPageAsset::register($this);
 
 $langs = Language::find()
   ->standard()
-  ->with('languageCharsets')
+  ->with([
+    'languageCharsets' => static function (ActiveQuery $query): void {
+      $query->innerJoinWith('charset')
+        ->orderBy(['{{charset}}.[[order]]' => SORT_ASC]);
+    },
+  ])
   ->orderBy(['name' => SORT_ASC])
   ->all();
 ?>
 <ul class="dl-langs">
 <?php foreach ($langs as $lang) { ?>
-<?php if ($lang->languageCharsets) { ?>
+<?php if ($lang->languageCharsets !== []) { ?>
   <li>
     <?= Html::tag(
       'span',

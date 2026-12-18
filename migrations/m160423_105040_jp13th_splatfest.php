@@ -39,6 +39,8 @@ final class m160423_105040_jp13th_splatfest extends Migration
             [ $festId, 1, 'ツナマヨネーズ', 184 ],
             [ $festId, 2, '紅しゃけ', 352 ],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -51,10 +53,12 @@ final class m160423_105040_jp13th_splatfest extends Migration
                 '{{splatfest}}.[[order]]' => 13,
             ])
             ->one();
-        if (!$fest) {
+        if ($fest === null) {
             return false;
         }
         $this->delete('splatfest_team', ['fest_id' => $fest->id]);
         $this->delete('splatfest', ['id' => $fest->id]);
+
+        return true;
     }
 }

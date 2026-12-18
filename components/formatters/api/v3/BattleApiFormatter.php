@@ -9,19 +9,14 @@ declare(strict_types=1);
 
 namespace app\components\formatters\api\v3;
 
+use app\components\formatters\api\DecimalApiFormatter;
 use app\models\Battle3;
 use app\models\BattlePlayer3;
 use app\models\BattleTricolorPlayer3;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
-use yii\web\JsExpression;
 
 use function array_filter;
-use function filter_var;
-use function is_float;
-use function sprintf;
-
-use const FILTER_VALIDATE_FLOAT;
 
 final class BattleApiFormatter
 {
@@ -33,7 +28,7 @@ final class BattleApiFormatter
         bool $isAuthenticated = false,
         bool $fullTranslate = false,
     ): ?array {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 
@@ -72,9 +67,9 @@ final class BattleApiFormatter
             'our_team_inked' => $model->our_team_inked,
             'their_team_inked' => $model->their_team_inked,
             'third_team_inked' => $model->third_team_inked,
-            'our_team_percent' => $model->our_team_percent,
-            'their_team_percent' => $model->their_team_percent,
-            'third_team_percent' => $model->third_team_percent,
+            'our_team_percent' => DecimalApiFormatter::toJson($model->our_team_percent),
+            'their_team_percent' => DecimalApiFormatter::toJson($model->their_team_percent),
+            'third_team_percent' => DecimalApiFormatter::toJson($model->third_team_percent),
             'our_team_count' => $model->our_team_count,
             'their_team_count' => $model->their_team_count,
             'level_before' => $model->level_before,
@@ -89,20 +84,20 @@ final class BattleApiFormatter
             'rank_up_battle' => $model->is_rank_up_battle,
             'challenge_win' => $model->challenge_win,
             'challenge_lose' => $model->challenge_lose,
-            'x_power_before' => self::formatPower($model->x_power_before),
-            'x_power_after' => self::formatPower($model->x_power_after),
-            'bankara_power_before' => self::formatPower($model->bankara_power_before),
-            'bankara_power_after' => self::formatPower($model->bankara_power_after),
-            'series_weapon_power_before' => self::formatPower($model->series_weapon_power_before),
-            'series_weapon_power_after' => self::formatPower($model->series_weapon_power_after),
-            'fest_power' => self::formatPower($model->fest_power),
+            'x_power_before' => DecimalApiFormatter::toJson($model->x_power_before),
+            'x_power_after' => DecimalApiFormatter::toJson($model->x_power_after),
+            'bankara_power_before' => DecimalApiFormatter::toJson($model->bankara_power_before),
+            'bankara_power_after' => DecimalApiFormatter::toJson($model->bankara_power_after),
+            'series_weapon_power_before' => DecimalApiFormatter::toJson($model->series_weapon_power_before),
+            'series_weapon_power_after' => DecimalApiFormatter::toJson($model->series_weapon_power_after),
+            'fest_power' => DecimalApiFormatter::toJson($model->fest_power),
             'fest_dragon' => DragonMatchApiFormatter::toJson($model->festDragon, $fullTranslate),
             'conch_clash' => ConchClashApiFormatter::toJson($model->conchClash, $fullTranslate),
             'clout_before' => $model->clout_before,
             'clout_after' => $model->clout_after,
             'clout_change' => $model->clout_change,
             'event' => EventApiFormatter::toJson($model->event, $fullTranslate),
-            'event_power' => self::formatPower($model->event_power),
+            'event_power' => DecimalApiFormatter::toJson($model->event_power),
             'cash_before' => $model->cash_before,
             'cash_after' => $model->cash_after,
             'our_team_color' => TeamColorApiFormatter::toJson($model->our_team_color, $fullTranslate),
@@ -169,18 +164,6 @@ final class BattleApiFormatter
                     : $model->team === $team,
             ),
             static fn ($a, $b): int => $a->id <=> $b->id,
-        );
-    }
-
-    private static function formatPower(mixed $value): ?JsExpression
-    {
-        $value = filter_var($value, FILTER_VALIDATE_FLOAT);
-        if (!is_float($value)) {
-            return null;
-        }
-
-        return new JsExpression(
-            sprintf('%.1f', $value),
         );
     }
 }

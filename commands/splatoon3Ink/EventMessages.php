@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands\splatoon3Ink;
 
-use Exception;
+use RuntimeException;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\TranslateMessage;
@@ -105,7 +105,7 @@ trait EventMessages
         ];
 
         $updated = false;
-        $eventIds = array_keys(TypeHelper::array(ArrayHelper::getValue($srcJson, 'events')));
+        $eventIds = array_keys(TypeHelper::array($srcJson['events'] ?? null));
         foreach ($eventIds as $eventId) {
             foreach ($categoryMap as $key => $category) {
                 if (
@@ -146,7 +146,7 @@ trait EventMessages
             ])
             ->limit(1)
             ->one();
-        if ($model && $model->translation === $dstText) {
+        if ($model !== null && $model->translation === $dstText) {
             return false;
         }
 
@@ -160,7 +160,7 @@ trait EventMessages
             return true;
         }
 
-        throw new Exception('Failed to update ' . implode(' / ', [
+        throw new RuntimeException('Failed to update ' . implode(' / ', [
             $langCode,
             $category,
             $srcText,

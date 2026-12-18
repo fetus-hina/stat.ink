@@ -12,11 +12,10 @@ namespace app\models;
 use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "stat_matching_range_spread_diff3".
- *
- * Distribution of the |in-team MR spread difference| and wins of the wider-spread team.
  *
  * @property int $season_id
  * @property int $lobby_id
@@ -26,8 +25,10 @@ use yii\db\ActiveRecord;
  * @property-write float|string $spread_diff
  * @property int $battles
  * @property int|null $wider_wins
- * @property string $created_at
- * @property string $updated_at
+ * @property-read string $created_at
+ * @property-write string|ExpressionInterface $created_at
+ * @property-read string $updated_at
+ * @property-write string|ExpressionInterface $updated_at
  *
  * @property Lobby3 $lobby
  * @property Rule3 $rule
@@ -45,11 +46,10 @@ final class StatMatchingRangeSpreadDiff3 extends ActiveRecord
     public function rules(): array
     {
         return [
-            [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'spread_diff', 'battles', 'created_at', 'updated_at'], 'required'],
-            [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'battles'], 'default', 'value' => null],
-            [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'battles'], 'integer'],
             [['wider_wins'], 'default', 'value' => null],
-            [['wider_wins'], 'integer'],
+            [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'spread_diff', 'battles', 'created_at', 'updated_at'], 'required'],
+            [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'battles', 'wider_wins'], 'default', 'value' => null],
+            [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'battles', 'wider_wins'], 'integer'],
             [['spread_diff'], 'number'],
             [['created_at', 'updated_at'], 'safe'],
             [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'spread_diff'], 'unique', 'targetAttribute' => ['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'spread_diff']],
@@ -75,16 +75,25 @@ final class StatMatchingRangeSpreadDiff3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Lobby3>
+     */
     public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby3::class, ['id' => 'lobby_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule3>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule3::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Season3>
+     */
     public function getSeason(): ActiveQuery
     {
         return $this->hasOne(Season3::class, ['id' => 'season_id']);

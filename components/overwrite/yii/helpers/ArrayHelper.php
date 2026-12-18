@@ -12,8 +12,10 @@ namespace yii\helpers;
 use Collator;
 use RuntimeException;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\InvalidArgumentException;
 
+use function array_filter;
 use function asort;
 use function in_array;
 use function intl_get_error_message;
@@ -30,11 +32,39 @@ use const SORT_STRING;
 class ArrayHelper extends BaseArrayHelper
 {
     /**
-     * The collators of asortLocale() by the locales
+     * The collators of asortLocale() and compareLocale() by the locales
      *
      * @var array<string, Collator>
      */
     private static array $collators = [];
+
+    /**
+     * Returns the array without its null values, keeping the keys
+     *
+     * @template TKey of array-key
+     * @template TValue
+     * @param array<TKey, TValue|null> $array
+     * @return array<TKey, TValue>
+     */
+    public static function withoutNulls(array $array): array
+    {
+        return array_filter($array, static fn (mixed $value): bool => $value !== null);
+    }
+
+    /**
+     * Returns the array without the values that TypeHelper::isBlank() tells blank, keeping the keys
+     *
+     * Unlike array_filter() without a callback, 0, '0' and [] are kept.
+     *
+     * @template TKey of array-key
+     * @template TValue
+     * @param array<TKey, TValue|false|''|null> $array
+     * @return array<TKey, TValue>
+     */
+    public static function withoutBlanks(array $array): array
+    {
+        return array_filter($array, static fn (mixed $value): bool => !TypeHelper::isBlank($value));
+    }
 
     /**
      * @param array<mixed> $array
@@ -131,13 +161,34 @@ class ArrayHelper extends BaseArrayHelper
      */
     public static function asortLocale(array $array, ?string $locale = null): array
     {
-        $locale ??= Yii::$app->language;
-        $collator = self::$collators[$locale] ??= self::createNaturalCollator($locale);
-        if (!$collator->asort($array, Collator::SORT_STRING)) {
+        if (!self::collator($locale)->asort($array, Collator::SORT_STRING)) {
             throw new RuntimeException(intl_get_error_message());
         }
 
         return $array;
+    }
+
+    /**
+     * Compares the strings naturally in the order of the language, as the callback of a sort
+     *
+     * The order is the one of asortLocale().
+     *
+     * @param string|null $locale the locale such as "ja-JP"; the language of the application when null
+     */
+    public static function compareLocale(string $a, string $b, ?string $locale = null): int
+    {
+        $result = self::collator($locale)->compare($a, $b);
+        if ($result === false) {
+            throw new RuntimeException(intl_get_error_message());
+        }
+
+        return $result;
+    }
+
+    private static function collator(?string $locale): Collator
+    {
+        $locale ??= Yii::$app->language;
+        return self::$collators[$locale] ??= self::createNaturalCollator($locale);
     }
 
     private static function createNaturalCollator(string $locale): Collator

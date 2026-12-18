@@ -19,6 +19,8 @@ final class m171028_033342_bbass_splatnet extends Migration
             ['splatnet' => 11],
             ['key' => 'bbass'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m171028_033342_bbass_splatnet extends Migration
             ['splatnet' => null],
             ['key' => 'bbass'],
         );
+
+        return true;
     }
 }

@@ -11,10 +11,11 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Map;
 use app\models\Rule;
-use app\models\StatWeaponKDWinRate;
+use app\models\StatWeaponKdWinRate;
 use app\models\StatWeaponKillDeath;
 use app\models\Weapon;
 use app\models\WeaponType;
@@ -28,11 +29,8 @@ use yii\web\Response;
 use function array_map;
 use function array_values;
 use function array_walk;
-use function date;
 use function is_scalar;
-use function sprintf;
 use function strnatcasecmp;
-use function strtotime;
 use function usort;
 
 use const SORT_ASC;
@@ -60,7 +58,7 @@ final class WeaponAction extends Action
         if (is_scalar($key)) {
             $this->weapon = Weapon::findOne(['key' => $key]);
         }
-        if (!$this->weapon) {
+        if ($this->weapon === null) {
             throw new NotFoundHttpException(
                 Yii::t('yii', 'Page not found.'),
             );
@@ -69,7 +67,7 @@ final class WeaponAction extends Action
         $key = Yii::$app->request->get('rule');
         if ($key !== '' && $key !== null && is_scalar($key)) {
             $this->rule = Rule::findOne(['key' => $key]);
-            if (!$this->rule) {
+            if ($this->rule === null) {
                 throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
             }
         }
@@ -77,7 +75,7 @@ final class WeaponAction extends Action
 
     public function run(): Response|string
     {
-        if (!$this->rule) {
+        if ($this->rule === null) {
             return TypeHelper::instanceOf($this->controller, Controller::class)->redirect(['entire/weapon',
                 'weapon' => $this->weapon?->key,
                 'rule' => 'nawabari',
@@ -176,7 +174,7 @@ final class WeaponAction extends Action
      */
     public function getMapWinPercentage(): array
     {
-        $table = StatWeaponKDWinRate::tableName();
+        $table = StatWeaponKdWinRate::tableName();
         $map = Map::tableName();
         $query = new Query()
             ->select([
@@ -237,11 +235,10 @@ final class WeaponAction extends Action
             $battles = TypeHelper::int($row['battles']);
             $wins = TypeHelper::int($row['wins']);
             $results[] = [
-                'date' => date('Y-m-d', TypeHelper::int(strtotime(sprintf(
-                    '%04d-W%02d',
+                'date' => DateTimeHelper::isoWeekStart(
                     TypeHelper::int($row['isoyear']),
                     TypeHelper::int($row['isoweek']),
-                )))),
+                )->format('Y-m-d'),
                 'battles' => $allBattles,
                 'use_pct' => $battles / $allBattles * 100,
                 'win_pct' => $battles > 0 ? $wins / $battles * 100 : 0,

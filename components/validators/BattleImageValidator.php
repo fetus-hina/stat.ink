@@ -12,6 +12,7 @@ namespace app\components\validators;
 use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
+use yii\helpers\ArrayHelper;
 use yii\validators\Validator;
 use yii\web\UploadedFile;
 
@@ -43,7 +44,7 @@ final class BattleImageValidator extends Validator
     #[Override]
     public function validateAttribute($model, $attribute): void
     {
-        if ($this->validateValueImpl($model->$attribute)) {
+        if ($this->validateValueImpl(ArrayHelper::getValue($model, $attribute))) {
             return;
         }
 
@@ -80,7 +81,8 @@ final class BattleImageValidator extends Validator
                 return false;
             }
 
-            if (!$value = file_get_contents($value->tempName)) {
+            $value = file_get_contents($value->tempName);
+            if (TypeHelper::isBlank($value)) {
                 return false;
             }
         }
@@ -98,11 +100,11 @@ final class BattleImageValidator extends Validator
         }
 
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
-        if (!$gd = @imagecreatefromstring($value)) {
+        if (($gd = @imagecreatefromstring($value)) === false) {
             return false;
         }
-        return imagesx($gd) > 100 &&
-            imagesy($gd) > 100 &&
+        return imagesx($gd) >= 100 &&
+            imagesy($gd) >= 100 &&
             imagesx($gd) <= 3840 &&
             imagesy($gd) <= 2160;
     }

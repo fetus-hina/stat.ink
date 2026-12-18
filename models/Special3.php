@@ -69,66 +69,105 @@ final class Special3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Event3StatsSpecial>
+     */
     public function getEvent3StatsSpecials(): ActiveQuery
     {
         return $this->hasMany(Event3StatsSpecial::class, ['special_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Salmon3UserStatsSpecial>
+     */
     public function getSalmon3UserStatsSpecials(): ActiveQuery
     {
         return $this->hasMany(Salmon3UserStatsSpecial::class, ['special_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayer3>
+     */
     public function getSalmonPlayer3s(): ActiveQuery
     {
         return $this->hasMany(SalmonPlayer3::class, ['special_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonSpecialUse3>
+     */
     public function getSalmonSpecialUse3s(): ActiveQuery
     {
         return $this->hasMany(SalmonSpecialUse3::class, ['special_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<EventSchedule3>
+     */
     public function getSchedules(): ActiveQuery
     {
         return $this->hasMany(EventSchedule3::class, ['id' => 'schedule_id'])->viaTable('event3_stats_special', ['special_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Special3Alias>
+     */
     public function getSpecial3Aliases(): ActiveQuery
     {
         return $this->hasMany(Special3Alias::class, ['special_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSpecialUse3>
+     */
     public function getStatSpecialUse3s(): ActiveQuery
     {
         return $this->hasMany(StatSpecialUse3::class, ['special_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSpecialUseCount3>
+     */
     public function getStatSpecialUseCount3s(): ActiveQuery
     {
         return $this->hasMany(StatSpecialUseCount3::class, ['special_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserBadge3Special>
+     */
     public function getUserBadge3Specials(): ActiveQuery
     {
         return $this->hasMany(UserBadge3Special::class, ['special_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['id' => 'user_id'])->viaTable('salmon3_user_stats_special', ['special_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers0(): ActiveQuery
     {
         return $this->hasMany(User::class, ['id' => 'user_id'])->viaTable('user_badge3_special', ['special_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWave3>
+     */
     public function getWaves(): ActiveQuery
     {
         return $this->hasMany(SalmonWave3::class, ['id' => 'wave_id'])->viaTable('salmon_special_use3', ['special_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapon3s(): ActiveQuery
     {
         return $this->hasMany(Weapon3::class, ['special_id' => 'id']);

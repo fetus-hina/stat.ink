@@ -12,20 +12,19 @@ namespace app\components\web;
 use Override;
 use ParagonIE\ConstantTime\Base32;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 use yii\web\AssetManager as FWAssetManager;
 
-use function call_user_func;
 use function dirname;
 use function hash_hmac;
 use function is_callable;
 use function is_file;
 use function ltrim;
 use function str_replace;
+use function str_starts_with;
 use function strlen;
-use function strncmp;
 use function substr;
 use function vsprintf;
 
@@ -38,18 +37,19 @@ final class AssetManager extends FWAssetManager
     protected function hash($path): string
     {
         if (is_callable($this->hashCallback)) {
-            return TypeHelper::string(call_user_func($this->hashCallback, $path));
+            return TypeHelper::string(($this->hashCallback)($path));
         }
 
         $options = [
-            'assetRevision' => TypeHelper::stringOrNull(ArrayHelper::getValue(Yii::$app->params, 'assetRevision')) ?? '-1',
+            'assetRevision' => AppParams::assetRevision() ?? '-1',
             'linkAssets' => !!$this->linkAssets,
         ];
         Yii::info("Asset revision = {$options['assetRevision']}", __METHOD__);
 
         $appPath = dirname(Yii::getAlias('@webroot'));
         $path = (is_file($path) ? dirname($path) : $path);
-        if (strncmp($path, $appPath, strlen($appPath)) === 0) {
+        // The directory itself or one in it, not a sibling whose name only starts with it
+        if ($path === $appPath || str_starts_with($path, $appPath . '/')) {
             $path = '@app/' . ltrim(substr($path, strlen($appPath)), '/');
         }
 

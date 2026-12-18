@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\actions\show\userStatReport\ReportRow;
 use app\assets\UserStatReportAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\User;
@@ -45,11 +44,11 @@ if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 
-if ($next) {
+if (!TypeHelper::isBlank($next)) {
   $this->registerLinkTag(['rel' => 'next', 'href' => $next]);
 }
 
-if ($prev) {
+if (!TypeHelper::isBlank($prev)) {
   $this->registerLinkTag(['rel' => 'prev', 'href' => $prev]);
 }
 
@@ -63,12 +62,11 @@ UserStatReportAsset::register($this);
     ),
   ]) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
-<?php if ($next || $prev) { ?>
+<?php if (!TypeHelper::isBlank($next) || !TypeHelper::isBlank($prev)) { ?>
   <div class="row">
-<?php if ($prev) { ?>
+<?php if (!TypeHelper::isBlank($prev)) { ?>
     <div class="col-xs-6"><?= Html::a(
       implode(' ', [
         Icon::prevPage(),
@@ -78,7 +76,7 @@ UserStatReportAsset::register($this);
       ['class' => 'btn btn-default'],
     ) ?></div>
 <?php } ?>
-<?php if ($next) { ?>
+<?php if (!TypeHelper::isBlank($next)) { ?>
     <div class="col-xs-6 pull-right text-right"><?= Html::a(
       implode(' ', [
         Html::encode(Yii::t('app', 'Next Month')),
@@ -176,7 +174,7 @@ UserStatReportAsset::register($this);
       ],
       [
         'label' => Yii::t('app-results', 'KR'),
-        'format' => ['decimal', 3],
+        'format' => ['decimal', 2],
         'contentOptions' => static fn (ReportRow $row): array => [
           'class' => 'text-right',
         ],

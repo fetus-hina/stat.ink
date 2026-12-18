@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\entire\weapons;
 
 use app\actions\entire\KeyName;
+use app\components\helpers\KillRatio;
 
 use function array_values;
 use function pow;
@@ -75,7 +76,7 @@ final class GroupStats
                 $o->avg_kill = $o->sum_kill / $o->count;
                 $o->avg_death = $o->sum_death / $o->count;
                 $o->wp = $o->win_count / $o->count;
-                $o->kr = WeaponEntry::killRatio($o->sum_kill, $o->sum_death);
+                $o->kr = KillRatio::fromCounts($o->sum_kill, $o->sum_death);
                 if ($playerCount > 0) {
                     $encounterRate = $o->count / $playerCount;
                     $o->encounter_3 = 1 - pow(1 - $encounterRate, 3);

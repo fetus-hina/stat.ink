@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\widgets\Icon;
 use app\models\Battle3;
 use yii\helpers\Html;
@@ -16,7 +16,7 @@ return [
   'label' => Yii::t('app', 'Period'),
   'format' => 'raw',
   'value' => static function (Battle3 $model): ?string {
-    if (!$model->period) {
+    if ($model->period === null) {
       return null;
     }
 
@@ -37,7 +37,7 @@ return [
       ),
       Html::encode(
         Yii::t('app', '{from} - {to}', [
-          'from' => Yii::$app->formatter->asDateTime($from, 'short'),
+          'from' => Yii::$app->formatter->asDatetime($from, 'short'),
           'to' => Yii::$app->formatter->asTime($to, 'short'),
         ]),
       ),

@@ -57,7 +57,7 @@ final class SpecialUse3PerSpecialAction extends Action
         string $specialKey,
     ): Response|array {
         $specialModel = $this->getTargetSpecial($db, $specialKey); // throw 404 if not valid
-        $season = $this->getTargetSeason($db, $specialModel->key, $controller);
+        $season = $this->getTargetSeason($specialModel->key, $controller);
         if ($season instanceof Response) {
             return $season;
         }
@@ -90,23 +90,20 @@ final class SpecialUse3PerSpecialAction extends Action
     private function getTargetSpecial(Connection $db, string $key): Special3
     {
         $model = Special3::find()->andWhere(['key' => $key])->limit(1)->one($db);
-        return $model
-            ? $model
-            : throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
+        return $model ?? throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
     }
 
     private function getTargetSeason(
-        Connection $db,
         string $specialKey,
         Controller $controller,
     ): Response|Season3 {
         $season = Season3Helper::getUrlTargetSeason(self::PARAM_SEASON_ID);
-        if ($season) {
+        if ($season !== null) {
             return $season;
         }
 
         $season = Season3Helper::getCurrentSeason();
-        return $season
+        return $season !== null
             ? $controller->redirect(['entire/special-use3-per-special',
                 'special' => $specialKey,
                 self::PARAM_SEASON_ID => $season->id,
@@ -128,7 +125,7 @@ final class SpecialUse3PerSpecialAction extends Action
                 'rule_id' => SORT_ASC,
                 'use_count' => SORT_ASC,
             ])
-            ->all();
+            ->all($db);
 
         $results = [];
         foreach ($models as $model) {
@@ -147,7 +144,7 @@ final class SpecialUse3PerSpecialAction extends Action
     private function getLobbies(Connection $db): array
     {
         return ArrayHelper::index(
-            Lobby3::find()->orderBy(['rank' => SORT_ASC])->all(),
+            Lobby3::find()->orderBy(['rank' => SORT_ASC])->all($db),
             'key',
         );
     }

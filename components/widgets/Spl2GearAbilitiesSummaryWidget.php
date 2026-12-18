@@ -38,7 +38,7 @@ final class Spl2GearAbilitiesSummaryWidget extends Widget
     public function run(): string
     {
         $table = $this->renderTable();
-        if (!$table) {
+        if ($table === null) {
             return '';
         }
         return Html::tag('div', $table, [
@@ -48,7 +48,7 @@ final class Spl2GearAbilitiesSummaryWidget extends Widget
 
     private function renderTable(): ?string
     {
-        if (!$this->summary) {
+        if (($this->summary ?? []) === []) {
             return null;
         }
 
@@ -70,7 +70,7 @@ final class Spl2GearAbilitiesSummaryWidget extends Widget
                         'label' => Yii::t('app-gearstat', 'Gear Abilities'),
                         'format' => 'raw',
                         'value' => function (Ability2Info $model): string {
-                            if (!$ability = $model->ability) {
+                            if (($ability = $model->ability) === null) {
                                 return '';
                             }
 
@@ -100,7 +100,7 @@ final class Spl2GearAbilitiesSummaryWidget extends Widget
                             );
                             if (
                                 $ability->key === 'special_power_up' &&
-                                $model->weapon
+                                $model->weapon !== null
                             ) {
                                 $sp = $model->weapon->special;
                                 $icons = Spl2WeaponAsset::register($this->view);
@@ -187,20 +187,20 @@ final class Spl2GearAbilitiesSummaryWidget extends Widget
                         'encodeLabel' => false,
                         'format' => 'raw',
                         'contentOptions' => static function (Ability2Info $model): array {
-                            if ($model->ability?->primary_only) {
+                            if ($model->ability?->primary_only === true) {
                                 return ['class' => 'text-center'];
                             }
 
                             return ['class' => 'text-right'];
                         },
                         'value' => function (Ability2Info $model): string {
-                            if ($model->ability?->primary_only) {
+                            if ($model->ability?->primary_only === true) {
                                 return Html::tag('span', (string)FA::fas('check'), [
                                     'class' => 'text-success',
                                 ]);
                             }
 
-                            if (!$gp = $model->get57Format()) {
+                            if (($gp = $model->get57Format()) === 0) {
                                 return '';
                             }
 

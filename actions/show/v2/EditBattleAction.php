@@ -42,7 +42,7 @@ final class EditBattleAction extends Action
     {
         parent::init();
         $this->battle = null;
-        if ($user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) !== null) {
             $this->battle = Battle2::findOne([
                 'id' => Yii::$app->request->get('battle'),
                 'user_id' => $user->id,
@@ -52,32 +52,30 @@ final class EditBattleAction extends Action
 
     public function getIsEditable(): bool
     {
-        return !!$this->battle;
+        return $this->battle !== null;
     }
 
     public function run(): string|Response|null
     {
-        if (!$battle = $this->battle) {
+        if (($battle = $this->battle) === null) {
             throw new ServerErrorHttpException();
         }
 
         $del = Yii::createObject(Battle2DeleteForm::class);
         if (Yii::$app->request->isPost) {
             $form = Yii::createObject(['class' => Battle2Form::class]);
-            $form->load($_POST);
-            $del->load($_POST);
+            $params = Yii::$app->request->getBodyParamsAsArray();
+            $form->load($params);
+            $del->load($params);
             $del->battle = $battle->id;
             if (Yii::$app->request->post('_action') === 'delete') {
                 if ($del->validate()) {
-                    $transaction = Yii::$app->db->beginTransaction();
-                    if ($del->delete()) {
-                        $transaction->commit();
+                    if (Yii::$app->db->transactionEx(static fn (): bool => $del->delete())) {
                         return TypeHelper::instanceOf($this->controller, Controller::class)->redirect([
                             'show-v2/user',
                             'screen_name' => $battle->user->screen_name,
                         ]);
                     }
-                    $transaction->rollback();
                 }
             } else {
                 if ($form->validate()) {

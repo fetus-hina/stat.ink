@@ -31,30 +31,19 @@ final class SalmonWeapon2 extends ActiveRecord
         return 'salmon_weapon2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['weapon_id'], 'default', 'value' => null],
             [['schedule_id'], 'required'],
             [['schedule_id', 'weapon_id'], 'default', 'value' => null],
             [['schedule_id', 'weapon_id'], 'integer'],
-            [['schedule_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => SalmonSchedule2::class,
-                'targetAttribute' => ['schedule_id' => 'id'],
-            ],
-            [['weapon_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Weapon2::class,
-                'targetAttribute' => ['weapon_id' => 'id'],
-            ],
+            [['schedule_id'], 'exist', 'skipOnError' => true, 'targetClass' => SalmonSchedule2::class, 'targetAttribute' => ['schedule_id' => 'id']],
+            [['weapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Weapon2::class, 'targetAttribute' => ['weapon_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -65,11 +54,17 @@ final class SalmonWeapon2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonSchedule2>
+     */
     public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(SalmonSchedule2::class, ['id' => 'schedule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon2>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);

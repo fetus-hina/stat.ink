@@ -10,16 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
-use app\components\helpers\TypeHelper;
+use app\models\traits\DeathReasonJsonTrait;
+use app\models\traits\DeathReasonTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_merge;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "death_reason".
@@ -34,17 +28,11 @@ use const SORT_ASC;
  * @property Battle[] $battles
  * @property DeathReasonType|null $type
  * @property Weapon|null $weapon
- * @property-read string $translatedName
  */
 final class DeathReason extends ActiveRecord
 {
-    use openapi\Util;
-
-    #[Override]
-    public static function find(): ActiveQuery
-    {
-        return parent::find()->with('type');
-    }
+    use DeathReasonJsonTrait;
+    use DeathReasonTrait;
 
     #[Override]
     public static function tableName(): string
@@ -52,25 +40,23 @@ final class DeathReason extends ActiveRecord
         return 'death_reason';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['type_id', 'weapon_id'], 'default', 'value' => null],
+            [['type_id', 'weapon_id'], 'default', 'value' => null],
             [['type_id', 'weapon_id'], 'integer'],
             [['key', 'name'], 'required'],
             [['key'], 'string', 'max' => 32],
             [['name'], 'string', 'max' => 64],
             [['key'], 'unique'],
             [['name'], 'unique'],
+            [['type_id'], 'exist', 'skipOnError' => true, 'targetClass' => DeathReasonType::class, 'targetAttribute' => ['type_id' => 'id']],
+            [['weapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Weapon::class, 'targetAttribute' => ['weapon_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -79,132 +65,39 @@ final class DeathReason extends ActiveRecord
             'type_id' => 'Type ID',
             'key' => 'Key',
             'name' => 'Name',
+            'weapon_id' => 'Weapon ID',
         ];
     }
 
+    /**
+     * @return ActiveQuery<BattleDeathReason>
+     */
     public function getBattleDeathReasons(): ActiveQuery
     {
         return $this->hasMany(BattleDeathReason::class, ['reason_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattles(): ActiveQuery
     {
-        return $this
-            ->hasMany(Battle::class, ['id' => 'battle_id'])
-            ->viaTable('battle_death_reason', ['reason_id' => 'id']);
+        return $this->hasMany(Battle::class, ['id' => 'battle_id'])->viaTable('battle_death_reason', ['reason_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<DeathReasonType>
+     */
     public function getType(): ActiveQuery
     {
         return $this->hasOne(DeathReasonType::class, ['id' => 'type_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'key' => $this->key,
-            'name' => $this->getTranslatedNameList(),
-            'type' => $this->type
-                ? $this->type->toJsonArray()
-                : [
-                    'key' => null,
-                    'name' => Translator::translateToAll('app-death', 'Unknown'),
-                ],
-        ];
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    public function getTranslatedNameList(): array
-    {
-        return match ($this->type?->key) {
-            'main' => Translator::translateToAll('app-weapon', $this->name),
-            'sub' => Translator::translateToAll('app-subweapon', $this->name),
-            'special' => Translator::translateToAll('app-special', $this->name),
-            default => Translator::translateToAll('app-death', $this->name),
-        };
-    }
-
-    public function getTranslatedName(): string
-    {
-        return match ($this->type?->key) {
-            'main' => Yii::t('app-weapon', $this->name),
-            'sub' => Yii::t('app-subweapon', $this->name),
-            'special' => Yii::t('app-special', $this->name),
-            default => Yii::t('app-death', $this->name),
-        };
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openApiSchema(): array
-    {
-        $values = static::find()
-            ->orderBy([
-                'type_id' => SORT_ASC,
-                'key' => SORT_ASC,
-            ])
-            ->all();
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc1', 'Death reason information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc1', 'Death Reason'),
-                        static function (self $model): string {
-                            $map = [
-                                'main' => 'app-weapon',
-                                'sub' => 'app-subweapon',
-                                'special' => 'app-special',
-                            ];
-                            $type = ArrayHelper::getValue($model, 'type.key');
-                            return $map[$type ?? ''] ?? 'app-death';
-                        },
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'name' => static::oapiRef(openapi\Name::class),
-                'type' => array_merge(DeathReasonType::openApiSchema(), [
-                    'nullable' => true,
-                ]),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
-    }
-
-    /**
-     * @return class-string[]
-     */
-    public static function openApiDepends(): array
-    {
-        return [
-            openapi\Name::class,
-        ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public static function openapiExample(): array
-    {
-        $model = static::find()
-            ->where(['key' => 'hoko_shot'])
-            ->limit(1)
-            ->one();
-        return [
-            TypeHelper::instanceOf($model, static::class)->toJsonArray(),
-        ];
     }
 }

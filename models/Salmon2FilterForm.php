@@ -11,17 +11,17 @@ namespace app\models;
 
 use DateInterval;
 use DateTimeImmutable;
-use DateTimeZone;
-use Exception;
 use Override;
-use Throwable;
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\YearMonth;
 use app\components\helpers\db\Now;
 use yii\base\Model;
 use yii\db\ActiveQuery;
+use yii\helpers\ArrayHelper;
 
 use function array_keys;
 use function array_map;
@@ -31,8 +31,6 @@ use function in_array;
 use function preg_match;
 use function preg_quote;
 use function sprintf;
-use function strpos;
-use function substr;
 use function trim;
 use function version_compare;
 
@@ -116,7 +114,7 @@ final class Salmon2FilterForm extends Model
                 'targetAttribute' => 'key',
             ],
             [['term'], 'match',
-                'pattern' => sprintf('/^(?:(?:%s))$/', implode(')|(?:', [
+                'pattern' => sprintf('/^(?:(?:%s))$/D', implode(')|(?:', [
                     '\d{4}-\d{2}', // YYYY-MM
                     ...array_map(
                         static fn (string $fixedPattern): string => preg_quote($fixedPattern, '/'),
@@ -143,44 +141,59 @@ final class Salmon2FilterForm extends Model
 
     public function validateFilter(string $attr, mixed $params): void
     {
-        $value = trim(TypeHelper::stringOrEmpty($this->$attr));
+        $value = trim(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)));
         if ($value === '' || $this->hasErrors($attr)) {
             return;
         }
 
-        try {
-            foreach (explode(' ', $value) as $v) {
-                $v = trim($v);
-                if ($v === '') {
-                    continue;
-                }
-
-                $pos = strpos($v, ':');
-                if ($pos === false || $pos < 1) {
-                    throw new Exception();
-                }
-
-                if (substr($v, 0, $pos) !== 'rotation') {
-                    throw new Exception();
-                }
-
-                $v = substr($v, $pos + 1);
-                if (preg_match('/^\d+$/', $v)) {
-                    $this->filterRotation = [(int)$v, (int)$v];
-                } elseif (preg_match('/^(\d+)-(\d+)$/', $v, $match)) {
-                    $this->filterRotation = [
-                        (int)$match[1],
-                        (int)$match[2],
-                    ];
-                } else {
-                    throw new Exception();
-                }
+        foreach (explode(' ', $value) as $v) {
+            $v = trim($v);
+            if ($v === '') {
+                continue;
             }
-        } catch (Throwable $e) {
-            $this->addError($attr, Yii::t('yii', '{attribute} is invalid.', [
-                'attribute' => $this->getAttributeLabel($attr),
-            ]));
+
+            $rotation = self::parseRotationCondition($v);
+            if ($rotation === null) {
+                $this->addError($attr, Yii::t('yii', '{attribute} is invalid.', [
+                    'attribute' => $this->getAttributeLabel($attr),
+                ]));
+                return;
+            }
+            $this->filterRotation = $rotation;
         }
+    }
+
+    /**
+     * Returns whether a month can be selected as the term: from 2018-01 to the current month in UTC
+     */
+    public static function isSelectableMonth(DateTimeImmutable $monthStart, DateTimeImmutable $now): bool
+    {
+        return $monthStart >= new DateTimeImmutable('2018-01-01T00:00:00+00:00') &&
+            $monthStart <= DateTimeHelper::utcMonthStart($now);
+    }
+
+    /**
+     * Reads a "rotation:N" or "rotation:N-M" condition of the filter
+     *
+     * @return array{int, int}|null null when the condition is not valid
+     */
+    private static function parseRotationCondition(string $condition): ?array
+    {
+        if (preg_match('/^rotation:(\d+)$/', $condition, $match) === 1) {
+            return [(int)$match[1], (int)$match[1]];
+        }
+        if (preg_match('/^rotation:(\d+)-(\d+)$/', $condition, $match) === 1) {
+            return [(int)$match[1], (int)$match[2]];
+        }
+        return null;
+    }
+
+    /**
+     * @return array{int, int}|null
+     */
+    public function getFilterRotation(): ?array
+    {
+        return $this->filterRotation;
     }
 
     public function decorateQuery(ActiveQuery $query): ActiveQuery
@@ -190,12 +203,12 @@ final class Salmon2FilterForm extends Model
             return $query;
         }
 
-        if ($this->stage) {
+        if (!TypeHelper::isBlank($this->stage)) {
             $stage = SalmonMap2::findOne(['key' => $this->stage]);
             $query->andWhere(['{{salmon2}}.[[stage_id]]' => $stage?->id]);
         }
 
-        if ($this->special) {
+        if (!TypeHelper::isBlank($this->special)) {
             $special = SalmonSpecial2::findOne(['key' => $this->special]);
             $query
                 ->innerJoin(
@@ -210,7 +223,7 @@ final class Salmon2FilterForm extends Model
                 ]);
         }
 
-        if ($this->result) {
+        if (!TypeHelper::isBlank($this->result)) {
             switch ($this->result) {
                 case 'cleared':
                     $query->andWhere(['{{salmon2}}.[[clear_waves]]' => 3]);
@@ -234,20 +247,20 @@ final class Salmon2FilterForm extends Model
             }
         }
 
-        if ($this->reason) {
+        if (!TypeHelper::isBlank($this->reason)) {
             $reason = SalmonFailReason2::findOne(['key' => $this->reason]);
             $query->andWhere(['{{salmon2}}.[[fail_reason_id]]' => $reason?->id]);
         }
 
-        if ($this->term) {
+        if (!TypeHelper::isBlank($this->term)) {
+            [$versionPrefix, $vID] = PrefixedKey::split($this->term, PrefixedKey::VERSION);
             if ($this->term === 'this-rotation' || $this->term === 'prev-rotation') {
-                if ($schedule = $this->getSchedule()) {
+                if (($schedule = $this->getSchedule()) !== null) {
                     $query->andWhere(['{{salmon2}}.[[shift_period]]' => $schedule->period]);
                 } else {
                     $query->andWhere('0 = 1');
                 }
-            } elseif (substr($this->term, 0, 1) === 'v') {
-                $vID = substr($this->term, 1);
+            } elseif ($versionPrefix === PrefixedKey::VERSION) {
                 if (isset($this->versions[$vID])) {
                     [$date1, $date2] = $this->versions[$vID]->getAvailableDateRange();
 
@@ -257,7 +270,7 @@ final class Salmon2FilterForm extends Model
                         BattleHelper::calcPeriod2($date1->getTimestamp()),
                     ]);
 
-                    if ($date2) {
+                    if ($date2 !== null) {
                         $query->andWhere([
                             '<',
                             '{{salmon2}}.[[shift_period]]',
@@ -267,26 +280,9 @@ final class Salmon2FilterForm extends Model
                 } else {
                     $query->andWhere('0 = 1');
                 }
-            } elseif (preg_match('/^(\d{4})-(\d{2})$/', $this->term, $match)) {
-                $now = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp(DateTimeHelper::requestTime());
-                $year = (int)$match[1];
-                $month = (int)$match[2];
-                if (
-                    (
-                        2018 <= $year && $year < (int)$now->format('Y') &&
-                        (1 <= $month && $month <= 12)
-                    ) || (
-                        ($year === (int)$now->format('Y')) &&
-                        (1 <= $month && $month <= (int)$now->format('n'))
-                    )
-                ) {
+            } elseif (($lowerLimit = YearMonth::monthStartFromString($this->term)) !== null) {
+                if (self::isSelectableMonth($lowerLimit, DateTimeHelper::utcNow())) {
                     // 開始日時基準で検索する
-                    $lowerLimit = new DateTimeImmutable()
-                        ->setTimezone(new DateTimeZone('Etc/UTC'))
-                        ->setTime(0, 0, 0)
-                        ->setDate($year, $month, 1);
                     $upperLimit = $lowerLimit->add(new DateInterval('P1M'));
                     $query->andWhere([
                         'BETWEEN',
@@ -302,7 +298,7 @@ final class Salmon2FilterForm extends Model
             }
         }
 
-        if ($this->filterRotation) {
+        if (($this->filterRotation ?? []) !== []) {
             $query->andWhere(['BETWEEN', '{{salmon2}}.[[shift_period]]',
                 $this->filterRotation[0],
                 $this->filterRotation[1],
@@ -338,9 +334,9 @@ final class Salmon2FilterForm extends Model
             }
         }
 
-        if ($this->term) {
+        if (!TypeHelper::isBlank($this->term)) {
             if ($this->term === 'this-rotation' || $this->term === 'prev-rotation') {
-                if ($schedule = $this->getSchedule()) {
+                if (($schedule = $this->getSchedule()) !== null) {
                     $results['filter'] = sprintf('rotation:%d', $schedule->period);
                 }
             }
@@ -370,7 +366,7 @@ final class Salmon2FilterForm extends Model
     {
         $results = [];
         foreach ($this->versions as $v) {
-            $results['v' . $v->tag] = Yii::t('app', 'Version {0}', [
+            $results[PrefixedKey::join(PrefixedKey::VERSION, $v->tag ?? '')] = Yii::t('app', 'Version {0}', [
                 Yii::t('app-version2', $v->name ?? ''),
             ]);
         }

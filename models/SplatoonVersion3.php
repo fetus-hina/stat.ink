@@ -12,6 +12,7 @@ namespace app\models;
 use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "splatoon_version3".
@@ -20,10 +21,19 @@ use yii\db\ActiveRecord;
  * @property string $tag
  * @property int $group_id
  * @property string $name
- * @property string $release_at
+ * @property-read string $release_at
+ * @property-write string|ExpressionInterface $release_at
  *
  * @property Battle3[] $battle3s
  * @property SplatoonVersionGroup3 $group
+ * @property Salmon3[] $salmon3s
+ * @property StatWeapon3AssistPerVersion[] $statWeapon3AssistPerVersions
+ * @property StatWeapon3DeathPerVersion[] $statWeapon3DeathPerVersions
+ * @property StatWeapon3InkedPerVersion[] $statWeapon3InkedPerVersions
+ * @property StatWeapon3KillOrAssistPerVersion[] $statWeapon3KillOrAssistPerVersions
+ * @property StatWeapon3KillPerVersion[] $statWeapon3KillPerVersions
+ * @property StatWeapon3SpecialPerVersion[] $statWeapon3SpecialPerVersions
+ * @property StatWeapon3UsagePerVersion[] $statWeapon3UsagePerVersions
  */
 final class SplatoonVersion3 extends ActiveRecord
 {
@@ -59,13 +69,83 @@ final class SplatoonVersion3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['version_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SplatoonVersionGroup3>
+     */
     public function getGroup(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersionGroup3::class, ['id' => 'group_id']);
+    }
+
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
+    public function getSalmon3s(): ActiveQuery
+    {
+        return $this->hasMany(Salmon3::class, ['version_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon3AssistPerVersion>
+     */
+    public function getStatWeapon3AssistPerVersions(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon3AssistPerVersion::class, ['version_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon3DeathPerVersion>
+     */
+    public function getStatWeapon3DeathPerVersions(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon3DeathPerVersion::class, ['version_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon3InkedPerVersion>
+     */
+    public function getStatWeapon3InkedPerVersions(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon3InkedPerVersion::class, ['version_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon3KillOrAssistPerVersion>
+     */
+    public function getStatWeapon3KillOrAssistPerVersions(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon3KillOrAssistPerVersion::class, ['version_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon3KillPerVersion>
+     */
+    public function getStatWeapon3KillPerVersions(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon3KillPerVersion::class, ['version_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon3SpecialPerVersion>
+     */
+    public function getStatWeapon3SpecialPerVersions(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon3SpecialPerVersion::class, ['version_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon3UsagePerVersion>
+     */
+    public function getStatWeapon3UsagePerVersions(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon3UsagePerVersion::class, ['version_id' => 'id']);
     }
 }

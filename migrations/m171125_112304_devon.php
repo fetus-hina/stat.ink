@@ -19,11 +19,15 @@ final class m171125_112304_devon extends Migration
             'name' => 'Shellendorf Institute',
             'short_name' => 'Institute',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'devon']);
+
+        return true;
     }
 }

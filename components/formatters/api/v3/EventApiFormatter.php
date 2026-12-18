@@ -18,7 +18,7 @@ final class EventApiFormatter
      */
     public static function toJson(?Event3 $model, bool $fullTranslate): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\EntireWeaponAsset;
 use app\assets\InlineListAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\WinLoseLegend;
@@ -63,7 +62,6 @@ EntireWeaponAsset::register($this);
     Yii::t('app-rule', $rule->name),
   ])) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <p>
@@ -277,7 +275,8 @@ EOF); ?>
           'label' => Yii::t('app', 'Weapon'),
           'format' => 'raw',
           'value' => static function (SummarizedWeaponVsWeapon $model): string {
-            if (!$weapon = $model->rhsWeapon) {
+            $weapon = $model->rhsWeapon;
+            if (!$weapon instanceof Weapon) {
               return Html::encode('?');
             }
 

@@ -7,11 +7,11 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\schedule\OverfishingWave;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\SalmonEvent3;
 use app\models\SalmonWaterLevel2;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\i18n\Formatter;
 use yii\web\View;
@@ -21,23 +21,23 @@ use yii\web\View;
  * @var Formatter $fmt
  * @var SalmonEvent3|null $event
  * @var View $this
- * @var WaveStats[] $stats
+ * @var list<OverfishingWave> $stats
  * @var array<int, SalmonWaterLevel2> $tides
  * @var string $modalId
  */
 
-if (!$stats) {
+if ($stats === []) {
   return;
 }
 
 ?>
-<?php foreach (array_values($stats) as $i => $stat) { ?>
+<?php foreach ($stats as $i => $stat) { ?>
 <tr>
 <?php if ($i === 0) { ?>
   <?= Html::tag(
     'td',
     Html::encode(
-      $event
+      $event !== null
         ? Yii::t('app-salmon-event3', $event->name)
         : Yii::t('app-salmon-overfishing', 'Day Waves'),
     ),
@@ -50,13 +50,13 @@ if (!$stats) {
   <?= Html::tag(
     'td',
     implode(' ', [
-      ArrayHelper::getValue($tides, [$stat['tide_id'], 'key'])
+      ($tides[$stat->tideId]->key ?? null)
         |> TypeHelper::string(...)
         |> Icon::s3SalmonTide(...),
       Html::encode(
         Yii::t(
           'app-salmon-tide2',
-          TypeHelper::string(ArrayHelper::getValue($tides, [$stat['tide_id'], 'name'])),
+          TypeHelper::string($tides[$stat->tideId]->name ?? null),
         ),
       ),
     ]),
@@ -66,7 +66,7 @@ if (!$stats) {
     'td',
     implode(' ', [
       Icon::goldenEgg(),
-      $fmt->asInteger($stat['golden_eggs']),
+      $fmt->asInteger($stat->goldenEggs),
     ]),
     ['class' => 'text-center'],
   ) . "\n" ?>

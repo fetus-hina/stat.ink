@@ -15,6 +15,7 @@ use Throwable;
 use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
+use app\components\helpers\WebAuthnHelper;
 use app\enums\PasskeyPurpose;
 use app\models\LoginMethod;
 use app\models\PasskeyAttestationForm;
@@ -52,7 +53,7 @@ final class PasskeySignupFinishAction extends BaseAction
         $challenge = PasskeyChallengeStore::take(PasskeyPurpose::Signup, null);
         $pending = $challenge?->payload;
         if (
-            !$challenge ||
+            $challenge === null ||
             !is_array($pending) ||
             !is_string($pending['user_handle'] ?? null) ||
             !is_string($pending['screen_name'] ?? null) ||
@@ -66,7 +67,14 @@ final class PasskeySignupFinishAction extends BaseAction
             return PasskeyResponse::failure('invalid_params');
         }
 
-        if (!$attestation->verify($challenge->challenge)) {
+        $options = WebAuthnHelper::creationOptions(
+            rpId: WebAuthnHelper::getRpId(),
+            challenge: WebAuthnHelper::base64UrlDecode($challenge->challenge),
+            userHandle: WebAuthnHelper::base64UrlDecode($pending['user_handle']),
+            userName: $pending['screen_name'],
+            userDisplayName: WebAuthnHelper::userDisplayName($pending['screen_name'], $pending['name']),
+        );
+        if (!$attestation->verify($options)) {
             return PasskeyResponse::failure((string)$attestation->errorCode);
         }
 

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\v1;
 
+use DateInterval;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
@@ -20,7 +21,6 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_shift;
 use function count;
-use function gmdate;
 use function is_scalar;
 
 final class UserAction extends BaseAction
@@ -39,8 +39,9 @@ final class UserAction extends BaseAction
         if (!TypeHelper::isBlank($screenName)) {
             if (
                 !is_scalar($screenName) ||
-                !($user = User::findOne(['screen_name' => $screenName]))
+                ($user = User::findOne(['screen_name' => $screenName])) === null
             ) {
+                Yii::$app->response->statusCode = 400;
                 return [
                     'error' => [
                         'screen_name' => ['not found'],
@@ -49,13 +50,13 @@ final class UserAction extends BaseAction
             }
         }
 
-        $now = DateTimeHelper::requestTime();
+        $now = DateTimeHelper::utcNow();
         $subQuery = new Query()
             ->select(['id' => 'MAX({{battle}}.[[id]])'])
             ->from('battle')
-            ->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d H:i:sO', $now - 60 * 86400)])
+            ->andWhere(['>=', '{{battle}}.[[at]]', $now->sub(new DateInterval('P60D'))->format('Y-m-d H:i:sO')])
             ->groupBy('{{battle}}.[[user_id]]');
-        if ($user) {
+        if ($user !== null) {
             $subQuery->andWhere(['{{battle}}.[[user_id]]' => $user->id]);
         }
 
@@ -75,7 +76,7 @@ final class UserAction extends BaseAction
             $ret[] = $json;
         }
 
-        if ($user) {
+        if ($user !== null) {
             return count($ret) >= 1 ? array_shift($ret) : null;
         }
         return $ret;

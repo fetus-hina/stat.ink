@@ -20,7 +20,7 @@ use yii\web\View;
  * @var bool $ourTeam
  */
 
-if ($theme || $role) {
+if ($theme !== null || $role !== null) {
   echo implode(
     ' ',
     array_filter(
@@ -30,11 +30,11 @@ if ($theme || $role) {
           'defender' => Icon::s3TricolorDefender(),
           default => null,
         },
-        $theme
+        $theme !== null
           ? Html::encode($theme->name)
           : null,
-        $role
-          ? vsprintf($theme ? '(%s)' : '%s', [
+        $role !== null
+          ? vsprintf($theme !== null ? '(%s)' : '%s', [
             Html::encode(Yii::t('app-rule3', $role->name)),
           ])
           : null,

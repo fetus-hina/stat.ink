@@ -11,7 +11,7 @@ use app\assets\BattleListGroupHeaderAsset;
 use app\assets\SalmonWorkListAsset;
 use app\assets\Spl2WeaponAsset;
 use app\components\grid\SalmonActionColumn;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\components\widgets\FA;
@@ -111,7 +111,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-map'],
       'contentOptions' => ['class' => 'cell-map'],
       'label' => Yii::t('app', 'Stage'),
-      'value' => static fn (Salmon2 $model): ?string => $model->stage_id
+      'value' => static fn (Salmon2 $model): ?string => $model->stage_id !== null
         ? Yii::t('app-salmon-map2', $model->stage->name ?? '')
         : null,
     ],
@@ -120,7 +120,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-map-short'],
       'contentOptions' => ['class' => 'cell-map-short'],
       'label' => Yii::t('app', 'Stage'),
-      'value' => static fn (Salmon2 $model): ?string => $model->stage_id
+      'value' => static fn (Salmon2 $model): ?string => $model->stage_id !== null
         ? Yii::t('app-salmon-map2', $model->stage->short_name ?? '')
         : null,
     ],
@@ -130,10 +130,10 @@ SalmonWorkListAsset::register($this);
       'contentOptions' => ['class' => 'cell-special'],
       'label' => Yii::t('app', 'Special'),
       'value' => static function (Salmon2 $model): ?string {
-        if (!$myData = $model->myData) {
+        if (($myData = $model->myData) === null) {
           return null;
         }
-        if (!$special = $myData->special) {
+        if (($special = $myData->special) === null) {
           return null;
         }
         return Yii::t('app-special2', $special->name);
@@ -158,10 +158,10 @@ SalmonWorkListAsset::register($this);
             Label::widget([
               'color' => 'danger',
               'content' => Yii::t('app-salmon2', 'Failed in wave {waveNumber}', [
-                'waveNumber' => TypeHelper::instanceOf($column->grid->formatter, Formatter::class)->asInteger($model->clear_waves + 1),
+                'waveNumber' => TypeHelper::instanceOf($column->grid->formatter, Formatter::class)->asInteger(($model->clear_waves ?? 0) + 1),
               ]),
             ]),
-            $model->fail_reason_id
+            $model->fail_reason_id !== null
               ? Label::widget([
                 'color' => $model->failReason?->color,
                 'content' => Yii::t('app-salmon2', $model->failReason->short_name ?? ''),
@@ -357,7 +357,7 @@ SalmonWorkListAsset::register($this);
       'label' => Yii::t('app-salmon2', 'Hazard Level'),
       'headerOptions' => ['class' => 'cell-danger-rate'],
       'contentOptions' => static fn (Salmon2 $model, $key, $index, Column $column): array => [
-        'class' => array_filter([
+        'class' => ArrayHelper::withoutNulls([
           'cell-danger-rate',
           ($model->danger_rate === null ? null : 'danger-rate-bg'),
           'text-center',
@@ -374,7 +374,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-title'],
       'contentOptions' => ['class' => 'cell-title'],
       'value' => static function (Salmon2 $model): ?string {
-        if (!$model->title_before_id) {
+        if ($model->title_before_id === null) {
           return null;
         }
 
@@ -391,7 +391,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-title-after'],
       'contentOptions' => ['class' => 'cell-title-after'],
       'value' => static function (Salmon2 $model): ?string {
-        if (!$model->title_after_id) {
+        if ($model->title_after_id === null) {
           return null;
         }
 
@@ -428,17 +428,17 @@ SalmonWorkListAsset::register($this);
     if ($lastPeriod !== $model->shift_period) {
       $lastPeriod = $model->shift_period;
       $fmt = Yii::$app->formatter;
-      $from = $model->shift_period
+      $from = $model->shift_period !== null
         ? (BattleHelper::periodToRange2DT($model->shift_period)[0])
         : null;
-      $shift = $from
+      $shift = $from !== null
         ? SalmonSchedule2::findOne(['start_at' => $from->format(DateTime::ATOM)])
         : null;
       BattleListGroupHeaderAsset::register($this);
       return Html::tag('tr', Html::tag(
         'td',
         (function () use ($fmt, $from, $shift, $user): string {
-          if ($shift) {
+          if ($shift !== null) {
             $weapons = ArrayHelper::getColumn(
               SalmonWeapon2::find()
                 ->with(['weapon'])
@@ -448,7 +448,7 @@ SalmonWorkListAsset::register($this);
               'weapon',
             );
 
-            $asset = $weapons ? Spl2WeaponAsset::register($this) : null;
+            $asset = $weapons !== [] ? Spl2WeaponAsset::register($this) : null;
 
             return vsprintf('%s %s - %s (%s)', [
               Html::a(
@@ -456,7 +456,7 @@ SalmonWorkListAsset::register($this);
                 ['salmon/index',
                   'screen_name' => $user->screen_name,
                   'filter' => ArrayHelper::merge(
-                    (array)($_GET['filter'] ?? []),
+                    TypeHelper::arrayOrNull(Yii::$app->request->get('filter')) ?? [],
                     ['filter' => sprintf('rotation:%d', $shift->period)],
                   ),
                 ],
@@ -465,7 +465,7 @@ SalmonWorkListAsset::register($this);
               $fmt->asHtmlDatetimeEx($shift->end_at, 'medium', 'short'),
               implode(' ', array_map(
                 static function (?Weapon2 $weapon) use ($asset): string {
-                  if (!$weapon) {
+                  if ($weapon === null) {
                     return Html::tag('span', (string)FA::fas('question')->fw(), [
                       'class' => 'auto-tooltip',
                       'title' => Yii::t('app-salmon2', 'Random'),
@@ -490,7 +490,7 @@ SalmonWorkListAsset::register($this);
             ]);
           }
 
-          if ($from) {
+          if ($from !== null) {
             return sprintf('%s -', $fmt->asHtmlDatetimeEx($from, 'medium', 'short'));
           }
 

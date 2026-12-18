@@ -9,20 +9,18 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTime;
 use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Password;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
-use yii\helpers\ArrayHelper;
 use yii\httpclient\Client;
 use yii\httpclient\CurlTransport;
 
-use function date;
 use function is_string;
 use function preg_match;
 use function strtolower;
@@ -96,7 +94,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
             return;
         }
 
-        if (!preg_match(self::RECOVERY_KEY_PATTERN, TypeHelper::stringOrEmpty($this->recovery_key), $m)) {
+        if (preg_match(self::RECOVERY_KEY_PATTERN, TypeHelper::stringOrEmpty($this->recovery_key), $m) !== 1) {
             $this->addInvalidError($attribute);
             return;
         }
@@ -114,11 +112,11 @@ final class ResetPasswordRecoveryKeyForm extends Model
             ->one();
 
         $isValid = false;
-        if ($key && $key->user->screen_name === TypeHelper::stringOrEmpty($this->screen_name)) {
+        if ($key !== null && $key->user->screen_name === TypeHelper::stringOrEmpty($this->screen_name)) {
             $isValid = Password::verify($secret, $key->secret_hash);
         } else {
             // Mitigate timing attacks by always running the slow verify
-            Password::verify($secret, Password::dummyHash());
+            (void)Password::verify($secret, Password::dummyHash());
         }
 
         if (!$isValid) {
@@ -136,9 +134,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
         }
 
         $cfData = [
-            'secret' => TypeHelper::string(
-                ArrayHelper::getValue(Yii::$app->params, 'cloudflareTurnstile.secretKey'),
-            ),
+            'secret' => AppParams::cloudflareTurnstile()->secretKey,
             'response' => $this->cf_turnstile_response,
         ];
 
@@ -157,8 +153,8 @@ final class ResetPasswordRecoveryKeyForm extends Model
                 ->setData($cfData)
                 ->send();
             if ($response->isOk) {
-                $isSuccess = ArrayHelper::getValue(TypeHelper::array($response->data), 'success');
-                if ($isSuccess) {
+                $isSuccess = TypeHelper::array($response->data)['success'] ?? null;
+                if ($isSuccess === true) {
                     return;
                 }
             }
@@ -174,7 +170,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
 
     public function updatePassword(): bool
     {
-        if ($this->hasErrors() || !$this->foundKey) {
+        if ($this->hasErrors() || $this->foundKey === null) {
             return false;
         }
 
@@ -184,10 +180,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
         try {
             Yii::$app->db->transaction(function () use ($key, $user): void {
                 $req = Yii::$app->request;
-                $now = date(
-                    DateTime::ATOM,
-                    DateTimeHelper::requestTime(),
-                );
+                $now = DateTimeHelper::isoNow();
 
                 $key->used_at = $now;
                 $key->used_ip = $req->userIP;

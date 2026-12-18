@@ -11,8 +11,9 @@ namespace app\components\db;
 
 use DateTime;
 use DateTimeInterface;
-use Exception;
-use app\components\helpers\Battle as BattleHelper;
+use RuntimeException;
+use app\components\helpers\BattleHelper;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 trait VersionMigration
@@ -79,7 +80,7 @@ trait VersionMigration
                 : ['>=', 'period', BattleHelper::calcPeriod2($releasedAt->getTimestamp())],
         );
         return $this->findId($tableVersion, $versionTag)
-            ?? throw new Exception('Could not find the version ' . $versionTag);
+            ?? throw new RuntimeException('Could not find the version ' . $versionTag);
     }
 
     protected function downVersion3(string $versionTag, string $oldVersionTag): void
@@ -118,8 +119,8 @@ trait VersionMigration
             ->where(['tag' => $versionTag])
             ->limit(1)
             ->scalar($this->db);
-        if (!$groupId) {
-            throw new Exception('Could not find version ' . $versionTag);
+        if (TypeHelper::isBlank($groupId)) {
+            throw new RuntimeException('Could not find version ' . $versionTag);
         }
 
         $this->update(
@@ -170,7 +171,7 @@ trait VersionMigration
             $id = $this->findId($table, $tag);
         }
         if ($id === null) {
-            throw new Exception('Could not create new version group');
+            throw new RuntimeException('Could not create new version group');
         }
         return $id;
     }
@@ -183,6 +184,6 @@ trait VersionMigration
             ->where(['tag' => $tag])
             ->limit(1)
             ->scalar($this->db);
-        return $id ? (int)$id : null;
+        return !TypeHelper::isBlank($id) ? (int)$id : null;
     }
 }

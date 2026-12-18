@@ -44,6 +44,8 @@ final class m160108_135055_tz extends Migration
         foreach (array_reverse($newOrder) as $ident) {
             $this->update('timezone', ['order' => $order--], ['identifier' => $ident]);
         }
+
+        return true;
     }
 
     #[Override]
@@ -58,5 +60,7 @@ final class m160108_135055_tz extends Migration
         ]);
 
         // order は戻さなくていいよね
+
+        return true;
     }
 }

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use DateTimeImmutable;
 use DirectoryIterator;
 use Override;
 use Yii;
@@ -19,12 +20,12 @@ use yii\helpers\Console;
 use function array_reverse;
 use function array_slice;
 use function count;
-use function date;
 use function dirname;
 use function escapeshellarg;
 use function fclose;
 use function file_exists;
 use function getcwd;
+use function getenv;
 use function mkdir;
 use function parse_str;
 use function preg_match;
@@ -34,7 +35,6 @@ use function rsort;
 use function sprintf;
 use function str_replace;
 use function stream_get_contents;
-use function time;
 use function unlink;
 
 final class BackupController extends Controller
@@ -49,7 +49,7 @@ final class BackupController extends Controller
         $outPath = sprintf(
             '%s/statink-%s.dump.xz.gpg',
             Yii::getAlias('@app/runtime/backup'),
-            date('YmdHis', time()),
+            new DateTimeImmutable()->format('YmdHis'),
         );
         if (!file_exists(dirname($outPath))) {
             mkdir(dirname($outPath), 0755, true);
@@ -71,7 +71,7 @@ final class BackupController extends Controller
             TypeHelper::string(getcwd()),
             $execinfo['env'],
         );
-        if (!$proc) {
+        if ($proc === false) {
             $this->stdout("ERROR\n", Console::FG_RED);
             return 1;
         }
@@ -108,7 +108,7 @@ final class BackupController extends Controller
                     '/^statink-\d+\.dump\.xz\.(?:aes|gpg)$/',
                     $entry->getBasename(),
                     $match,
-                )
+                ) === 1
             ) {
                 $files[] = $entry->getPathname();
             }
@@ -129,7 +129,7 @@ final class BackupController extends Controller
     }
 
     /**
-     * @return array{cmdline: string, env: array<string, mixed>}
+     * @return array{cmdline: string, env: array<string, string>}
      */
     private function createDumpCommandLine(string $outPath): array
     {
@@ -167,8 +167,9 @@ final class BackupController extends Controller
             'XDG_DATA_DIRS',
         ];
         foreach ($copies as $key) {
-            if (isset($_SERVER[$key])) {
-                $env[$key] = $_SERVER[$key];
+            $value = getenv($key);
+            if ($value !== false) {
+                $env[$key] = $value;
             }
         }
         return [

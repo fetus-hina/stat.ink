@@ -97,9 +97,7 @@ final class ApiV2BattleController extends Controller
     public function actions(): array
     {
         return [
-            'create' => [
-                'class' => CreateAction::class,
-            ],
+            'create' => CreateAction::class,
         ];
     }
 
@@ -138,7 +136,7 @@ final class ApiV2BattleController extends Controller
      */
     public function actionIndexWithAuth(): array
     {
-        if (!Yii::$app->user->identity) {
+        if (Yii::$app->user->identity === null) {
             $res = Yii::$app->response;
             $res->format = 'json';
             throw new UnauthorizedHttpException('Your request was made with invalid credentials.');
@@ -190,6 +188,7 @@ final class ApiV2BattleController extends Controller
                     'battleImageResult',
                     'battlePlayers',
                     'battlePlayers.festTitle',
+                    'battlePlayers.festTitle.festTitleGenders',
                     'battlePlayers.gender',
                     'battlePlayers.rank',
                     'battlePlayers.rank.group',
@@ -203,7 +202,9 @@ final class ApiV2BattleController extends Controller
                     'env',
                     'events',
                     'festTitle',
+                    'festTitle.festTitleGenders',
                     'festTitleAfter',
+                    'festTitleAfter.festTitleGenders',
                     'freshnessModel',
                     'gender',
                     'hisTeamFestTheme',
@@ -240,7 +241,7 @@ final class ApiV2BattleController extends Controller
             }
         }
 
-        if ($user) {
+        if ($user !== null) {
             $query->andWhere(['{{battle2}}.[[user_id]]' => $user->id]);
         }
         if (!TypeHelper::isBlank($model->newer_than)) {
@@ -291,7 +292,7 @@ final class ApiV2BattleController extends Controller
      */
     public function actionView(mixed $id, ?string $format = null): array
     {
-        if (!is_string($id) || !preg_match('/^\d+$/', $id)) {
+        if (!is_string($id) || preg_match('/^\d+$/', $id) !== 1) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
         $model = Battle2::find()
@@ -299,7 +300,7 @@ final class ApiV2BattleController extends Controller
             ->andWhere(['battle2.id' => $id])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
         $res = Yii::$app->response;

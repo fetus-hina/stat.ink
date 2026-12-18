@@ -70,8 +70,13 @@ final class CsvResponseFormatter extends Component implements ResponseFormatterI
         );
         mb_substitute_character($this->substituteCharacter);
 
-        $tmpfile = tmpfile() ?: throw new RuntimeException('Could not create a temporary file');
-        if ($this->appendBOM && in_array($this->outputCharset, ['UTF-8', 'UTF-16', 'UTF-32'])) {
+        $tmpfile = tmpfile();
+
+        if ($tmpfile === false) {
+            throw new RuntimeException('Could not create a temporary file');
+        }
+
+        if ($this->appendBOM && in_array($this->outputCharset, ['UTF-8', 'UTF-16', 'UTF-32'], true)) {
             fwrite($tmpfile, mb_convert_encoding("\xfe\xff", $this->outputCharset, 'UTF-16BE'));
         }
         // The actions pass the rows as generators
@@ -103,7 +108,7 @@ final class CsvResponseFormatter extends Component implements ResponseFormatterI
             function (mixed $cell) use ($quoteRegex, $outputCharset): string {
                 $text = TypeHelper::stringOrNull($cell) ?? '';
                 $utf8 = TypeHelper::string(mb_convert_encoding($text, 'UTF-8', $this->inputCharset));
-                if (preg_match($quoteRegex, $text)) {
+                if (preg_match($quoteRegex, $text) === 1) {
                     $utf8 = sprintf('"%s"', str_replace('"', '""', $utf8));
                 }
                 return mb_convert_encoding($utf8, $outputCharset, 'UTF-8');

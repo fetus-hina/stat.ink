@@ -10,18 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use RuntimeException;
-use Yii;
-use app\components\helpers\RandomFilename;
+use app\models\traits\BattleImageTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\Url;
-
-use function file_exists;
-use function is_file;
-use function preg_last_error_msg;
-use function preg_replace;
-use function unlink;
 
 /**
  * This is the model class for table "battle_image".
@@ -35,112 +26,65 @@ use function unlink;
  * @property Battle $battle
  * @property ImageBucket $bucket
  * @property BattleImageType $type
- *
- * @property-read string $url
  */
 final class BattleImage extends ActiveRecord
 {
+    use BattleImageTrait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'battle_image';
     }
 
-    public static function generateFilename(bool $checkDupe = true): string
-    {
-        while (true) {
-            $path = RandomFilename::generate('jpg', 1);
-            if ($checkDupe) {
-                if (self::findOne(['filename' => $path])) {
-                    continue;
-                }
-                if (BattleImage2::findOne(['filename' => $path])) {
-                    continue;
-                }
-            }
-            return $path;
-        }
-    }
-
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
-            [['bucket_id'], 'default', 'value' => null],
+            [['bucket_id'], 'default', 'value' => 1],
             [['battle_id', 'type_id', 'filename'], 'required'],
+            [['battle_id', 'type_id', 'bucket_id'], 'default', 'value' => null],
             [['battle_id', 'type_id', 'bucket_id'], 'integer'],
             [['filename'], 'string', 'max' => 64],
-            [['bucket_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => ImageBucket::class,
-                'targetAttribute' => ['bucket_id' => 'id'],
-            ],
+            [['battle_id'], 'exist', 'skipOnError' => true, 'targetClass' => Battle::class, 'targetAttribute' => ['battle_id' => 'id']],
+            [['type_id'], 'exist', 'skipOnError' => true, 'targetClass' => BattleImageType::class, 'targetAttribute' => ['type_id' => 'id']],
+            [['bucket_id'], 'exist', 'skipOnError' => true, 'targetClass' => ImageBucket::class, 'targetAttribute' => ['bucket_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
         return [
-            'battle_id' => 'Battle ID',
-            'bucket_id' => 'Bucket ID',
-            'filename' => 'Filename',
             'id' => 'ID',
+            'battle_id' => 'Battle ID',
             'type_id' => 'Type ID',
+            'filename' => 'Filename',
+            'bucket_id' => 'Bucket ID',
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
 
+    /**
+     * @return ActiveQuery<ImageBucket>
+     */
     public function getBucket(): ActiveQuery
     {
         return $this->hasOne(ImageBucket::class, ['id' => 'bucket_id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleImageType>
+     */
     public function getType(): ActiveQuery
     {
         return $this->hasOne(BattleImageType::class, ['id' => 'type_id']);
-    }
-
-    public function getUrl(): string
-    {
-        $path = Yii::getAlias('@imageurl') . '/' . $this->filename;
-        return Url::to($path, true);
-    }
-
-    private ?string $deleteFilename = null;
-
-    #[Override]
-    public function beforeDelete(): bool
-    {
-        if (!parent::beforeDelete()) {
-            return false;
-        }
-        $this->deleteFilename = $this->filename;
-        return true;
-    }
-
-    #[Override]
-    public function afterDelete(): void
-    {
-        if ($this->deleteFilename) {
-            $path = Yii::getAlias('@app/web/images') . '/' . $this->deleteFilename;
-            foreach (['.jpg', '.lep'] as $ext) {
-                $path2 = preg_replace('/\.jpg$/', $ext, $path) ?? throw new RuntimeException(preg_last_error_msg());
-                if (file_exists($path2) && is_file($path2)) {
-                    unlink($path2);
-                }
-            }
-        }
-        parent::afterDelete();
     }
 }

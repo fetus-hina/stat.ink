@@ -23,7 +23,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$data) {
+if ($data === []) {
   echo Html::tag('p', Yii::t('app', 'No Data'));
   return;
 }

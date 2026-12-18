@@ -32,12 +32,12 @@ $getClassName = static function (array $config): ?string {
     ) {
       $confValue = $config[$k]['class'];
       if (is_string($confValue)) {
-        if (preg_match('/\bcell-[\w-]+\b/', $confValue, $match)) {
+        if (preg_match('/\bcell-[\w-]+\b/', $confValue, $match) === 1) {
           return $match[0];
         }
       } elseif (is_array($confValue)) {
         foreach ($confValue as $v) {
-          if (is_string($v) && preg_match('/\bcell-[\w-]+\b/', $v, $match)) {
+          if (is_string($v) && preg_match('/\bcell-[\w-]+\b/', $v, $match) === 1) {
             return $match[0];
           }
         }
@@ -55,9 +55,9 @@ $getLabel = static function (array $config): ?string {
 foreach ($columns as $column) {
   $column = TypeHelper::array($column);
   $class = $getClassName($column);
-  if ($class) {
+  if ($class !== null) {
     $label = $getLabel($column);
-    if ($label) {
+    if (!TypeHelper::isBlank($label)) {
       echo Html::tag(
         'div',
         Html::tag(

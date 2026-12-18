@@ -7,8 +7,8 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\ruleTrend\TrendData;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
 use app\models\LobbyGroup3;
@@ -25,7 +25,7 @@ use yii\web\View;
  * @var Rule3[] $rules
  * @var User $user
  * @var View $this
- * @var array<string, mixed> $data
+ * @var TrendData $data
  * @var bool $isRanked
  */
 
@@ -76,7 +76,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
       <p class="small text-muted">
         <?= Html::encode(Yii::t('app', 'Excluded: Private Battles')) . "\n" ?>
       </p>
-<?php if ($data['battles'] < 1) { ?>
+<?php if ($data->battles < 1) { ?>
       <p class="text-muted"><?= Html::encode(Yii::t('app', 'No Data')) ?></p>
 <?php } else { ?>
       <?= $this->render('rule-trend/section', [
@@ -104,7 +104,6 @@ if (!TypeHelper::isBlank($user->twitter)) {
     </div>
     <div class="col-xs-12 col-sm-4 col-lg-3">
       <?= UserMiniInfo3::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

@@ -11,6 +11,7 @@ namespace app\components\widgets;
 
 use Override;
 use Yii;
+use app\components\helpers\KillRatio;
 use yii\base\Widget;
 use yii\helpers\Html;
 use yii\i18n\Formatter;
@@ -163,7 +164,9 @@ final class BattleKillDeathColumn extends Widget
             'span',
             $this->formatter->asText(vsprintf('%s: %s', [
                 Yii::t('app-results', 'Kill Ratio'),
-                $this->formatter->asDecimal($this->killRatio, 2),
+                $this->killRatio === null
+                    ? Yii::t('app', 'N/A')
+                    : $this->formatter->asDecimal($this->killRatio, 2),
             ])),
             [
                 'class' => 'auto-tooltip',
@@ -180,18 +183,13 @@ final class BattleKillDeathColumn extends Widget
         );
     }
 
+    /**
+     * @see KillRatio::fromCounts()
+     */
     public function getKillRatio(): ?float
     {
-        if ($this->kill === null || $this->death === null) {
-            return null;
-        }
-
-        if ($this->death === 0) {
-            return $this->kill === 0
-                ? 1.00
-                : 99.99;
-        }
-
-        return $this->kill / $this->death;
+        return $this->kill === null || $this->death === null
+            ? null
+            : KillRatio::fromCounts($this->kill, $this->death);
     }
 }

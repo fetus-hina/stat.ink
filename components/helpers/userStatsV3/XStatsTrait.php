@@ -14,6 +14,7 @@ use DateTimeInterface;
 use LogicException;
 use PDO;
 use Yii;
+use app\components\helpers\db\TransactionFailure;
 use app\models\Lobby3;
 use app\models\Rule3;
 use app\models\User;
@@ -39,6 +40,7 @@ trait XStatsTrait
         User $user,
         DateTimeImmutable $now,
     ): bool {
+        $failure = null;
         try {
             UserStat3XMatch::deleteAll(['user_id' => $user->id]);
 
@@ -47,26 +49,20 @@ trait XStatsTrait
                 ->queryAll(PDO::FETCH_ASSOC);
 
             foreach ($rows as $row) {
-                if (!self::saveAggregatedStatsX($db, $user, $now, $row)) {
-                    ($db->transaction ?? throw new LogicException('No active transaction'))
-                        ->rollBack();
-                    return false;
+                if (!self::saveAggregatedStatsX($row)) {
+                    $failure = 'Could not save the aggregated stats';
+                    break;
                 }
             }
 
-            return true;
+            if ($failure === null) {
+                return true;
+            }
         } catch (DbException $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            $failure = $e;
         }
+
+        return TransactionFailure::rollBack($db, $failure, __METHOD__);
     }
 
     private static function createStatsAggregateQueryX(
@@ -76,7 +72,7 @@ trait XStatsTrait
     ): Query {
         $null = new Expression('NULL');
 
-        if (!$lobby = Lobby3::find()->andWhere(['key' => 'xmatch'])->limit(1)->one()) {
+        if (($lobby = Lobby3::find()->andWhere(['key' => 'xmatch'])->limit(1)->one()) === null) {
             throw new LogicException();
         }
 
@@ -84,7 +80,7 @@ trait XStatsTrait
             ->innerJoinWith(['group'], false)
             ->andWhere(['{{%rule_group3}}.[[key]]' => 'gachi'])
             ->all();
-        if (!$rules) {
+        if ($rules === []) {
             throw new LogicException();
         }
 
@@ -140,12 +136,8 @@ trait XStatsTrait
     /**
      * @param array<string, mixed> $row
      */
-    private static function saveAggregatedStatsX(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-        array $row,
-    ): bool {
+    private static function saveAggregatedStatsX(array $row): bool
+    {
         $model = Yii::createObject(UserStat3XMatch::class);
         $model->attributes = $row;
 

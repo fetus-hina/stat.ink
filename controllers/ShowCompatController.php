@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\controllers;
 
 use Override;
+use Yii;
 use app\components\web\Controller;
 use yii\web\Response;
 
@@ -39,12 +40,12 @@ final class ShowCompatController extends Controller
 
     public function actionUserFromto(string $screen_name, string $id_from, string $id_to): Response
     {
-        return $this->redirect(['/show/user'] + $_GET);
+        return $this->redirect(['/show/user'] + Yii::$app->request->getQueryParams());
     }
 
     public function actionUser(string $screen_name): Response
     {
-        return $this->redirect(['/show/user'] + $_GET);
+        return $this->redirect(['/show/user'] + Yii::$app->request->getQueryParams());
     }
 
     public function actionUserStatReportY(string $screen_name, int $year): Response
@@ -68,7 +69,7 @@ final class ShowCompatController extends Controller
 
     public function actionUserStatBy(string $screen_name, string $by): Response
     {
-        $params = ["/show/user-stat-{$by}"] + $_GET;
+        $params = ["/show/user-stat-{$by}"] + Yii::$app->request->getQueryParams();
         unset($params['by']);
         return $this->redirect($params);
     }

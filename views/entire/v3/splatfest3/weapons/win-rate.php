@@ -23,7 +23,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$models) {
+if ($models === []) {
   echo Html::tag(
     'div',
     Html::encode(Yii::t('yii', 'No results found.')),
@@ -59,7 +59,7 @@ $valueData = [
   'data' => array_map(
     static function (Splatfest3StatsWeapon $model, int $i): array {
       $data = StandardError::winpct($model->wins, $model->battles);
-      return $data
+      return ($data ?? []) !== []
         ? [
           'x' => $data['rate'] * 100,
           'xMax' => [$data['max95ci'] * 100, $data['max99ci'] * 100],
@@ -93,7 +93,7 @@ $valueData = [
 <?= Html::tag('div', '', [
   'class' => 'splatfest3-chart-win-rate mb-1',
   'style' => [
-    'height' => sprintf('%dem', count($models) * 2.25 + 5),
+    'height' => sprintf('%dem', (int)(count($models) * 2.25 + 5)),
   ],
   'data' => [
     'chart' => [

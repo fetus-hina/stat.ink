@@ -47,12 +47,16 @@ final class m200117_094454_weapon_attack2 extends Migration
             ['weapon_id', 'damage', 'damage2', 'damage3'],
             $data,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropTable('weapon_attack2');
+
+        return true;
     }
 
     protected function getDefaultVersionId(): int

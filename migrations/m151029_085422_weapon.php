@@ -46,6 +46,8 @@ final class m151029_085422_weapon extends Migration
             'key' => 'h3reelgun_d',
             'name' => 'H-3 Nozzlenose D',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -53,5 +55,7 @@ final class m151029_085422_weapon extends Migration
     {
         $this->delete('death_reason', ['key' => ['nova_neo', 'h3reelgun_d']]);
         $this->delete('weapon', ['key' => ['nova_neo', 'h3reelgun_d']]);
+
+        return true;
     }
 }

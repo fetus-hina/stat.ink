@@ -43,7 +43,7 @@ final class AddressUpdatedEmailSender
                 'new' => $newEmail,
             ],
         );
-        $mail->setFrom(Yii::$app->params['notifyEmail'])
+        $mail->setFrom(AppParams::notifyEmail())
             ->setSubject(Yii::t(
                 'app-email',
                 '[{site}] {name} (@{screen_name}): Your email address has been updated',
@@ -54,12 +54,12 @@ final class AddressUpdatedEmailSender
                 ],
                 $languageId,
             ));
-        if ($newEmail) {
+        if (!TypeHelper::isBlank($newEmail)) {
             $mail->setTo($newEmail);
-            if ($oldEmail) {
+            if (!TypeHelper::isBlank($oldEmail)) {
                 $mail->setCc($oldEmail);
             }
-        } elseif ($oldEmail) {
+        } elseif (!TypeHelper::isBlank($oldEmail)) {
             $mail->setTo($oldEmail);
         } else {
             return;

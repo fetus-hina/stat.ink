@@ -16,7 +16,7 @@ return [
   'format' => 'raw',
   'value' => static function (Salmon3 $model): ?string {
     $list = $model->variables;
-    if (!$list) {
+    if ($list === []) {
       return null;
     }
 

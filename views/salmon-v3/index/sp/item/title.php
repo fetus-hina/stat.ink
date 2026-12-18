@@ -18,7 +18,7 @@ use yii\web\View;
 
 echo Html::tag(
   'div',
-  $model->titleAfter
+  $model->titleAfter !== null
     ? vsprintf('%s %s', [
       Yii::t('app-salmon-title3', $model->titleAfter->name),
       Yii::$app->formatter->asInteger($model->title_exp_after),

@@ -47,7 +47,7 @@ final class DownloadSalmon2Action extends ViewAction
      */
     private function runCsv(): array
     {
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             throw new ServerErrorHttpException();
         }
 
@@ -79,7 +79,7 @@ final class DownloadSalmon2Action extends ViewAction
             unset($schema);
 
             foreach ($query->each(250) as $result) {
-                yield $result->toCsvArray();
+                yield $result->toCSVArray();
             }
         };
 

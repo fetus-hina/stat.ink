@@ -25,7 +25,7 @@ final class Effect
     public static function factory(Battle $battle): ?Base
     {
         $gameVersion = $battle->splatoonVersion->tag ?? null;
-        if (!$gameVersion) {
+        if ($gameVersion === null) {
             return null;
         }
         $list = [

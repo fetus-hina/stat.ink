@@ -33,6 +33,8 @@ final class m180309_071209_octogears extends Migration
             'ink_saver_main',
             3012,
         );
+
+        return true;
     }
 
     #[Override]
@@ -40,5 +42,7 @@ final class m180309_071209_octogears extends Migration
     {
         $this->downGear2(static::name2key('Studio Octophones'));
         $this->downGear2(static::name2key('Octo Layered LS'));
+
+        return true;
     }
 }

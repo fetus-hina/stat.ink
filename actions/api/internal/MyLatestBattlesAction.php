@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\actions\api\internal\latestBattles\UserFormatter;
 use app\components\helpers\CombinedBattles;
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\Battle2;
 use app\models\Battle3;
@@ -39,7 +40,7 @@ final class MyLatestBattlesAction extends BaseLatestBattlesAction
     #[Override]
     protected function fetchBattles(): array
     {
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             throw new ServerErrorHttpException();
         }
 
@@ -59,8 +60,8 @@ final class MyLatestBattlesAction extends BaseLatestBattlesAction
     public function run(): array
     {
         $json = parent::run();
-        if ($json['battles']) {
-            if (!$user = Yii::$app->user->identity) {
+        if (!TypeHelper::isBlankOrEmptyArray($json['battles'])) {
+            if (($user = Yii::$app->user->identity) === null) {
                 throw new ServerErrorHttpException();
             }
 

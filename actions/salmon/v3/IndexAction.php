@@ -10,7 +10,9 @@ declare(strict_types=1);
 namespace app\actions\salmon\v3;
 
 use Yii;
+use app\components\helpers\ListViewHelper;
 use app\components\helpers\TypeHelper;
+use app\enums\ListView;
 use app\models\Salmon3;
 use app\models\Salmon3FilterForm;
 use app\models\User;
@@ -35,7 +37,7 @@ final class IndexAction extends Action
 {
     public function run(string $screen_name): string|Response
     {
-        if (!$user = User::findOne(['screen_name' => $screen_name])) {
+        if (($user = User::findOne(['screen_name' => $screen_name])) === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 
@@ -45,21 +47,19 @@ final class IndexAction extends Action
         // リスト表示モード切替
         $request = Yii::$app->request;
         if ((TypeHelper::stringOrNull($request->get('v')) ?? '') !== '') {
-            $view = $request->get('v');
-            if ($view === 'simple' || $view === 'standard') {
+            $view = ListView::tryFrom(TypeHelper::stringOrEmpty($request->get('v')));
+            if ($view !== null) {
                 Yii::$app->response->cookies->add(
                     Yii::createObject([
                         'class' => Cookie::class,
                         'name' => 'work-list',
-                        'value' => $view,
+                        'value' => $view->value,
                         'expire' => time() + 86400 * 366,
                     ]),
                 );
             }
 
-            $next = $_GET;
-            unset($next['v']);
-            $next[0] = 'salmon-v3/index';
+            $next = ListViewHelper::redirectParams('salmon-v3/index', $request->getQueryParams());
             return $controller->redirect(Url::to($next));
         }
 
@@ -97,7 +97,7 @@ final class IndexAction extends Action
             ]);
 
         $form = Yii::createObject(Salmon3FilterForm::class);
-        if ($form->load($_GET) && $form->validate()) {
+        if ($form->load(Yii::$app->request->getQueryParams()) && $form->validate()) {
             $form->decorateQuery($query);
         }
 
@@ -124,7 +124,7 @@ final class IndexAction extends Action
     {
         $request = Yii::$app->request;
         $mode = null;
-        if ($cookie = $request->cookies->get('work-list')) {
+        if (($cookie = $request->cookies->get('work-list')) !== null) {
             $mode = $cookie->value;
         }
 
@@ -133,7 +133,7 @@ final class IndexAction extends Action
         }
 
         $ua = (string)$request->userAgent;
-        return preg_match('/iP[ao]d|iPhone|Android/', $ua)
+        return preg_match('/iP[ao]d|iPhone|Android/', $ua) === 1
             ? 'simple'
             : 'standard';
     }

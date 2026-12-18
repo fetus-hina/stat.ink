@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\latestBattles;
 
+use DateTimeImmutable;
 use Yii;
 use app\models\Battle;
 use statink\yii2\stages\spl1\StagesAsset;
@@ -16,7 +17,6 @@ use yii\helpers\Url;
 
 use function in_array;
 use function sprintf;
-use function strtotime;
 use function vsprintf;
 
 trait Battle1Formatter
@@ -33,13 +33,13 @@ trait Battle1Formatter
 
         return [
             'id' => $battle->id,
-            'image' => $battle->battleImageResult
+            'image' => $battle->battleImageResult !== null
                 ? $battle->battleImageResult->url
                 : null,
             'thumbnail' => null,
             'isWin' => $battle->is_win,
             'mode' => null,
-            'stage' => $battle->map
+            'stage' => $battle->map !== null
                 ? [
                     'name' => Yii::t('app-map', $battle->map->name),
                     'key' => $battle->map->key,
@@ -60,12 +60,12 @@ trait Battle1Formatter
                 ]
                 : null,
             'summary' => (static function () use ($battle): ?string {
-                if (!$battle->map && $battle->is_win === null) {
+                if ($battle->map === null && $battle->is_win === null) {
                     return null;
                 }
                 $map = '?';
                 $result = '?';
-                if ($battle->map) {
+                if ($battle->map !== null) {
                     $map = Yii::t('app-map', $battle->map->name);
                 }
                 if ($battle->is_win !== null) {
@@ -76,7 +76,7 @@ trait Battle1Formatter
             'summary2' => (static function () use ($battle): ?string {
                 $lobby = $battle->lobby;
                 $rule = $battle->rule;
-                if (!$lobby || !$rule) {
+                if ($lobby === null || $rule === null) {
                     return null;
                 }
 
@@ -115,8 +115,8 @@ trait Battle1Formatter
                 }
                 return null;
             })(),
-            'time' => strtotime($battle->end_at ?: $battle->at),
-            'rule' => $battle->rule
+            'time' => new DateTimeImmutable($battle->end_at ?? $battle->at)->getTimestamp(),
+            'rule' => $battle->rule !== null
                 ? [
                     'icon' => null,
                     'key' => $battle->rule->key,

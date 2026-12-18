@@ -32,6 +32,8 @@ final class m170731_110807_private_match extends Migration
                 ->where(['key' => ['nawabari', 'area', 'yagura', 'hoko']])
                 ->all(),
         ));
+
+        return true;
     }
 
     #[Override]
@@ -41,5 +43,7 @@ final class m170731_110807_private_match extends Migration
         $this->delete('mode_rule2', ['mode_id' => $modeId]);
         $this->delete('mode2', ['id' => $modeId]);
         $this->delete('lobby2', ['key' => 'private']);
+
+        return true;
     }
 }

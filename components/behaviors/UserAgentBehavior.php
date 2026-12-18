@@ -17,7 +17,7 @@ use yii\db\ActiveRecord;
 final class UserAgentBehavior extends AttributeBehavior
 {
     /**
-     * @var array<string, string[]>
+     * @var array<string, string|list<string>>
      */
     #[Override]
     public $attributes = [
@@ -27,7 +27,7 @@ final class UserAgentBehavior extends AttributeBehavior
     #[Override]
     protected function getValue($event): ?int
     {
-        if (!$model = HttpUserAgent::findOrCreate()) {
+        if (($model = HttpUserAgent::findOrCreate()) === null) {
             return null;
         }
 

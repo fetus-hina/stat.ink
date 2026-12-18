@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160108_141929_country extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -26,11 +29,18 @@ final class m160108_141929_country extends Migration
             [ 'jp', 'Japan' ],
             [ 'us', 'United States' ],
         ]);
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('country');
+
+        return true;
     }
 }

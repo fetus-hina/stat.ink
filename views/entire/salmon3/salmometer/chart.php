@@ -24,12 +24,12 @@ use yii\web\View;
  * @var int $totalSamples
  */
 
-if (!$totalSamples || !$data) {
+if ($totalSamples === 0 || $data === []) {
   return;
 }
 
 $makeData = static fn (int $index, int $jobs, int $cleared): ?array => $jobs > 0
-  ? (($err = StandardError::winpct($cleared, $jobs))
+  ? (((($err = StandardError::winpct($cleared, $jobs)) ?? []) !== [])
     ? [
       'x' => $err['rate'] * 100,
       'xMax' => [$err['max95ci'] * 100, $err['max99ci'] * 100],
@@ -51,7 +51,7 @@ $labels[] = Yii::t('app', 'Total');
 
 foreach (range(0, 5) as $i) {
   $model = $data[$i] ?? null;
-  if ($tmp = $makeData($i + 1, (int)$model?->jobs, (int)$model?->cleared)) {
+  if ((($tmp = $makeData($i + 1, (int)$model?->jobs, (int)$model?->cleared)) ?? []) !== []) {
     $dataList[] = $tmp;
     $labels[] = sprintf('%d / %d', $i, 5);
   }
@@ -78,7 +78,7 @@ $this->registerJs('$(".chart").easyChartJs();');
 echo Html::tag('div', '', [
   'class' => 'chart mb-1',
   'style' => [
-    'height' => sprintf('%dem', count($dataList) * 2.25 + 5),
+    'height' => sprintf('%dem', (int)(count($dataList) * 2.25 + 5)),
   ],
   'data' => [
     'chart' => [

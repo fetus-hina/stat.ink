@@ -39,7 +39,7 @@ final class XPowerNormalDistribution
             $results[] = [
                 'x' => $xp,
                 // PDF: probability density function; 確率密度関数
-                'y' => (float)($sampleNumber * $valueStep * $nd->pdf($xp)),
+                'y' => $sampleNumber * $valueStep * $nd->pdf($xp),
             ];
         }
 
@@ -54,7 +54,7 @@ final class XPowerNormalDistribution
         int $calcStep = 10,
     ): ?array {
         if (
-            !$abstract ||
+            $abstract === null ||
             $abstract->users < 10 ||
             $abstract->stddev === null ||
             $abstract->median === null ||

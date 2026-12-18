@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151202_092653_entire_user_stat extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -19,11 +22,18 @@ final class m151202_092653_entire_user_stat extends Migration
             'battle_count' => 'BIGINT NOT NULL',
             'user_count' => 'BIGINT NOT NULL',
         ]);
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('stat_entire_user');
+
+        return true;
     }
 }

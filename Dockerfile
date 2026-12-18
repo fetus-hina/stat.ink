@@ -30,8 +30,8 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-JP3CKI && \
         h2o \
         jpegoptim \
         make \
-        nodejs24 \
-        nodejs24-npm \
+        nodejs26 \
+        nodejs26-npm \
         optipng \
         patch \
         php-cli \
@@ -54,7 +54,7 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-JP3CKI && \
         which \
             && \
     dnf clean all && \
-    for cmd in node npm npx; do ln -s "/usr/bin/${cmd}-24" "/usr/local/bin/${cmd}"; done && \
+    for cmd in node npm npx; do ln -s "/usr/bin/${cmd}-26" "/usr/local/bin/${cmd}"; done && \
     useradd statink && \
     chmod 701 /home/statink
 

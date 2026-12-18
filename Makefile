@@ -188,8 +188,19 @@ init-no-resource: \
 	config/db.php \
 	config/cloudflare/ip_ranges.php \
 
-test: init-no-resource
-	./composer.phar exec codecept run -v
+# upload_max_filesize is above the limits of the images of the API (3 MiB), so that the tests check the limits
+# of the application, not the one of php.ini (2M by default). It must be given when PHP starts, so codecept
+# runs directly: "composer exec" runs it in another process without the option
+CODECEPT := php -d upload_max_filesize=8M vendor/bin/codecept
+
+test: init-no-resource config/test-db.php
+	$(CODECEPT) run -v
+
+test-unit: init-no-resource config/test-db.php
+	$(CODECEPT) run unit -v
+
+test-api: init-no-resource config/test-db.php
+	$(CODECEPT) run api -v
 
 license: init-no-resource
 	./yii license
@@ -542,6 +553,15 @@ migrate-db: vendor config/db.php
 	./yii migrate/up --interactive=0 --migration-path="" --migration-namespaces=yii\\queue\\db\\migrations
 	./yii cache/flush-schema --interactive=0
 
+migrate-test-db: vendor config/test-db.php
+	tests/bin/yii migrate/up --interactive=0
+	tests/bin/yii migrate/up --interactive=0 --migration-path="" --migration-namespaces=yii\\queue\\db\\migrations
+	tests/bin/yii cache/flush-schema --interactive=0
+
+config/test-db.php:
+	@echo 'config/test-db.php does not exist. Create it with ./yii secret/test-db <host> <password> [<dbname>]' >&2
+	@false
+
 config/cookie-secret.php: vendor $(SIMPLE_CONFIG_TARGETS)
 	test -f config/cookie-secret.php || ./yii secret/cookie
 	@touch config/cookie-secret.php
@@ -589,11 +609,17 @@ config/twitter.php:
 config/version.php: vendor config/db.php
 	./yii revision-data/update
 
+# UPDATE_CLOUDFLARE_IP_RANGES=no uses the file as it is, without downloading it again
+# (CI restores it from its cache)
 .PHONY: config/cloudflare/ip_ranges.php
 config/cloudflare/ip_ranges.php: vendor config/db.php
+ifeq ($(UPDATE_CLOUDFLARE_IP_RANGES),no)
+	test -f $@
+else
 	./yii cloudflare/update-ip-ranges
+endif
 
 geoip: init-no-resource
 	./yii geoip/update || true
 
-.PHONY: FORCE all check-style clean clean-resource fix-style init init-no-resource migrate-db resource geoip check-syntax check-style-php check-style-js license
+.PHONY: FORCE all check-style clean clean-resource fix-style init init-no-resource migrate-db migrate-test-db resource test test-api test-unit geoip check-syntax check-style-php check-style-js license

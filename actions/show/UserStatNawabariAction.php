@@ -45,7 +45,7 @@ final class UserStatNawabariAction extends BaseAction
         $user = User::findOne([
             'screen_name' => $request->get('screen_name'),
         ]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }
         $this->user = $user;
@@ -80,7 +80,6 @@ final class UserStatNawabariAction extends BaseAction
                 ['<>', '{{lobby}}.[[key]]', 'private'],
             ])
             ->groupBy(['{{battle}}.[[map_id]]'])
-            ->orderBy(null)
             ->select([
                 'map' => 'MAX({{map}}.[[key]])',
                 'pct5' => "PERCENTILE_CONT(0.05) WITHIN GROUP (ORDER BY {$inked})",
@@ -126,7 +125,7 @@ final class UserStatNawabariAction extends BaseAction
             $bonus = TypeHelper::int(TypeHelper::array($battle['bonus'])['bonus']);
             $inkedByMap[$mapKey][] = max(
                 0,
-                TypeHelper::int($battle['my_point']) - ($battle['is_win'] ? $bonus : 0),
+                TypeHelper::int($battle['my_point']) - ($battle['is_win'] === true ? $bonus : 0),
             );
         }
 
@@ -140,7 +139,7 @@ final class UserStatNawabariAction extends BaseAction
                 area: $map->area,
                 inked: $mapInked,
                 stats: $mapStats,
-                avgInked: $mapInked
+                avgInked: $mapInked !== []
                     ? array_sum($mapInked) / count($mapInked)
                     : ($mapStats['avg'] ?? null),
             );

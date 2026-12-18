@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 use app\assets\AppLinkAsset;
 use app\assets\UserMiniinfoAsset;
+use app\components\helpers\KillRatio;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\ActivityWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\UserIcon;
@@ -54,7 +56,7 @@ $f = Yii::$app->formatter;
         ['show-user/profile', 'screen_name' => $user->screen_name],
       ) . "\n" ?>
     </h2>
-<?php if ($stat) : ?>
+<?php if ($stat !== null) : ?>
 <?php $boxEx = static fn (string $label, string $value): string => Html::tag('div', implode('', [
   Html::tag('div', $label, ['class' => 'user-label']),
   Html::tag('div', $value, ['class' => 'user-number']),
@@ -70,6 +72,10 @@ $f = Yii::$app->formatter;
     : Html::encode($value),
 ) ?>
 <?php $na = Yii::t('app', 'N/A') ?>
+<?php $killRatio = static function (int $kill, int $death) use ($f, $na): string {
+  $ratio = KillRatio::fromCounts($kill, $death);
+  return $ratio === null ? $na : $f->asDecimal($ratio, 2);
+} ?>
     <div class="row">
       <?= $boxEx(
         Html::tag(
@@ -112,12 +118,7 @@ $f = Yii::$app->formatter;
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Kill Ratio'),
-        ($stat->total_kill === 0 && $stat->total_death === 0)
-          ? $na
-          : ($stat->total_death === 0
-            ? '∞'
-            : $f->asDecimal($stat->total_kill / $stat->total_death, 2)
-          ),
+        $killRatio($stat->total_kill, $stat->total_death),
         ($stat->total_kill === 0 && $stat->total_death === 0)
           ? $na
           : vsprintf('%s: %s', [
@@ -150,12 +151,7 @@ $f = Yii::$app->formatter;
       <?= $box(Yii::t('app-results', 'Win %'), $stat->nawabari_wp === null ? $na : $f->asPercent($stat->nawabari_wp / 100, 1)) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Kill Ratio'),
-        ($stat->nawabari_kill === 0 && $stat->nawabari_death === 0)
-          ? $na
-          : ($stat->nawabari_death === 0
-            ? '∞'
-            : $f->asDecimal($stat->nawabari_kill / $stat->nawabari_death, 2)
-          ),
+        $killRatio($stat->nawabari_kill, $stat->nawabari_death),
         ($stat->nawabari_kill === 0 && $stat->nawabari_death === 0)
           ? null
           : vsprintf('%s: %s', [
@@ -237,12 +233,7 @@ $f = Yii::$app->formatter;
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Kill Ratio'),
-        ($stat->gachi_kill === 0 && $stat->gachi_death === 0)
-          ? $na
-          : ($stat->gachi_death === 0
-            ? '∞'
-            : $f->asDecimal($stat->gachi_kill / $stat->gachi_death, 2)
-          ),
+        $killRatio($stat->gachi_kill, $stat->gachi_death),
         ($stat->gachi_kill === 0 && $stat->gachi_death === 0)
           ? null
           : vsprintf('%s: %s', [
@@ -318,7 +309,7 @@ $f = Yii::$app->formatter;
   ],
 ] ?>
 <?php foreach ($list as $item) : ?>
-<?php if ($item['prefix'] ?? null) : ?>
+<?php if (($item['prefix'] ?? null) !== null) : ?>
       <?= Html::tag(
         'span',
         implode(' ', [
@@ -342,7 +333,7 @@ $f = Yii::$app->formatter;
 <?php endforeach ?>
     </p>
 <?php endif // have $stat ?>
-<?php if ($user->mainWeapon) : ?>
+<?php if ($user->mainWeapon !== null) : ?>
     <div class="miniinfo-databox">
       <?= Html::encode(Yii::t('app-user-mini-info', 'Favorite Weapon')) . ":\n" ?>
       <?= Html::encode(Yii::t('app-weapon', $user->mainWeapon->name)) ?><br>
@@ -350,7 +341,7 @@ $f = Yii::$app->formatter;
     </div>
 <?php endif ?>
     <div class="miniinfo-databox">
-<?php if ($user->twitter) : ?>
+<?php if (!TypeHelper::isBlank($user->twitter)) : ?>
 <?php TwitterWebIntentsAsset::register($this) ?>
       <div>
         <?= Icon::twitter() . "\n" ?>
@@ -361,7 +352,7 @@ $f = Yii::$app->formatter;
         ) . "\n" ?>
       </div>
 <?php endif ?>
-<?php if ($user->sw_friend_code) : ?>
+<?php if (!TypeHelper::isBlank($user->sw_friend_code)) : ?>
       <div>
         <span class="fa"></span>
         <span style="white-space:nowrap"><?= implode('-', [

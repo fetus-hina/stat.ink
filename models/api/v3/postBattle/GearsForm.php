@@ -13,6 +13,7 @@ use LogicException;
 use Override;
 use Yii;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function is_array;
 
@@ -42,7 +43,7 @@ final class GearsForm extends Model
             return;
         }
 
-        $data = $this->$attribute;
+        $data = ArrayHelper::getValue($this, $attribute);
         if ($data === null || $data === '') {
             return;
         }

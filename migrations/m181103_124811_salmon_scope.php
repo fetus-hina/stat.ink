@@ -21,6 +21,8 @@ final class m181103_124811_salmon_scope extends Migration
             'splatscope',
             'liter4k_scope',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -30,5 +32,7 @@ final class m181103_124811_salmon_scope extends Migration
             'splatscope',
             'liter4k_scope',
         ]);
+
+        return true;
     }
 }

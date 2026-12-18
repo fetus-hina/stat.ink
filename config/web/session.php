@@ -18,6 +18,7 @@ return [
         'sameSite' => Cookie::SAME_SITE_LAX,
         'secure' => (bool)preg_match(
             '/(?:^|\.)stat\.ink$/i',
+            // The config is read before the request component exists
             $_SERVER['HTTP_HOST'] ?? '',
         ),
     ],

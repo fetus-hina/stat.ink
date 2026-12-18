@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\assets\TableResponsiveForceAsset;
-use app\components\helpers\TypeHelper;
 use app\components\widgets\ApiInfoName;
 use app\components\widgets\Icon;
 use app\models\Language;
@@ -112,14 +111,16 @@ $launch = new DateTimeImmutable('2022-09-09T00:00:00+00:00');
                 ? Html::encode(Yii::t('app-api-info', 'Launch'))
                 : Html::encode($fmt->asDate($stage->release_at, 'medium')),
               [
-                'datetime' => gmdate(DateTime::ATOM, TypeHelper::int(strtotime($stage->release_at))),
+                'datetime' => new DateTimeImmutable($stage->release_at)
+                  ->setTimezone(new DateTimeZone('Etc/UTC'))
+                  ->format(DateTimeInterface::ATOM),
               ],
             ),
           [
             'data' => [
               'sort-value' => $stage->release_at === null
                 ? '-1'
-                : (string)strtotime($stage->release_at),
+                : (string)new DateTimeImmutable($stage->release_at)->getTimestamp(),
             ],
           ],
         ) . "\n" ?>

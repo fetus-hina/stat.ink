@@ -15,11 +15,12 @@ use Override;
 use Throwable;
 use Yii;
 use app\components\GeoIP;
+use app\components\helpers\TypeHelper;
 use statink\yii2\jdenticon\Jdenticon;
 use yii\base\Widget;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
-use function array_filter;
 use function array_map;
 use function hash;
 use function implode;
@@ -80,7 +81,7 @@ final class LocationColumnWidget extends Widget
     {
         return hash(
             'sha256',
-            $this->remoteAddrMasked
+            !TypeHelper::isBlank($this->remoteAddrMasked)
                 ? $this->remoteAddrMasked
                 : $this->remoteAddr ?? '',
         );
@@ -92,7 +93,7 @@ final class LocationColumnWidget extends Widget
             'div',
             implode('', array_map(
                 static fn (string $html): string => Html::tag('div', $html),
-                array_filter([
+                ArrayHelper::withoutBlanks([
                     $this->renderLocation(),
                     $this->renderIpAddress(),
                 ]),
@@ -107,17 +108,17 @@ final class LocationColumnWidget extends Widget
 
     protected function renderLocation(): ?string
     {
-        if (!$this->remoteAddr) {
+        if (TypeHelper::isBlank($this->remoteAddr)) {
             return null;
         }
 
         try {
             $city = $this->getCityInfo();
-            if (!$city) {
+            if ($city === null) {
                 return null;
             }
 
-            return implode(' ', array_filter([
+            return implode(' ', ArrayHelper::withoutBlanks([
                 $this->renderLocationText($city),
                 $this->renderLocationIcon($city),
             ]));
@@ -129,7 +130,7 @@ final class LocationColumnWidget extends Widget
     protected function renderLocationText(City $city): string
     {
         $get = function (?AbstractNamedRecord $obj): ?string {
-            if (!$obj) {
+            if ($obj === null) {
                 return null;
             }
 
@@ -137,7 +138,7 @@ final class LocationColumnWidget extends Widget
             return $obj->names[$lang] ?? $obj->name;
         };
 
-        return Html::encode(implode(', ', array_filter([
+        return Html::encode(implode(', ', ArrayHelper::withoutBlanks([
             $get($city->city),
             $get($city->mostSpecificSubdivision),
             $get($city->country),
@@ -156,11 +157,11 @@ final class LocationColumnWidget extends Widget
 
     protected function renderIpAddress(): ?string
     {
-        if (!$this->remoteAddr) {
+        if (TypeHelper::isBlank($this->remoteAddr)) {
             return null;
         }
 
-        if ($this->remoteHost) {
+        if (!TypeHelper::isBlank($this->remoteHost)) {
             return Html::tag(
                 'span',
                 $this->remoteHost |> strtolower(...) |> Html::encode(...),
@@ -168,7 +169,7 @@ final class LocationColumnWidget extends Widget
             );
         }
 
-        if (str_contains($this->remoteAddr, ':') && $this->remoteAddrMasked) {
+        if (str_contains($this->remoteAddr, ':') && !TypeHelper::isBlank($this->remoteAddrMasked)) {
             return Html::tag(
                 'span',
                 $this->remoteAddrMasked |> strtolower(...) |> Html::encode(...),

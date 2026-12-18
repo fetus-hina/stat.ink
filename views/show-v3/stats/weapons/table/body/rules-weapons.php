@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\WinKdStats;
 use app\models\Rule3;
 use app\models\User;
 use app\models\Weapon3;
@@ -18,7 +19,7 @@ use yii\web\View;
  * @var View $this
  * @var array<string, Weapon3> $weapons
  * @var array<string, Rule3> $rules
- * @var array<string, array<string, array<string, mixed>>> $stats
+ * @var array<string, array<string, WinKdStats>> $stats
  */
 
 // Empty statement on purpose: without it, PHPStan attaches the @var block above
@@ -27,7 +28,7 @@ use yii\web\View;
 
 foreach ($weapons as $weaponKey => $weapon) {
   $weaponStats = $stats[$weaponKey] ?? null;
-  if (!$weaponStats) {
+  if (($weaponStats ?? []) === []) {
     continue;
   }
 

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Map3;
 use yii\helpers\ArrayHelper;
@@ -48,11 +49,11 @@ use yii\web\View;
 <?php } ?>
 <?php foreach ($tricolorStats as $row) { ?>
       <?= $this->render('table-attacker/row', [
-        'label' => Yii::t('app-map3', $stages[$row['map_id']]->name ?? '')
-          ?: sprintf('(#%d)', $row['map_id']),
-        'shortLabel' => Yii::t('app-map3', $stages[$row['map_id']]->short_name ?? '')
-          ?: Yii::t('app-map3', $stages[$row['map_id']]->name ?? '')
-          ?: sprintf('(#%d)', $row['map_id']),
+        'label' => TypeHelper::nonEmptyStringOrNull(Yii::t('app-map3', $stages[$row['map_id']]->name ?? ''))
+          ?? sprintf('(#%d)', $row['map_id']),
+        'shortLabel' => TypeHelper::nonEmptyStringOrNull(Yii::t('app-map3', $stages[$row['map_id']]->short_name ?? ''))
+          ?? TypeHelper::nonEmptyStringOrNull(Yii::t('app-map3', $stages[$row['map_id']]->name ?? ''))
+          ?? sprintf('(#%d)', $row['map_id']),
         'battles' => (int)$row['battles'],
         'wins' => (int)$row['attacker_wins'],
       ]) . "\n" ?>

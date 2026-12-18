@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\salmon3\MapTideStats;
 use app\components\widgets\Icon;
 use app\models\SalmonWaterLevel2;
 use yii\helpers\Html;
@@ -14,7 +15,7 @@ use yii\web\View;
 
 /**
  * @var View $this
- * @var SalmonMapTide3 $info
+ * @var MapTideStats $info
  * @var array<int, SalmonWaterLevel2> $tides
  */
 
@@ -43,9 +44,9 @@ use yii\web\View;
       <?= Html::tag(
         'td',
         Html::encode(
-          isset($info['tides'][$tideId]) && isset($info['clears'][$tideId]) && $info['tides'][$tideId] > 0
-            ? Yii::$app->formatter->asPercent($info['clears'][$tideId] / $info['tides'][$tideId], 2)
-            : '',
+          ($rate = $info->tideClearRate($tideId)) === null
+            ? ''
+            : Yii::$app->formatter->asPercent($rate, 2),
         ),
         ['class' => 'text-center'],
       ) . "\n" ?>
@@ -63,9 +64,9 @@ use yii\web\View;
       <?= Html::tag(
         'td',
         Html::encode(
-          $info['total'] > 0
-            ? Yii::$app->formatter->asPercent($info['clear'] / $info['total'], 2)
-            : '',
+          ($rate = $info->clearRate()) === null
+            ? ''
+            : Yii::$app->formatter->asPercent($rate, 2),
         ),
         ['class' => 'text-center'],
       ) . "\n" ?>

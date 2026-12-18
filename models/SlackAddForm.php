@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\components\helpers\db\Now;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function implode;
 use function is_string;
@@ -74,11 +75,11 @@ final class SlackAddForm extends Model
                 'pattern' => '/^[a-zA-Z0-9._-]{1,21}$/',
             ],
             [['icon'], 'match', 'pattern' => '/^:[a-zA-Z0-9+._-]+:$/',
-                'when' => static fn (self $model): bool => is_string($model->icon) && !str_contains($model->icon, '//'),
+                'when' => static fn (self $model): bool => is_string($model->icon) && !Slack::isIconUrl($model->icon),
                 'whenClient' => '()=>!$("#slackaddform-icon").val().includes("//")',
             ],
             [['icon'], 'url',
-                'when' => static fn (self $model): bool => is_string($model->icon) && str_contains($model->icon, '//'),
+                'when' => static fn (self $model): bool => is_string($model->icon) && Slack::isIconUrl($model->icon),
                 'whenClient' => '()=>$("#slackaddform-icon").val().includes("//")',
             ],
             [['channel'], 'match',
@@ -119,7 +120,7 @@ final class SlackAddForm extends Model
     public function validateWebhookUrl(string $attr, mixed $params): void
     {
         // The url validator above has reported a value other than a string
-        $url = $this->$attr;
+        $url = ArrayHelper::getValue($this, $attr);
         if ($this->hasErrors($attr) || !is_string($url)) {
             return;
         }
@@ -148,7 +149,7 @@ final class SlackAddForm extends Model
         ];
 
         foreach ($okUrls as $regex) {
-            if (preg_match($regex, $url)) {
+            if (preg_match($regex, $url) === 1) {
                 return;
             }
         }

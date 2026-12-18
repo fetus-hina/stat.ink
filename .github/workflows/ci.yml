@@ -4,7 +4,10 @@ name: CI
   - pull_request
 env:
   UTILITY_PHP_VERSION: '8.5'
-  NODE_VERSION: '24'
+  # The setupCloudflare job downloads the IP ranges of Cloudflare once, and the other jobs restore
+  # them from the cache instead of downloading them at the same time
+  UPDATE_CLOUDFLARE_IP_RANGES: 'no'
+  NODE_VERSION: '26'
 jobs:
   ciDoesNotSkip:
     name: 'Check Whether to Skip CI'
@@ -70,7 +73,7 @@ jobs:
       -
         uses: actions/checkout@v7
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             vendor
@@ -100,7 +103,7 @@ jobs:
       -
         uses: actions/checkout@v7
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             vendor
@@ -127,7 +130,7 @@ jobs:
       -
         uses: actions/checkout@v7
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             vendor
@@ -176,7 +179,7 @@ jobs:
       -
         uses: actions/checkout@v7
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             node_modules
@@ -200,7 +203,7 @@ jobs:
       -
         uses: actions/checkout@v7
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             node_modules
@@ -244,10 +247,79 @@ jobs:
           rm -rf vendor
           make composer.phar
           make vendor
+  setupCloudflare:
+    name: 'Setup Cloudflare IP ranges'
+    runs-on: ubuntu-26.04
+    needs:
+      - ciDoesNotSkip
+      - setupComposer
+    if: "!contains(github.event.head_commit.message, '[no php]')"
+    outputs:
+      cache-key: '${{ steps.result.outputs.cache-key }}'
+    steps:
+      -
+        uses: actions/checkout@v7
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            vendor
+            ~/.cache/composer/files
+          key: "composer-${{ hashFiles('composer.lock') }}"
+      -
+        name: 'Set PHP environment (PHP ${{ env.UTILITY_PHP_VERSION }})'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '${{ env.UTILITY_PHP_VERSION }}'
+          extensions: :php-psr
+      -
+        # The ranges rarely change, so they are downloaded once a day
+        name: 'Decide the cache key'
+        id: key
+        run: 'echo "key=cloudflare-ip-ranges-$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"'
+      -
+        id: restore
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ steps.key.outputs.key }}'
+          restore-keys: cloudflare-ip-ranges-
+      -
+        name: 'Download the IP ranges'
+        id: download
+        if: "steps.restore.outputs.cache-hit != 'true'"
+        continue-on-error: true
+        run: 'make config/cloudflare/ip_ranges.php UPDATE_CLOUDFLARE_IP_RANGES=yes'
+      -
+        if: "steps.download.outcome == 'success'"
+        uses: actions/cache/save@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ steps.key.outputs.key }}'
+      -
+        # When the download fails, the ranges of an earlier day are used, if the cache has them
+        name: 'Decide the cache to use'
+        id: result
+        env:
+          CACHE_HIT: '${{ steps.restore.outputs.cache-hit }}'
+          DOWNLOAD: '${{ steps.download.outcome }}'
+          KEY: '${{ steps.key.outputs.key }}'
+          MATCHED_KEY: '${{ steps.restore.outputs.cache-matched-key }}'
+        run: |
+          if [ "$CACHE_HIT" = 'true' ] || [ "$DOWNLOAD" = 'success' ]; then
+            echo "cache-key=$KEY" >> "$GITHUB_OUTPUT"
+          elif [ -n "$MATCHED_KEY" ]; then
+            echo "::warning::Could not download the IP ranges of Cloudflare; using the cache $MATCHED_KEY"
+            echo "cache-key=$MATCHED_KEY" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Could not download the IP ranges of Cloudflare, and no cache has them"
+            exit 1
+          fi
   licenseCheck:
     name: 'Check license'
     needs:
       - ciDoesNotSkip
+      - setupCloudflare
       - setupComposer
       - setupNPM
     runs-on: ubuntu-26.04
@@ -260,19 +332,25 @@ jobs:
       -
         uses: actions/checkout@v7
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             vendor
             ~/.cache/composer/files
           key: "composer-${{ hashFiles('composer.lock') }}"
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             node_modules
             ~/.npm
           key: "npm-2-${{ hashFiles('package-lock.json') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ needs.setupCloudflare.outputs.cache-key }}'
+          fail-on-cache-miss: true
       -
         name: 'Set PHP environment (PHP ${{ env.UTILITY_PHP_VERSION }})'
         uses: shivammathur/setup-php@v2
@@ -294,6 +372,7 @@ jobs:
     name: 'Check translation catalogs'
     needs:
       - ciDoesNotSkip
+      - setupCloudflare
       - setupComposer
       - setupNPM
     runs-on: ubuntu-26.04
@@ -306,19 +385,25 @@ jobs:
       -
         uses: actions/checkout@v7
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             vendor
             ~/.cache/composer/files
           key: "composer-${{ hashFiles('composer.lock') }}"
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             node_modules
             ~/.npm
           key: "npm-2-${{ hashFiles('package-lock.json') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ needs.setupCloudflare.outputs.cache-key }}'
+          fail-on-cache-miss: true
       -
         name: 'Set PHP environment (PHP ${{ env.UTILITY_PHP_VERSION }})'
         uses: shivammathur/setup-php@v2
@@ -340,6 +425,7 @@ jobs:
     name: 'Audit Packages'
     needs:
       - ciDoesNotSkip
+      - setupCloudflare
       - setupComposer
       - setupNPM
     runs-on: ubuntu-26.04
@@ -352,19 +438,25 @@ jobs:
       -
         uses: actions/checkout@v7
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             vendor
             ~/.cache/composer/files
           key: "composer-${{ hashFiles('composer.lock') }}"
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             node_modules
             ~/.npm
           key: "npm-2-${{ hashFiles('package-lock.json') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ needs.setupCloudflare.outputs.cache-key }}'
+          fail-on-cache-miss: true
       -
         name: 'Set PHP environment (PHP ${{ env.UTILITY_PHP_VERSION }})'
         uses: shivammathur/setup-php@v2
@@ -383,10 +475,11 @@ jobs:
         name: 'Check packages'
         run: './yii audit/audit'
   phpUnit:
-    name: 'Build & Test (PHP ${{ matrix.php.version }}, PgSQL ${{ matrix.pgsql.version }})'
+    name: 'Build & Unit Test (PHP ${{ matrix.php.version }}, PgSQL ${{ matrix.pgsql.version }})'
     needs:
       - ciDoesNotSkip
       - phpSyntaxCheck
+      - setupCloudflare
       - setupComposer
       - setupNPM
     if: "!contains(github.event.head_commit.message, '[no php]')"
@@ -437,19 +530,25 @@ jobs:
       -
         uses: actions/checkout@v7
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             vendor
             ~/.cache/composer/files
           key: "composer-${{ hashFiles('composer.lock') }}"
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             node_modules
             ~/.npm
           key: "npm-2-${{ hashFiles('package-lock.json') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ needs.setupCloudflare.outputs.cache-key }}'
+          fail-on-cache-miss: true
       -
         name: 'Set PHP environment (PHP ${{ matrix.php.version }})'
         uses: shivammathur/setup-php@v2
@@ -468,8 +567,187 @@ jobs:
         name: 'Reset DB config'
         run: './yii secret/db localhost statink'
       -
+        # The database of this job is for the tests only, so the tests use it
+        name: 'Set test DB config'
+        run: './yii secret/test-db localhost statink statink'
+      -
+        name: 'Migrate test DB'
+        run: 'make migrate-test-db'
+      -
+        name: 'Run unit tests'
+        run: 'make test-unit'
+  apiTest:
+    name: 'API Test (PHP ${{ matrix.php.version }}, PgSQL ${{ matrix.pgsql.version }})'
+    needs:
+      - ciDoesNotSkip
+      - phpSyntaxCheck
+      - setupCloudflare
+      - setupComposer
+      - setupNPM
+    if: "!contains(github.event.head_commit.message, '[no php]')"
+    continue-on-error: '${{ matrix.php.experimental || matrix.pgsql.experimental }}'
+    strategy:
+      # The API tests run on the versions of the production only; add the other versions here
+      # to test them in parallel
+      matrix:
+        php:
+          -
+            version: '8.5'
+            experimental: false
+        pgsql:
+          -
+            version: '18'
+            experimental: false
+            image: '18'
+    services:
+      postgres:
+        image: 'postgres:${{ matrix.pgsql.image }}'
+        ports:
+          - '5432:5432'
+        env:
+          POSTGRES_USER: statink
+          POSTGRES_PASSWORD: statink
+          POSTGRES_DB: statink
+          POSTGRES_INITDB_ARGS: '-E UTF-8 --locale=en_US.UTF8 -k'
+        options: '--health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5'
+    runs-on: ubuntu-26.04
+    steps:
+      -
+        # The API converts the images of the battles into JPEG with these
+        name: 'Install packages'
+        run: |
+          sudo apt update -y
+          sudo apt install -y imagemagick jpegoptim
+      -
+        uses: actions/checkout@v7
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            vendor
+            ~/.cache/composer/files
+          key: "composer-${{ hashFiles('composer.lock') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            node_modules
+            ~/.npm
+          key: "npm-2-${{ hashFiles('package-lock.json') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ needs.setupCloudflare.outputs.cache-key }}'
+          fail-on-cache-miss: true
+      -
+        name: 'Set PHP environment (PHP ${{ matrix.php.version }})'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '${{ matrix.php.version }}'
+          # The tests post the battles in MessagePack as well as JSON
+          extensions: ':php-psr, msgpack'
+      -
+        name: 'Use node.js ${{ env.NODE_VERSION }}'
+        uses: actions/setup-node@v7
+        with:
+          node-version: '${{ env.NODE_VERSION }}'
+      -
+        # The API returns no assets, so the resources are not built
+        name: 'Basic setup the app'
+        run: 'make init-no-resource'
+      -
+        name: 'Reset DB config'
+        run: './yii secret/db localhost statink'
+      -
+        # The database of this job is for the tests only, so the tests use it
+        name: 'Set test DB config'
+        run: './yii secret/test-db localhost statink statink'
+      -
+        name: 'Migrate test DB'
+        run: 'make migrate-test-db'
+      -
+        name: 'Run API tests'
+        run: 'make test-api'
+  generatedModels:
+    name: 'Check generated models'
+    needs:
+      - ciDoesNotSkip
+      - setupCloudflare
+      - setupComposer
+      - setupNPM
+    if: "!contains(github.event.head_commit.message, '[no php]')"
+    services:
+      postgres:
+        image: 'postgres:18'
+        ports:
+          - '5432:5432'
+        env:
+          POSTGRES_USER: statink
+          POSTGRES_PASSWORD: statink
+          POSTGRES_DB: statink
+          POSTGRES_INITDB_ARGS: '-E UTF-8 --locale=en_US.UTF8 -k'
+        options: '--health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5'
+    runs-on: ubuntu-26.04
+    steps:
+      -
+        name: 'Install packages'
+        run: |
+          sudo apt update -y
+          sudo apt install -y jpegoptim libxml2-utils optipng
+      -
+        uses: actions/checkout@v7
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            vendor
+            ~/.cache/composer/files
+          key: "composer-${{ hashFiles('composer.lock') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            node_modules
+            ~/.npm
+          key: "npm-2-${{ hashFiles('package-lock.json') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ needs.setupCloudflare.outputs.cache-key }}'
+          fail-on-cache-miss: true
+      -
+        name: 'Set PHP environment (PHP ${{ env.UTILITY_PHP_VERSION }})'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '${{ env.UTILITY_PHP_VERSION }}'
+          extensions: :php-psr
+      -
+        name: 'Use node.js ${{ env.NODE_VERSION }}'
+        uses: actions/setup-node@v7
+        with:
+          node-version: '${{ env.NODE_VERSION }}'
+      -
+        name: 'Basic setup the app'
+        run: 'make init-no-resource'
+      -
+        name: 'Reset DB config'
+        run: './yii secret/db localhost statink'
+      -
         name: 'Migrate DB'
         run: 'make migrate-db'
       -
-        name: 'Run Unit test'
-        run: 'make test'
+        name: 'Generate the models'
+        run: 'bash models.sh'
+      -
+        name: 'Check that the models are the generated ones'
+        # The copyright years come from the history and the current year, not from the database
+        run: |
+          git diff --exit-code -I '^ \* @copyright ' -- models
+          untracked="$(git ls-files --others --exclude-standard -- models)"
+          if [ -n "$untracked" ]; then
+            echo "The models of the tables that have no model in the repository:"
+            echo "$untracked"
+            exit 1
+          fi

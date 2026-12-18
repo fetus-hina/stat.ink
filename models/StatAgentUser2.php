@@ -11,13 +11,15 @@ namespace app\models;
 
 use Override;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "stat_agent_user2".
  *
  * @property int $id
  * @property string $agent
- * @property string $date
+ * @property-read string $date
+ * @property-write string|ExpressionInterface $date
  * @property int $battle_count
  * @property int $user_count
  */
@@ -29,27 +31,19 @@ final class StatAgentUser2 extends ActiveRecord
         return 'stat_agent_user2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
-            [['id', 'agent', 'date', 'battle_count', 'user_count'], 'required'],
-            [['id', 'battle_count', 'user_count'], 'integer'],
+            [['agent', 'date', 'battle_count', 'user_count'], 'required'],
             [['date'], 'safe'],
+            [['battle_count', 'user_count'], 'default', 'value' => null],
+            [['battle_count', 'user_count'], 'integer'],
             [['agent'], 'string', 'max' => 64],
-            [['agent', 'date'], 'unique',
-                'targetAttribute' => ['agent', 'date'],
-                'message' => 'The combination of Agent and Date has already been taken.',
-            ],
+            [['agent', 'date'], 'unique', 'targetAttribute' => ['agent', 'date']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

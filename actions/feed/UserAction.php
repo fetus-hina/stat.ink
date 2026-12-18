@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\actions\feed;
 
 use DateTimeImmutable;
-use DateTimeZone;
 use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version;
 use Override;
@@ -29,8 +28,9 @@ use yii\helpers\Url;
 
 use function implode;
 use function sprintf;
-use function strtotime;
 use function vsprintf;
+
+use const SORT_DESC;
 
 final class UserAction extends Action
 {
@@ -43,7 +43,7 @@ final class UserAction extends Action
     }
 
     /**
-     * @return array{error: mixed}|string
+     * @return array{error: array<string, string[]>|string}|string
      */
     public function run(): array|string
     {
@@ -68,16 +68,14 @@ final class UserAction extends Action
 
         $resp->format = 'raw';
 
-        if (!$user = User::findOne(['screen_name' => $model->screen_name])) {
+        if (($user = User::findOne(['screen_name' => $model->screen_name])) === null) {
             $resp->format = 'json';
             $resp->statusCode = 500;
             $resp->statusText = 'Internal Server Error';
             return ['error' => 'something happend'];
         }
 
-        $now = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $now = DateTimeHelper::utcNow();
 
         $feed = new FeedWriter();
         $feed->setGenerator(
@@ -144,8 +142,8 @@ final class UserAction extends Action
         );
         $feed->setLanguage($lang);
         $feed->setEncoding('UTF-8');
-        $feed->setDateModified((int)$now->getTimestamp());
-        $feed->setLastBuildDate((int)$now->getTimestamp());
+        $feed->setDateModified($now->getTimestamp());
+        $feed->setLastBuildDate($now->getTimestamp());
         $feed->setBaseUrl(Url::home(true));
 
         //FIXME
@@ -175,6 +173,7 @@ final class UserAction extends Action
                 'rankAfter',
             ])
             ->andWhere(['user_id' => $user->id])
+            ->orderBy(['{{battle}}.[[id]]' => SORT_DESC])
             ->limit(50)
             ->all();
         foreach ($battles as $battle) {
@@ -183,7 +182,7 @@ final class UserAction extends Action
                 'name' => $user->name,
                 'uri' => Url::to(['show/user', 'screen_name' => $user->screen_name], true),
             ]);
-            $at = TypeHelper::int(strtotime($battle->at));
+            $at = new DateTimeImmutable($battle->at)->getTimestamp();
             $entry->setDateCreated($at);
             $entry->setDateModified($at);
             $entry->setId(
@@ -206,8 +205,8 @@ final class UserAction extends Action
                 FeedEntryContent::title(
                     sprintf(
                         '%s / %s / %s - %s (#%d)',
-                        $battle->rule ? Yii::t('app-rule', $battle->rule->name, [], $lang) : '???',
-                        $battle->map ? Yii::t('app-map', $battle->map->name, [], $lang) : '???',
+                        $battle->rule !== null ? Yii::t('app-rule', $battle->rule->name, [], $lang) : '???',
+                        $battle->map !== null ? Yii::t('app-map', $battle->map->name, [], $lang) : '???',
                         $battle->is_win !== null
                             ? Yii::t('app-results', $battle->is_win ? 'Won' : 'Lost', [], $lang)
                             : '???',
@@ -235,12 +234,12 @@ final class UserAction extends Action
         $html = '';
         // The img tags are written by hand: Html::img() omits the slash of the void element, and
         // the Atom renderer of laminas-feed loads the content as XML (unless ext-tidy is loaded)
-        if ($battle->battleImageResult || $battle->battleImageJudge) {
+        if ($battle->battleImageResult !== null || $battle->battleImageJudge !== null) {
             $html .= '<p>';
-            if ($battle->battleImageResult) {
+            if ($battle->battleImageResult !== null) {
                 $html .= sprintf('<img src="%s" />', Html::encode($battle->battleImageResult->url));
             }
-            if ($battle->battleImageJudge) {
+            if ($battle->battleImageJudge !== null) {
                 $html .= sprintf('<img src="%s" />', Html::encode($battle->battleImageJudge->url));
             }
             $html .= '</p>';
@@ -256,31 +255,31 @@ final class UserAction extends Action
                 Yii::t($category, $value, [], $lang),
             );
         };
-        if ($battle->lobby) {
+        if ($battle->lobby !== null) {
             $addTranslatedItem('Lobby', $battle->lobby->name, 'app-rule');
         }
-        if ($battle->rule) {
+        if ($battle->rule !== null) {
             $addTranslatedItem('Mode', $battle->rule->name, 'app-rule');
         }
-        if ($battle->map) {
+        if ($battle->map !== null) {
             $addTranslatedItem('Stage', $battle->map->name, 'app-map');
         }
-        if ($battle->weapon) {
+        if ($battle->weapon !== null) {
             $addTranslatedItem('Weapon', $battle->weapon->name, 'app-weapon');
         }
-        if ($battle->rank || $battle->rankAfter) {
+        if ($battle->rank !== null || $battle->rankAfter !== null) {
             $addItem(
                 Yii::t('app', 'Rank', [], $lang),
                 sprintf(
                     '%s → %s',
-                    $battle->rank
+                    $battle->rank !== null
                         ? sprintf(
                             '%s %s',
                             Yii::t('app-rank', $battle->rank->name, [], $lang),
                             $battle->rank_exp ?? '',
                         )
                         : '???',
-                    $battle->rankAfter
+                    $battle->rankAfter !== null
                         ? sprintf(
                             '%s %s',
                             Yii::t('app-rank', $battle->rankAfter->name, [], $lang),
@@ -290,7 +289,7 @@ final class UserAction extends Action
                 ),
             );
         }
-        if ($battle->level) {
+        if ($battle->level !== null) {
             $addItem(Yii::t('app', 'Level', [], $lang), (string)$battle->level);
         }
         if ($battle->is_win !== null) {
@@ -316,9 +315,9 @@ final class UserAction extends Action
                     : sprintf('%.2f', $battle->kill_ratio),
             );
         }
-        if ($dl) {
+        if ($dl !== []) {
             $html .= '<dl>' . implode('', $dl) . '</dl>';
         }
-        return $html ? $html : '<p>Splatlog</p>';
+        return $html !== '' ? $html : '<p>Splatlog</p>';
     }
 }

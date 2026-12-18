@@ -11,12 +11,14 @@ namespace app\models;
 
 use Override;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "ikalog_requirement".
  *
  * @property int $id
- * @property string $from
+ * @property-read string $from
+ * @property-write string|ExpressionInterface $from
  * @property string $version_date
  */
 final class IkalogRequirement extends ActiveRecord
@@ -27,9 +29,6 @@ final class IkalogRequirement extends ActiveRecord
         return 'ikalog_requirement';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -40,9 +39,6 @@ final class IkalogRequirement extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

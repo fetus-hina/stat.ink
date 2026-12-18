@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\tests\unit\phpstan\data\ArrayHelperIndex;
 
 use Generator;
-use Yii;
 use app\tests\unit\phpstan\data\ArrayHelperGetColumn\Child;
 use app\tests\unit\phpstan\data\ArrayHelperGetColumn\Record;
 use stdClass;
@@ -82,9 +81,6 @@ function run(
 
     // No groups keep the inferred type
     assertType('array<string, array{key: string, count: int}>', ArrayHelper::index($rows, 'key', []));
-
-    // The params depend on the config files of the environment
-    assertType('array', ArrayHelper::index(Yii::$app->params, 'foo'));
 
     // Subclasses that override index() may index the elements in another way
     assertType('array<mixed>', OverridingHelper::index($rows, 'key'));

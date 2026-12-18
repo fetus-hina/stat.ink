@@ -9,10 +9,11 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
-use Exception;
+use NoDiscard;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\enums\LeptonMode;
 
 use function chmod;
 use function dirname;
@@ -68,19 +69,19 @@ final class ImageConverter
         if (!is_array($blackoutPosList)) {
             $blackoutPosList = [];
         }
-        if (!$tmpName = self::convertImpl($binary, $blackoutPosList)) {
+        if (($tmpName = self::convertImpl($binary, $blackoutPosList)) === false) {
             return false;
         }
-        $leptonMode = Yii::$app->params['lepton']['mode'] ?? 'none';
+        $leptonMode = AppParams::leptonMode();
         if (!self::copyJpeg($tmpName->get(), $outPathJpeg)) {
             if (file_exists($outPathJpeg)) {
                 unlink($outPathJpeg);
             }
             return false;
         }
-        if ($leptonMode === 'both' || $leptonMode === 'only') {
+        if ($leptonMode === LeptonMode::Both || $leptonMode === LeptonMode::Only) {
             if (self::copyLepton($outPathJpeg)) {
-                if ($leptonMode === 'only') {
+                if ($leptonMode === LeptonMode::Only) {
                     if (file_exists($outPathJpeg)) {
                         unlink($outPathJpeg);
                     }
@@ -90,7 +91,7 @@ final class ImageConverter
         if ($outPathArchivePng !== null) {
             // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
             $in = @imagecreatefromstring($binary);
-            if ($in) {
+            if ($in !== false) {
                 self::mkdir(dirname($outPathArchivePng));
                 imagepng($in, $outPathArchivePng, 3, PNG_NO_FILTER);
             }
@@ -102,18 +103,19 @@ final class ImageConverter
      * @param array<int> $blackoutPosList
      * @return Resource<string>|false
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     protected static function convertImpl(string $binary, array $blackoutPosList): Resource|false
     {
         try {
             // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
             $in = @imagecreatefromstring($binary);
-            if (!$in) {
-                throw new Exception();
+            if ($in === false) {
+                return false;
             }
             $inW = imagesx($in);
             $inH = imagesy($in);
             if ($inW < 100 || $inH < 100) {
-                throw new Exception();
+                return false;
             }
 
             if ($inW > self::OUT_WIDTH || $inH > self::OUT_HEIGHT) {
@@ -132,7 +134,7 @@ final class ImageConverter
             $cpY = (int)round($canvasH / 2 - $cpH / 2);
             $out = imagecreatetruecolor($canvasW, $canvasH);
             if (!$out) {
-                throw new Exception();
+                return false;
             }
             imagealphablending($out, false);
             imagefill($out, 0, 0, 0xffffff);
@@ -150,9 +152,9 @@ final class ImageConverter
                 $inH,
             );
             unset($in);
-            if ($blackoutPosList) {
+            if ($blackoutPosList !== []) {
                 for ($i = 0; $i < 8; ++$i) {
-                    if (!in_array($i + 1, $blackoutPosList)) {
+                    if (!in_array($i + 1, $blackoutPosList, true)) {
                         continue;
                     }
 
@@ -175,6 +177,7 @@ final class ImageConverter
             imagepng($out, $tmpPath, 9, PNG_ALL_FILTERS);
             return $tmpName;
         } catch (Throwable $e) {
+            Yii::warning($e, __METHOD__);
         }
         return false;
     }
@@ -209,8 +212,8 @@ final class ImageConverter
 
     protected static function copyLepton(string $jpegPath): bool
     {
-        $binPath = TypeHelper::stringOrEmpty(Yii::$app->params['lepton']['bin'] ?? null);
-        if (!$binPath || !file_exists($binPath) || !is_executable($binPath)) {
+        $binPath = AppParams::leptonBin();
+        if ($binPath === null || !file_exists($binPath) || !is_executable($binPath)) {
             return false;
         }
 

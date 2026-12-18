@@ -35,7 +35,7 @@ final class BukichiCup3Action extends Action
                     ->limit(1)
                     ->cache(86400)
                     ->one($db);
-                if (!$event) {
+                if ($event === null) {
                     throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
                 }
 
@@ -46,7 +46,7 @@ final class BukichiCup3Action extends Action
                     ->limit(1)
                     ->cache(3600)
                     ->one($db);
-                if (!$eventSchedule) {
+                if ($eventSchedule === null) {
                     throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
                 }
 

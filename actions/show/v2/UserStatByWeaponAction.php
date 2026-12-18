@@ -34,12 +34,12 @@ final class UserStatByWeaponAction extends ViewAction
         $user = User::findOne([
             'screen_name' => $request->get('screen_name'),
         ]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 
         $filter = new Battle2FilterForm();
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->screen_name = $user->screen_name;
         $filter->validate();
 

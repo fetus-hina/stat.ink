@@ -10,14 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Throwable;
-use Yii;
-use app\components\helpers\CriticalSection;
+use app\models\traits\TeamNickname2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-
-use function mb_substr;
-use function trim;
 
 /**
  * This is the model class for table "team_nickname2".
@@ -30,41 +25,7 @@ use function trim;
  */
 final class TeamNickname2 extends ActiveRecord
 {
-    public static function findOrCreate(string $name): ?self
-    {
-        $name = mb_substr(trim($name), 0, 128, 'UTF-8');
-
-        if ($model = static::findOne(['name' => $name])) {
-            return $model;
-        }
-
-        try {
-            $lock = Yii::createObject([
-                'class' => CriticalSection::class,
-                'name' => self::class,
-                'timeout' => 0,
-                'mutex' => Yii::$app->pgMutex,
-            ])->enter();
-            try {
-                if ($model = static::findOne(['name' => $name])) {
-                    return $model;
-                }
-
-                $model = Yii::createObject([
-                    'class' => static::class,
-                    'name' => $name,
-                ]);
-                if ($model->save()) {
-                    return $model;
-                }
-            } finally {
-                unset($lock);
-            }
-        } catch (Throwable $e) {
-        }
-
-        return null;
-    }
+    use TeamNickname2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -72,9 +33,6 @@ final class TeamNickname2 extends ActiveRecord
         return 'team_nickname2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -85,9 +43,6 @@ final class TeamNickname2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -97,11 +52,17 @@ final class TeamNickname2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattle2s(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['my_team_nickname_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattle2s0(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['his_team_nickname_id' => 'id']);

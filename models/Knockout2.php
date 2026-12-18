@@ -38,43 +38,22 @@ final class Knockout2 extends ActiveRecord
         return 'knockout2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
-            [['rule_id', 'map_id', 'lobby_id', 'rank_id', 'battles', 'knockouts'], 'required'],
-            [['avg_game_time', 'avg_knockout_time'], 'required'],
+            [['rule_id', 'map_id', 'lobby_id', 'rank_id', 'battles', 'knockouts', 'avg_game_time', 'avg_knockout_time'], 'required'],
             [['rule_id', 'map_id', 'lobby_id', 'rank_id', 'battles', 'knockouts'], 'default', 'value' => null],
             [['rule_id', 'map_id', 'lobby_id', 'rank_id', 'battles', 'knockouts'], 'integer'],
             [['avg_game_time', 'avg_knockout_time'], 'number'],
-            [['rule_id', 'map_id', 'lobby_id', 'rank_id'], 'unique',
-                'targetAttribute' => ['rule_id', 'map_id', 'lobby_id', 'rank_id'],
-            ],
-            [['lobby_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Lobby2::class,
-                'targetAttribute' => ['lobby_id' => 'id'],
-            ],
-            [['map_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Map2::class,
-                'targetAttribute' => ['map_id' => 'id'],
-            ],
-            [['rank_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Rank2::class,
-                'targetAttribute' => ['rank_id' => 'id'],
-            ],
-            [['rule_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Rule2::class,
-                'targetAttribute' => ['rule_id' => 'id'],
-            ],
+            [['rule_id', 'map_id', 'lobby_id', 'rank_id'], 'unique', 'targetAttribute' => ['rule_id', 'map_id', 'lobby_id', 'rank_id']],
+            [['lobby_id'], 'exist', 'skipOnError' => true, 'targetClass' => Lobby2::class, 'targetAttribute' => ['lobby_id' => 'id']],
+            [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => Map2::class, 'targetAttribute' => ['map_id' => 'id']],
+            [['rank_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rank2::class, 'targetAttribute' => ['rank_id' => 'id']],
+            [['rule_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rule2::class, 'targetAttribute' => ['rule_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -90,21 +69,33 @@ final class Knockout2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Lobby2>
+     */
     public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby2::class, ['id' => 'lobby_id']);
     }
 
+    /**
+     * @return ActiveQuery<Map2>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map2::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rank2>
+     */
     public function getRank(): ActiveQuery
     {
         return $this->hasOne(Rank2::class, ['id' => 'rank_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule2>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);

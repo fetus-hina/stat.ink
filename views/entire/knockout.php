@@ -7,13 +7,14 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\knockout\KnockoutCount;
 use app\actions\entire\knockout\MapKnockouts;
 use app\assets\EntireKnockoutAsset;
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use statink\yii2\stages\spl1\Spl1Stage;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\Controller;
@@ -50,29 +51,15 @@ $this->registerCss(Html::renderCss([
   ],
 ]));
 
-$ruleTotal = static function (string $ruleKey) use ($data): ?array {
-  $b = 0;
-  $k = 0;
-  foreach ($data as $map) {
-    if ($tmp = $map->rules[$ruleKey] ?? null) {
-      $b += $tmp->battles;
-      $k += $tmp->knockouts;
-    }
-  }
-  if ($b < 1) {
-    return null;
-  }
-
-  return [
-    'battle' => $b,
-    'ko' => $k,
-  ];
-}
+$ruleTotal = static fn (string $ruleKey): KnockoutCount => KnockoutCount::sum(
+  ArrayHelper::withoutNulls(
+    array_map(static fn (MapKnockouts $map): ?KnockoutCount => $map->rules[$ruleKey] ?? null, $data),
+  ),
+);
 ?>
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <aside>
@@ -98,11 +85,11 @@ $ruleTotal = static function (string $ruleKey) use ($data): ?array {
           <th><?= $this->render('knockout/legends') ?></th>
 <?php foreach (array_keys($rules) as $ruleKey) { ?>
           <td><?php
-            if ($json = $ruleTotal($ruleKey)) {
+            if (($total = $ruleTotal($ruleKey))->battles > 0) {
               echo Html::tag('div', '', [
                 'class' => 'pie-flot-container',
                 'data' => [
-                  'json' => Json::encode($json),
+                  'json' => Json::encode($total->pieData()),
                 ],
               ]);
             }
@@ -119,14 +106,11 @@ $ruleTotal = static function (string $ruleKey) use ($data): ?array {
 <?php foreach (array_keys($rules) as $ruleKey) { ?>
           <td><?php
             $tmp = $_->rules[$ruleKey] ?? null;
-            if ($tmp && $tmp->battles > 0) {
+            if ($tmp !== null && $tmp->battles > 0) {
               echo Html::tag('div', '', [
                 'class' => 'pie-flot-container',
                 'data' => [
-                  'json' => Json::encode([
-                    'battle' => $tmp->battles,
-                    'ko' => $tmp->knockouts,
-                  ]),
+                  'json' => Json::encode($tmp->pieData()),
                 ],
               ]);
             }

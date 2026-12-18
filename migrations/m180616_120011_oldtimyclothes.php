@@ -25,11 +25,15 @@ final class m180616_120011_oldtimyclothes extends Migration
             static::name2key('Thermal Ink'),
             27106,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downGear2(static::name2key('Old-Timey Clothes'));
+
+        return true;
     }
 }

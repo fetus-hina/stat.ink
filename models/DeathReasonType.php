@@ -10,16 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
+use app\models\traits\DeathReasonTypeJsonTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_map;
-use function array_values;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "death_reason_type".
@@ -32,7 +25,7 @@ use const SORT_ASC;
  */
 final class DeathReasonType extends ActiveRecord
 {
-    use openapi\Util;
+    use DeathReasonTypeJsonTrait;
 
     #[Override]
     public static function tableName(): string
@@ -40,9 +33,6 @@ final class DeathReasonType extends ActiveRecord
         return 'death_reason_type';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -54,9 +44,6 @@ final class DeathReasonType extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -67,69 +54,11 @@ final class DeathReasonType extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<DeathReason>
+     */
     public function getDeathReasons(): ActiveQuery
     {
         return $this->hasMany(DeathReason::class, ['type_id' => 'id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app-death', $this->name),
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openApiSchema(): array
-    {
-        $values = static::find()
-            ->orderBy(['id' => SORT_ASC])
-            ->all();
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc1', 'Death reason category information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc1', 'Category'),
-                        'app-death',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'name' => static::oapiRef(openapi\Name::class),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
-    }
-
-    /**
-     * @return class-string[]
-     */
-    public static function openApiDepends(): array
-    {
-        return [
-            openapi\Name::class,
-        ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public static function openapiExample(): array
-    {
-        $models = static::find()
-            ->orderBy(['id' => SORT_ASC])
-            ->all();
-        return array_values(array_map(
-            static fn ($model): array => $model->toJsonArray(),
-            $models,
-        ));
     }
 }

@@ -38,6 +38,8 @@ final class m190719_001709_mystery_ids extends Migration
             $case,
         ]);
         $this->execute($sql);
+
+        return true;
     }
 
     #[Override]
@@ -48,6 +50,8 @@ final class m190719_001709_mystery_ids extends Migration
             ['splatnet' => null],
             ['key' => array_keys($this->getData())],
         );
+
+        return true;
     }
 
     /**

@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use yii\db\ActiveQuery;
+use app\models\traits\BattleEditHistoryTrait;
 use yii\db\ActiveRecord;
 use yii\db\ExpressionInterface;
 
@@ -22,34 +22,30 @@ use yii\db\ExpressionInterface;
  * @property string $diff
  * @property-read string|null $at
  * @property-write string|ExpressionInterface|null $at
- *
- * @property Battle|null $battle
  */
 final class BattleEditHistory extends ActiveRecord
 {
+    use BattleEditHistoryTrait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'battle_edit_history';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['at'], 'default', 'value' => null],
             [['battle_id', 'diff'], 'required'],
+            [['battle_id'], 'default', 'value' => null],
             [['battle_id'], 'integer'],
             [['diff'], 'string'],
             [['at'], 'safe'],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -59,10 +55,5 @@ final class BattleEditHistory extends ActiveRecord
             'diff' => 'Diff',
             'at' => 'At',
         ];
-    }
-
-    public function getBattle(): ActiveQuery
-    {
-        return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
 }

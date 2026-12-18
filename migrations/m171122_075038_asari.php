@@ -23,6 +23,8 @@ final class m171122_075038_asari extends Migration
             'ALTER TABLE {{user_stat2}} ' .
             'ADD COLUMN [[asari_rank_peak]] INTEGER NOT NULL DEFAULT 0',
         );
+
+        return true;
     }
 
     #[Override]
@@ -30,5 +32,7 @@ final class m171122_075038_asari extends Migration
     {
         $this->execute('ALTER TABLE {{user_stat2}} DROP COLUMN [[asari_rank_peak]]');
         $this->delete('rule2', ['key' => 'asari']);
+
+        return true;
     }
 }

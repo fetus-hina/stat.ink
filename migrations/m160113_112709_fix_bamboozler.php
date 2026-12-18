@@ -19,6 +19,8 @@ final class m160113_112709_fix_bamboozler extends Migration
             ['name' => 'Bamboozler 14 Mk I'],
             ['key' => 'bamboo14mk1'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m160113_112709_fix_bamboozler extends Migration
             ['name' => 'Bamboozler 14 MK I'],
             ['key' => 'bamboo14mk1'],
         );
+
+        return true;
     }
 }

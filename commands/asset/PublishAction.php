@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\commands\asset;
 
 use Uri\WhatWg\Url as WhatWgUrl;
+use app\components\helpers\TypeHelper;
 use yii\base\Action;
 use yii\helpers\Url;
 
@@ -27,7 +28,7 @@ final class PublishAction extends Action
     {
         $url = Url::to(['site/asset-publish'], true);
         [$host, $port] = $this->getHostAndPortFromURL($url);
-        if (!$host || !$port) {
+        if (TypeHelper::isBlank($host) || ($port ?? 0) === 0) {
             fwrite(STDERR, "Unable to detect host name/port\n");
             return 1;
         }
@@ -53,7 +54,7 @@ final class PublishAction extends Action
     {
         $parsedUrl = WhatWgUrl::parse($url);
         if (
-            $parsedUrl &&
+            $parsedUrl !== null &&
             ($parsedUrl->getScheme() === 'http' || $parsedUrl->getScheme() === 'https')
         ) {
             return [

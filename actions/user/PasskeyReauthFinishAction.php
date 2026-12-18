@@ -14,9 +14,11 @@ use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyReauth;
 use app\components\helpers\PasskeyResponse;
+use app\components\helpers\WebAuthnHelper;
 use app\enums\PasskeyPurpose;
 use app\models\PasskeyAssertionForm;
 use app\models\UserPasskey;
+use app\models\UserPasskeyUser;
 use yii\web\BadRequestHttpException;
 use yii\web\ViewAction as BaseAction;
 
@@ -35,7 +37,7 @@ final class PasskeyReauthFinishAction extends BaseAction
     public function run(): array
     {
         $ident = Yii::$app->user->getIdentity();
-        if (!$ident) {
+        if ($ident === null) {
             throw new BadRequestHttpException('Bad Request');
         }
 
@@ -46,7 +48,7 @@ final class PasskeyReauthFinishAction extends BaseAction
 
         // The challenge is single-use; take it before anything can fail
         $challenge = PasskeyChallengeStore::take(PasskeyPurpose::Reauth, (int)$ident->id);
-        if (!$challenge) {
+        if ($challenge === null) {
             return PasskeyResponse::failure('no_challenge');
         }
 
@@ -62,11 +64,21 @@ final class PasskeyReauthFinishAction extends BaseAction
             'credential_id' => $form->credential_id,
             'user_id' => $ident->id,
         ]);
-        if (!$passkey) {
+        if ($passkey === null) {
             return PasskeyResponse::failure('unknown_credential');
         }
 
-        if (!$form->verify($passkey, $challenge->challenge)) {
+        $passkeyUser = UserPasskeyUser::findOne(['user_id' => $ident->id]);
+        if ($passkeyUser === null) {
+            return PasskeyResponse::failure('passkey_user_not_found');
+        }
+
+        $options = WebAuthnHelper::reauthRequestOptions(
+            rpId: WebAuthnHelper::getRpId(),
+            challenge: WebAuthnHelper::base64UrlDecode($challenge->challenge),
+            allowCredentialIds: UserPasskey::findRawCredentialIds((int)$ident->id),
+        );
+        if (!$form->verify($passkey, $passkeyUser->user_handle, $options)) {
             return PasskeyResponse::failure((string)$form->errorCode);
         }
 

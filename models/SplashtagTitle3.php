@@ -50,16 +50,25 @@ final class SplashtagTitle3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<BattlePlayer3>
+     */
     public function getBattlePlayer3s(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer3::class, ['splashtag_title_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleTricolorPlayer3>
+     */
     public function getBattleTricolorPlayer3s(): ActiveQuery
     {
         return $this->hasMany(BattleTricolorPlayer3::class, ['splashtag_title_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayer3>
+     */
     public function getSalmonPlayer3s(): ActiveQuery
     {
         return $this->hasMany(SalmonPlayer3::class, ['splashtag_title_id' => 'id']);

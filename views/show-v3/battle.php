@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 use app\assets\BattleDetailAsset;
 use app\components\formatters\v3\BattleSummaryFormatter;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
 use app\components\widgets\v3\BattlePrevNext;
@@ -41,8 +41,8 @@ $canonicalUrl = Url::to(
   true,
 );
 
-$isS3ImgGenAvailable = ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') &&
-  $model->rule;
+$isS3ImgGenAvailable = AppParams::useS3ImgGen() &&
+  $model->rule !== null;
 $s3ImgGenUrl = $isS3ImgGenAvailable
   ? vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [
     rawurlencode(Yii::$app->language),
@@ -64,14 +64,12 @@ foreach (Language::find()->standard()->all() as $lang) {
 $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:url', 'content' => $canonicalUrl]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
-$twitterCardImageCandidates = [
+$twitterCardImageCandidates = array_values(ArrayHelper::withoutNulls([
   $model->battleImageResult3,
   $model->battleImageJudge3,
   $s3ImgGenUrl,
-]
-  |> array_filter(...)
-  |> array_values(...);
-if ($twitterCardImageCandidates) {
+]));
+if ($twitterCardImageCandidates !== []) {
   $twitterCardImage = array_shift($twitterCardImageCandidates);
   $this->registerMetaTag(['name' => 'twitter:card', 'content' => 'summary_large_image']);
   $this->registerMetaTag([
@@ -98,7 +96,7 @@ $this->registerMetaTag([
   'content' => BattleSummaryFormatter::format($model),
 ]);
 
-if ($prevBattle) {
+if ($prevBattle !== null) {
   $this->registerLinkTag([
     'rel' => 'prev',
     'href' => Url::to(
@@ -108,7 +106,7 @@ if ($prevBattle) {
   ]);
 }
 
-if ($nextBattle) {
+if ($nextBattle !== null) {
   $this->registerLinkTag([
     'rel' => 'next',
     'href' => Url::to(
@@ -178,7 +176,6 @@ BattleDetailAsset::register($this);
         'activeLobby' => $model->lobby,
         'user' => $user,
       ]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

@@ -16,23 +16,14 @@ use yii\web\YiiAsset;
 
 final class PasskeyReauthAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
 
-    /**
-     * @var list<string>
-     */
     #[Override]
     public $js = [
         'passkey-reauth.js',
     ];
 
-    /**
-     * @var list<class-string<AssetBundle>>
-     */
     #[Override]
     public $depends = [
         ApiFetchAsset::class,

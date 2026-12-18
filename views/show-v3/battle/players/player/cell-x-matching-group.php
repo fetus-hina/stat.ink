@@ -18,7 +18,7 @@ use yii\web\View;
  * @var XMatchingGroup3|null $group
  */
 
-if (!$group) {
+if ($group === null) {
   echo Html::tag('td', '?');
   return;
 }

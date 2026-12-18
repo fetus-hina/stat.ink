@@ -1,0 +1,183 @@
+{
+  "uuid": "3c1f9e2a-7b4d-4e8f-a6c5-1d2e3f4a5b6c",
+  "private": "no",
+  "big_run": "no",
+  "eggstra_work": "no",
+  "stage": "dam",
+  "danger_rate": 200,
+  "clear_waves": 3,
+  "king_smell": 3,
+  "king_salmonid": "yokozuna",
+  "clear_extra": "yes",
+  "title_before": "profreshional_1",
+  "title_exp_before": 400,
+  "title_after": "profreshional_1",
+  "title_exp_after": 420,
+  "golden_eggs": 120,
+  "power_eggs": 4000,
+  "gold_scale": 0,
+  "silver_scale": 1,
+  "bronze_scale": 2,
+  "job_point": 600,
+  "job_score": 240,
+  "job_rate": 2.5,
+  "job_bonus": 0,
+  "waves": [
+    {
+      "tide": "normal",
+      "event": null,
+      "golden_quota": 21,
+      "golden_delivered": 33,
+      "golden_appearances": 45,
+      "special_uses": {
+        "nicedama": 1
+      }
+    },
+    {
+      "tide": "high",
+      "event": "rush",
+      "golden_quota": 23,
+      "golden_delivered": 40,
+      "golden_appearances": 60,
+      "special_uses": {
+        "jetpack": 1
+      }
+    },
+    {
+      "tide": "low",
+      "event": null,
+      "golden_quota": 25,
+      "golden_delivered": 47,
+      "golden_appearances": 55,
+      "special_uses": {
+        "nicedama": 1,
+        "jetpack": 1
+      }
+    },
+    {
+      "tide": "normal",
+      "event": null,
+      "golden_quota": null,
+      "golden_delivered": null,
+      "golden_appearances": null,
+      "special_uses": {
+        "nicedama": 1
+      }
+    }
+  ],
+  "players": [
+    {
+      "me": "yes",
+      "name": "Alpha",
+      "number": "1001",
+      "splashtag_title": "Test Title",
+      "uniform": "orange",
+      "special": "nicedama",
+      "weapons": [
+        "sshooter",
+        "splatroller",
+        "splatcharger",
+        "wakaba"
+      ],
+      "golden_eggs": 32,
+      "golden_assist": 10,
+      "power_eggs": 1100,
+      "rescue": 3,
+      "rescued": 1,
+      "defeat_boss": 10,
+      "disconnected": "no",
+      "species": "inkling"
+    },
+    {
+      "me": "no",
+      "name": "Bravo",
+      "number": "1002",
+      "splashtag_title": "Test Title",
+      "uniform": "green",
+      "special": "jetpack",
+      "weapons": [
+        "splatroller",
+        "splatcharger",
+        "wakaba",
+        "sshooter"
+      ],
+      "golden_eggs": 30,
+      "golden_assist": 12,
+      "power_eggs": 1000,
+      "rescue": 2,
+      "rescued": 2,
+      "defeat_boss": 8,
+      "disconnected": "no",
+      "species": "octoling"
+    },
+    {
+      "me": "no",
+      "name": "Charlie",
+      "number": "1003",
+      "splashtag_title": "Test Title",
+      "uniform": "yellow",
+      "special": "nicedama",
+      "weapons": [
+        "splatcharger",
+        "wakaba",
+        "sshooter",
+        "splatroller"
+      ],
+      "golden_eggs": 29,
+      "golden_assist": 8,
+      "power_eggs": 950,
+      "rescue": 1,
+      "rescued": 2,
+      "defeat_boss": 9,
+      "disconnected": "no",
+      "species": "inkling"
+    },
+    {
+      "me": "no",
+      "name": "Delta",
+      "number": "1004",
+      "splashtag_title": "Test Title",
+      "uniform": "pink",
+      "special": "jetpack",
+      "weapons": [
+        "wakaba",
+        "sshooter",
+        "splatroller",
+        "splatcharger"
+      ],
+      "golden_eggs": 29,
+      "golden_assist": 9,
+      "power_eggs": 950,
+      "rescue": 2,
+      "rescued": 3,
+      "defeat_boss": 7,
+      "disconnected": "no",
+      "species": "octoling"
+    }
+  ],
+  "bosses": {
+    "bakudan": {
+      "appearances": 5,
+      "defeated": 5,
+      "defeated_by_me": 2
+    },
+    "katapad": {
+      "appearances": 4,
+      "defeated": 4,
+      "defeated_by_me": 1
+    },
+    "tower": {
+      "appearances": 3,
+      "defeated": 2,
+      "defeated_by_me": 0
+    }
+  },
+  "agent": "s3s",
+  "agent_version": "v0.7.1",
+  "agent_variables": {
+    "Upload Mode": "Monitoring"
+  },
+  "automated": "yes",
+  "start_at": 1796040000,
+  "end_at": 1796040480
+}

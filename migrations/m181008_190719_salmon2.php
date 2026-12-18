@@ -66,6 +66,8 @@ final class m181008_190719_salmon2 extends Migration
             'power_egg_collected' => $this->integer()->null(),
             'PRIMARY KEY ([[salmon_id]], [[wave]])',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -81,5 +83,7 @@ final class m181008_190719_salmon2 extends Migration
             $this->execute("DROP TABLE IF EXISTS {$table}");
             // $this->dropTable($table);
         }
+
+        return true;
     }
 }

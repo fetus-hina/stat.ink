@@ -25,6 +25,8 @@ final class m180601_173510_salmon_201806 extends Migration
             null,
             21005,
         );
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m180601_173510_salmon_201806 extends Migration
         $this->downGear2(
             static::name2key('Cap of Legend'),
         );
+
+        return true;
     }
 }

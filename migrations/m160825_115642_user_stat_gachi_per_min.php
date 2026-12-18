@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160825_115642_user_stat_gachi_per_min extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -20,8 +23,13 @@ final class m160825_115642_user_stat_gachi_per_min extends Migration
             'ADD COLUMN [[gachi_death2]] BIGINT NOT NULL DEFAULT 0',
             'ADD COLUMN [[gachi_total_time]] BIGINT NOT NULL DEFAULT 0',
         ]));
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
@@ -31,5 +39,7 @@ final class m160825_115642_user_stat_gachi_per_min extends Migration
             'DROP COLUMN [[gachi_death2]]',
             'DROP COLUMN [[gachi_total_time]]',
         ]));
+
+        return true;
     }
 }

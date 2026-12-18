@@ -20,7 +20,7 @@ use yii\web\View;
  */
 
 $currentUser = Yii::$app->user->identity;
-if ($currentUser && (int)$currentUser->id === (int)$user->id) {
+if ($currentUser !== null && (int)$currentUser->id === (int)$user->id) {
   echo Html::tag(
     'div',
     implode('', [

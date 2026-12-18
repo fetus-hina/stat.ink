@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\schedule\WeaponStats;
 use app\models\SalmonSchedule3;
 use app\models\SalmonWeapon3;
 use yii\helpers\Html;
@@ -20,7 +21,7 @@ use yii\web\View;
  * @var array<int, WeaponStats> $weaponStats
  */
 
-if (!$weaponStats || !$weapons) {
+if ($weaponStats === [] || $weapons === []) {
   return;
 }
 
@@ -28,7 +29,7 @@ $data = [];
 $totalCount = 0;
 foreach ($weapons as $weapon) {
   $stats = $weaponStats[$weapon->id] ?? null;
-  $count = ($stats['normal_waves'] ?? 0) + ($stats['xtra_waves'] ?? 0);
+  $count = $stats?->totalWaves() ?? 0;
   $data[] = [
     'id' => $weapon->id,
     'key' => $weapon->key,

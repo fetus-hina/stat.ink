@@ -16,7 +16,7 @@ return [
   'format' => 'raw',
   'label' => Yii::t('app', 'Stage'),
   'value' => static function (Battle3 $model): ?string {
-    if (!$map = $model->map) {
+    if (($map = $model->map) === null) {
       return null;
     }
 

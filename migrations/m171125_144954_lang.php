@@ -47,6 +47,8 @@ final class m171125_144954_lang extends Migration
             [ $ru, $c['UTF-16LE'], false ],
             [ $ru, $c['CP1251'], true ],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -58,5 +60,7 @@ final class m171125_144954_lang extends Migration
         $this->delete('language_charset', ['language_id' => [$nl, $ru]]);
         $this->delete('language', ['id' => [$nl, $ru]]);
         $this->delete('charset', ['php_name' => 'CP1251']);
+
+        return true;
     }
 }

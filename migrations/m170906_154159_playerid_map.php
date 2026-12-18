@@ -32,11 +32,15 @@ final class m170906_154159_playerid_map extends Migration
             'ON CONFLICT ([[splatnet_id]], [[user_id]]) DO NOTHING ',
         );
         $this->execute('VACUUM ANALYZE {{splatnet2_user_map}}');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('splatnet2_user_map');
+
+        return true;
     }
 }

@@ -13,6 +13,9 @@ use yii\db\Migration;
 
 final class m160108_142541_tz_country extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -56,12 +59,19 @@ final class m160108_142541_tz_country extends Migration
             [ $tz['Australia/Darwin'], $cc['au'] ],
             [ $tz['Australia/Perth'], $cc['au'] ],
         ]);
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('timezone_country');
+
+        return true;
     }
 
     /**

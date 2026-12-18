@@ -18,7 +18,7 @@ final class SplatoonVersionApiFormatter
      */
     public static function toJson(?SplatoonVersion3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

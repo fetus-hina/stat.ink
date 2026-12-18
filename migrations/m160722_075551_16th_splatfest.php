@@ -67,6 +67,8 @@ final class m160722_075551_16th_splatfest extends Migration
                 [ $ids['na'], 2, 'Marie', 97],
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -78,5 +80,7 @@ final class m160722_075551_16th_splatfest extends Migration
         );
         $this->delete('splatfest_team', ['fest_id' => $ids]);
         $this->delete('splatfest', ['id' => $ids]);
+
+        return true;
     }
 }

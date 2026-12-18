@@ -60,11 +60,17 @@ final class SplatfestTeam3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SplatfestCamp3>
+     */
     public function getCamp(): ActiveQuery
     {
         return $this->hasOne(SplatfestCamp3::class, ['id' => 'camp_id']);
     }
 
+    /**
+     * @return ActiveQuery<Splatfest3>
+     */
     public function getFest(): ActiveQuery
     {
         return $this->hasOne(Splatfest3::class, ['id' => 'fest_id']);

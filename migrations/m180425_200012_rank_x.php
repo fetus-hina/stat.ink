@@ -24,6 +24,8 @@ final class m180425_200012_rank_x extends Migration
             'top_500',
             $this->boolean()->null(),
         );
+
+        return true;
     }
 
     #[Override]
@@ -31,5 +33,7 @@ final class m180425_200012_rank_x extends Migration
     {
         $this->dropColumn('battle2', 'estimate_x_power');
         $this->dropColumn('battle_player2', 'top_500');
+
+        return true;
     }
 }

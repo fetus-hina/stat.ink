@@ -37,6 +37,8 @@ final class m170707_115730_map2 extends Migration
                 null,
             ],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -49,5 +51,7 @@ final class m170707_115730_map2 extends Migration
                 'tachiuo',
             ],
         ]);
+
+        return true;
     }
 }

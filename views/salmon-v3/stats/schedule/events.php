@@ -7,17 +7,18 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\schedule\EventStats;
 use app\components\widgets\Icon;
 use app\models\Map3;
 use app\models\SalmonEvent3;
 use app\models\SalmonMap3;
 use app\models\SalmonWaterLevel2;
 use app\models\User;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
 /**
- *
  * @var EventStats $eventStats
  * @var Map3|SalmonMap3|null $map
  * @var User $user
@@ -26,7 +27,7 @@ use yii\web\View;
  * @var array<int, SalmonWaterLevel2> $tides
  */
 
-if (!$eventStats) {
+if ($eventStats->isEmpty()) {
   return;
 }
 
@@ -68,8 +69,8 @@ if (!$eventStats) {
 </div>
 <?= Html::tag(
   'p',
-  implode(' ', array_filter([
-    $map
+  implode(' ', ArrayHelper::withoutBlanks([
+    $map !== null
       ? Yii::t(
         'app-salmon3',
         'Note that this data is too small data size to speak of occurrence rates.',
@@ -79,7 +80,7 @@ if (!$eventStats) {
       'link' => Html::a(
         Yii::t('app-salmon3', 'Water Level and Events'),
         ['entire/salmon3-tide',
-          '#' => $map
+          '#' => $map !== null
             ? sprintf('event-%s', $map->key)
             : null,
         ],

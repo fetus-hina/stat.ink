@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\KillRatio;
 use app\components\widgets\Icon;
 use app\models\Ability3;
 use app\models\Battle3;
@@ -14,7 +15,6 @@ use app\models\Battle3PlayedWith;
 use app\models\BattlePlayer3;
 use app\models\BattleTricolorPlayer3;
 use app\models\XMatchingGroup3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -38,7 +38,7 @@ $f = Yii::$app->formatter;
 $bgClass = null;
 if ($player->is_me) {
   $bgClass = 'bg-success';
-} elseif ($player->is_disconnected) {
+} elseif ($player->is_disconnected === true) {
   $bgClass = 'bg-danger';
 }
 
@@ -58,7 +58,9 @@ if ($player->is_me) {
   <td>
     <?= $this->render('player/name', [
       'battle' => $battle,
-      'history' => ArrayHelper::getValue($playedWith, [$player->name, $player->number], null),
+      'history' => $player->name !== null && $player->number !== null
+        ? $playedWith[$player->name][$player->number] ?? null
+        : null,
       'player' => $player,
     ]) . "\n" ?>
   </td>
@@ -107,13 +109,8 @@ if ($player->is_me) {
   <td class="text-right"><?= $f->asInteger($player->death) ?></td>
   <td class="text-right"><?php
     if ($player->kill !== null && $player->death !== null) {
-      if ($player->death > 0) {
-        echo $f->asDecimal($player->kill / $player->death, 2);
-      } elseif ($player->kill > 0) {
-        echo $f->asDecimal(99.99, 2);
-      } else {
-        echo $f->asDecimal(1.0, 2);
-      }
+      $ratio = KillRatio::fromCounts($player->kill, $player->death);
+      echo $ratio === null ? '-' : $f->asDecimal($ratio, 2);
     }
   ?></td>
   <td class="text-right"><?php

@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Splatfest;
 use app\models\SplatfestTeam;
@@ -37,7 +36,6 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <p>
@@ -86,8 +84,8 @@ if ($bravo->color_hue !== null) {
 $this->registerJs(
   sprintf(
     'window.fest={start:new Date(%d*1000),end:new Date(%d*1000),data:%s};',
-    strtotime($fest->start_at),
-    strtotime($fest->end_at),
+    new DateTimeImmutable($fest->start_at)->getTimestamp(),
+    new DateTimeImmutable($fest->end_at)->getTimestamp(),
     Json::encode($results),
   ),
   View::POS_BEGIN,

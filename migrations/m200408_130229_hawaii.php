@@ -62,6 +62,8 @@ final class m200408_130229_hawaii extends Migration
             ],
             ['identifier' => 'Pacific/Honolulu'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -120,5 +122,7 @@ final class m200408_130229_hawaii extends Migration
                 ['>=', 'timezone.order', $hawaiiOldOrder + 10000000],
             ],
         );
+
+        return true;
     }
 }

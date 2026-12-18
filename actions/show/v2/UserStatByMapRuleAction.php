@@ -12,6 +12,7 @@ namespace app\actions\show\v2;
 use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\models\Battle2;
 use app\models\Battle2FilterForm;
 use app\models\Map2;
 use app\models\Rule2;
@@ -22,7 +23,7 @@ use yii\web\ViewAction as BaseAction;
 use function array_merge;
 use function implode;
 use function sprintf;
-use function substr;
+use function str_starts_with;
 
 use const SORT_ASC;
 
@@ -35,12 +36,12 @@ final class UserStatByMapRuleAction extends BaseAction
         $user = User::findOne([
             'screen_name' => $request->get('screen_name'),
         ]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }
 
         $filter = new Battle2FilterForm();
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->screen_name = $user->screen_name;
         $filter->validate();
 
@@ -62,7 +63,8 @@ final class UserStatByMapRuleAction extends BaseAction
      */
     private function getData(User $user, Battle2FilterForm $filter): array
     {
-        $query = $user->getBattle2s()
+        $query = Battle2::find()
+            ->andWhere(['{{battle2}}.[[user_id]]' => $user->id])
             ->orderBy(null)
             ->applyFilter($filter)
             ->innerJoinWith(['map', 'rule', 'lobby'], false)
@@ -141,7 +143,7 @@ final class UserStatByMapRuleAction extends BaseAction
             $cell['kd_battle'] += $kdBattle;
             $ret[$mapKey][$ruleKey] = $cell;
 
-            $sumTargets = substr($mapKey, 0, 8) === 'mystery_' ? ['total', 'mystery'] : ['total'];
+            $sumTargets = str_starts_with($mapKey, 'mystery_') ? ['total', 'mystery'] : ['total'];
             foreach ($sumTargets as $target) {
                 $cell = $ret[$target][$ruleKey] ?? $empty;
                 $cell[$result] += $count;

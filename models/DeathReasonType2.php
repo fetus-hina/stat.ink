@@ -10,7 +10,8 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\Translator;
+use app\models\traits\DeathReasonType2JsonTrait;
+use app\models\traits\DeathReasonType2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -21,19 +22,19 @@ use yii\db\ActiveRecord;
  * @property string $key
  * @property string $name
  *
- * @property DeathReason2[] $deathReasons
+ * @property DeathReason2[] $deathReason2s
  */
 final class DeathReasonType2 extends ActiveRecord
 {
+    use DeathReasonType2JsonTrait;
+    use DeathReasonType2Trait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'death_reason_type2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -45,9 +46,6 @@ final class DeathReasonType2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -58,19 +56,11 @@ final class DeathReasonType2 extends ActiveRecord
         ];
     }
 
-    public function getDeathReasons(): ActiveQuery
+    /**
+     * @return ActiveQuery<DeathReason2>
+     */
+    public function getDeathReason2s(): ActiveQuery
     {
         return $this->hasMany(DeathReason2::class, ['type_id' => 'id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app-death2', $this->name),
-        ];
     }
 }

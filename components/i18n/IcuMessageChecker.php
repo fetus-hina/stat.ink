@@ -181,7 +181,7 @@ final class IcuMessageChecker
         $names = array_unique([...$matches[1], ...$extraArguments]);
         foreach ($names as $name) {
             $nameTypes = $types[$name] ?? [];
-            if (array_intersect($nameTypes, self::PLURAL_TYPES)) {
+            if (array_intersect($nameTypes, self::PLURAL_TYPES) !== []) {
                 $pluralNames[] = $name;
                 continue;
             }
@@ -243,7 +243,7 @@ final class IcuMessageChecker
      */
     private static function describeValues(array $values): string
     {
-        if (!$values) {
+        if ($values === []) {
             return '';
         }
 

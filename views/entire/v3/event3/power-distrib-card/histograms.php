@@ -26,7 +26,7 @@ use yii\web\View;
 
 if (
   $abstract->histogram_width < 1 ||
-  !$histogram
+  $histogram === []
 ) {
   return;
 }
@@ -45,7 +45,7 @@ $items[] = [
   ]),
 ];
 
-if (count($periods) > 1 && $periodHistogram) {
+if (count($periods) > 1 && $periodHistogram !== []) {
   $items[] = [
     'label' => Yii::t('app', 'Stacked'),
     'content' => $this->render('histograms/stacked', [
@@ -61,7 +61,7 @@ if (count($periods) > 1 && $periodHistogram) {
       $periodHistogram,
       static fn ($v): bool => $v->period_id === $period->id,
     );
-    if ($thisHistogram) {
+    if ($thisHistogram !== []) {
       $items[] = [
         'label' => mb_chr(0x2460 + $i),
         'content' => $this->render('histograms/period', [

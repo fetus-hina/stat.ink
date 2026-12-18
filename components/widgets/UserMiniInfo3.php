@@ -13,10 +13,10 @@ use Override;
 use Yii;
 use app\actions\show\v3\stats\RuleTrendAction;
 use app\assets\UserMiniinfoAsset;
+use app\components\widgets\v3\userMiniInfo\LobbyGroupStats;
 use app\components\widgets\v3\userMiniInfo\PerLobby;
 use app\components\widgets\v3\userMiniInfo\Total;
 use app\models\Lobby3;
-use app\models\LobbyGroup3;
 use app\models\Rank3;
 use app\models\User;
 use app\models\UserStat3;
@@ -124,22 +124,22 @@ final class UserMiniInfo3 extends Widget
     }
 
     /**
-     * @param array{group: ?LobbyGroup3, stats: UserStat3[]}[] $models
+     * @param list<LobbyGroupStats> $models
      */
     private function renderStatsTotal(array $models): string
     {
         return Total::widget([
             'user' => $this->user,
-            'statsList' => $this->flattenStats($models),
+            'statsList' => LobbyGroupStats::flatten($models),
         ]);
     }
 
     /**
-     * @param array{group: ?LobbyGroup3, stats: UserStat3[]}[] $models
+     * @param list<LobbyGroupStats> $models
      */
     private function renderStatsLobbies(array $models): ?string
     {
-        if (!$models) {
+        if ($models === []) {
             return null;
         }
 
@@ -151,20 +151,17 @@ final class UserMiniInfo3 extends Widget
             ]));
         }
 
-        $peakRankInfo = $this->makePeakRankInfo(
-            $this->flattenStats($models),
-        );
-
-        $defaultTab = $this->decideDefaultLobbyTab($models);
+        $peakRankInfo = $this->makePeakRankInfo(LobbyGroupStats::flatten($models));
+        $defaultTab = LobbyGroupStats::defaultTabKey($models, $this->activeLobby?->group->key);
 
         return Tabs::widget([
             'items' => array_filter(
                 array_map(
-                    fn (array $groupInfo): ?array => $groupInfo['group']
+                    fn (LobbyGroupStats $groupInfo): ?array => $groupInfo->group !== null
                         ? [
-                            'active' => $defaultTab === $groupInfo['group']->key,
+                            'active' => $defaultTab === $groupInfo->group->key,
                             'encode' => false,
-                            'label' => Icon::s3Lobby($groupInfo['group']),
+                            'label' => Icon::s3Lobby($groupInfo->group),
                             'content' => implode('', array_map(
                                 fn (UserStat3 $stat): string => Html::tag(
                                     'div',
@@ -175,7 +172,7 @@ final class UserMiniInfo3 extends Widget
                                     ]),
                                     ['class' => 'mt-2'],
                                 ),
-                                $groupInfo['stats'],
+                                $groupInfo->stats,
                             )),
                         ]
                         : null,
@@ -287,77 +284,24 @@ final class UserMiniInfo3 extends Widget
     }
 
     /**
-     * @return array{group: ?LobbyGroup3, stats: UserStat3[]}[]
+     * @return list<LobbyGroupStats>
      */
     private function getData(User $user): array
     {
-        $statsList = UserStat3::find()
-            ->joinWith(
-                ['lobby', 'lobby.group'],
-                true,
-            )
-            ->with(['peakRank', 'user'])
-            ->andWhere(['user_id' => (int)$user->id])
-            ->orderBy([
-                '{{%lobby_group3}}.rank' => SORT_ASC,
-                '{{%lobby3}}.rank' => SORT_ASC,
-            ])
-            ->all();
-
-        $results = [];
-        foreach ($statsList as $stats) {
-            $group = $stats->lobby ? $stats->lobby->group : null;
-            $groupKey = $group ? $group->key : '';
-            if (!isset($results[$groupKey])) {
-                $results[$groupKey] = [
-                    'group' => $group,
-                    'stats' => [],
-                ];
-            }
-            $results[$groupKey]['stats'][] = $stats;
-        }
-
-        return array_values($results);
-    }
-
-    /**
-     * @param array{group: ?LobbyGroup3, stats: UserStat3[]}[] $models
-     * @return UserStat3[]
-     */
-    private function flattenStats(array $models): array
-    {
-        $statsList = [];
-        foreach ($models as $group) {
-            foreach ($group['stats'] as $stats) {
-                $statsList[] = $stats;
-            }
-        }
-
-        return $statsList;
-    }
-
-    /**
-     * @param array{group: ?LobbyGroup3, stats: UserStat3[]}[] $models
-     */
-    private function decideDefaultLobbyTab(array $models): ?string
-    {
-        $result = null;
-        $importance = -1;
-        foreach ($models as $model) {
-            $group = $model['group'];
-            if ($group) {
-                if ($this->activeLobby?->group->key === $group->key) {
-                    return $group->key;
-                }
-
-                if ($group->importance > $importance) {
-                    $result = $group->key;
-                    $importance = $group->importance;
-                }
-            }
-        }
-
-        return $result;
+        return LobbyGroupStats::groupByLobbyGroup(
+            UserStat3::find()
+                ->joinWith(
+                    ['lobby', 'lobby.group'],
+                    true,
+                )
+                ->with(['peakRank', 'user'])
+                ->andWhere(['user_id' => (int)$user->id])
+                ->orderBy([
+                    '{{%lobby_group3}}.rank' => SORT_ASC,
+                    '{{%lobby3}}.rank' => SORT_ASC,
+                ])
+                ->all(),
+        );
     }
 
     /**
@@ -371,7 +315,7 @@ final class UserMiniInfo3 extends Widget
          */
         $list = array_filter(
             array_map(
-                static fn (UserStat3 $model): ?array => $model->peakRank
+                static fn (UserStat3 $model): ?array => $model->peakRank !== null
                     ? [$model->peakRank, $model->peak_s_plus]
                     : null,
                 $models,
@@ -379,7 +323,7 @@ final class UserMiniInfo3 extends Widget
             static fn (?array $info): bool => $info !== null,
         );
 
-        if (!$list) {
+        if ($list === []) {
             return null;
         }
 

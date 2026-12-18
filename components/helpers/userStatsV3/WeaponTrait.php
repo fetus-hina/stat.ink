@@ -10,8 +10,7 @@ declare(strict_types=1);
 namespace app\components\helpers\userStatsV3;
 
 use DateTimeImmutable;
-use LogicException;
-use Yii;
+use app\components\helpers\db\TransactionFailure;
 use app\models\User;
 use app\models\UserWeapon3;
 use yii\db\Connection;
@@ -59,16 +58,7 @@ trait WeaponTrait
 
             return true;
         } catch (DbException $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            return TransactionFailure::rollBack($db, $e, __METHOD__);
         }
     }
 }

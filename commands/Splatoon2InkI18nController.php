@@ -145,7 +145,7 @@ final class Splatoon2InkI18nController extends Controller
             ->setUrl($url);
         $response = $request->send();
         if (!$response->isOk) {
-            fprintf(STDERR, "Fetch failed, HTTP %d\n", $response->statusCode);
+            fprintf(STDERR, "Fetch failed, HTTP %s\n", $response->statusCode);
             return 1;
         }
         $body = $response->content;
@@ -160,7 +160,7 @@ final class Splatoon2InkI18nController extends Controller
         }
 
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
-        if (!$fh = @fopen($outPath, 'wb')) {
+        if (($fh = @fopen($outPath, 'wb')) === false) {
             fwrite(STDERR, "Couldn't open output file\n");
             return 1;
         }
@@ -212,7 +212,7 @@ final class Splatoon2InkI18nController extends Controller
 
     public function actionUpdateSubweapon(string $locale): int
     {
-        if (!$enData = $this->getEnglishData('weapon_subs')) {
+        if ((($enData = $this->getEnglishData('weapon_subs')) ?? []) === []) {
             return 1;
         }
         $status = $this->update($locale, 'subweapon2', 'weapon_subs', $enData);
@@ -221,7 +221,7 @@ final class Splatoon2InkI18nController extends Controller
 
     public function actionUpdateSpecial(string $locale): int
     {
-        if (!$enData = $this->getEnglishData('weapon_specials')) {
+        if ((($enData = $this->getEnglishData('weapon_specials')) ?? []) === []) {
             return 1;
         }
         $status = $this->update($locale, 'special2', 'weapon_specials', $enData);
@@ -268,7 +268,7 @@ final class Splatoon2InkI18nController extends Controller
     private function updateGear(string $locale, string $type, string $jsonKey): int
     {
         $gearType = GearType::findOne(['key' => $type]);
-        if (!$gearType) {
+        if ($gearType === null) {
             fprintf(STDERR, "Unknown type: %s\n", $type);
             return 1;
         }
@@ -324,7 +324,8 @@ final class Splatoon2InkI18nController extends Controller
         string $jsonKey, // "weapons"
         array $englishData, // [0 => "Sploosh-o-matic"]
     ): bool {
-        if (!$shortLocale = $this->localeMap[$locale] ?? null) {
+        $shortLocale = $this->localeMap[$locale] ?? null;
+        if (TypeHelper::isBlank($shortLocale)) {
             fprintf(STDERR, "Unknown locale %s\n", $locale);
             return false;
         }
@@ -349,13 +350,13 @@ final class Splatoon2InkI18nController extends Controller
         foreach ($englishData as $splatNetId => $englishName) {
             $item = $splatNetData[$splatNetId] ?? null;
             $splatNetName = is_array($item) ? ($item['name'] ?? null) : null;
-            if (!$splatNetName) {
+            if (TypeHelper::isBlank($splatNetName)) {
                 continue;
             }
             $splatNetName = self::normalize(TypeHelper::string($splatNetName));
             $oldName = $currentData[$englishName] ?? null;
             if ($oldName !== $splatNetName) {
-                fprintf(STDERR, "    %s => %s\n", $oldName ?: $englishName, $splatNetName);
+                fprintf(STDERR, "    %s => %s\n", TypeHelper::nonEmptyStringOrNull($oldName) ?? $englishName, $splatNetName);
                 $updated = true;
                 $currentData[$englishName] = $splatNetName;
             }

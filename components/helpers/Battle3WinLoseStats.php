@@ -9,6 +9,10 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use function array_any;
+use function array_map;
+use function array_sum;
+
 /**
  * Win/lose counts of Splatoon 3 battles, broken down by knockout
  *
@@ -20,19 +24,8 @@ namespace app\components\helpers;
  *   loseTime: int,
  *   loseUnknown: int
  * }
- * @phpstan-type WinLoseStats array{
- *   canKnockout: bool,
- *   battles: int,
- *   wins: int,
- *   winKnockout: int,
- *   winTime: int,
- *   winUnknown: int,
- *   loseKnockout: int,
- *   loseTime: int,
- *   loseUnknown: int
- * }
  */
-final class Battle3WinLoseStats
+final readonly class Battle3WinLoseStats
 {
     /**
      * Counters: `[key => [isWin, isKnockout]]`
@@ -46,12 +39,32 @@ final class Battle3WinLoseStats
         'loseUnknown' => [false, null],
     ];
 
+    public int $battles;
+    public int $wins;
+
+    /**
+     * The battles and the wins are counted from the breakdown
+     *
+     * @param bool $canKnockout Whether the battles can end in a knockout (ranked rules)
+     */
+    public function __construct(
+        public bool $canKnockout,
+        public int $winKnockout,
+        public int $winTime,
+        public int $winUnknown,
+        public int $loseKnockout,
+        public int $loseTime,
+        public int $loseUnknown,
+    ) {
+        $this->wins = $winKnockout + $winTime + $winUnknown;
+        $this->battles = $this->wins + $loseKnockout + $loseTime + $loseUnknown;
+    }
+
     /**
      * @param WinLoseCounts $counts
      * @param string|null $ruleGroupKey key of rule_group3, or null if the rule is unknown
-     * @return WinLoseStats
      */
-    public static function fromCounts(array $counts, ?string $ruleGroupKey): array
+    public static function fromCounts(array $counts, ?string $ruleGroupKey): self
     {
         if ($ruleGroupKey === 'nawabari') {
             // Turf War battles always end in time.
@@ -66,65 +79,50 @@ final class Battle3WinLoseStats
             ];
         }
 
-        $wins = $counts['winKnockout'] + $counts['winTime'] + $counts['winUnknown'];
-        $loses = $counts['loseKnockout'] + $counts['loseTime'] + $counts['loseUnknown'];
-
-        return [
-            'canKnockout' => $ruleGroupKey === 'gachi',
-            'battles' => $wins + $loses,
-            'wins' => $wins,
-            'winKnockout' => $counts['winKnockout'],
-            'winTime' => $counts['winTime'],
-            'winUnknown' => $counts['winUnknown'],
-            'loseKnockout' => $counts['loseKnockout'],
-            'loseTime' => $counts['loseTime'],
-            'loseUnknown' => $counts['loseUnknown'],
-        ];
+        return new self(
+            canKnockout: $ruleGroupKey === 'gachi',
+            winKnockout: $counts['winKnockout'],
+            winTime: $counts['winTime'],
+            winUnknown: $counts['winUnknown'],
+            loseKnockout: $counts['loseKnockout'],
+            loseTime: $counts['loseTime'],
+            loseUnknown: $counts['loseUnknown'],
+        );
     }
 
     /**
-     * @param list<WinLoseStats> $list
-     * @return WinLoseStats
+     * @param list<self> $list
      */
-    public static function sum(array $list): array
+    public static function sum(array $list): self
     {
-        $ret = [
-            'canKnockout' => false,
-            'battles' => 0,
-            'wins' => 0,
-            'winKnockout' => 0,
-            'winTime' => 0,
-            'winUnknown' => 0,
-            'loseKnockout' => 0,
-            'loseTime' => 0,
-            'loseUnknown' => 0,
-        ];
+        return new self(
+            canKnockout: array_any($list, static fn (self $stats): bool => $stats->canKnockout),
+            winKnockout: self::sumOf($list, static fn (self $stats): int => $stats->winKnockout),
+            winTime: self::sumOf($list, static fn (self $stats): int => $stats->winTime),
+            winUnknown: self::sumOf($list, static fn (self $stats): int => $stats->winUnknown),
+            loseKnockout: self::sumOf($list, static fn (self $stats): int => $stats->loseKnockout),
+            loseTime: self::sumOf($list, static fn (self $stats): int => $stats->loseTime),
+            loseUnknown: self::sumOf($list, static fn (self $stats): int => $stats->loseUnknown),
+        );
+    }
 
-        foreach ($list as $stats) {
-            $ret['canKnockout'] = $ret['canKnockout'] || $stats['canKnockout'];
-            $ret['battles'] += $stats['battles'];
-            $ret['wins'] += $stats['wins'];
-            $ret['winKnockout'] += $stats['winKnockout'];
-            $ret['winTime'] += $stats['winTime'];
-            $ret['winUnknown'] += $stats['winUnknown'];
-            $ret['loseKnockout'] += $stats['loseKnockout'];
-            $ret['loseTime'] += $stats['loseTime'];
-            $ret['loseUnknown'] += $stats['loseUnknown'];
-        }
-
-        return $ret;
+    /**
+     * @param list<self> $list
+     * @param callable(self): int $value
+     */
+    private static function sumOf(array $list, callable $value): int
+    {
+        return array_sum(array_map($value, $list));
     }
 
     /**
      * Comparator: higher winning percentage first, then more battles first
      *
-     * @param WinLoseStats $a
-     * @param WinLoseStats $b
      */
-    public static function compareByWinRate(array $a, array $b): int
+    public static function compareByWinRate(self $a, self $b): int
     {
         // Compare wins/battles without division (battles may be zero)
-        return $b['wins'] * $a['battles'] <=> $a['wins'] * $b['battles']
-            ?: $b['battles'] <=> $a['battles'];
+        return $b->wins * $a->battles <=> $a->wins * $b->battles
+            ?: $b->battles <=> $a->battles;
     }
 }

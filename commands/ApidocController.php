@@ -11,9 +11,9 @@ namespace app\commands;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use Exception;
 use Override;
 use RuntimeException;
+use UnexpectedValueException;
 use Yii;
 use app\components\helpers\ShellCommand;
 use app\components\openapi\doc\V1 as V1Generator;
@@ -22,7 +22,6 @@ use app\models\Country;
 use app\models\Timezone;
 use app\models\TimezoneGroup;
 use yii\console\Controller;
-use yii\helpers\ArrayHelper;
 use yii\helpers\FileHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
@@ -49,6 +48,8 @@ use function time;
 use function usort;
 use function version_compare;
 use function vsprintf;
+
+use const SORT_ASC;
 
 final class ApidocController extends Controller
 {
@@ -216,8 +217,9 @@ final class ApidocController extends Controller
     public function actionPutTimezoneTable(): int
     {
         $groups = TimezoneGroup::find()
-            ->with(['timezones', 'timezones.countries'])
+            ->with(['sortedTimezones', 'sortedTimezones.sortedCountries'])
             ->andWhere(['<>', 'name', 'Others'])
+            ->orderBy(['{{timezone_group}}.[[order]]' => SORT_ASC])
             ->all();
         echo "<!-- ./yii apidoc/put-timezone-table -->\n";
         echo Html::tag(
@@ -256,7 +258,7 @@ final class ApidocController extends Controller
 
     private function renderTimezoneTableGroup(TimezoneGroup $group): string
     {
-        if (count($group->timezones) < 1) {
+        if (count($group->sortedTimezones) < 1) {
             return '';
         }
 
@@ -290,7 +292,7 @@ final class ApidocController extends Controller
                                         $country->regionalIndicatorSymbols ?? [],
                                     )),
                                 ]),
-                                $tz->countries,
+                                $tz->sortedCountries,
                             )),
                             ['align' => 'center'],
                         ),
@@ -308,13 +310,13 @@ final class ApidocController extends Controller
                                 Html::tag('td', Html::encode($offsetJan), [
                                     'align' => 'center',
                                 ]),
-                                Html::tag('td', HTml::encode($offsetJul), [
+                                Html::tag('td', Html::encode($offsetJul), [
                                     'align' => 'center',
                                 ]),
                             ]),
                     ]));
                 },
-                $group->timezones,
+                $group->sortedTimezones,
             )),
         ]);
     }
@@ -322,8 +324,8 @@ final class ApidocController extends Controller
     private function getFlagIconUrl(string $cc): string
     {
         if ($this->flagIconCssVersion === null) {
-            if (!$version = $this->getFlagIconCssVersion()) {
-                throw new Exception('Could not detect the version of flag-icons');
+            if (($version = $this->getFlagIconCssVersion()) === '') {
+                throw new UnexpectedValueException('Could not detect the version of flag-icons');
             }
             $this->flagIconCssVersion = $version;
         }
@@ -355,24 +357,24 @@ final class ApidocController extends Controller
 
         $result = ShellCommand::run($cmdline);
         if (!$result->isSuccessful()) {
-            throw new Exception('Failed to execute composer to get flag-icons version');
+            throw new RuntimeException('Failed to execute composer to get flag-icons version');
         }
 
         $json = Json::decode(implode("\n", $result->lines));
         if (!is_array($json)) {
-            throw new Exception('Failed to parse json that has flag-icons version');
+            throw new UnexpectedValueException('Failed to parse json that has flag-icons version');
         }
 
-        $versions = ArrayHelper::getValue($json, 'versions');
+        $versions = $json['versions'] ?? null;
         if (!is_array($versions)) {
-            throw new Exception('Failed to get versions from json that has flag-icons version');
+            throw new UnexpectedValueException('Failed to get versions from json that has flag-icons version');
         }
         $versions = array_filter(
             $versions,
-            static fn (mixed $v): bool => is_string($v) && preg_match('/^v\d+/', $v),
+            static fn (mixed $v): bool => is_string($v) && preg_match('/^v\d+/', $v) === 1,
         );
-        if (!$versions) {
-            throw new Exception('No flag-icons versions found');
+        if ($versions === []) {
+            throw new UnexpectedValueException('No flag-icons versions found');
         }
         usort($versions, static fn (string $a, string $b): int => version_compare($b, $a));
 

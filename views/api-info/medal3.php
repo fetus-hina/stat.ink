@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\CcBy;
 use app\components\widgets\SnsWidget;
 use app\models\Language;
@@ -36,7 +35,6 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
   <h1>
     <?= Html::encode($this->title) . "\n" ?>
   </h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
   <?= $this->render('medal3/list', compact('langs', 'medals')) . "\n" ?>
   <hr>

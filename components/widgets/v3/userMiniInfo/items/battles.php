@@ -18,7 +18,7 @@ return [
     'label' => Yii::t('app', 'Battles'),
     'format' => 'raw',
     'value' => static function (UserStat3|UserStat3XMatch $model): string {
-        if ($model instanceof UserStat3 && $model->lobby) {
+        if ($model instanceof UserStat3 && $model->lobby !== null) {
             return Html::a(
                 Html::encode(Yii::$app->formatter->asInteger($model->battles)),
                 ['show-v3/user',

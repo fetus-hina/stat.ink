@@ -15,6 +15,9 @@ use yii\db\Migration;
 
 final class m151227_094526_gear extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -44,13 +47,20 @@ final class m151227_094526_gear extends Migration
         $this->upHeadgear();
         $this->upClothing();
         $this->upShoes();
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('gear');
         $this->dropTable('gear_type');
+
+        return true;
     }
 
     /**

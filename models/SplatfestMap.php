@@ -31,21 +31,18 @@ final class SplatfestMap extends ActiveRecord
         return 'splatfest_map';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['splatfest_id', 'map_id'], 'required'],
+            [['splatfest_id', 'map_id'], 'default', 'value' => null],
             [['splatfest_id', 'map_id'], 'integer'],
+            [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => Map::class, 'targetAttribute' => ['map_id' => 'id']],
+            [['splatfest_id'], 'exist', 'skipOnError' => true, 'targetClass' => Splatfest::class, 'targetAttribute' => ['splatfest_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -56,11 +53,17 @@ final class SplatfestMap extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Map>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<Splatfest>
+     */
     public function getSplatfest(): ActiveQuery
     {
         return $this->hasOne(Splatfest::class, ['id' => 'splatfest_id']);

@@ -10,14 +10,14 @@ declare(strict_types=1);
 namespace app\components\helpers\salmonStatsV3;
 
 use DateTimeImmutable;
-use Exception;
-use LogicException;
 use Throwable;
 use Yii;
+use app\components\helpers\db\TransactionFailure;
 use app\models\User;
 use app\models\UserStatSalmon3;
 use yii\db\Connection;
 use yii\db\Query;
+use yii\helpers\Json;
 
 use function array_merge;
 use function implode;
@@ -38,33 +38,26 @@ trait StatsTrait
                 ]);
 
             $model->attributes = array_merge(
-                self::makeBasicStats($db, $user, $now),
-                self::makeTitleStats($db, $user, $now),
+                self::makeBasicStats($db, $user),
+                self::makeTitleStats($db, $user),
             );
 
-            if (!$model->save()) {
-                throw new Exception('Failed to save');
+            if ($model->save()) {
+                return true;
             }
 
-            return true;
+            $failure = 'Failed to save: ' . Json::encode($model->getErrors());
         } catch (Throwable $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            $failure = $e;
         }
+
+        return TransactionFailure::rollBack($db, $failure, __METHOD__);
     }
 
     /**
      * @return array<string, mixed>
      */
-    private static function makeBasicStats(Connection $db, User $user, DateTimeImmutable $now): array
+    private static function makeBasicStats(Connection $db, User $user): array
     {
         $condBasic = self::getBasicStatsCond();
         $condKing = '{{%salmon3}}.[[king_salmonid_id]] IS NOT NULL';
@@ -117,7 +110,7 @@ trait StatsTrait
     /**
      * @return array<string, mixed>
      */
-    private static function makeTitleStats(Connection $db, User $user, DateTimeImmutable $now): array
+    private static function makeTitleStats(Connection $db, User $user): array
     {
         $row = new Query()
             ->select([

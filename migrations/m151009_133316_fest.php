@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151009_133316_fest extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -68,8 +71,13 @@ final class m151009_133316_fest extends Migration
         );
         $this->addForeignKey('fk_battle_9', 'battle', 'gender_id', 'gender', 'id');
         $this->addForeignKey('fk_battle_10', 'battle', 'fest_title_id', 'fest_title', 'id');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
@@ -86,5 +94,7 @@ final class m151009_133316_fest extends Migration
         $this->dropTable('fest_title_gender');
         $this->dropTable('fest_title');
         $this->dropTable('gender');
+
+        return true;
     }
 }

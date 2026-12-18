@@ -7,16 +7,16 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\WinKdStats;
 use app\models\Rule3;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
  * @var User $user
  * @var View $this
  * @var array<string, Rule3> $rules
- * @var array<string, array<string, mixed>> $totalStats
+ * @var array<string, WinKdStats> $totalStats
  */
 
 echo '<tr>';
@@ -25,7 +25,7 @@ foreach ($rules as $ruleKey => $rule) {
   echo $this->render('cell-data', [
     'map' => null,
     'rule' => $rule,
-    'stats' => ArrayHelper::getValue($totalStats, $ruleKey),
+    'stats' => $totalStats[$ruleKey] ?? null,
     'user' => $user,
   ]);
 }

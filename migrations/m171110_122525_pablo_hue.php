@@ -27,11 +27,15 @@ final class m171110_122525_pablo_hue extends Migration
             null,
             1101,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('publo_hue');
+
+        return true;
     }
 }

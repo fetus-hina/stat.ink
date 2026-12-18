@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
 
 return [
@@ -15,12 +16,12 @@ return [
   'label' => Yii::t('app-salmon3', 'Job Scenario'),
   'value' => static function (Salmon3 $model): ?string {
     $code = $model->scenario_code;
-    if (!$code) {
+    if (TypeHelper::isBlank($code)) {
       return null;
     }
 
     $code = (string)preg_replace('/[^A-Z0-9]+/', '', strtoupper($code));
-    if (!preg_match('/^[A-Z0-9]{16}/', $code)) {
+    if (preg_match('/^[A-Z0-9]{16}/', $code) !== 1) {
       return null;
     }
 

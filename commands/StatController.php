@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\commands;
 
 use DateInterval;
-use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
@@ -28,7 +27,7 @@ use app\commands\stat\actions\KDWinRate3Action;
 use app\commands\stat\actions\MatchingRange3Action;
 use app\commands\stat\actions\StealthJump3Action;
 use app\commands\stat\actions\XPowerDistrib3Action;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
@@ -50,7 +49,7 @@ use app\models\StatEntireUser3;
 use app\models\StatWeapon2UseCount;
 use app\models\StatWeapon2UseCountPerMonth;
 use app\models\StatWeapon2UseCountPerWeek;
-use app\models\StatWeaponKDWinRate;
+use app\models\StatWeaponKdWinRate;
 use app\models\StatWeaponUseCount;
 use app\models\StatWeaponUseCountPerWeek;
 use app\models\StatWeaponVsWeapon;
@@ -69,17 +68,14 @@ use function array_map;
 use function array_merge;
 use function array_reverse;
 use function array_values;
-use function date;
 use function floor;
 use function fwrite;
 use function implode;
 use function is_string;
 use function sprintf;
-use function time;
 use function version_compare;
 use function vsprintf;
 
-use const DATE_ATOM;
 use const SORT_ASC;
 use const SORT_DESC;
 use const STDERR;
@@ -118,7 +114,7 @@ final class StatController extends Controller
     public function actionUpdateEntireEvent3(int $force = 0): int
     {
         if ($force === 0) {
-            $now = date(DATE_ATOM, DateTimeHelper::requestTime());
+            $now = DateTimeHelper::isoNow();
             $query = EventSchedule3::find()
                 ->andWhere(['and',
                     ['<=', 'start_at', $now],
@@ -150,8 +146,8 @@ final class StatController extends Controller
     private function updateEntireUser1(): void
     {
         // 集計対象期間を計算する
-        $today = new DateTime(sprintf('@%d', DateTimeHelper::requestTime()), null)
-            ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
+        $today = DateTimeHelper::now()
+            ->setTimezone(new DateTimeZone('Etc/GMT-6'))
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
 
         $db = Yii::$app->db;
@@ -175,7 +171,7 @@ final class StatController extends Controller
                             'user_count' => 'COUNT(DISTINCT {{battle}}.[[user_id]])',
                         ])
                         ->from('battle')
-                        ->andWhere(['<', '{{battle}}.[[at]]', $today->format(DateTime::ATOM)])
+                        ->andWhere(['<', '{{battle}}.[[at]]', $today->format(DateTimeInterface::ATOM)])
                         ->groupBy('{{battle}}.[[at]]::date')
                         ->createCommand()
                         ->queryAll(),
@@ -188,9 +184,8 @@ final class StatController extends Controller
     private function updateEntireUser2(): void
     {
         // 集計対象期間を計算する
-        $today = new DateTimeImmutable()
-            ->setTimestamp(DateTimeHelper::requestTime())
-            ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
+        $today = DateTimeHelper::now()
+            ->setTimezone(new DateTimeZone('Etc/GMT-6'))
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
 
         $db = Yii::$app->db;
@@ -210,7 +205,7 @@ final class StatController extends Controller
                 '[[battle_count]] = {{excluded}}.[[battle_count]], ' .
                 '[[user_count]] = {{excluded}}.[[user_count]]',
             )
-            ->bindValue(':today', $today->format(DateTime::ATOM), PDO::PARAM_STR);
+            ->bindValue(':today', $today->format(DateTimeInterface::ATOM), PDO::PARAM_STR);
         $cmd->execute();
     }
 
@@ -242,9 +237,7 @@ final class StatController extends Controller
                 $db->createCommand("SET LOCAL TIMEZONE TO 'Etc/UTC'")->execute();
 
                 // 今日の 00:00:00 UTC。これより前 (= 昨日まで) を集計対象とする。
-                $today = new DateTimeImmutable('now', new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp(DateTimeHelper::requestTime())
-                    ->setTime(0, 0, 0);
+                $today = DateTimeHelper::utcNow()->setTime(0, 0, 0);
 
                 $select = new Query()
                     ->select([
@@ -316,15 +309,15 @@ final class StatController extends Controller
     private function updateAgentUser1(): void
     {
         // 集計対象期間を計算する
-        $today = new DateTime(sprintf('@%d', DateTimeHelper::requestTime()), null)
-            ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
+        $today = DateTimeHelper::now()
+            ->setTimezone(new DateTimeZone('Etc/GMT-6'))
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
         // これで $today より前を抽出すれば前日までのサマリにできる
 
         $db = Yii::$app->db;
         $db->createCommand("SET timezone TO 'UTC-6'")->execute();
         $transaction = $db->beginTransaction();
-        $startDate = new DateTime(
+        $startDate = new DateTimeImmutable(
             TypeHelper::stringOrNull(StatAgentUser::find()->max('date')) ?? '2015-01-01',
             new DateTimeZone('Etc/GMT-6'),
         )
@@ -347,14 +340,14 @@ final class StatController extends Controller
                 ])
                 ->from('battle')
                 ->innerJoin('agent', '{{battle}}.[[agent_id]] = {{agent}}.[[id]]')
-                ->andWhere(['>=', '{{battle}}.[[at]]', $startDate->format(DateTime::ATOM)])
-                ->andWhere(['<', '{{battle}}.[[at]]', $today->format(DateTime::ATOM)])
+                ->andWhere(['>=', '{{battle}}.[[at]]', $startDate->format(DateTimeInterface::ATOM)])
+                ->andWhere(['<', '{{battle}}.[[at]]', $today->format(DateTimeInterface::ATOM)])
                 ->andWhere(['<>', '{{agent}}.[[name]]', ''])
                 ->groupBy('{{agent}}.[[name]], {{battle}}.[[at]]::date')
                 ->createCommand()
                 ->queryAll(),
         );
-        if (!$insertList) {
+        if ($insertList === []) {
             $transaction->rollBack();
             return;
         }
@@ -371,9 +364,8 @@ final class StatController extends Controller
     private function updateAgentUser2(): void
     {
         // 集計対象期間を計算する
-        $today = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
-            ->setTimestamp(DateTimeHelper::requestTime())
+        $today = DateTimeHelper::now()
+            ->setTimezone(new DateTimeZone('Etc/GMT-6'))
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
 
         $db = Yii::$app->db;
@@ -395,8 +387,8 @@ final class StatController extends Controller
             ])
             ->from('{{battle2}}')
             ->leftJoin('{{agent}}', '{{battle2}}.[[agent_id]] = {{agent}}.[[id]]')
-            ->andWhere(['>=', '{{battle2}}.[[created_at]]', $startDate->format(DateTime::ATOM)])
-            ->andWhere(['<', '{{battle2}}.[[created_at]]', $today->format(DateTime::ATOM)])
+            ->andWhere(['>=', '{{battle2}}.[[created_at]]', $startDate->format(DateTimeInterface::ATOM)])
+            ->andWhere(['<', '{{battle2}}.[[created_at]]', $today->format(DateTimeInterface::ATOM)])
             ->groupBy(implode(', ', [
                 '{{battle2}}.[[created_at]]::date',
                 sprintf('(CASE %s END)', implode(' ', [
@@ -441,7 +433,7 @@ final class StatController extends Controller
         $db = Yii::$app->db;
         $transaction = $db->beginTransaction();
 
-        StatWeaponKDWinRate::deleteAll();
+        StatWeaponKdWinRate::deleteAll();
 
         $select = new Query()
             ->select([
@@ -527,7 +519,7 @@ final class StatController extends Controller
 
         $sql = sprintf(
             'INSERT INTO {{%s}} ( %s ) %s',
-            StatWeaponKDWinRate::tableName(),
+            StatWeaponKdWinRate::tableName(),
             implode(', ', array_map(
                 static fn ($col): string => "[[{$col}]]",
                 array_keys($select->select ?? throw new LogicException('No columns selected')),
@@ -536,7 +528,7 @@ final class StatController extends Controller
         );
         $db->createCommand($sql)->execute();
         $transaction->commit();
-        $db->createCommand(sprintf('VACUUM ANALYZE {{%s}}', StatWeaponKDWinRate::tableName()))->execute();
+        $db->createCommand(sprintf('VACUUM ANALYZE {{%s}}', StatWeaponKdWinRate::tableName()))->execute();
     }
 
     /**
@@ -658,7 +650,7 @@ final class StatController extends Controller
                 ['not', ['{{battle_player}}.[[weapon_id]]' => null]],
                 ['{{battle_player}}.[[is_me]]' => false],
                 ['>', '{{battle}}.[[period]]', TypeHelper::intOrNull(StatWeaponUseCount::find()->max('period')) ?? 0],
-                ['<', '{{battle}}.[[period]]', BattleHelper::calcPeriod(time())],
+                ['<', '{{battle}}.[[period]]', BattleHelper::calcPeriod(DateTimeHelper::requestTime())],
 
                 // ルール別の除外設定
                 ['or',
@@ -687,7 +679,7 @@ final class StatController extends Controller
 
         $insert = sprintf(
             'INSERT INTO {{%s}} ( %s ) %s',
-            StatWeaponUseCount::tablename(),
+            StatWeaponUseCount::tableName(),
             implode(', ', array_map(
                 static fn (string $a): string => "[[{$a}]]",
                 array_keys($select->select ?? throw new LogicException('No columns selected')),
@@ -702,7 +694,7 @@ final class StatController extends Controller
             ->limit(1)
             ->asArray()
             ->one();
-        if (!$maxWeek) {
+        if ($maxWeek === null) {
             $maxWeek = [
                 'isoyear' => 2015,
                 'isoweek' => 1,
@@ -962,7 +954,7 @@ final class StatController extends Controller
                 ['not', ['{{battle_player2}}.[[weapon_id]]' => null]],
                 ['{{battle_player2}}.[[is_me]]' => false],
                 // ['>', '{{battle2}}.[[period]]', $maxCreatedPeriod],
-                ['<', '{{battle2}}.[[period]]', BattleHelper::calcPeriod2(time())],
+                ['<', '{{battle2}}.[[period]]', BattleHelper::calcPeriod2(DateTimeHelper::requestTime())],
             ])
             // ルール別除外処理
             ->andWhere(['or',
@@ -1005,7 +997,7 @@ final class StatController extends Controller
 
         $insert = sprintf(
             'INSERT INTO {{%s}} ( %s ) %s',
-            StatWeapon2UseCount::tablename(),
+            StatWeapon2UseCount::tableName(),
             implode(', ', array_map(
                 static fn (string $a): string => "[[{$a}]]",
                 array_keys($select->select ?? throw new LogicException('No columns selected')),
@@ -1058,7 +1050,7 @@ final class StatController extends Controller
             ->limit(1)
             ->asArray()
             ->one();
-        if (!$maxWeek) {
+        if ($maxWeek === null) {
             $maxWeek = [
                 'isoyear' => 2017,
                 'isoweek' => 1,
@@ -1221,7 +1213,7 @@ final class StatController extends Controller
                 ['<>', '{{lobby}}.[[key]]', 'private'],
                 ['not', ['{{battle_player}}.[[weapon_id]]' => null]],
                 ['{{battle_player}}.[[is_me]]' => false],
-                ['>=', '{{battle}}.[[period]]', BattleHelper::calcPeriod(time()) - 6 * 30], // 最近 30 日分(= 180 ピリオド)
+                ['>=', '{{battle}}.[[period]]', BattleHelper::calcPeriod(DateTimeHelper::requestTime()) - 6 * 30], // 最近 30 日分(= 180 ピリオド)
 
                 // ルール別の除外設定
                 ['or',

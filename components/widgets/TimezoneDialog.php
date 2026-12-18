@@ -38,6 +38,8 @@ use function strtolower;
 use function trim;
 use function vsprintf;
 
+use const SORT_ASC;
+
 final class TimezoneDialog extends Dialog
 {
     #[Override]
@@ -93,7 +95,7 @@ final class TimezoneDialog extends Dialog
             ->cache(86400)
             ->limit(1)
             ->one();
-        if (!$tz) {
+        if ($tz === null) {
             return '';
         }
 
@@ -139,13 +141,13 @@ final class TimezoneDialog extends Dialog
     {
         $flags = implode(' ', array_map(
             static function (?Country $country): string {
-                if (!$country) {
+                if ($country === null) {
                     return (string)FlagIcon::fg('none');
                 }
 
                 return (string)FlagIcon::fg($country->key);
             },
-            array_slice(array_merge($tz->countries, [null, null]), 0, 2), // always 2 elements
+            array_slice(array_merge($tz->sortedCountries, [null, null]), 0, 2), // always 2 elements
         ));
 
         $ret = '';
@@ -182,11 +184,12 @@ final class TimezoneDialog extends Dialog
         $ret = '';
         $currentTz = Yii::$app->timeZone;
         $groups = TimezoneGroup::find()
-            ->with(['timezones', 'timezones.countries'])
+            ->with(['sortedTimezones', 'sortedTimezones.sortedCountries'])
+            ->orderBy(['{{timezone_group}}.[[order]]' => SORT_ASC])
             ->cache(86400)
             ->all();
         foreach ($groups as $group) {
-            if ($group->timezones) {
+            if ($group->sortedTimezones !== []) {
                 $ret .= $this->renderZoneGroupHeader($group);
                 $ret .= Html::tag(
                     'div',
@@ -196,7 +199,7 @@ final class TimezoneDialog extends Dialog
                             $currentTz === $tz->identifier,
                             false,
                         ),
-                        $group->timezones,
+                        $group->sortedTimezones,
                     )),
                     [
                         'class' => 'collapse',
@@ -254,7 +257,7 @@ final class TimezoneDialog extends Dialog
         // "JST" "PST" のような文字列
         // "+09" のような形で出てくる時があるので、その時はなかったことにする
         $textOffset = $time->format('T');
-        if (preg_match('/^[+-][0-9]/', $textOffset)) {
+        if (preg_match('/^[+-][0-9]/', $textOffset) === 1) {
             $textOffset = null;
         } else {
             $textOffset = "({$textOffset})";

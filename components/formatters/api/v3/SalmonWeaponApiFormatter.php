@@ -18,7 +18,7 @@ final class SalmonWeaponApiFormatter
      */
     public static function toJson(?SalmonWeapon3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

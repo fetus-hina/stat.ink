@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\actions\entire\KDWin2Action;
 use app\assets\TableResponsiveForceAsset;
-use app\components\widgets\AdWidget;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\kdWin\KDWinTable;
 use app\components\widgets\kdWin\LegendWidget;
@@ -50,7 +50,6 @@ TableResponsiveForceAsset::register($this);
       'This website has color-blind support. Please check "Color-Blind Support" in the "Username/Guest" menu of the navbar to enable it.',
     )) . "\n" ?>
   </p>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <ul class="nav nav-tabs" aria-role="navigation">
@@ -137,10 +136,10 @@ TableResponsiveForceAsset::register($this);
 
 <?php
 $_q = Rule2::find()->orderBy(['id' => SORT_ASC]);
-if (is_string($filter->map) && substr($filter->map, 0, 7) === 'mystery') {
+if (is_string($filter->map) && str_starts_with($filter->map, 'mystery')) {
   $_q->andWhere(['key' => 'nawabari']);
 }
-if ($filter->rank) {
+if (!TypeHelper::isBlankOrEmptyArray($filter->rank)) {
   $_q->andWhere(['<>', 'key', 'nawabari']);
 }
 ?>

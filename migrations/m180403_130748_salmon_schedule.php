@@ -28,6 +28,8 @@ final class m180403_130748_salmon_schedule extends Migration
         ]);
         $this->createIndex('ix_salmon_weapon2_schedule_id', 'salmon_weapon2', 'schedule_id');
         $this->createIndex('ix_weapon2_splatnet', 'weapon2', 'splatnet', true);
+
+        return true;
     }
 
     #[Override]
@@ -36,5 +38,7 @@ final class m180403_130748_salmon_schedule extends Migration
         $this->dropIndex('ix_weapon2_splatnet', 'weapon2');
         $this->dropTable('salmon_weapon2');
         $this->dropTable('salmon_schedule2');
+
+        return true;
     }
 }

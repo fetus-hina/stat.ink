@@ -51,11 +51,15 @@ final class m151217_071742_map_release_data extends Migration
         foreach ($data as $date => $keys) {
             $this->update('map', ['release_at' => $date], ['key' => $keys]);
         }
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('map', ['release_at' => null]);
+
+        return true;
     }
 }

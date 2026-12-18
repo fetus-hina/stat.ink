@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160802_182240_ua_combine extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -25,12 +28,19 @@ final class m160802_182240_ua_combine extends Migration
         ]);
         $this->addPrimaryKey('pk_agent_group_map', 'agent_group_map', ['group_id', 'agent_name']);
         $this->addForeignKey('fk_agent_group_map_1', 'agent_group_map', 'group_id', 'agent_group', 'id');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('agent_group_map');
         $this->dropTable('agent_group');
+
+        return true;
     }
 }

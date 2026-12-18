@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\RandomFilename;
 use app\components\helpers\randomFilename\Generator;
@@ -36,9 +37,7 @@ final class RandomFilenameTest extends Unit
         }
     }
 
-    /**
-     * @dataProvider getFileNameDataset
-     */
+    #[DataProvider('getFileNameDataset')]
     public function testFormatFileNameFlat(
         string $vector,
         string $ext,
@@ -54,9 +53,7 @@ final class RandomFilenameTest extends Unit
         );
     }
 
-    /**
-     * @dataProvider getFileNameDataset
-     */
+    #[DataProvider('getFileNameDataset')]
     public function testFormatFileName(
         string $vector,
         string $ext,
@@ -72,7 +69,7 @@ final class RandomFilenameTest extends Unit
     /**
      * @return list<array{string, string, int, string}>
      */
-    public function getFileNameDataset(): array
+    public static function getFileNameDataset(): array
     {
         return [
             ['7c3b90f406bc5f0bd5c7ee8ddf73757f', '', 0, 'pq5zb5agxrpqxvoh52g5643vp4'],
@@ -85,6 +82,9 @@ final class RandomFilenameTest extends Unit
             ['f9faf8d3115c502230dd73b527444430', 'jpg', 3, '7h/5p/ru/7h5pruyrlricemg5oo2sorcega.jpg'],
             ['15f426686add674331d6612942573505', 'jpg', 4, 'cx/2c/m2/dk/cx2cm2dk3vtugmowmeuuevzvau.jpg'],
             ['7f71c4ffe23c0ac61dec18948e986a06', 'jpg', 5, 'p5/y4/j7/7c/hq/p5y4j77chqfmmhpmdcki5gdkay.jpg'],
+            ['7c3b90f406bc5f0bd5c7ee8ddf73757f', 'jpg', -1, 'pq5zb5agxrpqxvoh52g5643vp4.jpg'],
+            ['7c3b90f406bc5f0bd5c7ee8ddf73757f', 'jpg', 10, 'pq/5z/b5/ag/xr/pq/xv/oh/52/g5/pq5zb5agxrpqxvoh52g5643vp4.jpg'],
+            ['7c3b90f406bc5f0bd5c7ee8ddf73757f', 'jpg', 11, 'pq/5z/b5/ag/xr/pq/xv/oh/52/g5/pq5zb5agxrpqxvoh52g5643vp4.jpg'],
         ];
     }
 

@@ -17,12 +17,16 @@ final class m170914_062734_weapon2_splatnet extends Migration
         foreach ($this->getList() as $key => $id) {
             $this->update('weapon2', ['splatnet' => $id], ['key' => $key]);
         }
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('weapon2', ['splatnet' => null], ['key' => array_keys($this->getList())]);
+
+        return true;
     }
 
     /**

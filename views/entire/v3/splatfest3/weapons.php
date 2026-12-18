@@ -20,7 +20,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$weaponsChallenge && !$weaponsOpen) {
+if ($weaponsChallenge === [] && $weaponsOpen === []) {
   return;
 }
 
@@ -49,7 +49,7 @@ if (!$weaponsChallenge && !$weaponsOpen) {
                 Yii::t('app-lobby3', 'Splatfest (Pro)'),
                 Yii::t('app-entire', 'Detailed'),
               ]),
-              'content' => $weaponsChallenge
+              'content' => $weaponsChallenge !== []
                 ? $this->render('weapons/table', [
                   'splatfest' => $splatfest,
                   'models' => $weaponsChallenge,
@@ -61,17 +61,17 @@ if (!$weaponsChallenge && !$weaponsOpen) {
                 Yii::t('app-lobby3', 'Splatfest (Pro)'),
                 Yii::t('app-results', 'Win %'),
               ]),
-              'content' => $weaponsChallenge
+              'content' => $weaponsChallenge !== []
                 ? $this->render('weapons/win-rate', ['models' => $weaponsChallenge])
                 : null,
             ],
             [
-              'active' => !$weaponsChallenge,
+              'active' => $weaponsChallenge === [],
               'label' => implode(' - ', [
                 Yii::t('app-lobby3', 'Splatfest (Open)'),
                 Yii::t('app-entire', 'Detailed'),
               ]),
-              'content' => $weaponsOpen
+              'content' => $weaponsOpen !== []
                 ? $this->render('weapons/table', [
                   'splatfest' => $splatfest,
                   'models' => $weaponsOpen,
@@ -83,7 +83,7 @@ if (!$weaponsChallenge && !$weaponsOpen) {
                 Yii::t('app-lobby3', 'Splatfest (Open)'),
                 Yii::t('app-results', 'Win %'),
               ]),
-              'content' => $weaponsOpen
+              'content' => $weaponsOpen !== []
                 ? $this->render('weapons/win-rate', ['models' => $weaponsOpen])
                 : null,
             ],

@@ -10,10 +10,11 @@ declare(strict_types=1);
 namespace app\actions\api\internal\schedule;
 
 use DateTime;
+use DateTimeImmutable;
 use Yii;
 use app\assets\GameModeIconsAsset;
 use app\assets\Spl2WeaponAsset;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\models\Map2;
 use app\models\SalmonSchedule2;
 use app\models\SalmonWeapon2;
@@ -26,7 +27,6 @@ use function array_map;
 use function array_merge;
 use function count;
 use function sprintf;
-use function strtotime;
 
 use const SORT_ASC;
 
@@ -137,8 +137,8 @@ trait Splatoon2
             'schedules' => array_map(
                 fn (SalmonSchedule2 $sc): array => [
                     'time' => [
-                        strtotime($sc->start_at),
-                        strtotime($sc->end_at),
+                        new DateTimeImmutable($sc->start_at)->getTimestamp(),
+                        new DateTimeImmutable($sc->end_at)->getTimestamp(),
                     ],
                     'maps' => [[
                         'key' => $sc->map->key,

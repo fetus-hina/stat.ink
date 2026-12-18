@@ -78,7 +78,7 @@ final readonly class WinPctPoint
             return null;
         }
 
-        $wins = count(array_filter(array_slice($oldestFirst, $currentIndex + 1 - $range, $range)));
+        $wins = count(array_filter(array_slice($oldestFirst, $currentIndex + 1 - $range, $range), static fn (bool $v): bool => $v));
         return $wins * 100 / $range;
     }
 }

@@ -23,7 +23,7 @@ final class AcceptLanguageQuery extends ActiveQuery
     #[Override]
     public function all($db = null): array
     {
-        if ($list = parent::all($db)) {
+        if (($list = parent::all($db)) !== []) {
             if ($list[0] instanceof AcceptLanguage) {
                 usort($list, AcceptLanguage::compare(...));
             }

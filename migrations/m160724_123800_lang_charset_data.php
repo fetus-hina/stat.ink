@@ -33,12 +33,16 @@ final class m160724_123800_lang_charset_data extends Migration
             [ $langs['es-MX'], $charsets['UTF-8'], false ],
             [ $langs['es-MX'], $charsets['CP1252'], true ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('language_charset');
+
+        return true;
     }
 
     /**

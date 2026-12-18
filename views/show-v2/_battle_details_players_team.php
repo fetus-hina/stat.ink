@@ -8,11 +8,13 @@
 declare(strict_types=1);
 
 use app\assets\Spl2WeaponAsset;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Label;
 use app\models\Battle2;
 use app\models\BattlePlayer2;
 use yii\bootstrap\Html;
+use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
@@ -44,13 +46,8 @@ foreach ($players as $player) {
   $totalD = ($totalD === null || $player->death === null) ? null : $totalD + $player->death;
   if ($totalP === null || $player->point === null || $battle->is_win === null) {
     $totalP = null;
-  }
-  if ((bool)$battle->is_win === ($teamKey === 'my')) { // ボーナスがついているはず
-    if ($player->point < $bonus) {
-      $totalP = null;
-    } else {
-      $totalP += $player->point - $bonus;
-    }
+  } elseif ($battle->is_win === ($teamKey === 'my')) { // ボーナスがついているはず
+    $totalP = $player->point < $bonus ? null : $totalP + $player->point - $bonus;
   } else {
     $totalP += $player->point;
   }
@@ -63,16 +60,12 @@ foreach ($players as $player) {
   $totalSP = ($totalSP === null || $player->special === null) ? null : $totalSP + $player->special;
 }
 if ($totalK !== null && $totalD !== null) {
-  if ($totalD === 0) {
-    if ($totalK === 0) {
-      $totalRatio = 'N/A';
-      $totalRate = 'N/A';
-    } else {
-      $totalRatio = $fmt->asDecimal(99.99, 2);
-      $totalRate = $fmt->asPercent(1, 2);
-    }
+  $ratio = KillRatio::fromCounts($totalK, $totalD);
+  if ($ratio === null) {
+    $totalRatio = 'N/A';
+    $totalRate = 'N/A';
   } else {
-    $totalRatio = $fmt->asDecimal($totalK / $totalD, 2);
+    $totalRatio = $fmt->asDecimal($ratio, 2);
     $totalRate = $fmt->asPercent($totalK / ($totalK + $totalD), 2);
   }
 }
@@ -136,7 +129,7 @@ echo Html::tag(
               ],
             ],
           ),
-        $teamName
+        $teamName !== null
           ? Label::widget([
             'content' => $teamName->name,
             'color' => 'default',
@@ -203,11 +196,11 @@ foreach ($players as $player) {
       ),
       Html::tag(
         'td',
-        $player->weapon
+        $player->weapon !== null
           ? implode(' ', [
             (static function () use ($player): string {
               // top player
-              if (!$player->top_500) {
+              if ($player->top_500 !== true) {
                 return '';
               }
 
@@ -217,7 +210,7 @@ foreach ($players as $player) {
             })(),
             Html::tag(
               'span',
-              implode(' ', array_filter([
+              implode(' ', ArrayHelper::withoutBlanks([
                 Html::img($icons->getIconUrl($player->weapon->key), ['class' => [
                   'w-auto',
                   'h-em',

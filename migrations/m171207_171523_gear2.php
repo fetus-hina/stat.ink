@@ -39,6 +39,8 @@ final class m171207_171523_gear2 extends Migration
             ['splatnet' => $updateCase],
             ['key' => array_keys($data)],
         );
+
+        return true;
     }
 
     #[Override]
@@ -54,6 +56,8 @@ final class m171207_171523_gear2 extends Migration
             ['splatnet' => 2024],
             ['key' => 'zombie_hi_horses'],
         );
+
+        return true;
     }
 
     /**

@@ -32,11 +32,15 @@ final class m170813_100235_map2_splatnet extends Migration
             $this->update('map2', ['splatnet' => $id], ['key' => $key]);
         }
         $transaction->commit();
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropColumn('map2', 'splatnet');
+
+        return true;
     }
 }

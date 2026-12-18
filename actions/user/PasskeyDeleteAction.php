@@ -27,7 +27,7 @@ final class PasskeyDeleteAction extends BaseAction
     public function run(): array
     {
         $ident = Yii::$app->user->getIdentity();
-        if (!$ident) {
+        if ($ident === null) {
             throw new BadRequestHttpException('Bad Request');
         }
 
@@ -47,7 +47,7 @@ final class PasskeyDeleteAction extends BaseAction
         $resp = Yii::$app->response;
         $resp->format = 'json';
 
-        if (!$model) {
+        if ($model === null) {
             return ['result' => false];
         }
 

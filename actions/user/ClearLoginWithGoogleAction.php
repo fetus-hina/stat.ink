@@ -23,11 +23,11 @@ final class ClearLoginWithGoogleAction extends BaseAction
     {
         $response = Yii::$app->response;
 
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             throw new ServerErrorHttpException();
         }
         $info = $user->loginWithGoogle;
-        if ($info) {
+        if ($info !== null) {
             $info->delete();
         }
         return $response->redirect(Url::to(['user/profile'], true), 303);

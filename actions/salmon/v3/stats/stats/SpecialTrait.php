@@ -38,7 +38,7 @@ trait SpecialTrait
     private function getSpecials(Connection $db): array
     {
         return ArrayHelper::index(
-            Special3::find()->orderBy(['rank' => SORT_ASC])->all(),
+            Special3::find()->orderBy(['rank' => SORT_ASC])->all($db),
             'id',
         );
     }

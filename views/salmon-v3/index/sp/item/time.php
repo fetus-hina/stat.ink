@@ -18,7 +18,7 @@ use yii\web\View;
 
 echo Html::tag(
   'div',
-  $model->start_at
+  $model->start_at !== null
     ? Yii::$app->formatter->asHtmlDatetime($model->start_at, 'short')
     : Html::encode('?'),
   ['class' => 'simple-battle-at'],

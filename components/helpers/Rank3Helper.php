@@ -55,7 +55,7 @@ final class Rank3Helper
      */
     public static function toName(?Rank3 $rank, ?int $sPlus): ?string
     {
-        if (!$rank) {
+        if ($rank === null) {
             return null;
         }
 

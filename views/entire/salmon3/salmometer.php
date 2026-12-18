@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\StatSalmon3Salmometer;
@@ -49,7 +48,6 @@ $totalCleared = array_sum(ArrayHelper::getColumn($data, 'cleared'));
     ]),
   ) . "\n" ?>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <div class="mt-0 mb-3">

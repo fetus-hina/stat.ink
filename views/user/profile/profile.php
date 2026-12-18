@@ -11,6 +11,7 @@ use app\components\widgets\Icon;
 use app\models\User;
 use statink\yii2\jdenticon\Jdenticon;
 use statink\yii2\twitter\webintents\TwitterWebIntentsAsset;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 use yii\widgets\DetailView;
@@ -34,16 +35,15 @@ $f = Yii::$app->formatter;
       'value' => sprintf(
         '#%s (%s)',
         $f->asInteger($user->id),
-        $f->asDateTime($user->join_at, 'short'),
+        $f->asDatetime($user->join_at, 'short'),
       ),
     ],
     [
       'label' => Yii::t('app', 'Icon'),
       'format' => 'raw',
       'value' => static function () use ($user): string {
-        $icon = null;
         $text = null;
-        if ($user->userIcon) {
+        if ($user->userIcon !== null) {
           $icon = Html::img($user->userIcon->url, ['width' => 48, 'height' => 48]);
         } else {
           $icon = Jdenticon::widget([
@@ -108,7 +108,7 @@ $f = Yii::$app->formatter;
           ]);
         }
 
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
           Html::tag('code', Html::encode(str_repeat('*', 10))),
           Html::a(
             implode('', [
@@ -210,16 +210,6 @@ $f = Yii::$app->formatter;
         Yii::t('app-user', 'Region (used for Splatfest)'),
       ]),
       'value' => Yii::t('app-region', $user->region->name),
-    ],
-    [
-      'label' => implode(' ', [
-        Icon::splatoon1(),
-        Yii::t('app-user', 'Language (used for OStatus)'),
-      ]),
-      'value' => Html::encode(implode(' / ', [
-        $user->defaultLanguage->name,
-        $user->defaultLanguage->name_en,
-      ])),
     ],
     [
       'attribute' => 'nnid',

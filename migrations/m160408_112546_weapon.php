@@ -46,6 +46,8 @@ final class m160408_112546_weapon extends Migration
                 [ $type, 'pablo_permanent', 'Permanent Inkbrush', TypeHelper::instanceOf(Weapon::findOne(['key' => 'pablo_permanent']), Weapon::class)->id ],
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -53,5 +55,7 @@ final class m160408_112546_weapon extends Migration
     {
         $this->delete('death_reason', ['key' => 'pablo_permanent']);
         $this->delete('weapon', ['key' => 'pablo_permanent']);
+
+        return true;
     }
 }

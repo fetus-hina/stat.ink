@@ -14,9 +14,9 @@ use Yii;
 use app\models\api\v2\salmon\PostForm;
 use yii\helpers\Json;
 use yii\helpers\Url;
+use yii\web\Response;
 use yii\web\ViewAction;
 
-use function is_array;
 use function sprintf;
 
 use const JSON_UNESCAPED_SLASHES;
@@ -40,13 +40,13 @@ final class PostAction extends ViewAction
     public function run(): array|string
     {
         $form = Yii::createObject(PostForm::class);
-        $params = Yii::$app->request->post();
-        $form->load(is_array($params) ? $params : [], '');
-        if (!$model = $form->save()) {
+        $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
+        if (($model = $form->save()) === null) {
             return $this->error($form->getErrors(), 400);
         }
 
         $resp = Yii::$app->response;
+        $resp->format = Response::FORMAT_RAW; // An empty body, not "" in JSON
         if ($form->is_found) {
             $resp->statusCode = 302;
             $resp->statusText = 'Found';

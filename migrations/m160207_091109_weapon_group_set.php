@@ -18,12 +18,16 @@ final class m160207_091109_weapon_group_set extends Migration
     {
         $this->updateMainGroupId();
         $this->updateCanonicalId();
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->execute('UPDATE {{weapon}} SET [[canonical_id]] = [[id]], [[main_group_id]] = [[id]]');
+
+        return true;
     }
 
     protected function updateMainGroupId(): void

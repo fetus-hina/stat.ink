@@ -7,8 +7,8 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\seasonXPower\DailyXPower;
 use app\components\helpers\OgpHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
 use app\models\Rule3;
@@ -20,7 +20,7 @@ use yii\web\View;
 
 /**
  *
- * @var DailyData[] $dailyData
+ * @var list<DailyXPower> $dailyData
  * @var Rule3[] $rules
  * @var Season3 $season,
  * @var Season3[] $seasons,
@@ -63,7 +63,7 @@ OgpHelper::profileV3($this, $user, $permLink, description: $title);
           ['class' => 'mt-0 mb-3'],
         ) . "\n" ?>
       </div>
-<?php if ($dailyData) { ?>
+<?php if ($dailyData !== []) { ?>
       <div class="mb-3">
         <p class="m-0 p-0 small text-muted">
           <?= Html::encode(
@@ -94,7 +94,6 @@ OgpHelper::profileV3($this, $user, $permLink, description: $title);
     </div>
     <div class="col-xs-12 col-sm-4 col-lg-3">
       <?= UserMiniInfo3::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

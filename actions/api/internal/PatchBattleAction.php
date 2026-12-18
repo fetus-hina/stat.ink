@@ -46,11 +46,11 @@ final class PatchBattleAction extends ViewAction
         }
 
         $id = $req->get('id');
-        if (!is_string($id) || !preg_match('/^\d+$/', $id)) {
+        if (!is_string($id) || preg_match('/^\d+$/', $id) !== 1) {
             throw new BadRequestHttpException();
         }
 
-        if (!$battle = Battle::findOne(['id' => (int)$id])) {
+        if (($battle = Battle::findOne(['id' => (int)$id])) === null) {
             throw new NotFoundHttpException();
         }
 
@@ -68,7 +68,7 @@ final class PatchBattleAction extends ViewAction
     public function run(): array
     {
         $form = new Form();
-        $form->load($_POST, '');
+        $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors());
         }
@@ -76,7 +76,7 @@ final class PatchBattleAction extends ViewAction
         $battle = $this->battle;
         foreach ($form->attributes as $key => $value) {
             if ($value !== null) {
-                $battle->$key = $value === '' ? null : $value;
+                Yii::configure($battle, [$key => $value === '' ? null : $value]);
             }
         }
         if (!$battle->save()) {
@@ -94,7 +94,7 @@ final class PatchBattleAction extends ViewAction
     {
         $resp = Yii::$app->getResponse();
         $resp->format = 'json';
-        $resp->statusCode = (int)$code;
+        $resp->statusCode = $code;
         return [
             'error' => $errors,
         ];

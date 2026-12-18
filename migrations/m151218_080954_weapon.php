@@ -46,6 +46,8 @@ final class m151218_080954_weapon extends Migration
             'key' => 'rapid_elite_deco',
             'name' => 'Rapid Blaster Pro Deco',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -57,5 +59,7 @@ final class m151218_080954_weapon extends Migration
         ];
         $this->delete('death_reason', ['key' => $keys]);
         $this->delete('weapon', ['key' => $keys]);
+
+        return true;
     }
 }

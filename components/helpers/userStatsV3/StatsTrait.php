@@ -11,10 +11,10 @@ namespace app\components\helpers\userStatsV3;
 
 use DateTimeImmutable;
 use DateTimeInterface;
-use LogicException;
 use PDO;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\TransactionFailure;
 use app\models\Battle3;
 use app\models\Lobby3;
 use app\models\Rank3;
@@ -39,6 +39,7 @@ trait StatsTrait
 
     protected static function createUserStats(Connection $db, User $user, DateTimeImmutable $now): bool
     {
+        $failure = null;
         try {
             UserStat3::deleteAll(['user_id' => $user->id]);
 
@@ -47,26 +48,20 @@ trait StatsTrait
                 ->queryAll(PDO::FETCH_ASSOC);
 
             foreach ($rows as $row) {
-                if (!self::saveAggregatedStats($db, $user, $now, $row)) {
-                    ($db->transaction ?? throw new LogicException('No active transaction'))
-                        ->rollBack();
-                    return false;
+                if (!self::saveAggregatedStats($db, $user, $row)) {
+                    $failure = 'Could not save the aggregated stats';
+                    break;
                 }
             }
 
-            return true;
+            if ($failure === null) {
+                return true;
+            }
         } catch (DbException $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            $failure = $e;
         }
+
+        return TransactionFailure::rollBack($db, $failure, __METHOD__);
     }
 
     private static function createStatsAggregateQuery(
@@ -137,17 +132,13 @@ trait StatsTrait
     /**
      * @param array<string, mixed> $row
      */
-    private static function saveAggregatedStats(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-        array $row,
-    ): bool {
-        $lobby = $row['lobby_id']
+    private static function saveAggregatedStats(Connection $db, User $user, array $row): bool
+    {
+        $lobby = $row['lobby_id'] !== null
             ? Lobby3::find()
                 ->andWhere(['id' => $row['lobby_id']])
                 ->limit(1)
-                ->one()
+                ->one($db)
             : null;
 
         $model = Yii::createObject(UserStat3::class);
@@ -158,8 +149,8 @@ trait StatsTrait
             $rankModel = Rank3::find()
                 ->andWhere(['rank' => TypeHelper::intOrNull($row['_peak_rank_rank']) ?? 0])
                 ->limit(1)
-                ->one();
-            if ($rankModel) {
+                ->one($db);
+            if ($rankModel !== null) {
                 $model->peak_rank_id = $rankModel->id;
                 $model->peak_s_plus = $rankModel->key === 's+' ? (int)$model->peak_s_plus : null;
                 $model->peak_season = self::getPeakSeasonByRank(

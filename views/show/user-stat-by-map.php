@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\StatByMapAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\WinLoseLegend;
@@ -69,7 +68,6 @@ $this->registerCss('.pie-flot-container{height:200px}');
         'result' => false,
       ]) . "\n" ?>
       <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

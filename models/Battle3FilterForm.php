@@ -9,11 +9,10 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTimeImmutable;
-use DateTimeZone;
 use Override;
 use Throwable;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
 use app\enums\BattleResultFilter3;
@@ -32,7 +31,7 @@ use function is_array;
 use function is_int;
 use function is_string;
 use function preg_match;
-use function substr;
+use function str_starts_with;
 
 use const FILTER_VALIDATE_INT;
 use const SORT_ASC;
@@ -115,7 +114,7 @@ final class Battle3FilterForm extends Model
                 'range' => ['yes', 'no'],
             ],
             [['term'], 'in',
-                'range' => self::getKeyListFromDropdown(...$this->getTermDropdown()),
+                'range' => self::getKeyListFromDropdown($this->getTermDropdown()[0]),
             ],
 
             [['term_from', 'term_to'], 'filter', 'filter' => DateTimeLocal::toFormValue(...)],
@@ -124,11 +123,11 @@ final class Battle3FilterForm extends Model
             ],
             [['term_from', 'term_to'], 'datetime',
                 'format' => 'php:Y-m-d H:i:s',
-                'when' => static fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty($model->$attribute), 0, 1) !== '@',
+                'when' => static fn (self $model, string $attribute): bool => !str_starts_with(TypeHelper::stringOrEmpty(ArrayHelper::getValue($model, $attribute)), '@'),
             ],
             [['term_from', 'term_to'], 'match',
                 'pattern' => '/^@\d+$/',
-                'when' => static fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty($model->$attribute), 0, 1) === '@',
+                'when' => static fn (self $model, string $attribute): bool => str_starts_with(TypeHelper::stringOrEmpty(ArrayHelper::getValue($model, $attribute)), '@'),
             ],
             [['played_with'], 'match',
                 'pattern' => '/^[0-9a-f]{32}$/',
@@ -172,7 +171,7 @@ final class Battle3FilterForm extends Model
     {
         if (
             !is_string($value) ||
-            !preg_match('/^@(\d+)$/', $value, $match)
+            preg_match('/^@(\d+)$/', $value, $match) !== 1
         ) {
             return $value;
         }
@@ -183,9 +182,7 @@ final class Battle3FilterForm extends Model
         }
 
         try {
-            return new DateTimeImmutable('now', new DateTimeZone(Yii::$app->timeZone))
-                ->setTimestamp($timestamp)
-                ->format('Y-m-d H:i:s');
+            return DateTimeHelper::fromTimestamp($timestamp)->format('Y-m-d H:i:s');
         } catch (Throwable $e) {
         }
         return $value;
@@ -207,7 +204,7 @@ final class Battle3FilterForm extends Model
      * @param array<mixed> $options
      * @return string[]
      */
-    private static function getKeyListFromDropdown(array $options, mixed $optionsUnused = null): array
+    private static function getKeyListFromDropdown(array $options): array
     {
         $results = [];
         foreach ($options as $key => $value) {

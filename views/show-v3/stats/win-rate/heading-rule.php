@@ -16,7 +16,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$rule) {
+if ($rule === null) {
   echo Html::tag('h3', Html::encode(Yii::t('app', 'Unknown')));
   return;
 }

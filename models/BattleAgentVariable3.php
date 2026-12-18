@@ -52,11 +52,17 @@ final class BattleAgentVariable3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle3::class, ['id' => 'battle_id']);
     }
 
+    /**
+     * @return ActiveQuery<AgentVariable3>
+     */
     public function getVariable(): ActiveQuery
     {
         return $this->hasOne(AgentVariable3::class, ['id' => 'variable_id']);

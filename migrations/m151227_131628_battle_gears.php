@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151227_131628_battle_gears extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -22,8 +25,13 @@ final class m151227_131628_battle_gears extends Migration
         $this->addForeignKey('fk_battle_13', 'battle', 'headgear_id', 'gear_configuration', 'id');
         $this->addForeignKey('fk_battle_14', 'battle', 'clothing_id', 'gear_configuration', 'id');
         $this->addForeignKey('fk_battle_15', 'battle', 'shoes_id', 'gear_configuration', 'id');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
@@ -32,5 +40,7 @@ final class m151227_131628_battle_gears extends Migration
             'DROP COLUMN [[clothing_id]]',
             'DROP COLUMN [[shoes_id]]',
         ]));
+
+        return true;
     }
 }

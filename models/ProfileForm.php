@@ -64,10 +64,6 @@ final class ProfileForm extends Model
     /**
      * @var int|string|null
      */
-    public mixed $default_language_id = null;
-    /**
-     * @var int|string|null
-     */
     public mixed $region_id = null;
     /**
      * @var int|string|null
@@ -93,7 +89,7 @@ final class ProfileForm extends Model
                     return $value === '' ? null : $value;
                 },
             ],
-            [['name', 'blackout', 'blackout_list', 'default_language_id', 'region_id'], 'required'],
+            [['name', 'blackout', 'blackout_list', 'region_id'], 'required'],
             [['link_mode_id'], 'required'],
             [['name'], 'string', 'max' => 15],
             [['nnid'], 'string', 'min' => 6, 'max' => 16],
@@ -111,17 +107,13 @@ final class ProfileForm extends Model
                 'range' => array_column(BlackoutMode::cases(), 'value'),
             ],
             [['hide_data_on_toppage'], 'boolean'],
-            [['default_language_id', 'region_id', 'link_mode_id'], 'integer', 'min' => 1],
+            [['region_id', 'link_mode_id'], 'integer', 'min' => 1],
             // The IDs are INTEGER columns, out of which saving and the exist validators make a database
             // error. The upper bound is another rule, which is skipped after an error of the rules above, as
             // NumberValidator also compares a value that is not a number with it. The exist validators come
             // after it.
-            [['ikanakama', 'ikanakama2', 'default_language_id', 'region_id', 'link_mode_id'], 'integer',
+            [['ikanakama', 'ikanakama2', 'region_id', 'link_mode_id'], 'integer',
                 'max' => 0x7fffffff,
-            ],
-            [['default_language_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Language::class,
-                'targetAttribute' => ['default_language_id' => 'id'],
             ],
             [['region_id'], 'exist', 'skipOnError' => true,
                 'targetClass' => Region::class,
@@ -150,7 +142,6 @@ final class ProfileForm extends Model
             'env' => Yii::t('app-user', 'Capture Environment'),
             'blackout' => Yii::t('app-user', 'Black out other players from the result image'),
             'blackout_list' => Yii::t('app-user', 'Black out other players from the details list'),
-            'default_language_id' => Yii::t('app-user', 'Language (used for OStatus)'),
             'region_id' => Yii::t('app-user', 'Region (used for Splatfest)'),
             'link_mode_id' => Yii::t('app-user', 'Link from other user\'s results'),
             'hide_data_on_toppage' => Yii::t('app-user', 'Hide your data on the top page'),

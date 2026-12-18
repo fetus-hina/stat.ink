@@ -32,6 +32,8 @@ final class m151106_111707_weapon extends Migration
             'key' => 'barrelspinner_deco',
             'name' => 'Heavy Splatling Deco',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m151106_111707_weapon extends Migration
     {
         $this->delete('death_reason', ['key' => 'barrelspinner_deco']);
         $this->delete('weapon', ['key' => 'barrelspinner_deco']);
+
+        return true;
     }
 }

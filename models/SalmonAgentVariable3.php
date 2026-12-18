@@ -52,11 +52,17 @@ final class SalmonAgentVariable3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
     public function getSalmon(): ActiveQuery
     {
         return $this->hasOne(Salmon3::class, ['id' => 'salmon_id']);
     }
 
+    /**
+     * @return ActiveQuery<AgentVariable3>
+     */
     public function getVariable(): ActiveQuery
     {
         return $this->hasOne(AgentVariable3::class, ['id' => 'variable_id']);

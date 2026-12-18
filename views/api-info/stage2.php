@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Language;
@@ -43,7 +42,6 @@ $fmt = Yii::$app->formatter;
   <h1>
     <?= Html::encode($this->title) . "\n" ?>
   </h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
   <p>
     <?= Html::a(
@@ -106,11 +104,17 @@ $fmt = Yii::$app->formatter;
               ? ''
               : Html::tag(
                 'time',
-                Html::encode($fmt->asDateTime($stage->release_at)),
-                ['datetime' => gmdate(DateTime::ATOM, TypeHelper::int(strtotime($stage->release_at)))],
+                Html::encode($fmt->asDatetime($stage->release_at)),
+                [
+                  'datetime' => new DateTimeImmutable($stage->release_at)
+                    ->setTimezone(new DateTimeZone('Etc/UTC'))
+                    ->format(DateTimeInterface::ATOM),
+                ],
               ),
             ['data' => [
-              'sort-value' => $stage->release_at === null ? -1 : strtotime($stage->release_at),
+              'sort-value' => $stage->release_at === null
+                ? -1
+                : new DateTimeImmutable($stage->release_at)->getTimestamp(),
             ]],
           ) . "\n" ?>
 <?php endif ?>

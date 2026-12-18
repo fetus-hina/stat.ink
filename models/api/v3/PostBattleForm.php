@@ -9,19 +9,23 @@ declare(strict_types=1);
 
 namespace app\models\api\v3;
 
+use DateTimeImmutable;
 use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\db\Connection;
+use app\components\helpers\Battle3EntireStatsHelper;
 use app\components\helpers\Battle3Helper;
 use app\components\helpers\CriticalSection;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\IPHelper;
 use app\components\helpers\ImageConverter;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\UuidRegexp;
 use app\components\helpers\db\Now;
 use app\components\validators\AgentVersionValidator;
+use app\components\validators\ArrayValidator;
 use app\components\validators\Base64Validator;
 use app\components\validators\BattleAgentVariable3Validator;
 use app\components\validators\BattleImageValidator;
@@ -68,11 +72,9 @@ use yii\web\UploadedFile;
 use function array_keys;
 use function asort;
 use function base64_encode;
-use function count;
 use function file_get_contents;
 use function floor;
 use function hash_hmac;
-use function in_array;
 use function is_array;
 use function is_file;
 use function is_int;
@@ -80,9 +82,7 @@ use function is_readable;
 use function is_string;
 use function rtrim;
 use function strtolower;
-use function strtotime;
 use function substr;
-use function time;
 use function trim;
 use function vsprintf;
 
@@ -255,8 +255,8 @@ final class PostBattleForm extends Model
             [['clout_before', 'clout_after', 'clout_change'], 'integer', 'min' => 0],
             [['cash_before', 'cash_after'], 'integer', 'min' => 0, 'max' => 9999999],
             [['start_at', 'end_at'], 'integer',
-                'min' => strtotime('2022-01-01T00:00:00+00:00'),
-                'max' => time() + 3600,
+                'min' => new DateTimeImmutable('2022-01-01T00:00:00+00:00')->getTimestamp(),
+                'max' => DateTimeHelper::requestTime() + 3600,
             ],
 
             [['challenge_win'], 'integer', 'min' => 0, 'max' => 5,
@@ -303,22 +303,25 @@ final class PostBattleForm extends Model
                 'modelClass' => TricolorRole3::class,
             ],
 
-            [['our_team_players', 'their_team_players', 'third_team_players'], 'each',
+            [['our_team_players', 'their_team_players', 'third_team_players'], ArrayValidator::class,
                 'message' => '{attribute} must be an array',
                 'rule' => Yii::createObject([
                     'class' => BattlePlayer3FormValidator::class,
                     // null or '' is not a player; without this it passes and fails while saving
                     'skipOnEmpty' => false,
                 ]),
+                'min' => 1,
+                'max' => 4,
             ],
 
-            [['medals'], 'each',
+            [['medals'], ArrayValidator::class,
                 'message' => '{attribute} must be an array of strings',
                 'rule' => ['string',
                     'min' => 1,
                     'max' => 64,
                     'skipOnEmpty' => false,
                 ],
+                'max' => 3,
             ],
 
             [['agent_variables'], BattleAgentVariable3Validator::class],
@@ -346,7 +349,7 @@ final class PostBattleForm extends Model
             return null;
         }
 
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             return null;
         }
 
@@ -378,12 +381,12 @@ final class PostBattleForm extends Model
         $lock = CriticalSection::lock($this->getCriticalSectionId(), 60);
 
         try {
-            if ($model = $this->getSameBattle()) {
+            if (($model = $this->getSameBattle()) !== null) {
                 $this->isCreated = false;
                 return $model;
             }
 
-            if ($model = $this->saveNewBattleRelation()) {
+            if (($model = $this->saveNewBattleRelation()) !== null) {
                 $this->isCreated = true;
                 return $model;
             }
@@ -421,7 +424,7 @@ final class PostBattleForm extends Model
             $connection = Yii::$app->db;
 
             return $connection->transactionEx(function (Connection $connection): ?Battle3 {
-                if (!$battle = $this->saveNewBattle()) {
+                if (($battle = $this->saveNewBattle()) === null) {
                     return null;
                 }
 
@@ -461,7 +464,7 @@ final class PostBattleForm extends Model
         $model = Yii::createObject([
             'class' => Battle3::class,
             'uuid' => $uuid,
-            'client_uuid' => $this->uuid ?: $uuid,
+            'client_uuid' => TypeHelper::isBlank($this->uuid) ? $uuid : $this->uuid,
             'user_id' => Yii::$app->user->id,
             'lobby_id' => self::key2id($this->lobby, Lobby3::class),
             'rule_id' => self::key2id($this->rule, Rule3::class, Rule3Alias::class, 'rule_id'),
@@ -506,10 +509,10 @@ final class PostBattleForm extends Model
                 ),
             ),
             'agent_id' => self::userAgent($this->agent, $this->agent_version),
-            'is_automated' => self::boolVal($this->automated) ?: false,
+            'is_automated' => self::boolVal($this->automated) ?? false,
             'use_for_entire' => false, // あとで上書き
             'start_at' => self::tsVal(self::intVal($this->start_at)),
-            'end_at' => self::tsVal(self::intVal($this->end_at) ?? time()),
+            'end_at' => self::tsVal(self::intVal($this->end_at) ?? DateTimeHelper::requestTime()),
             'period' => self::guessPeriod(self::intVal($this->start_at), self::intVal($this->end_at)),
             'remote_addr' => Yii::$app->request->getUserIP() ?? '127.0.0.2',
             'remote_port' => IPHelper::getRemotePort() ?? 0,
@@ -582,31 +585,31 @@ final class PostBattleForm extends Model
 
     private function hasDisconnect(): bool
     {
-        if (is_array($this->our_team_players) && $this->our_team_players) {
+        if (is_array($this->our_team_players) && $this->our_team_players !== []) {
             foreach ($this->our_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
                 $model->attributes = self::attributesVal($player);
-                if (self::boolVal($model->disconnected)) {
+                if (self::boolVal($model->disconnected) === true) {
                     return true;
                 }
             }
         }
 
-        if (is_array($this->their_team_players) && $this->their_team_players) {
+        if (is_array($this->their_team_players) && $this->their_team_players !== []) {
             foreach ($this->their_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
                 $model->attributes = self::attributesVal($player);
-                if (self::boolVal($model->disconnected)) {
+                if (self::boolVal($model->disconnected) === true) {
                     return true;
                 }
             }
         }
 
-        if (is_array($this->third_team_players) && $this->third_team_players) {
+        if (is_array($this->third_team_players) && $this->third_team_players !== []) {
             foreach ($this->third_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
                 $model->attributes = self::attributesVal($player);
-                if (self::boolVal($model->disconnected)) {
+                if (self::boolVal($model->disconnected) === true) {
                     return true;
                 }
             }
@@ -623,7 +626,7 @@ final class PostBattleForm extends Model
             [$this->third_team_players, false, 3],
         ];
         foreach ($list as [$players, $isOurTeam, $tricolorTeamNumber]) {
-            if (!is_array($players) || !$players) {
+            if (!is_array($players) || $players === []) {
                 continue;
             }
 
@@ -650,11 +653,11 @@ final class PostBattleForm extends Model
         $form = Yii::createObject(PlayerForm::class);
         $form->load($playerData, '');
         $model = $form->save($battle, $isOurTeam, $tricolorTeamNumber);
-        if (!$model) {
+        if ($model === null) {
             return false;
         }
 
-        if ($gpData = Battle3Helper::calcGPs($model)) {
+        if ((($gpData = Battle3Helper::calcGPs($model)) ?? []) !== []) {
             $abilities = ArrayHelper::map(
                 Ability3::find()
                     ->andWhere(['key' => array_keys($gpData)])
@@ -685,13 +688,14 @@ final class PostBattleForm extends Model
 
     private function saveMedals(Battle3 $battle): bool
     {
-        if (!$list = $this->medals) {
+        $list = $this->medals;
+        if (($list ?? []) === []) {
             return true;
         }
 
         foreach ($list as $medal) {
             $medalModel = $this->findOrCreateMedal($medal);
-            if (!$medalModel) {
+            if ($medalModel === null) {
                 return false;
             }
 
@@ -707,7 +711,7 @@ final class PostBattleForm extends Model
     {
         // check duplicated
         $model = BattleMedal3::findOne(['battle_id' => $battle->id, 'medal_id' => $medal->id]);
-        if ($model) {
+        if ($model !== null) {
             // dupe
             return true;
         }
@@ -732,13 +736,13 @@ final class PostBattleForm extends Model
         // 1. find data without lock (fast, the data already exists)
         // In most cases, we'll find them here.
         $model = Medal3::findOne(['name' => $text]);
-        if (!$model) {
+        if ($model === null) {
             // 2. lock if not found
             $lock = CriticalSection::lock(Medal3::class, 60);
             try {
                 // 3. find data again with lock (it may created on another process/thread)
                 $model = Medal3::findOne(['name' => $text]);
-                if (!$model) {
+                if ($model === null) {
                     // 4. create new data with lock (it's new!)
                     $model = Yii::createObject([
                         'class' => Medal3::class,
@@ -759,7 +763,7 @@ final class PostBattleForm extends Model
     private function saveAgentVariables(Battle3 $battle): bool
     {
         $map = $this->agent_variables;
-        if (!is_array($map) || !$map) {
+        if (!is_array($map) || $map === []) {
             return true;
         }
 
@@ -785,19 +789,16 @@ final class PostBattleForm extends Model
                 'modelClass' => BattleImageJudge3::class,
                 'attribute' => 'image_judge',
                 'filename' => self::generateRandomFilename('jpg'),
-                'isResult' => false,
             ],
             [
                 'modelClass' => BattleImageResult3::class,
                 'attribute' => 'image_result',
                 'filename' => self::generateRandomFilename('jpg'),
-                'isResult' => true,
             ],
             [
                 'modelClass' => BattleImageGear3::class,
                 'attribute' => 'image_gear',
                 'filename' => self::generateRandomFilename('jpg'),
-                'isResult' => false,
             ],
         ];
 
@@ -813,7 +814,6 @@ final class PostBattleForm extends Model
                     $target['modelClass'],
                     $target['attribute'],
                     $target['filename'],
-                    $target['isResult'],
                 )
             ) {
                 return false;
@@ -831,13 +831,12 @@ final class PostBattleForm extends Model
         string $modelClass,
         string $attribute,
         string $fileName,
-        bool $isResultImage,
     ): bool {
-        if ($this->$attribute === null || $this->$attribute === '') {
+        $value = ArrayHelper::getValue($this, $attribute);
+        if ($value === null || $value === '') {
             return true;
         }
 
-        $value = $this->$attribute;
         $binary = match (true) {
             $value instanceof UploadedFile => is_file($value->tempName) && is_readable($value->tempName)
                 ? file_get_contents($value->tempName)
@@ -853,7 +852,7 @@ final class PostBattleForm extends Model
                     (string)Yii::getAlias('@webroot/images'),
                     $fileName,
                 ]),
-                false, // TODO: $blackoutPosList => $isResultImage を参照
+                false, // TODO: $blackoutPosList => リザルト画像 (image_result) のときに指定する
                 null, // $outPathArchivePng
             )
         ) {
@@ -880,7 +879,7 @@ final class PostBattleForm extends Model
             ->andWhere(['name' => $name])
             ->limit(1)
             ->one();
-        if ($model) {
+        if ($model !== null) {
             return $model;
         }
 
@@ -890,7 +889,7 @@ final class PostBattleForm extends Model
                 ->andWhere(['name' => $name])
                 ->limit(1)
                 ->one();
-            if ($model) {
+            if ($model !== null) {
                 return $model;
             }
 
@@ -934,7 +933,7 @@ final class PostBattleForm extends Model
         }
 
         // Use 5 minutes before the current time as an estimated value if the time is unknown.
-        return time() - 300;
+        return DateTimeHelper::requestTime() - 300;
     }
 
     private function isUsableForEntireStats(Battle3 $model, ?int $startAt): bool
@@ -942,115 +941,67 @@ final class PostBattleForm extends Model
         if (
             !$model->is_automated ||
             !is_int($startAt) ||
-            $startAt < time() - Battle3Helper::ENTIRE_STATS_MAX_DELAY_DAYS * 86400 ||
-            $startAt > time() ||
-            !$model->lobby_id ||
-            !$model->rule_id ||
-            !$model->map_id ||
-            !$model->weapon_id ||
-            !$model->result_id
+            $startAt < DateTimeHelper::requestTime() - Battle3Helper::ENTIRE_STATS_MAX_DELAY_DAYS * 86400 ||
+            $startAt > DateTimeHelper::requestTime() ||
+            $model->lobby_id === null ||
+            $model->rule_id === null ||
+            $model->map_id === null ||
+            $model->weapon_id === null ||
+            $model->result_id === null
         ) {
             return false;
         }
 
         if (
-            !($lobby = $model->lobby) ||
-            !($result = $model->result) ||
-            !($rule = $model->rule) ||
+            ($lobby = $model->lobby) === null ||
+            ($result = $model->result) === null ||
+            ($rule = $model->rule) === null ||
             $lobby->key === 'private' ||
             !$result->aggregatable
         ) {
             return false;
         }
 
-        if ($lobby->key === 'event') {
-            if (!$event = $model->event) {
-                return false;
-            }
-
-            // デュオ決定戦は全体が4人、各チーム2人
-            if ($event->internal_id === 'TGVhZ3VlTWF0Y2hFdmVudC1QYWlyQ3Vw') {
-                return $this->isValidPlayersCount($model, 4, [2]);
-            }
+        if ($lobby->key === 'event' && $model->event === null) {
+            return false;
         }
 
-        return $this->isValidPlayersCount(
-            $model,
-            8,
-            $lobby->key === 'splatfest_open' && $rule->key === 'tricolor'
-                ? [2, 4]
-                : [4],
+        [$teamPlayerCounts, $ourTeamMeCount, $otherTeamsMeCount] = $this->countPlayers();
+        return Battle3EntireStatsHelper::isValidPlayers(
+            $lobby->key,
+            $rule->key,
+            $model->event?->internal_id,
+            $teamPlayerCounts,
+            $ourTeamMeCount,
+            $otherTeamsMeCount,
         );
     }
 
     /**
-     * @param int[] $expectPerTeamCount
+     * @return array{array{int, int, int}, int, int} players of our team, the other team and the third team,
+     *   players of our team marked as the uploader, and those of the other teams
      */
-    private function isValidPlayersCount(
-        Battle3 $model,
-        int $expectTotalCount = 8,
-        array $expectPerTeamCount = [4],
-    ): bool {
-        $playerCount = 0;
+    private function countPlayers(): array
+    {
+        $teamPlayerCounts = [0, 0, 0];
+        $meCounts = [0, 0, 0];
+        foreach ([$this->our_team_players, $this->their_team_players, $this->third_team_players] as $i => $players) {
+            if (!is_array($players)) {
+                continue;
+            }
 
-        if (is_array($this->our_team_players) && $this->our_team_players) {
-            $isMeCount = 0;
-            foreach ($this->our_team_players as $player) {
+            foreach ($players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
                 $model->attributes = self::attributesVal($player);
 
-                ++$playerCount;
-                if (self::boolVal($model->me)) {
-                    ++$isMeCount;
+                ++$teamPlayerCounts[$i];
+                if (self::boolVal($model->me) === true) {
+                    ++$meCounts[$i];
                 }
-            }
-
-            if ($isMeCount !== 1) {
-                return false;
-            }
-
-            if (!in_array(count($this->our_team_players), $expectPerTeamCount, true)) {
-                return false;
-            }
-        } else {
-            return false;
-        }
-
-        if (is_array($this->their_team_players) && $this->their_team_players) {
-            foreach ($this->their_team_players as $player) {
-                $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = self::attributesVal($player);
-
-                ++$playerCount;
-                if (self::boolVal($model->me)) {
-                    return false;
-                }
-            }
-
-            if (!in_array(count($this->their_team_players), $expectPerTeamCount, true)) {
-                return false;
-            }
-        } else {
-            return false;
-        }
-
-        if (is_array($this->third_team_players) && $this->third_team_players) {
-            foreach ($this->third_team_players as $player) {
-                $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = self::attributesVal($player);
-
-                ++$playerCount;
-                if (self::boolVal($model->me)) {
-                    return false;
-                }
-            }
-
-            if (!in_array(count($this->third_team_players), $expectPerTeamCount, true)) {
-                return false;
             }
         }
 
-        return $playerCount === $expectTotalCount;
+        return [$teamPlayerCounts, $meCounts[0], $meCounts[1] + $meCounts[2]];
     }
 
     private static function generateRandomFilename(string $ext): string

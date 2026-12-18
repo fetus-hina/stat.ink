@@ -86,7 +86,7 @@ foreach ($defs as [$key, $label, $lineColor, $axis, $extra]) {
   $axes[$axis] = true;
 }
 
-if (!$datasets) {
+if ($datasets === []) {
   echo Html::tag('p', Html::encode(Yii::t('app', 'No Data')), ['class' => 'text-muted']);
   return;
 }

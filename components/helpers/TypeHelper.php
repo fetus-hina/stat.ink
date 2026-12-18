@@ -73,6 +73,33 @@ final class TypeHelper
             || ($value instanceof Stringable && (string)$value === '');
     }
 
+    /**
+     * Returns whether the value is blank as isBlank() tells, or an empty array
+     *
+     * It is for an input that may be a string or an array, such as a request parameter.
+     * Unlike empty(), 0 and '0' are not empty.
+     *
+     * @phpstan-assert-if-true =false|''|array{}|Stringable|null $value
+     * @phpstan-assert-if-false !=(false|''|array{}|null) $value
+     */
+    public static function isBlankOrEmptyArray(mixed $value): bool
+    {
+        return $value === [] || self::isBlank($value);
+    }
+
+    /**
+     * Returns the string unless it is empty, and null for '', false and null
+     *
+     * It lets ?? give a default to an empty string or a failure: nonEmptyStringOrNull($value) ?? 'default'.
+     * Unlike ?:, '0' is a string to keep.
+     *
+     * @return non-empty-string|null
+     */
+    public static function nonEmptyStringOrNull(string|false|null $value): ?string
+    {
+        return $value === '' || $value === false ? null : $value;
+    }
+
     public static function int(mixed $value): int
     {
         $value = self::intOrNull($value);
@@ -156,6 +183,16 @@ final class TypeHelper
             is_array($value) => $value,
             default => throw new TypeError('The value is not an array'),
         };
+    }
+
+    /**
+     * The value if it is an array, or null
+     *
+     * @return array<mixed>|null
+     */
+    public static function arrayOrNull(mixed $value): ?array
+    {
+        return is_array($value) ? $value : null;
     }
 
     /**

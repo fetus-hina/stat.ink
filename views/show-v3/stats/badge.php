@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
@@ -86,7 +85,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
         <?= Html::encode(
           Yii::t('app-show-v3', 'Series wins are counted only from battles that include the series progress.'),
         ) . "\n" ?>
-<?php if ($badgeAdjust) { ?>
+<?php if ($badgeAdjust !== []) { ?>
         <br>
         <?= Html::encode(
           Yii::t('app-show-v3', 'The correction value specified by the user is applied.'),
@@ -132,7 +131,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
               $itemOrder->label(),
               ['show-v3/stats-badge',
                 'screen_name' => $user->screen_name,
-                'order' => $itemOrder->value ?: null,
+                'order' => TypeHelper::nonEmptyStringOrNull($itemOrder->value),
               ],
             ),
             [
@@ -240,7 +239,6 @@ if (!TypeHelper::isBlank($user->twitter)) {
     </div>
     <div class="col-xs-12 col-sm-4 col-lg-3">
       <?= UserMiniInfo3::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

@@ -23,7 +23,7 @@ final class SalmonStageApiFormatter
         Map3|BigrunMap3|null $vsStage,
         bool $fullTranslate = false,
     ): ?array {
-        if (!$coopStage && !$vsStage) {
+        if ($coopStage === null && $vsStage === null) {
             return null;
         }
 

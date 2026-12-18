@@ -17,7 +17,6 @@ use yii\helpers\Url;
 use yii\web\UnauthorizedHttpException;
 use yii\web\ViewAction;
 
-use function is_array;
 use function sprintf;
 
 use const JSON_UNESCAPED_SLASHES;
@@ -45,13 +44,12 @@ final class PostStatsAction extends ViewAction
         }
 
         $form = Yii::createObject(PostSalmonStatsForm::class);
-        $params = Yii::$app->request->post();
-        $form->load(is_array($params) ? $params : [], '');
+        $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
         if (!$form->validate()) {
             return $this->error($form->getErrors(), 400);
         }
 
-        if ($prev = $form->findPreviousStats()) {
+        if (($prev = $form->findPreviousStats()) !== null) {
             $resp = Yii::$app->response;
             $resp->statusCode = 302;
             $resp->statusText = 'Found';

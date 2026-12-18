@@ -127,7 +127,7 @@ abstract class BaseLatestBattlesAction extends ViewAction
                 $battle instanceof Salmon3 => $this->formatSalmon3($battle),
             };
             // The rows that could not be formatted are skipped, as array_filter() did
-            if ($row) {
+            if ($row !== []) {
                 $results[] = $row;
             }
         }

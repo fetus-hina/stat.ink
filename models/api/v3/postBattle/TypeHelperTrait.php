@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\api\v3\postBattle;
 
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\TypeHelper;
 use app\models\Event3;
 use app\models\EventPeriod3;
@@ -16,7 +17,6 @@ use yii\db\ActiveRecord;
 
 use function filter_var;
 use function floor;
-use function gmdate;
 use function is_array;
 use function is_bool;
 use function is_float;
@@ -55,7 +55,7 @@ trait TypeHelperTrait
             return null;
         }
 
-        if (!preg_match('/^[0-9a-f]{6}(?:[0-9a-f]{2})?$/i', $value)) {
+        if (preg_match('/^[0-9a-f]{6}(?:[0-9a-f]{2})?$/i', $value) !== 1) {
             return null;
         }
 
@@ -138,7 +138,7 @@ trait TypeHelperTrait
             return null;
         }
 
-        return gmdate('Y-m-d\TH:i:sP', $value);
+        return DateTimeFormatter::unixTimeToString($value);
     }
 
     /**
@@ -157,14 +157,15 @@ trait TypeHelperTrait
         }
 
         $model = $modelClass::find()->andWhere(['key' => $value])->limit(1)->one();
-        if ($model) {
+        if ($model !== null) {
             return TypeHelper::int($model->getAttribute('id'));
         }
 
-        if ($aliasClass && $aliasAttr) {
+        if ($aliasClass !== null && !TypeHelper::isBlank($aliasAttr)) {
             $model = $aliasClass::find()->andWhere(['key' => $value])->limit(1)->one();
-            if ($model && isset($model->$aliasAttr)) {
-                return (int)TypeHelper::numericOrNull($model->$aliasAttr);
+            $id = $model?->getAttribute($aliasAttr);
+            if ($id !== null) {
+                return (int)TypeHelper::numericOrNull($id);
             }
         }
 
@@ -178,7 +179,7 @@ trait TypeHelperTrait
                 ->andWhere(['internal_id' => $idB64Str])
                 ->limit(1)
                 ->one();
-            if ($model) {
+            if ($model !== null) {
                 return (int)$model->id;
             }
         }

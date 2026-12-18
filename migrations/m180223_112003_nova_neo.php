@@ -27,11 +27,15 @@ final class m180223_112003_nova_neo extends Migration
             null,
             201,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('nova_neo');
+
+        return true;
     }
 }

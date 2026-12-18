@@ -24,6 +24,8 @@ final class m171111_150056_fix_pablo_hue extends Migration
             ['key' => 'pablo_hue'],
             ['key' => 'publo_hue'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m171111_150056_fix_pablo_hue extends Migration
             ['key' => 'publo_hue'],
             ['key' => 'pablo_hue'],
         );
+
+        return true;
     }
 }

@@ -24,6 +24,8 @@ final class m160804_131656_version_2_11 extends Migration
             ['version_id' => TypeHelper::instanceOf(SplatoonVersion::findOne(['tag' => '2.11.0']), SplatoonVersion::class)->id],
             ['>=', 'end_at', '2016-08-03T10:00:00+09:00'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -35,5 +37,7 @@ final class m160804_131656_version_2_11 extends Migration
             ['version_id' => TypeHelper::instanceOf(SplatoonVersion::findOne(['tag' => '2.11.0']), SplatoonVersion::class)->id],
         );
         $this->delete('splatoon_version', ['tag' => '2.11.0']);
+
+        return true;
     }
 }

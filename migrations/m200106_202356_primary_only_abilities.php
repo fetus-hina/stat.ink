@@ -37,11 +37,15 @@ final class m200106_202356_primary_only_abilities extends Migration
                 ],
             ],
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropColumns('ability2', ['primary_only']);
+
+        return true;
     }
 }

@@ -13,11 +13,11 @@ use Override;
 use Stringable;
 use Yii;
 use app\assets\FontAwesomeAsset;
+use app\components\helpers\TypeHelper;
 use yii\base\Widget;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
-use function array_filter;
 use function sprintf;
 
 final class FA extends Widget implements Stringable
@@ -152,12 +152,12 @@ final class FA extends Widget implements Stringable
             ArrayHelper::merge(
                 [
                     'id' => $this->id,
-                    'class' => array_filter([
+                    'class' => ArrayHelper::withoutBlanks([
                         $this->type,
                         $this->isFW ? null : 'fa-width-auto',
-                        $this->icon ? 'fa-' . $this->icon : null,
-                        $this->size ? 'fa-' . $this->size : null,
-                        $this->rotate ? sprintf('fa-rotate-%d', $this->rotate) : null,
+                        !TypeHelper::isBlank($this->icon) ? 'fa-' . $this->icon : null,
+                        !TypeHelper::isBlank($this->size) ? 'fa-' . $this->size : null,
+                        $this->rotate !== 0 ? sprintf('fa-rotate-%d', $this->rotate) : null,
                     ]),
                 ],
                 $this->contentOptions,

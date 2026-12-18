@@ -20,11 +20,15 @@ final class m190621_141258_splatfest_weapons extends Migration
             ['senpaicannon', 'Senpai Cannon', $type, null],
             ['iidabomb', 'Marina Bomb', $type, null],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => ['senpaicannon', 'iidabomb']]);
+
+        return true;
     }
 }

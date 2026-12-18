@@ -24,11 +24,15 @@ final class m170929_121048_campingshelter extends Migration
             'jumpbeacon',
             'bubble',
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('campingshelter');
+
+        return true;
     }
 }

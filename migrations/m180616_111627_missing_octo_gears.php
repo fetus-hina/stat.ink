@@ -51,6 +51,8 @@ final class m180616_111627_missing_octo_gears extends Migration
                 ],
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -75,5 +77,7 @@ final class m180616_111627_missing_octo_gears extends Migration
                 ],
             ],
         );
+
+        return true;
     }
 }

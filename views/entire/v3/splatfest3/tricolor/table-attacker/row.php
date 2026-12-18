@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\helpers\StandardError;
+use app\components\helpers\TypeHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -29,7 +30,7 @@ $errInfo = StandardError::winpct($wins, $battles);
 ?>
 <tr>
   <th scope="row">
-<?php if ($shortLabel ?? null) { ?>
+<?php if (!TypeHelper::isBlank($shortLabel ?? null)) { ?>
     <div class="d-block d-md-none">
       <?= Html::encode($shortLabel) . "\n" ?>
     </div>
@@ -48,7 +49,7 @@ $errInfo = StandardError::winpct($wins, $battles);
   </td>
   <td class="text-center">
     <?= (
-      $errInfo
+      ($errInfo ?? []) !== []
         ? vsprintf('%s±%s %%', [
           $fmt->asDecimal($errInfo['rate'] * 100.0, 1),
           $fmt->asDecimal($errInfo['err95ci'] * 100.0, 1),

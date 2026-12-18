@@ -165,7 +165,7 @@ if ($isTricolor) {
     </tbody>
   </table>
 </div>
-<?php if ($isXmatch && !$isXMR && $weaponMatchingGroupVersion) { ?>
+<?php if ($isXmatch && !$isXMR && $weaponMatchingGroupVersion !== null) { ?>
 <p class="mt-2 mb-3 text-right small">
   [<?= Html::encode(Yii::t('app-xmatch3', 'X: Match making group')) ?>]
 <?php if (version_compare($weaponMatchingGroupVersion->minimum_version, '6.0.0', '<')) { ?>

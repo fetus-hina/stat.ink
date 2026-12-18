@@ -95,7 +95,7 @@ $datasetWinPct = [
 ];
 
 $datasetWinPctErrors = [
-  'data' => ArrayHelper::getColumn(
+  'data' => array_values(ArrayHelper::withoutNulls(ArrayHelper::getColumn(
     $data,
     static function (
       StatWeapon3Assist |
@@ -111,7 +111,7 @@ $datasetWinPctErrors = [
       StatWeapon3Special |
       StatWeapon3SpecialPerVersion $model,
     ) use ($xGet): ?array {
-      if (!$err = StandardError::winpct($model->wins, $model->battles)) {
+      if ((($err = StandardError::winpct($model->wins, $model->battles)) ?? []) === []) {
         return null;
       }
 
@@ -121,9 +121,7 @@ $datasetWinPctErrors = [
         'yMax' => [100 * $err['max95ci'], 100 * $err['max99ci']],
       ];
     },
-  )
-    |> array_filter(...)
-    |> array_values(...),
+  ))),
   'errorBarColor' => 'rgba(50, 50, 50, 0.75)',
   'errorBarLineWidth' => 1,
   'errorBarWhiskerColor' => 'rgba(50, 50, 50, 0.75)',

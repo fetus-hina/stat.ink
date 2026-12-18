@@ -10,13 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\CountryTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-
-use function ord;
-use function strlen;
-use function strtoupper;
-use function substr;
 
 /**
  * This is the model class for table "country".
@@ -27,19 +23,17 @@ use function substr;
  *
  * @property TimezoneCountry[] $timezoneCountries
  * @property Timezone[] $timezones
- * @property-read int[]|null $regionalIndicatorSymbols
  */
 final class Country extends ActiveRecord
 {
+    use CountryTrait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'country';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -51,9 +45,6 @@ final class Country extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -64,34 +55,19 @@ final class Country extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<TimezoneCountry>
+     */
     public function getTimezoneCountries(): ActiveQuery
     {
         return $this->hasMany(TimezoneCountry::class, ['country_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Timezone>
+     */
     public function getTimezones(): ActiveQuery
     {
-        return $this->hasMany(Timezone::class, ['id' => 'timezone_id'])
-            ->viaTable('timezone_country', ['country_id' => 'id']);
-    }
-
-    /**
-     * @return int[]|null
-     */
-    public function getRegionalIndicatorSymbols(): ?array
-    {
-        if (strlen($this->key) !== 2) {
-            return null;
-        }
-
-        $results = [];
-        for ($i = 0; $i < 2; ++$i) {
-            $c = strtoupper(substr($this->key, $i, 1));
-            if ($c < 'A' || $c > 'Z') {
-                return null;
-            }
-            $results[] = 0x1f1e6 + ord($c) - ord('A');
-        }
-        return $results;
+        return $this->hasMany(Timezone::class, ['id' => 'timezone_id'])->viaTable('timezone_country', ['country_id' => 'id']);
     }
 }

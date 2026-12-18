@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
-use Exception;
+use NoDiscard;
+use RuntimeException;
 use Yii;
 
 use function escapeshellarg;
 use function file_exists;
 use function file_put_contents;
-use function gmdate;
 use function implode;
 use function mkdir;
 use function sprintf;
@@ -45,7 +45,7 @@ final class Differ
             if ($result->status === 0) {
                 return null;
             }
-            throw new Exception('Could not create diff');
+            throw new RuntimeException('Could not create diff');
         }
 
         if (
@@ -54,7 +54,7 @@ final class Differ
             && isset($lines[1])
             && str_starts_with($lines[1], '+++ ')
         ) {
-            $time = gmdate('Y-m-d H:i:s', DateTimeHelper::requestTime()) . '.000000000 +0000';
+            $time = DateTimeHelper::utcNow()->format('Y-m-d H:i:s') . '.000000000 +0000';
             $lines[0] = "--- $nameBefore\t$time";
             $lines[1] = "+++ $nameAfter\t$time";
         }
@@ -64,17 +64,18 @@ final class Differ
     /**
      * @return Resource<string>
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     private static function createTmpFile(string $data): Resource
     {
         $directory = Yii::getAlias('@app/runtime/diff');
         if (!file_exists($directory)) {
             if (!mkdir($directory, 0700, true)) {
-                throw new Exception('Could not create temporary directory');
+                throw new RuntimeException('Could not create temporary directory');
             }
         }
         $path = tempnam($directory, 'diff-');
         if ($path === false) {
-            throw new Exception('Could not create temporary file');
+            throw new RuntimeException('Could not create temporary file');
         }
         $ret = new Resource(
             $path,
@@ -85,7 +86,7 @@ final class Differ
             },
         );
         if (file_put_contents($path, $data) === false) {
-            throw new Exception('Could not write to temporary file');
+            throw new RuntimeException('Could not write to temporary file');
         }
         return $ret;
     }

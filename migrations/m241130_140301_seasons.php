@@ -21,7 +21,7 @@ final class m241130_140301_seasons extends Migration
         $data = [];
         foreach (range(2024, 2030) as $year) {
             foreach ([3, 6, 9, 12] as $month) {
-                if ($record = $this->makeRecord($year, $month)) {
+                if ((($record = $this->makeRecord($year, $month)) ?? []) !== []) {
                     $data[] = $record;
                 }
             }

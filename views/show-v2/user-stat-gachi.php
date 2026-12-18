@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\UserStat2NawabariAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo2;
 use app\models\Battle2;
@@ -128,7 +127,6 @@ UserStat2NawabariAsset::register($this);
     </div>
     <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
       <?= UserMiniInfo2::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
   <script type="application/json" id="json-strings">
@@ -192,7 +190,7 @@ foreach ($_query->batch(200) as $_i => $_rows) {
     Json::encode(array_map(
       static function ($battle) use ($rankMap): array {
         $rank = null;
-        if ($battle->rank) {
+        if ($battle->rank !== null) {
           $rank = $rankMap[$battle->rank->key] ?? null;
           if ($rank !== null && $battle->rank->key === 's+') {
             $rank += (int)$battle->rank_exp;

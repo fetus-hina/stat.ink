@@ -58,14 +58,14 @@ final class ApiV1Controller extends Controller
     public function actions(): array
     {
         return [
-            'battle' => [ 'class' => BattleAction::class ],
-            'death-reason' => [ 'class' => DeathReasonAction::class ],
-            'gear' => [ 'class' => GearAction::class ],
-            'map' => [ 'class' => MapAction::class ],
-            'rule' => [ 'class' => RuleAction::class ],
-            'user' => [ 'class' => UserAction::class ],
-            'weapon' => [ 'class' => WeaponAction::class ],
-            'weapon-trends' => [ 'class' => WeaponTrendsAction::class ],
+            'battle' => BattleAction::class,
+            'death-reason' => DeathReasonAction::class,
+            'gear' => GearAction::class,
+            'map' => MapAction::class,
+            'rule' => RuleAction::class,
+            'user' => UserAction::class,
+            'weapon' => WeaponAction::class,
+            'weapon-trends' => WeaponTrendsAction::class,
         ];
     }
 }

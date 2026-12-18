@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\AboutAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use yii\helpers\Html;
 use yii\web\Controller;
@@ -49,7 +48,6 @@ $img = static fn (string $filename, int $width): string => Html::img(
     IkaLogを使用するためによく使われるキャプチャデバイス<a href="http://www.avermedia.co.jp/product_swap/avt-c875.html">「AVT-C875」（神うｐ）</a>の接続の仕方を説明します。
   </p>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <h2>

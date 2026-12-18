@@ -103,14 +103,12 @@ final class Spl2YearMonthForm extends Model
 
     public function getCurrentTimestamp(): DateTimeImmutable
     {
-        if (!$this->now) {
-            if (!$this->timeZone) {
+        if ($this->now === null) {
+            if ($this->timeZone === null) {
                 $this->timeZone = new DateTimeZone(Yii::$app->timeZone);
             }
 
-            $this->now = new DateTimeImmutable()
-                ->setTimestamp(DateTimeHelper::requestTime())
-                ->setTimezone($this->timeZone);
+            $this->now = DateTimeHelper::now()->setTimezone($this->timeZone);
         }
 
         return $this->now;

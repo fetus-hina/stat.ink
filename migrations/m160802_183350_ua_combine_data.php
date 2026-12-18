@@ -31,6 +31,8 @@ final class m160802_183350_ua_combine_data extends Migration
             [ $ikarec, 'IkaRecord' ],
             [ $ikarec, 'IkaRec-en' ],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -38,6 +40,8 @@ final class m160802_183350_ua_combine_data extends Migration
     {
         $this->delete('agent_group_map');
         $this->delete('agent_group');
+
+        return true;
     }
 
     private function findGroup(string $name): int

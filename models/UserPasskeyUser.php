@@ -10,59 +10,33 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use app\components\behaviors\TimestampBehavior;
-use app\components\helpers\WebAuthnHelper;
+use app\models\traits\UserPasskeyUserTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\db\IntegrityException;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "user_passkey_user".
  *
  * @property int $user_id
  * @property string $user_handle
- * @property string $created_at
- * @property string $updated_at
+ * @property-read string $created_at
+ * @property-write string|ExpressionInterface $created_at
+ * @property-read string $updated_at
+ * @property-write string|ExpressionInterface $updated_at
  *
  * @property User $user
  * @property UserPasskey[] $userPasskeys
  */
 final class UserPasskeyUser extends ActiveRecord
 {
+    use UserPasskeyUserTrait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'user_passkey_user';
-    }
-
-    /**
-     * Returns the WebAuthn user entity of the user, creating it if it does not exist yet
-     *
-     * Do not call this inside a transaction; a conflicting insert aborts it on PostgreSQL.
-     */
-    public static function findOrCreate(int $userId): ?self
-    {
-        $model = self::findOne(['user_id' => $userId]);
-        if ($model) {
-            return $model;
-        }
-
-        $model = Yii::createObject([
-            'class' => self::class,
-            'user_id' => $userId,
-            'user_handle' => WebAuthnHelper::generateUserHandleBase64(),
-        ]);
-        try {
-            if ($model->save()) {
-                return $model;
-            }
-        } catch (IntegrityException $e) {
-            Yii::info($e->getMessage(), __METHOD__);
-        }
-
-        // A concurrent request may have created it in the meantime
-        return self::findOne(['user_id' => $userId]);
     }
 
     #[Override]
@@ -99,11 +73,17 @@ final class UserPasskeyUser extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    /**
+     * @return ActiveQuery<UserPasskey>
+     */
     public function getUserPasskeys(): ActiveQuery
     {
         return $this->hasMany(UserPasskey::class, ['user_id' => 'user_id']);

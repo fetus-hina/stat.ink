@@ -12,6 +12,7 @@ namespace app\components\widgets;
 use Override;
 use Yii;
 use app\assets\LanguageDialogAsset;
+use app\components\helpers\AppParams;
 use app\models\Language;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -74,7 +75,7 @@ final class LanguageDialog extends Dialog
             [
                 __METHOD__,
                 Yii::$app->getLocale(),
-                ArrayHelper::getValue(Yii::$app->params, 'assetRevision'),
+                AppParams::assetRevision(),
             ],
             fn (): array => array_map(
                 fn (Language $lang): string => match ($lang->lang) {
@@ -125,7 +126,7 @@ final class LanguageDialog extends Dialog
             ]);
 
         return Html::tag('span', implode('', [
-            $this->flagIcon(strtolower($lang->countryCode), strtolower($lang->languageCode)),
+            $this->flagIcon(strtolower($lang->countryCode)),
             $label,
         ]));
     }
@@ -168,7 +169,7 @@ final class LanguageDialog extends Dialog
 
     private function langText(string $text, string $langCode): string
     {
-        if (!preg_match('/^([a-z]+)-([a-z]+)/i', $langCode, $match)) {
+        if (preg_match('/^([a-z]+)-([a-z]+)/i', $langCode, $match) !== 1) {
             return Html::encode($text);
         }
 
@@ -187,7 +188,7 @@ final class LanguageDialog extends Dialog
         );
     }
 
-    private function flagIcon(string $countryCode, string $languageCode): string
+    private function flagIcon(string $countryCode): string
     {
         if ($countryCode === 'gb') {
             return implode('', [

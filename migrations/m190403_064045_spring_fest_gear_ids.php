@@ -32,6 +32,8 @@ final class m190403_064045_spring_fest_gear_ids extends Migration
             ['splatnet' => new Expression($case)],
             ['key' => array_keys($data)],
         );
+
+        return true;
     }
 
     #[Override]
@@ -42,6 +44,8 @@ final class m190403_064045_spring_fest_gear_ids extends Migration
             ['splatnet' => null],
             ['key' => array_keys($this->getData())],
         );
+
+        return true;
     }
 
     /**

@@ -1,6 +1,10 @@
 # Project-specific PHPStan extensions, shared by phpstan.neon and the tests
 parameters:
   stubFiles:
+    - stubs/Alert.stub
+    - stubs/AttributeBehavior.stub
+    - stubs/BaseActiveRecord.stub
+    - stubs/BaseHtml.stub
     - stubs/Cache.stub
     - stubs/CacheInterface.stub
     - stubs/Connection.stub
@@ -8,11 +12,10 @@ parameters:
     - stubs/Command.stub
     - stubs/Migration.stub
 
+rules:
+  - app\components\phpstan\YiiParamsAccessRule
+
 services:
-  -
-    class: app\components\phpstan\YiiParamsGetValueReturnTypeExtension
-    tags:
-      - phpstan.broker.dynamicStaticMethodReturnTypeExtension
   -
     class: app\components\phpstan\ArrayHelperGetColumnReturnTypeExtension
     tags:

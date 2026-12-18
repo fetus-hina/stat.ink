@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Event3;
@@ -63,7 +62,6 @@ $periods = ArrayHelper::sort(
 <div class="container">
   <?= Html::tag('h1', Html::encode($title)) . "\n" ?>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <nav class="mb-3">
@@ -88,15 +86,15 @@ $periods = ArrayHelper::sort(
     <p class="mb-1 text-muted">
       <?= Html::encode(Yii::t('db/event3/description', $event->desc ?? '')) . "\n" ?>
     </p>
-<?php if ($periods) { ?>
+<?php if ($periods !== []) { ?>
     <ul class="mb-1">
 <?php foreach ($periods as $i => $period) { ?>
       <li>
         <?= Html::encode(mb_chr(0x2460 + $i, 'UTF-8')) ?>:
         <?= Html::encode(
           Yii::t('app', '{from} - {to}', [
-            'from' => $fmt->asDateTime($period->start_at, 'short'),
-            'to' => $fmt->asDateTime($period->end_at, 'short'),
+            'from' => $fmt->asDatetime($period->start_at, 'short'),
+            'to' => $fmt->asDatetime($period->end_at, 'short'),
           ]),
         ) . "\n" ?>
       </li>

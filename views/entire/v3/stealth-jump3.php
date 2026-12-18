@@ -14,7 +14,6 @@ use app\assets\JqueryEasyChartjsAsset;
 use app\assets\RatioAsset;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\StandardError;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Rule3;
@@ -98,7 +97,7 @@ $datasetEquipError = [
   'data' => array_values(array_filter(
     array_map(
       static function (StatStealthJumpEquipment3 $row): ?array {
-        if (!$err = StandardError::winpct($row->equipments, $row->players)) {
+        if ((($err = StandardError::winpct($row->equipments, $row->players)) ?? []) === []) {
           return null;
         }
 
@@ -131,7 +130,6 @@ $datasetEquipError = [
     ]),
   ) . "\n" ?>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <div class="mb-3">

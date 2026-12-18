@@ -19,6 +19,8 @@ final class m170807_102118_fix_hero_brush extends Migration
             ['name' => 'Herobrush Replica'],
             ['key' => 'herobrush_replica'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m170807_102118_fix_hero_brush extends Migration
             ['name' => 'Hero Brush Replica'],
             ['key' => 'herobrush_replica'],
         );
+
+        return true;
     }
 }

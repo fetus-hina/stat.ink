@@ -35,9 +35,9 @@ final class FeedController extends Controller
     public function actions(): array
     {
         return [
-            'user' => [ 'class' => UserAction::class ],
-            'user-v2' => [ 'class' => User2Action::class ],
-            'user-v3' => [ 'class' => User3Action::class ],
+            'user' => UserAction::class,
+            'user-v2' => User2Action::class,
+            'user-v3' => User3Action::class,
         ];
     }
 }

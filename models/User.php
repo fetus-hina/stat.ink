@@ -9,57 +9,25 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTime;
-use DateTimeZone;
-use LogicException;
 use Override;
-use RuntimeException;
-use SensitiveParameter;
-use Throwable;
-use WeakMap;
-use Yii;
-use app\components\helpers\DateTimeFormatter;
-use app\components\helpers\DateTimeHelper;
-use app\components\helpers\Password;
-use app\components\helpers\TypeHelper;
-use app\components\helpers\UserNotifier;
-use app\enums\BlackoutMode;
-use app\models\query\Battle2Query;
+use app\models\traits\RoughCountTrait;
+use app\models\traits\UserApiKeyTrait;
+use app\models\traits\UserBlackoutTrait;
+use app\models\traits\UserIconTrait;
+use app\models\traits\UserIdentityTrait;
+use app\models\traits\UserIntegrationTrait;
+use app\models\traits\UserJsonExportTrait;
+use app\models\traits\UserJsonTrait;
+use app\models\traits\UserLoginTrait;
+use app\models\traits\UserPasskeyTrait;
+use app\models\traits\UserPasswordTrait;
+use app\models\traits\UserSplatoon1Trait;
+use app\models\traits\UserSplatoon2Trait;
+use app\models\traits\UserTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\db\Exception as DbException;
 use yii\db\ExpressionInterface;
-use yii\db\Query;
-use yii\helpers\Json;
-use yii\helpers\Url;
 use yii\web\IdentityInterface;
-
-use function array_column;
-use function base64_encode;
-use function date;
-use function file_exists;
-use function filemtime;
-use function filesize;
-use function filter_var;
-use function hash_hmac;
-use function implode;
-use function is_int;
-use function is_string;
-use function preg_last_error_msg;
-use function preg_replace;
-use function random_bytes;
-use function rawurlencode;
-use function rtrim;
-use function sprintf;
-use function strtotime;
-use function strtr;
-use function substr;
-use function trim;
-use function vsprintf;
-
-use const FILTER_VALIDATE_INT;
-use const SORT_ASC;
-use const SORT_DESC;
 
 /**
  * This is the model class for table "user".
@@ -72,75 +40,104 @@ use const SORT_DESC;
  * @property-read string $join_at
  * @property-write string|ExpressionInterface $join_at
  * @property string|null $nnid
- * @property string|null $sw_friend_code
  * @property string|null $twitter
  * @property int|null $ikanakama
- * @property int|null $ikanakama2
  * @property int|null $env_id
  * @property string $blackout
- * @property string|null $blackout_list
- * @property int $default_language_id
+ * @property string|null $sw_friend_code
+ * @property int|null $ikanakama2
  * @property int $region_id
+ * @property string|null $blackout_list
  * @property int $link_mode_id
  * @property string|null $email
  * @property int|null $email_lang_id
  * @property bool $apikey_password_reset
  * @property bool $hide_data_on_toppage
  *
- * @property Battle[] $battles
  * @property Battle2[] $battle2s
- * @property Language $defaultLanguage
+ * @property Battle3PlayedWith[] $battle3PlayedWiths
+ * @property Battle3[] $battle3s
+ * @property Battle[] $battles
+ * @property SalmonBoss3[] $bosses
+ * @property Language|null $emailLang
  * @property Environment|null $env
+ * @property SalmonKing3[] $kings
+ * @property LinkMode $linkMode
+ * @property Lobby3[] $lobbies
+ * @property Lobby3[] $lobbies0
  * @property LoginWithDiscord|null $loginWithDiscord
  * @property LoginWithGoogle|null $loginWithGoogle
  * @property LoginWithTwitter|null $loginWithTwitter
- * @property OstatusRsa|null $ostatusRsa
+ * @property SalmonMap3[] $maps
+ * @property PasskeyChallenge[] $passkeyChallenges
  * @property Region $region
- * @property LinkMode $linkMode
+ * @property TricolorRole3[] $roles
+ * @property Rule3[] $rules
+ * @property Rule3[] $rules0
+ * @property Salmon2[] $salmon2s
+ * @property Salmon3PlayedWith[] $salmon3PlayedWiths
+ * @property Salmon3UserStatsEvent[] $salmon3UserStatsEvents
+ * @property Salmon3UserStatsGoldenEggIndividualHistogram[] $salmon3UserStatsGoldenEggIndividualHistograms
+ * @property Salmon3UserStatsGoldenEggTeamHistogram[] $salmon3UserStatsGoldenEggTeamHistograms
+ * @property Salmon3UserStatsGoldenEgg[] $salmon3UserStatsGoldenEggs
+ * @property Salmon3UserStatsPlayedWith[] $salmon3UserStatsPlayedWiths
+ * @property Salmon3UserStatsSpecial[] $salmon3UserStatsSpecials
+ * @property Salmon3UserStatsWeapon[] $salmon3UserStatsWeapons
+ * @property Salmon3[] $salmon3s
+ * @property SalmonExportJson3|null $salmonExportJson3
+ * @property SalmonStats2[] $salmonStats2s
+ * @property SalmonSchedule3[] $schedules
+ * @property SalmonSchedule3[] $schedules0
  * @property Slack[] $slacks
+ * @property Special3[] $specials
+ * @property Special3[] $specials0
+ * @property Splatnet2UserMap[] $splatnet2UserMaps
+ * @property SalmonMap3[] $stages
+ * @property UserAuthKey[] $userAuthKeys
+ * @property UserBadge3Adjust|null $userBadge3Adjust
+ * @property UserBadge3BossSalmonid[] $userBadge3BossSalmons
+ * @property UserBadge3EggsecutiveReached[] $userBadge3EggsecutiveReacheds
+ * @property UserBadge3KingSalmonid[] $userBadge3KingSalmons
+ * @property UserBadge3Rule[] $userBadge3Rules
+ * @property UserBadge3SeriesWin[] $userBadge3SeriesWins
+ * @property UserBadge3Special[] $userBadge3Specials
+ * @property UserBadge3Tricolor[] $userBadge3Tricolors
+ * @property UserExportJson3|null $userExportJson3
  * @property UserIcon|null $userIcon
- * @property UserPasskey[] $userPasskeys
+ * @property UserLoginHistory[] $userLoginHistories
  * @property UserPasskeyUser|null $userPasskeyUser
  * @property UserPasswordRecoveryKey[] $userPasswordRecoveryKeys
  * @property UserStat|null $userStat
  * @property UserStat2|null $userStat2
- * @property UserWeapon[] $userWeapons
+ * @property UserStat3XMatch[] $userStat3XMatches
+ * @property UserStat3[] $userStat3s
+ * @property UserStatBigrun3[] $userStatBigrun3s
+ * @property UserStatEggstraWork3[] $userStatEggstraWork3s
+ * @property UserStatSalmon3|null $userStatSalmon3
  * @property UserWeapon2[] $userWeapon2s
- * @property Weapon[] $weapons
- * @property-read string $identiconHash
- * @property-read Language|null $emailLang
- * @property-read Region2 $guessedSplatfest2Region
- * @property-read bool $isSlackIntegrated
- * @property-read string $jdenticonPngUrl
- * @property-read Battle|null $latestBattle
- * @property-read string $iconUrl
- * @property-read bool $isUserJsonReady
- * @property-read string $jdenticonUrl
- * @property-read Weapon|null $mainWeapon
- * @property-read BlackoutMode $blackoutMode
- * @property-read BlackoutMode $blackoutListMode
+ * @property UserWeapon3[] $userWeapon3s
+ * @property UserWeapon[] $userWeapons
+ * @property SalmonWeapon3[] $weapons
+ * @property Weapon[] $weapons0
+ * @property Weapon2[] $weapons1
+ * @property Weapon3[] $weapons2
  */
 class User extends ActiveRecord implements IdentityInterface
 {
-    use openapi\Util;
-
-    /**
-     * The auth keys issued by getAuthKey(), held outside the instance so that the raw key is not serialized
-     *
-     * @var WeakMap<self, string>|null
-     */
-    private static ?WeakMap $issuedAuthKeys = null;
-
-    /**
-     * The latest Salmon Run stats of the users, false for a user without them
-     *
-     * They are held for the lifetime of the instance, so that a long-running process neither keeps
-     * them for every user nor returns the stats of the past. A user without them has false, as
-     * WeakMap takes an entry of null as missing.
-     *
-     * @var WeakMap<self, SalmonStats2|false>|null
-     */
-    private static ?WeakMap $latestSalmonStats = null;
+    use RoughCountTrait;
+    use UserApiKeyTrait;
+    use UserBlackoutTrait;
+    use UserIconTrait;
+    use UserIdentityTrait;
+    use UserIntegrationTrait;
+    use UserJsonExportTrait;
+    use UserJsonTrait;
+    use UserLoginTrait;
+    use UserPasskeyTrait;
+    use UserPasswordTrait;
+    use UserSplatoon1Trait;
+    use UserSplatoon2Trait;
+    use UserTrait;
 
     #[Override]
     public static function tableName(): string
@@ -148,132 +145,91 @@ class User extends ActiveRecord implements IdentityInterface
         return 'user';
     }
 
-    public static function getRoughCount(): ?int
-    {
-        try {
-            $count = filter_var(
-                new Query()
-                    ->select('[[last_value]]')
-                    ->from('{{user_id_seq}}')
-                    ->scalar(),
-                FILTER_VALIDATE_INT,
-            );
-            if (is_int($count)) {
-                return $count;
-            }
-        } catch (Throwable $e) {
-        }
-
-        return null;
-    }
-
-    #[Override]
-    public function init(): void
-    {
-        parent::init();
-        $this->on(ActiveRecord::EVENT_BEFORE_VALIDATE, function ($event): void {
-            if (TypeHelper::isBlank($this->api_key)) {
-                $this->api_key = self::generateNewApiKey();
-            }
-        });
-    }
-
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            ...$this->normalizeRules(),
+            [['password', 'nnid', 'twitter', 'ikanakama', 'env_id', 'sw_friend_code', 'ikanakama2', 'email', 'email_lang_id'], 'default', 'value' => null],
+            [['blackout'], 'default', 'value' => 'no'],
+            [['region_id'], 'default', 'value' => 1],
+            [['blackout_list'], 'default', 'value' => 'not-friend'],
+            [['link_mode_id'], 'default', 'value' => 2],
+            [['hide_data_on_toppage'], 'default', 'value' => 0],
             [['name', 'screen_name', 'api_key', 'join_at'], 'required'],
-            [['default_language_id', 'region_id', 'link_mode_id'], 'required'],
             [['join_at'], 'safe'],
-            [['ikanakama', 'ikanakama2', 'env_id', 'default_language_id'], 'integer'],
-            [['link_mode_id', 'email_lang_id'], 'integer'],
+            [['ikanakama', 'env_id', 'ikanakama2', 'region_id', 'link_mode_id', 'email_lang_id'], 'default', 'value' => null],
+            [['ikanakama', 'env_id', 'ikanakama2', 'region_id', 'link_mode_id', 'email_lang_id'], 'integer'],
+            [['blackout', 'blackout_list'], 'string'],
+            [['apikey_password_reset', 'hide_data_on_toppage'], 'boolean'],
             [['name', 'screen_name', 'twitter'], 'string', 'max' => 15],
             [['password'], 'string', 'max' => 255],
-            [['email'], 'string', 'max' => 254],
             [['api_key'], 'string', 'max' => 43],
-            [['nnid'], 'string', 'min' => 6, 'max' => 16],
-            [['nnid'], 'match', 'pattern' => '/^[a-zA-Z0-9._-]{6,16}$/'],
-            [['sw_friend_code'], 'filter',
-                'filter' => static function (mixed $v): mixed {
-                    // The values other than strings and ints (null included) are left to the validators below
-                    if (!is_string($v) && !is_int($v)) {
-                        return $v;
-                    }
-
-                    $v = trim(preg_replace('/[^\d]+/', '', (string)$v)
-                        ?? throw new RuntimeException(preg_last_error_msg()));
-                    return $v !== '' ? $v : null;
-                },
-            ],
-            [['sw_friend_code'], 'string', 'min' => 12, 'max' => 12],
-            [['sw_friend_code'], 'match',
-                'pattern' => '/^\d{12}$/',
-            ],
+            [['nnid'], 'string', 'max' => 16],
+            [['sw_friend_code'], 'string', 'max' => 12],
+            [['email'], 'string', 'max' => 254],
             [['api_key'], 'unique'],
             [['screen_name'], 'unique'],
-            [['screen_name', 'twitter'], 'match', 'pattern' => '/^[a-zA-Z0-9_]{1,15}$/'],
-            [['blackout'], 'default', 'value' => BlackoutMode::No->value],
-            [['blackout_list'], 'default', 'value' => BlackoutMode::NotFriend->value],
-            [['apikey_password_reset', 'hide_data_on_toppage'], 'boolean'],
-            [['blackout', 'blackout_list'], 'in',
-                'range' => array_column(BlackoutMode::cases(), 'value'),
-            ],
-            [['email'], 'email',
-                'allowName' => false,
-                'checkDNS' => true,
-                'enableIDN' => false,
-            ],
-            [['default_language_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Language::class,
-                'targetAttribute' => ['default_language_id' => 'id'],
-            ],
-            [['region_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Region::class,
-                'targetAttribute' => ['region_id' => 'id'],
-            ],
-            [['link_mode_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => LinkMode::class,
-                'targetAttribute' => ['link_mode_id' => 'id'],
-            ],
-            [['email_lang_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Language::class,
-                'targetAttribute' => ['email_lang_id' => 'id'],
-            ],
+            [['env_id'], 'exist', 'skipOnError' => true, 'targetClass' => Environment::class, 'targetAttribute' => ['env_id' => 'id']],
+            [['email_lang_id'], 'exist', 'skipOnError' => true, 'targetClass' => Language::class, 'targetAttribute' => ['email_lang_id' => 'id']],
+            [['link_mode_id'], 'exist', 'skipOnError' => true, 'targetClass' => LinkMode::class, 'targetAttribute' => ['link_mode_id' => 'id']],
+            [['region_id'], 'exist', 'skipOnError' => true, 'targetClass' => Region::class, 'targetAttribute' => ['region_id' => 'id']],
+            [['blackout'], 'in', 'range' => ['no', 'not-private', 'not-friend', 'always']],
+            [['blackout_list'], 'in', 'range' => ['no', 'not-private', 'not-friend', 'always']],
+            ...$this->formatRules(),
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
         return [
-            'id' => Yii::t('app', 'Internal ID'),
-            'name' => Yii::t('app-user', 'User Name'),
-            'screen_name' => Yii::t('app-user', 'Login Name'),
-            'password' => Yii::t('app', 'Password'),
-            'api_key' => Yii::t('app', 'API Token'),
-            'join_at' => Yii::t('app-user', 'Join At'),
-            'nnid' => Yii::t('app', 'Nintendo Network ID'),
-            'sw_friend_code' => Yii::t('app-user', 'Friend Code (Switch)'),
-            'twitter' => Yii::t('app-user', 'Twitter @name'),
-            'ikanakama' => Yii::t('app-user', 'Ika-Nakama User ID'),
-            'ikanakama2' => Yii::t('app-user', 'Ika-Nakama User ID'),
-            'env_id' => Yii::t('app-user', 'Capture Environment'),
-            'blackout' => Yii::t('app-user', 'Black out other players from the result image'),
-            'blackout_list' => Yii::t('app-user', 'Black out other players on details view'),
-            'default_language_id' => Yii::t('app-user', 'Language (used for OStatus)'),
-            'region_id' => Yii::t('app-user', 'Region (used for Splatfest)'),
-            'link_mode_id' => Yii::t('app-user', 'Link from other user\'s results'),
-            'email' => Yii::t('app', 'Email'),
-            'email_lang_id' => Yii::t('app-user', 'Email Language'),
+            'id' => 'ID',
+            'name' => 'Name',
+            'screen_name' => 'Screen Name',
+            'password' => 'Password',
+            'api_key' => 'Api Key',
+            'join_at' => 'Join At',
+            'nnid' => 'Nnid',
+            'twitter' => 'Twitter',
+            'ikanakama' => 'Ikanakama',
+            'env_id' => 'Env ID',
+            'blackout' => 'Blackout',
+            'sw_friend_code' => 'Sw Friend Code',
+            'ikanakama2' => 'Ikanakama2',
+            'region_id' => 'Region ID',
+            'blackout_list' => 'Blackout List',
+            'link_mode_id' => 'Link Mode ID',
+            'email' => 'Email',
+            'email_lang_id' => 'Email Lang ID',
             'apikey_password_reset' => 'Apikey Password Reset',
-            'hide_data_on_toppage' => Yii::t('app-user', 'Hide your data on the top page'),
+            'hide_data_on_toppage' => 'Hide Data On Toppage',
+            ...$this->translatedLabels(),
         ];
+    }
+
+    /**
+     * @return ActiveQuery<Battle2>
+     */
+    public function getBattle2s(): ActiveQuery
+    {
+        return $this->hasMany(Battle2::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Battle3PlayedWith>
+     */
+    public function getBattle3PlayedWiths(): ActiveQuery
+    {
+        return $this->hasMany(Battle3PlayedWith::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Battle3>
+     */
+    public function getBattle3s(): ActiveQuery
+    {
+        return $this->hasMany(Battle3::class, ['user_id' => 'id']);
     }
 
     /**
@@ -284,610 +240,507 @@ class User extends ActiveRecord implements IdentityInterface
         return $this->hasMany(Battle::class, ['user_id' => 'id']);
     }
 
-    public function getBattle2s(): Battle2Query
+    /**
+     * @return ActiveQuery<SalmonBoss3>
+     */
+    public function getBosses(): ActiveQuery
     {
-        return TypeHelper::instanceOf(
-            $this->hasMany(Battle2::class, ['user_id' => 'id']),
-            Battle2Query::class,
-        );
-    }
-
-    public function getLoginWithDiscord(): ActiveQuery
-    {
-        return $this->hasOne(LoginWithDiscord::class, ['user_id' => 'id']);
-    }
-
-    public function getLoginWithGoogle(): ActiveQuery
-    {
-        return $this->hasOne(LoginWithGoogle::class, ['user_id' => 'id']);
-    }
-
-    public function getLoginWithTwitter(): ActiveQuery
-    {
-        return $this->hasOne(LoginWithTwitter::class, ['user_id' => 'id']);
-    }
-
-    public function getSlacks(): ActiveQuery
-    {
-        return $this->hasMany(Slack::class, ['user_id' => 'id']);
-    }
-
-    public function getIsSlackIntegrated(): bool
-    {
-        return Slack::find()
-            ->andWhere([
-                'user_id' => $this->id,
-                'suspended' => false,
-            ])
-            ->exists();
-    }
-
-    public function getIsOstatusIntegrated(): bool
-    {
-        return false;
-    }
-
-    public function getEnv(): ActiveQuery
-    {
-        return $this->hasOne(Environment::class, ['id' => 'env_id']);
-    }
-
-    public function getDefaultLanguage(): ActiveQuery
-    {
-        return $this->hasOne(Language::class, ['id' => 'default_language_id']);
-    }
-
-    public function getLinkMode(): ActiveQuery
-    {
-        return $this->hasOne(LinkMode::class, ['id' => 'link_mode_id']);
-    }
-
-    public function getRegion(): ActiveQuery
-    {
-        return $this->hasOne(Region::class, ['id' => 'region_id']);
-    }
-
-    public function getUserIcon(): ActiveQuery
-    {
-        return $this->hasOne(UserIcon::class, ['user_id' => 'id']);
-    }
-
-    public function getUserStat(): ActiveQuery
-    {
-        return $this->hasOne(UserStat::class, ['user_id' => 'id']);
-    }
-
-    public function getUserStat2(): ActiveQuery
-    {
-        return $this->hasOne(UserStat2::class, ['user_id' => 'id']);
-    }
-
-    public function getUserWeapons(): ActiveQuery
-    {
-        return $this->hasMany(UserWeapon::class, ['user_id' => 'id'])
-            ->with(['weapon']);
-    }
-
-    public function getUserWeapon2s(): ActiveQuery
-    {
-        return $this->hasMany(UserWeapon2::class, ['user_id' => 'id']);
-    }
-
-    public function getWeapons(): ActiveQuery
-    {
-        return $this->hasMany(Weapon::class, ['id' => 'weapon_id'])->viaTable('user_weapon', ['user_id' => 'id']);
-    }
-
-    public function getMainWeapon(): ActiveQuery
-    {
-        return $this->hasOne(Weapon::class, ['id' => 'weapon_id'])
-            ->viaTable('user_weapon', ['user_id' => 'id'], static function (ActiveQuery $query): void {
-                $query->orderBy('{{user_weapon}}.[[count]] DESC')->limit(1);
-            });
+        return $this->hasMany(SalmonBoss3::class, ['id' => 'boss_id'])->viaTable('user_badge3_boss_salmonid', ['user_id' => 'id']);
     }
 
     /**
-     * @return ActiveQuery<Salmon2>
+     * @return ActiveQuery<Language>
      */
-    public function getSalmonResults(): ActiveQuery
-    {
-        return $this->hasMany(Salmon2::class, ['user_id' => 'id'])
-            ->orderBy(['id' => SORT_DESC]);
-    }
-
-    public function getLatestBattle(): ActiveQuery
-    {
-        return $this->hasOne(Battle::class, ['user_id' => 'id'])
-            ->orderBy('{{battle}}.[[id]] DESC')
-            ->limit(1);
-    }
-
-    public function getLatestBattleResultImage(): ActiveQuery
-    {
-        return $this
-            ->hasOne(BattleImage::class, ['battle_id' => 'id'])
-            ->viaTable('battle', ['user_id' => 'id'], static function (ActiveQuery $query): void {
-                $query->innerJoin(
-                    'battle_image',
-                    'battle.id = battle_image.battle_id AND battle_image.type_id = :type',
-                    [':type' => BattleImageType::ID_RESULT],
-                );
-                $query->orderBy('{{battle}}.[[id]] DESC');
-                $query->limit(1);
-            })
-            ->andWhere(['battle_image.type_id' => BattleImageType::ID_RESULT]);
-    }
-
-    public function getOstatusRsa(): ActiveQuery
-    {
-        return $this->hasOne(OstatusRsa::class, ['user_id' => 'id']);
-    }
-
-    public function getLoginHistories(): ActiveQuery
-    {
-        return $this->hasMany(UserLoginHistory::class, ['user_id' => 'id'])
-            ->orderBy(['id' => SORT_DESC]);
-    }
-
-    public function getUserPasskeyUser(): ActiveQuery
-    {
-        return $this->hasOne(UserPasskeyUser::class, ['user_id' => 'id']);
-    }
-
-    public function getUserPasskeys(): ActiveQuery
-    {
-        return $this->hasMany(UserPasskey::class, ['user_id' => 'user_id'])
-            ->via('userPasskeyUser');
-    }
-
-    public function getUserPasswordRecoveryKeys(): ActiveQuery
-    {
-        return $this->hasMany(UserPasswordRecoveryKey::class, ['user_id' => 'id']);
-    }
-
     public function getEmailLang(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'email_lang_id']);
     }
 
-    public static function generateNewApiKey(): string
+    /**
+     * @return ActiveQuery<Environment>
+     */
+    public function getEnv(): ActiveQuery
     {
-        while (true) {
-            $key = random_bytes(256 / 8);
-            $key = rtrim(base64_encode($key), '=');
-            $key = strtr($key, '+/', '_-');
-            if (!self::find()->where(['[[api_key]]' => $key])->exists()) {
-                return $key;
-            }
-        }
+        return $this->hasOne(Environment::class, ['id' => 'env_id']);
     }
 
     /**
-     * For IdentityInterface
+     * @return ActiveQuery<SalmonKing3>
      */
-    #[Override]
-    public static function findIdentity($id): ?static
+    public function getKings(): ActiveQuery
     {
-        return static::findOne(['id' => (int)$id]);
+        return $this->hasMany(SalmonKing3::class, ['id' => 'king_id'])->viaTable('user_badge3_king_salmonid', ['user_id' => 'id']);
     }
 
     /**
-     * For IdentityInterface
+     * @return ActiveQuery<LinkMode>
      */
-    #[Override]
-    public static function findIdentityByAccessToken(#[SensitiveParameter] $token, $type = null): ?static
+    public function getLinkMode(): ActiveQuery
     {
-        return static::findOne(['api_key' => trim(TypeHelper::stringOrNull($token) ?? '')]);
+        return $this->hasOne(LinkMode::class, ['id' => 'link_mode_id']);
     }
 
     /**
-     * For IdentityInterface
-     *
-     * @throws LogicException if the user has no ID, before it is saved
+     * @return ActiveQuery<Lobby3>
      */
-    #[Override]
-    public function getId(): int
+    public function getLobbies(): ActiveQuery
     {
-        return TypeHelper::intOrNull($this->getAttribute('id'))
-            ?? throw new LogicException('The user has no ID before it is saved');
+        return $this->hasMany(Lobby3::class, ['id' => 'lobby_id'])->viaTable('user_badge3_series_win', ['user_id' => 'id']);
     }
 
     /**
-     * For IdentityInterface
+     * @return ActiveQuery<Lobby3>
      */
-    #[Override]
-    public function getAuthKey(): ?string
+    public function getLobbies0(): ActiveQuery
     {
-        // yii\web\User::switchIdentity() calls this for the session and again for the identity cookie.
-        // Issue (and save) only one key per instance; a failure is not cached so that a later call can retry.
-        self::$issuedAuthKeys ??= new WeakMap();
-        if (!isset(self::$issuedAuthKeys[$this])) {
-            $authKey = $this->issueAuthKey();
-            if ($authKey === null) {
-                return null;
-            }
-
-            self::$issuedAuthKeys[$this] = $authKey;
-        }
-
-        return self::$issuedAuthKeys[$this];
-    }
-
-    private function issueAuthKey(): ?string
-    {
-        $newKeyModel = Yii::createObject([
-            'class' => UserAuthKey::class,
-            'user_id' => $this->id,
-        ]);
-
-        try {
-            if (!$newKeyModel->save()) {
-                Yii::error(
-                    vsprintf("Failed to save an auth key for user '%s': %s", [
-                        (string)$this->id,
-                        Json::encode($newKeyModel->getFirstErrors()),
-                    ]),
-                    __METHOD__,
-                );
-                return null;
-            }
-        } catch (DbException $e) {
-            // An error inside a transaction aborts it (PostgreSQL), so let the caller handle it
-            if ($newKeyModel::getDb()->getTransaction() !== null) {
-                throw $e;
-            }
-
-            // Do not log the message; it contains the executed SQL with the auth key hash
-            Yii::error(
-                vsprintf("Failed to save an auth key for user '%s': database error (SQLSTATE %s)", [
-                    (string)$this->id,
-                    TypeHelper::stringOrNull($e->errorInfo[0] ?? null) ?? 'unknown',
-                ]),
-                __METHOD__,
-            );
-            return null;
-        }
-
-        return $newKeyModel->auth_key_raw;
+        return $this->hasMany(Lobby3::class, ['id' => 'lobby_id'])->viaTable('user_stat3', ['user_id' => 'id']);
     }
 
     /**
-     * For IdentityInterface
+     * @return ActiveQuery<LoginWithDiscord>
      */
-    #[Override]
-    public function validateAuthKey(#[SensitiveParameter] $authKey): bool
+    public function getLoginWithDiscord(): ActiveQuery
     {
-        $authKey = trim((string)$authKey);
-
-        // Do not use the raw auth key as the profiling token, so that it is not logged
-        $profileToken = "user #{$this->id}";
-        Yii::beginProfile($profileToken, __METHOD__);
-        $query = UserAuthKey::find()
-            ->andWhere([
-                'user_id' => $this->id,
-                'auth_key_hint' => UserAuthKey::raw2hint($authKey),
-            ])
-            ->orderBy([
-                'id' => SORT_DESC,
-            ]);
-
-        $result = false;
-        foreach ($query->each() as $authModel) {
-            if ($authModel->validateHash($authKey)) {
-                $result = true;
-                break;
-            }
-        }
-        Yii::endProfile($profileToken, __METHOD__);
-
-        return $result;
-    }
-
-    public function hasPassword(): bool
-    {
-        return $this->password !== null;
+        return $this->hasOne(LoginWithDiscord::class, ['user_id' => 'id']);
     }
 
     /**
-     * Whether the user can sign in without a password, i.e., has at least one passkey
+     * @return ActiveQuery<LoginWithGoogle>
      */
-    public function canDisablePassword(): bool
+    public function getLoginWithGoogle(): ActiveQuery
     {
-        return $this->hasPassword() && $this->getUserPasskeys()->exists();
+        return $this->hasOne(LoginWithGoogle::class, ['user_id' => 'id']);
     }
 
     /**
-     * Whether deleting one of the passkeys still leaves a way to sign in
-     *
-     * The last passkey cannot be deleted while the password is disabled.
+     * @return ActiveQuery<LoginWithTwitter>
      */
-    public function canDeletePasskey(): bool
+    public function getLoginWithTwitter(): ActiveQuery
     {
-        return $this->hasPassword() || (int)$this->getUserPasskeys()->count() > 1;
-    }
-
-    public function validatePassword(#[SensitiveParameter] mixed $password): bool
-    {
-        if ($this->password === null) {
-            // Spend the same time as a real verification, so as not to reveal
-            // that this user has no password
-            Password::verify(TypeHelper::stringOrNull($password) ?? '', Password::dummyHash());
-            return false;
-        }
-
-        return Password::verify(TypeHelper::stringOrNull($password) ?? '', $this->password);
-    }
-
-    public function rehashPasswordIfNeeded(#[SensitiveParameter] string $password): bool
-    {
-        if ($this->password === null || !Password::needsRehash($this->password)) {
-            return false;
-        }
-        $this->password = Password::hash($password);
-        return true;
-    }
-
-    public function changePassword(#[SensitiveParameter] string $newPassword): bool
-    {
-        $this->password = Password::hash($newPassword);
-        if (!$this->save()) {
-            return false;
-        }
-
-        UserPasswordRecoveryKey::updateAll(
-            [
-                'revoked_at' => date(
-                    DateTime::ATOM,
-                    DateTimeHelper::requestTime(),
-                ),
-                'revoked_reason' => UserPasswordRecoveryKeyRevokeReason::REASON_PASSWORD_CHANGED,
-            ],
-            [
-                'and',
-                ['user_id' => $this->id],
-                ['used_at' => null],
-                ['revoked_at' => null],
-            ],
-        );
-
-        return true;
+        return $this->hasOne(LoginWithTwitter::class, ['user_id' => 'id']);
     }
 
     /**
-     * Forgets the password so that the user can sign in with passkeys only
-     *
-     * The database also enforces that the user still has at least one passkey
-     * when the transaction is committed.
+     * @return ActiveQuery<SalmonMap3>
      */
-    public function disablePassword(): bool
+    public function getMaps(): ActiveQuery
     {
-        if (!$this->canDisablePassword()) {
-            return false;
-        }
-
-        $this->password = null;
-        return $this->save(false, ['password']);
+        return $this->hasMany(SalmonMap3::class, ['id' => 'map_id'])->viaTable('salmon3_user_stats_golden_egg', ['user_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<PasskeyChallenge>
      */
-    public function toJsonArray(): array
+    public function getPasskeyChallenges(): ActiveQuery
     {
-        return [
-            'id' => $this->id,
-            'name' => $this->name,
-            'screen_name' => $this->screen_name,
-            'url' => Url::to(['show-user/profile', 'screen_name' => $this->screen_name], true),
-            'join_at' => DateTimeFormatter::unixTimeToJsonArray(
-                strtotime($this->join_at),
-                new DateTimeZone('Etc/UTC'),
-            ),
-            'profile' => [
-                'nnid' => (string)$this->nnid !== '' ? $this->nnid : null,
-                'friend_code' => (string)$this->sw_friend_code !== ''
-                    ? implode('-', [
-                        'SW',
-                        substr((string)$this->sw_friend_code, 0, 4),
-                        substr((string)$this->sw_friend_code, 4, 4),
-                        substr((string)$this->sw_friend_code, 8, 4),
-                    ])
-                    : null,
-                'twitter' => (string)$this->twitter !== '' ? $this->twitter : null,
-                'ikanakama' => null,
-                'ikanakama2' => (string)$this->ikanakama2
-                    ? sprintf('https://ikanakama.ink/users/%d', $this->ikanakama2)
-                    : null,
-                'environment' => $this->env ? $this->env->text : null,
-            ],
-            'stat' => $this->userStat ? $this->userStat->toJsonArray() : null,
-            'stats' => [
-                'v1' => $this->userStat ? $this->userStat->toJsonArray() : null,
-                'v2' => $this->userStat2 ? $this->userStat2->toJsonArray() : null,
-            ],
-        ];
+        return $this->hasMany(PasskeyChallenge::class, ['user_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Region>
      */
-    public function toSalmonJsonArray(): array
+    public function getRegion(): ActiveQuery
     {
-        self::$latestSalmonStats ??= new WeakMap();
-        if (!isset(self::$latestSalmonStats[$this])) {
-            self::$latestSalmonStats[$this] = SalmonStats2::find()
-                ->andWhere(['user_id' => $this->id])
-                ->orderBy(['as_of' => SORT_DESC])
-                ->limit(1)
-                ->one() ?? false;
-        }
-        $stats = self::$latestSalmonStats[$this] ?: null;
-
-        return [
-            'id' => $this->id,
-            'name' => $this->name,
-            'screen_name' => $this->screen_name,
-            'url' => Url::to(['show-user/profile',
-                'screen_name' => $this->screen_name,
-            ], true),
-            'salmon_url' => Url::to(['salmon/index',
-                'screen_name' => $this->screen_name,
-            ], true),
-            'battle_url' => Url::to(['show-v2/user',
-                'screen_name' => $this->screen_name,
-            ], true),
-            'join_at' => DateTimeFormatter::unixTimeToJsonArray(
-                strtotime($this->join_at),
-                new DateTimeZone('Etc/UTC'),
-            ),
-            'profile' => [
-                'nnid' => (string)$this->nnid !== '' ? $this->nnid : null,
-                'friend_code' => (string)$this->sw_friend_code !== ''
-                    ? implode('-', [
-                        'SW',
-                        substr((string)$this->sw_friend_code, 0, 4),
-                        substr((string)$this->sw_friend_code, 4, 4),
-                        substr((string)$this->sw_friend_code, 8, 4),
-                    ])
-                    : null,
-                'twitter' => (string)$this->twitter !== '' ? $this->twitter : null,
-                'ikanakama' => null,
-                'ikanakama2' => (string)$this->ikanakama2
-                    ? sprintf('https://ikanakama.ink/users/%d', $this->ikanakama2)
-                    : null,
-                'environment' => $this->env ? $this->env->text : null,
-            ],
-            'stats' => $stats ? $stats->toJsonArray() : null,
-        ];
-    }
-
-    public function getUserJsonPath(): string
-    {
-        return Yii::getAlias('@app/runtime/user-json') . '/' . $this->id . '.json.gz';
+        return $this->hasOne(Region::class, ['id' => 'region_id']);
     }
 
     /**
-     * Returns the blackout setting of the result images; an unknown value blacks out everyone else
+     * @return ActiveQuery<TricolorRole3>
      */
-    public function getBlackoutMode(): BlackoutMode
+    public function getRoles(): ActiveQuery
     {
-        // An unsaved user has no value until the default of the column applies
-        return BlackoutMode::tryFrom($this->blackout ?? '') ?? BlackoutMode::Always;
+        return $this->hasMany(TricolorRole3::class, ['id' => 'role_id'])->viaTable('user_badge3_tricolor', ['user_id' => 'id']);
     }
 
     /**
-     * Returns the blackout setting of the details of Splatoon 2 battles; no value or an unknown one blacks
-     * out everyone else
+     * @return ActiveQuery<Rule3>
      */
-    public function getBlackoutListMode(): BlackoutMode
+    public function getRules(): ActiveQuery
     {
-        return BlackoutMode::tryFrom($this->blackout_list ?? '') ?? BlackoutMode::Always;
-    }
-
-    public function getIsUserJsonReady(): bool
-    {
-        return file_exists($this->getUserJsonPath()) && filesize($this->getUserJsonPath()) > 0;
-    }
-
-    public function getUserJsonLastUpdatedAt(): int|false
-    {
-        return filemtime($this->getUserJsonPath());
-    }
-
-    public function getIdenticonHash(): string
-    {
-        return substr(
-            hash_hmac(
-                'sha256',
-                sprintf('uid=%08d', $this->id),
-                Url::to(['site/index'], true),
-            ),
-            0,
-            32,
-        );
-    }
-
-    public function getJdenticonPngUrl(): string
-    {
-        return $this->getJdenticonUrl('png');
-    }
-
-    public function getJdenticonUrl(string $ext = 'svg'): string
-    {
-        return Url::to(
-            Yii::getAlias('@jdenticon') . '/' . rawurlencode($this->identiconHash) . '.svg',
-            true,
-        );
-    }
-
-    public function getIconUrl(string $ext = 'svg'): string
-    {
-        return $this->userIcon
-            ? $this->userIcon->url
-            : $this->getJdenticonUrl($ext);
-    }
-
-    public function getGuessedSplatfest2Region(): Region2
-    {
-        $regionID = new Query()
-            ->select([
-                'id' => '{{region2}}.[[id]]',
-            ])
-            ->from('battle2')
-            ->innerJoin('mode2', '{{battle2}}.[[mode_id]] = {{mode2}}.[[id]]')
-            ->innerJoin('lobby2', '{{battle2}}.[[lobby_id]] = {{lobby2}}.[[id]]')
-            ->innerJoin('rule2', '{{battle2}}.[[rule_id]] = {{rule2}}.[[id]]')
-            ->innerJoin('splatfest2', '{{battle2}}.[[end_at]] <@ {{splatfest2}}.[[query_term]]')
-            ->innerJoin('splatfest2_region', '{{splatfest2}}.[[id]] = {{splatfest2_region}}.[[fest_id]]')
-            ->innerJoin('region2', '{{splatfest2_region}}.[[region_id]] = {{region2}}.[[id]]')
-            ->andWhere([
-                '{{battle2}}.[[user_id]]' => (int)$this->id,
-                '{{mode2}}.[[key]]' => 'fest',
-                '{{rule2}}.[[key]]' => 'nawabari', // It should be Turf War
-                '{{lobby2}}.[[key]]' => ['standard', 'fest_normal', 'squad_4'],
-            ])
-            ->groupBy([
-                '{{region2}}.[[id]]',
-            ])
-            ->orderBy([
-                'COUNT(*)' => SORT_DESC,
-                '{{region2}}.[[id]]' => SORT_ASC,
-            ])
-            ->limit(1)
-            ->scalar();
-        return TypeHelper::instanceOf(
-            ($regionID ? Region2::findOne(['id' => (int)$regionID]) : null)
-                ?: Region2::findOne(['key' => 'jp']), // default
-            Region2::class,
-        );
-    }
-
-    public static function onLogin(self $user, int $loginMethod): void
-    {
-        UserNotifier::loggedIn($user, $loginMethod);
+        return $this->hasMany(Rule3::class, ['id' => 'rule_id'])->viaTable('user_badge3_rule', ['user_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Rule3>
      */
-    public static function openApiSchema(): array
+    public function getRules0(): ActiveQuery
     {
-        return [];
+        return $this->hasMany(Rule3::class, ['id' => 'rule_id'])->viaTable('user_stat3_x_match', ['user_id' => 'id']);
     }
 
     /**
-     * @return class-string[]
+     * @return ActiveQuery<Salmon2>
      */
-    public static function openApiDepends(): array
+    public function getSalmon2s(): ActiveQuery
     {
-        return [];
+        return $this->hasMany(Salmon2::class, ['user_id' => 'id']);
     }
 
     /**
-     * @return array<mixed>
+     * @return ActiveQuery<Salmon3PlayedWith>
      */
-    public static function openapiExample(): array
+    public function getSalmon3PlayedWiths(): ActiveQuery
     {
-        return [];
+        return $this->hasMany(Salmon3PlayedWith::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Salmon3UserStatsEvent>
+     */
+    public function getSalmon3UserStatsEvents(): ActiveQuery
+    {
+        return $this->hasMany(Salmon3UserStatsEvent::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Salmon3UserStatsGoldenEggIndividualHistogram>
+     */
+    public function getSalmon3UserStatsGoldenEggIndividualHistograms(): ActiveQuery
+    {
+        return $this->hasMany(Salmon3UserStatsGoldenEggIndividualHistogram::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Salmon3UserStatsGoldenEggTeamHistogram>
+     */
+    public function getSalmon3UserStatsGoldenEggTeamHistograms(): ActiveQuery
+    {
+        return $this->hasMany(Salmon3UserStatsGoldenEggTeamHistogram::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Salmon3UserStatsGoldenEgg>
+     */
+    public function getSalmon3UserStatsGoldenEggs(): ActiveQuery
+    {
+        return $this->hasMany(Salmon3UserStatsGoldenEgg::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Salmon3UserStatsPlayedWith>
+     */
+    public function getSalmon3UserStatsPlayedWiths(): ActiveQuery
+    {
+        return $this->hasMany(Salmon3UserStatsPlayedWith::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Salmon3UserStatsSpecial>
+     */
+    public function getSalmon3UserStatsSpecials(): ActiveQuery
+    {
+        return $this->hasMany(Salmon3UserStatsSpecial::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Salmon3UserStatsWeapon>
+     */
+    public function getSalmon3UserStatsWeapons(): ActiveQuery
+    {
+        return $this->hasMany(Salmon3UserStatsWeapon::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
+    public function getSalmon3s(): ActiveQuery
+    {
+        return $this->hasMany(Salmon3::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<SalmonExportJson3>
+     */
+    public function getSalmonExportJson3(): ActiveQuery
+    {
+        return $this->hasOne(SalmonExportJson3::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<SalmonStats2>
+     */
+    public function getSalmonStats2s(): ActiveQuery
+    {
+        return $this->hasMany(SalmonStats2::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<SalmonSchedule3>
+     */
+    public function getSchedules(): ActiveQuery
+    {
+        return $this->hasMany(SalmonSchedule3::class, ['id' => 'schedule_id'])->viaTable('user_stat_bigrun3', ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<SalmonSchedule3>
+     */
+    public function getSchedules0(): ActiveQuery
+    {
+        return $this->hasMany(SalmonSchedule3::class, ['id' => 'schedule_id'])->viaTable('user_stat_eggstra_work3', ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Slack>
+     */
+    public function getSlacks(): ActiveQuery
+    {
+        return $this->hasMany(Slack::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Special3>
+     */
+    public function getSpecials(): ActiveQuery
+    {
+        return $this->hasMany(Special3::class, ['id' => 'special_id'])->viaTable('salmon3_user_stats_special', ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Special3>
+     */
+    public function getSpecials0(): ActiveQuery
+    {
+        return $this->hasMany(Special3::class, ['id' => 'special_id'])->viaTable('user_badge3_special', ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Splatnet2UserMap>
+     */
+    public function getSplatnet2UserMaps(): ActiveQuery
+    {
+        return $this->hasMany(Splatnet2UserMap::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<SalmonMap3>
+     */
+    public function getStages(): ActiveQuery
+    {
+        return $this->hasMany(SalmonMap3::class, ['id' => 'stage_id'])->viaTable('user_badge3_eggsecutive_reached', ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserAuthKey>
+     */
+    public function getUserAuthKeys(): ActiveQuery
+    {
+        return $this->hasMany(UserAuthKey::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserBadge3Adjust>
+     */
+    public function getUserBadge3Adjust(): ActiveQuery
+    {
+        return $this->hasOne(UserBadge3Adjust::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserBadge3BossSalmonid>
+     */
+    public function getUserBadge3BossSalmons(): ActiveQuery
+    {
+        return $this->hasMany(UserBadge3BossSalmonid::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserBadge3EggsecutiveReached>
+     */
+    public function getUserBadge3EggsecutiveReacheds(): ActiveQuery
+    {
+        return $this->hasMany(UserBadge3EggsecutiveReached::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserBadge3KingSalmonid>
+     */
+    public function getUserBadge3KingSalmons(): ActiveQuery
+    {
+        return $this->hasMany(UserBadge3KingSalmonid::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserBadge3Rule>
+     */
+    public function getUserBadge3Rules(): ActiveQuery
+    {
+        return $this->hasMany(UserBadge3Rule::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserBadge3SeriesWin>
+     */
+    public function getUserBadge3SeriesWins(): ActiveQuery
+    {
+        return $this->hasMany(UserBadge3SeriesWin::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserBadge3Special>
+     */
+    public function getUserBadge3Specials(): ActiveQuery
+    {
+        return $this->hasMany(UserBadge3Special::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserBadge3Tricolor>
+     */
+    public function getUserBadge3Tricolors(): ActiveQuery
+    {
+        return $this->hasMany(UserBadge3Tricolor::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserExportJson3>
+     */
+    public function getUserExportJson3(): ActiveQuery
+    {
+        return $this->hasOne(UserExportJson3::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserIcon>
+     */
+    public function getUserIcon(): ActiveQuery
+    {
+        return $this->hasOne(UserIcon::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserLoginHistory>
+     */
+    public function getUserLoginHistories(): ActiveQuery
+    {
+        return $this->hasMany(UserLoginHistory::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserPasskeyUser>
+     */
+    public function getUserPasskeyUser(): ActiveQuery
+    {
+        return $this->hasOne(UserPasskeyUser::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserPasswordRecoveryKey>
+     */
+    public function getUserPasswordRecoveryKeys(): ActiveQuery
+    {
+        return $this->hasMany(UserPasswordRecoveryKey::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserStat>
+     */
+    public function getUserStat(): ActiveQuery
+    {
+        return $this->hasOne(UserStat::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserStat2>
+     */
+    public function getUserStat2(): ActiveQuery
+    {
+        return $this->hasOne(UserStat2::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserStat3XMatch>
+     */
+    public function getUserStat3XMatches(): ActiveQuery
+    {
+        return $this->hasMany(UserStat3XMatch::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserStat3>
+     */
+    public function getUserStat3s(): ActiveQuery
+    {
+        return $this->hasMany(UserStat3::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserStatBigrun3>
+     */
+    public function getUserStatBigrun3s(): ActiveQuery
+    {
+        return $this->hasMany(UserStatBigrun3::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserStatEggstraWork3>
+     */
+    public function getUserStatEggstraWork3s(): ActiveQuery
+    {
+        return $this->hasMany(UserStatEggstraWork3::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserStatSalmon3>
+     */
+    public function getUserStatSalmon3(): ActiveQuery
+    {
+        return $this->hasOne(UserStatSalmon3::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserWeapon2>
+     */
+    public function getUserWeapon2s(): ActiveQuery
+    {
+        return $this->hasMany(UserWeapon2::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserWeapon3>
+     */
+    public function getUserWeapon3s(): ActiveQuery
+    {
+        return $this->hasMany(UserWeapon3::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserWeapon>
+     */
+    public function getUserWeapons(): ActiveQuery
+    {
+        return $this->hasMany(UserWeapon::class, ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<SalmonWeapon3>
+     */
+    public function getWeapons(): ActiveQuery
+    {
+        return $this->hasMany(SalmonWeapon3::class, ['id' => 'weapon_id'])->viaTable('salmon3_user_stats_weapon', ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Weapon>
+     */
+    public function getWeapons0(): ActiveQuery
+    {
+        return $this->hasMany(Weapon::class, ['id' => 'weapon_id'])->viaTable('user_weapon', ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Weapon2>
+     */
+    public function getWeapons1(): ActiveQuery
+    {
+        return $this->hasMany(Weapon2::class, ['id' => 'weapon_id'])->viaTable('user_weapon2', ['user_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
+    public function getWeapons2(): ActiveQuery
+    {
+        return $this->hasMany(Weapon3::class, ['id' => 'weapon_id'])->viaTable('user_weapon3', ['user_id' => 'id']);
     }
 }

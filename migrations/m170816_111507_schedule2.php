@@ -36,6 +36,8 @@ final class m170816_111507_schedule2 extends Migration
             'map_id' => $this->pkRef('map2'),
             'PRIMARY KEY ([[schedule_id]], [[map_id]])',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -44,5 +46,7 @@ final class m170816_111507_schedule2 extends Migration
         $this->dropTable('schedule_map2');
         $this->dropTable('schedule2');
         $this->dropTable('schedule_mode2');
+
+        return true;
     }
 }

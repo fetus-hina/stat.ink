@@ -25,6 +25,8 @@ final class m170813_144240_fest_title extends Migration
             'ADD COLUMN [[gender_id]] INTEGER NULL REFERENCES {{gender}}([[id]])',
             'ADD COLUMN [[fest_title_id]] INTEGER NULL REFERENCES {{fest_title}}([[id]])',
         ]));
+
+        return true;
     }
 
     #[Override]
@@ -41,5 +43,7 @@ final class m170813_144240_fest_title extends Migration
             'DROP COLUMN [[gender_id]]',
             'DROP COLUMN [[fest_title_id]]',
         ]));
+
+        return true;
     }
 }

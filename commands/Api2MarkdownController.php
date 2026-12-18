@@ -452,7 +452,7 @@ final class Api2MarkdownController extends Controller
                     $title->splatnet_str !== null
                         ? sprintf('`%s`', $title->splatnet_str)
                         : false,
-                ])),
+                ], static fn (mixed $v): bool => $v !== false)),
                 implode('<br>', [
                     Yii::t('app-salmon-boss2', $title->name, [], 'ja-JP'),
                     $title->name,
@@ -685,7 +685,7 @@ final class Api2MarkdownController extends Controller
                     Yii::t('app-salmon-map2', $stage->name, [], 'ja-JP'),
                     $stage->name,
                 ]),
-                $stage->splatnet_hint ? sprintf('`%s`', $stage->splatnet_hint) : ' ',
+                !TypeHelper::isBlank($stage->splatnet_hint) ? sprintf('`%s`', $stage->splatnet_hint) : ' ',
             ];
         }
         echo self::createTable($data);
@@ -712,7 +712,11 @@ final class Api2MarkdownController extends Controller
 
     private static function calcStringWidth(string $text, int $minWidth = 1): int
     {
-        $lines = preg_split('/\x0d\x0a|\x0d|\x0a/s', $text) ?: throw new RuntimeException(preg_last_error_msg());
+        $lines = preg_split('/\x0d\x0a|\x0d|\x0a/s', $text);
+        if ($lines === false) {
+            throw new RuntimeException(preg_last_error_msg());
+        }
+
         return array_reduce(
             array_map(
                 static fn (string $line): int => self::strwidth($line),

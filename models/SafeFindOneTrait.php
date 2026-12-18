@@ -24,6 +24,6 @@ trait SafeFindOneTrait
     protected static function safeFindOne(string $key, mixed $value): static
     {
         $model = static::findOne([$key => $value]);
-        return $model ? $model : new static();
+        return $model ?? new static();
     }
 }

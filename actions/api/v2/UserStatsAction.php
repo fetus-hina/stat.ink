@@ -15,7 +15,6 @@ use app\models\ApiV2UserStatsForm;
 use app\models\User;
 use app\models\UserStat2;
 use yii\base\Action;
-use yii\helpers\ArrayHelper;
 use yii\web\ServerErrorHttpException;
 
 final class UserStatsAction extends Action
@@ -43,11 +42,11 @@ final class UserStatsAction extends Action
         }
 
         $user = User::findOne(['screen_name' => $form->screen_name]);
-        if (!$user) {
+        if ($user === null) {
             throw new ServerErrorHttpException('input is valid but user does not exists');
         }
 
-        $stats = $user->userStat2 ?: Yii::createObject(UserStat2::class);
+        $stats = $user->userStat2 ?? Yii::createObject(UserStat2::class);
         return $stats->toJsonArray();
     }
 
@@ -55,7 +54,7 @@ final class UserStatsAction extends Action
     {
         $get = Yii::$app->request->get();
         $input = [
-            'screen_name' => ArrayHelper::getValue($get, 'screen_name'),
+            'screen_name' => $get['screen_name'] ?? null,
         ];
 
         return ApiV2UserStatsForm::validateData($input);

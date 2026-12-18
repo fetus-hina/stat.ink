@@ -44,19 +44,19 @@ final class WeaponsAction extends Action
             ->andWhere(['screen_name' => $request->get('screen_name')])
             ->limit(1)
             ->one();
-        if (!$this->user) {
+        if ($this->user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }
 
     public function run(): string
     {
-        if (!($user = $this->user)) {
+        if (($user = $this->user) === null) {
             throw new LogicException();
         }
 
         $form = Yii::createObject(Battle3FilterForm::class);
-        if ($form->load($_GET)) {
+        if ($form->load(Yii::$app->request->getQueryParams())) {
             $form->validate();
         }
 
@@ -102,7 +102,7 @@ final class WeaponsAction extends Action
     }
 
     /**
-     * @return array<string, array<string, array<string, mixed>>> `[weaponKey => [ruleKey => data]]`
+     * @return array<string, array<string, WinKdStats>> `[weaponKey => [ruleKey => stats]]`
      */
     private function makeStats(Connection $db, User $user, Battle3FilterForm $form): array
     {
@@ -150,7 +150,7 @@ final class WeaponsAction extends Action
 
         $stats = [];
         foreach ($q->createCommand($db)->queryAll() as $row) {
-            $stats[TypeHelper::string($row['weapon_key'])][TypeHelper::string($row['rule_key'])] = $row;
+            $stats[TypeHelper::string($row['weapon_key'])][TypeHelper::string($row['rule_key'])] = WinKdStats::fromRow($row);
         }
 
         return $stats;

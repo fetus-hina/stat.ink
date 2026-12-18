@@ -12,11 +12,10 @@ namespace app\models;
 use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "stat_matching_range_team3".
- *
- * Distribution of the team MR (average of the 4 players).
  *
  * @property int $season_id
  * @property int $lobby_id
@@ -25,8 +24,10 @@ use yii\db\ActiveRecord;
  * @property-read numeric-string $mr
  * @property-write float|string $mr
  * @property int $teams
- * @property string $created_at
- * @property string $updated_at
+ * @property-read string $created_at
+ * @property-write string|ExpressionInterface $created_at
+ * @property-read string $updated_at
+ * @property-write string|ExpressionInterface $updated_at
  *
  * @property Lobby3 $lobby
  * @property Rule3 $rule
@@ -64,23 +65,32 @@ final class StatMatchingRangeTeam3 extends ActiveRecord
             'lobby_id' => 'Lobby ID',
             'x_power_class' => 'X Power Class',
             'rule_id' => 'Rule ID',
-            'mr' => 'MR',
+            'mr' => 'Mr',
             'teams' => 'Teams',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
         ];
     }
 
+    /**
+     * @return ActiveQuery<Lobby3>
+     */
     public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby3::class, ['id' => 'lobby_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule3>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule3::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Season3>
+     */
     public function getSeason(): ActiveQuery
     {
         return $this->hasOne(Season3::class, ['id' => 'season_id']);

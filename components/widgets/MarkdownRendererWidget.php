@@ -22,7 +22,9 @@ use function file_exists;
 use function file_get_contents;
 use function hash;
 use function implode;
+use function is_callable;
 use function is_readable;
+use function method_exists;
 use function ob_get_clean;
 use function ob_start;
 use function preg_last_error_msg;
@@ -30,9 +32,8 @@ use function preg_match;
 use function preg_replace_callback;
 use function sprintf;
 use function str_replace;
-use function strlen;
+use function str_starts_with;
 use function strtolower;
-use function substr;
 
 use const DIRECTORY_SEPARATOR;
 
@@ -49,7 +50,7 @@ final class MarkdownRendererWidget extends Widget
     {
         Yii::beginProfile(__METHOD__, __METHOD__);
         try {
-            if (!$markdownPath = $this->findMarkdownPath()) {
+            if (($markdownPath = $this->findMarkdownPath()) === null) {
                 throw new LogicException('Markdown file not found');
             }
 
@@ -107,7 +108,14 @@ final class MarkdownRendererWidget extends Widget
             $parser->enableNewlines = false; // true means: all new lines to <br>
             return preg_replace_callback(
                 '/\{icon:([\w]+)\}/i',
-                static fn (array $match): string => TypeHelper::string(Icon::{$match[1]}()),
+                static function (array $match): string {
+                    // A public method of Icon, or a name that Icon::__callStatic() looks up (which
+                    // throws for an unknown one), as Icon::name() calls them
+                    $method = [Icon::class, $match[1]];
+                    return method_exists(Icon::class, $match[1]) && is_callable($method)
+                        ? TypeHelper::string($method())
+                        : Icon::__callStatic($match[1], []);
+                },
                 $parser->parse($markdown),
             ) ?? throw new RuntimeException(preg_last_error_msg());
         } finally {
@@ -137,7 +145,7 @@ final class MarkdownRendererWidget extends Widget
 
             $match = null;
             $langs = [];
-            if (preg_match('/^([a-z]+)-([a-z]+)\b/i', Yii::$app->language, $match)) {
+            if (preg_match('/^([a-z]+)-([a-z]+)\b/i', Yii::$app->language, $match) === 1) {
                 $langs[] = sprintf('%s-%s', strtolower($match[1]), strtolower($match[2])); // ja-jp
                 $langs[] = strtolower($match[1]); // ja
             }
@@ -155,8 +163,8 @@ final class MarkdownRendererWidget extends Widget
                     is_readable($path)
                 ) {
                     if (
-                        $match &&
-                        strtolower($match[1]) === substr($lang, 0, strlen($match[1]))
+                        $match !== [] &&
+                        str_starts_with($lang, strtolower($match[1]))
                     ) {
                         $this->translated = true;
                     }

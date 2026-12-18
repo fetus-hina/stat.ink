@@ -46,7 +46,7 @@ trait WeaponTrait
     private function getWeapons(Connection $db): array
     {
         return ArrayHelper::index(
-            SalmonWeapon3::find()->orderBy(['id' => SORT_ASC])->all(),
+            SalmonWeapon3::find()->orderBy(['id' => SORT_ASC])->all($db),
             'id',
         );
     }

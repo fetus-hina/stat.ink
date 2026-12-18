@@ -31,7 +31,7 @@ final class EditPasswordAction extends BaseAction
     public function run(): string|Response
     {
         $request = Yii::$app->request;
-        if (!$ident = Yii::$app->user->getIdentity()) {
+        if (($ident = Yii::$app->user->getIdentity()) === null) {
             throw new ServerErrorHttpException();
         }
         $hasPassword = $ident->hasPassword();

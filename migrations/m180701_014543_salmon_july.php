@@ -25,6 +25,8 @@ final class m180701_014543_salmon_july extends Migration
             null,
             21007,
         );
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m180701_014543_salmon_july extends Migration
         $this->downGear2(
             static::name2key('Record Shop Look EP'),
         );
+
+        return true;
     }
 }

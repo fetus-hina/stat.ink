@@ -10,18 +10,8 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\TypeHelper;
+use app\models\traits\BattleEventsTrait;
 use yii\db\ActiveRecord;
-
-use function base64_decode;
-use function base64_encode;
-use function gzdecode;
-use function gzencode;
-use function str_starts_with;
-use function strlen;
-use function substr;
-
-use const FORCE_GZIP;
 
 /**
  * This is the model class for table "battle_events".
@@ -31,15 +21,7 @@ use const FORCE_GZIP;
  */
 final class BattleEvents extends ActiveRecord
 {
-    #[Override]
-    public function init(): void
-    {
-        parent::init();
-
-        $this->on(self::EVENT_AFTER_FIND, $this->decodeEvents(...));
-        $this->on(self::EVENT_BEFORE_INSERT, $this->encodeEvents(...));
-        $this->on(self::EVENT_BEFORE_UPDATE, $this->encodeEvents(...));
-    }
+    use BattleEventsTrait;
 
     #[Override]
     public static function tableName(): string
@@ -47,22 +29,18 @@ final class BattleEvents extends ActiveRecord
         return 'battle_events';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['id', 'events'], 'required'],
+            [['id'], 'default', 'value' => null],
             [['id'], 'integer'],
             [['events'], 'string'],
+            [['id'], 'unique'],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -70,29 +48,5 @@ final class BattleEvents extends ActiveRecord
             'id' => 'ID',
             'events' => 'Events',
         ];
-    }
-
-    public function encodeEvents(): void
-    {
-        if (substr($this->events, 0, 2) !== '[{') {
-            return;
-        }
-        $compressed = gzencode($this->events, 9, FORCE_GZIP);
-        if ($compressed === false) {
-            return;
-        }
-
-        $encoded = 'gz' . base64_encode($compressed);
-        if (strlen($this->events) > strlen($encoded)) {
-            $this->events = $encoded;
-        }
-    }
-
-    public function decodeEvents(): void
-    {
-        if (str_starts_with($this->events, 'gz')) {
-            $binary = base64_decode(substr($this->events, 2));
-            $this->events = TypeHelper::string(gzdecode($binary));
-        }
     }
 }

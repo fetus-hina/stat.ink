@@ -19,7 +19,6 @@ use yii\db\ActiveRecord;
  * @property int $period
  * @property int $rule_id
  * @property int $weapon_id
- * @property int $map_id
  * @property int $battles
  * @property int $wins
  * @property int $kills
@@ -43,7 +42,9 @@ use yii\db\ActiveRecord;
  * @property int|null $timeup_wins
  * @property int|null $knockout_loses
  * @property int|null $timeup_loses
+ * @property int $map_id
  *
+ * @property Map2 $map
  * @property Rule2 $rule
  * @property Weapon2 $weapon
  */
@@ -55,42 +56,21 @@ final class StatWeapon2UseCount extends ActiveRecord
         return 'stat_weapon2_use_count';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
-            [['period', 'rule_id', 'weapon_id', 'battles', 'wins', 'kills', 'deaths', 'kd_available'], 'required'],
-            [['kills_with_time', 'deaths_with_time', 'kd_time_available', 'kd_time_seconds', 'specials'], 'required'],
-            [['specials_available', 'specials_with_time', 'specials_time_available'], 'required'],
-            [['specials_time_seconds', 'inked', 'inked_available', 'inked_with_time'], 'required'],
-            [['inked_time_available', 'inked_time_seconds', 'map_id'], 'required'],
-            [['period', 'rule_id', 'weapon_id', 'battles', 'wins', 'kills', 'deaths', 'kd_available'], 'integer'],
-            [['kills_with_time', 'deaths_with_time', 'kd_time_available', 'kd_time_seconds', 'specials'], 'integer'],
-            [['specials_available', 'specials_with_time', 'specials_time_available'], 'integer'],
-            [['specials_time_seconds', 'inked', 'inked_available', 'inked_with_time'], 'integer'],
-            [['inked_time_available', 'inked_time_seconds', 'knockout_wins', 'timeup_wins'], 'integer'],
-            [['knockout_loses', 'timeup_loses'], 'integer'],
-            [['rule_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Rule2::class,
-                'targetAttribute' => ['rule_id' => 'id'],
-            ],
-            [['weapon_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Weapon2::class,
-                'targetAttribute' => ['weapon_id' => 'id'],
-            ],
-            [['map_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Map2::class,
-                'targetAttribute' => ['map_id' => 'id'],
-            ],
+            [['knockout_wins', 'timeup_wins', 'knockout_loses', 'timeup_loses'], 'default', 'value' => null],
+            [['period', 'rule_id', 'weapon_id', 'battles', 'wins', 'kills', 'deaths', 'kd_available', 'kills_with_time', 'deaths_with_time', 'kd_time_available', 'kd_time_seconds', 'specials', 'specials_available', 'specials_with_time', 'specials_time_available', 'specials_time_seconds', 'inked', 'inked_available', 'inked_with_time', 'inked_time_available', 'inked_time_seconds', 'map_id'], 'required'],
+            [['period', 'rule_id', 'weapon_id', 'battles', 'wins', 'kills', 'deaths', 'kd_available', 'kills_with_time', 'deaths_with_time', 'kd_time_available', 'kd_time_seconds', 'specials', 'specials_available', 'specials_with_time', 'specials_time_available', 'specials_time_seconds', 'inked', 'inked_available', 'inked_with_time', 'inked_time_available', 'inked_time_seconds', 'knockout_wins', 'timeup_wins', 'knockout_loses', 'timeup_loses', 'map_id'], 'default', 'value' => null],
+            [['period', 'rule_id', 'weapon_id', 'battles', 'wins', 'kills', 'deaths', 'kd_available', 'kills_with_time', 'deaths_with_time', 'kd_time_available', 'kd_time_seconds', 'specials', 'specials_available', 'specials_with_time', 'specials_time_available', 'specials_time_seconds', 'inked', 'inked_available', 'inked_with_time', 'inked_time_available', 'inked_time_seconds', 'knockout_wins', 'timeup_wins', 'knockout_loses', 'timeup_loses', 'map_id'], 'integer'],
+            [['period', 'rule_id', 'weapon_id', 'map_id'], 'unique', 'targetAttribute' => ['period', 'rule_id', 'weapon_id', 'map_id']],
+            [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => Map2::class, 'targetAttribute' => ['map_id' => 'id']],
+            [['rule_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rule2::class, 'targetAttribute' => ['rule_id' => 'id']],
+            [['weapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Weapon2::class, 'targetAttribute' => ['weapon_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -98,7 +78,6 @@ final class StatWeapon2UseCount extends ActiveRecord
             'period' => 'Period',
             'rule_id' => 'Rule ID',
             'weapon_id' => 'Weapon ID',
-            'map_id' => 'Map ID',
             'battles' => 'Battles',
             'wins' => 'Wins',
             'kills' => 'Kills',
@@ -122,21 +101,31 @@ final class StatWeapon2UseCount extends ActiveRecord
             'timeup_wins' => 'Timeup Wins',
             'knockout_loses' => 'Knockout Loses',
             'timeup_loses' => 'Timeup Loses',
+            'map_id' => 'Map ID',
         ];
     }
 
+    /**
+     * @return ActiveQuery<Map2>
+     */
+    public function getMap(): ActiveQuery
+    {
+        return $this->hasOne(Map2::class, ['id' => 'map_id']);
+    }
+
+    /**
+     * @return ActiveQuery<Rule2>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon2>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
-    }
-
-    public function getMap(): ActiveQuery
-    {
-        return $this->hasOne(Map2::class, ['id' => 'map_id']);
     }
 }

@@ -10,16 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
+use app\models\traits\SalmonFailReason2JsonTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_map;
-use function array_values;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "salmon_fail_reason2".
@@ -27,14 +20,15 @@ use const SORT_ASC;
  * @property int $id
  * @property string $key
  * @property string $name
+ * @property string|null $short_name
+ * @property string|null $color
  *
  * @property Salmon2[] $salmon2s
- * @property string|null $color
- * @property string|null $short_name
+ * @property Salmon3[] $salmon3s
  */
 final class SalmonFailReason2 extends ActiveRecord
 {
-    use openapi\Util;
+    use SalmonFailReason2JsonTrait;
 
     #[Override]
     public static function tableName(): string
@@ -42,23 +36,19 @@ final class SalmonFailReason2 extends ActiveRecord
         return 'salmon_fail_reason2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['short_name', 'color'], 'default', 'value' => null],
             [['key', 'name'], 'required'],
             [['key'], 'string', 'max' => 16],
             [['name'], 'string', 'max' => 64],
+            [['short_name', 'color'], 'string', 'max' => 32],
             [['key'], 'unique'],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -66,73 +56,24 @@ final class SalmonFailReason2 extends ActiveRecord
             'id' => 'ID',
             'key' => 'Key',
             'name' => 'Name',
+            'short_name' => 'Short Name',
+            'color' => 'Color',
         ];
     }
 
+    /**
+     * @return ActiveQuery<Salmon2>
+     */
     public function getSalmon2s(): ActiveQuery
     {
         return $this->hasMany(Salmon2::class, ['fail_reason_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Salmon3>
      */
-    public function toJsonArray(): array
+    public function getSalmon3s(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app-salmon2', $this->name),
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openApiSchema(): array
-    {
-        $values = static::find()
-            ->orderBy(['id' => SORT_ASC])
-            ->all();
-
-        return [
-            'type' => 'object',
-            'nullable' => true,
-            'description' => Yii::t('app-apidoc2', 'Salmon Run fail reason'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc2', 'Reason'),
-                        'app-salmon2',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'name' => static::oapiRef(openapi\Name::class),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
-    }
-
-    /**
-     * @return class-string[]
-     */
-    public static function openApiDepends(): array
-    {
-        return [
-            openapi\Name::class,
-        ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public static function openapiExample(): array
-    {
-        return array_values(array_map(
-            static fn (self $model): array => $model->toJsonArray(),
-            static::find()
-                ->orderBy(['id' => SORT_ASC])
-                ->all(),
-        ));
+        return $this->hasMany(Salmon3::class, ['fail_reason_id' => 'id']);
     }
 }

@@ -15,6 +15,7 @@ use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
 use app\components\helpers\UserNotifier;
+use app\components\helpers\WebAuthnHelper;
 use app\enums\PasskeyPurpose;
 use app\models\PasskeyAttestationForm;
 use app\models\UserPasskeyUser;
@@ -30,7 +31,7 @@ final class PasskeyRegisterFinishAction extends BaseAction
     public function run(): array
     {
         $ident = Yii::$app->user->getIdentity();
-        if (!$ident) {
+        if ($ident === null) {
             throw new BadRequestHttpException('Bad Request');
         }
 
@@ -39,7 +40,7 @@ final class PasskeyRegisterFinishAction extends BaseAction
 
         // The challenge is single-use; take it before anything can fail
         $challenge = PasskeyChallengeStore::take(PasskeyPurpose::Register, (int)$ident->id);
-        if (!$challenge) {
+        if ($challenge === null) {
             return PasskeyResponse::failure('no_challenge');
         }
 
@@ -49,11 +50,18 @@ final class PasskeyRegisterFinishAction extends BaseAction
         }
 
         $passkeyUser = UserPasskeyUser::findOne(['user_id' => $ident->id]);
-        if (!$passkeyUser) {
+        if ($passkeyUser === null) {
             return PasskeyResponse::failure('passkey_user_not_found');
         }
 
-        if (!$form->verify($challenge->challenge)) {
+        $options = WebAuthnHelper::creationOptions(
+            rpId: WebAuthnHelper::getRpId(),
+            challenge: WebAuthnHelper::base64UrlDecode($challenge->challenge),
+            userHandle: WebAuthnHelper::base64UrlDecode($passkeyUser->user_handle),
+            userName: $ident->screen_name,
+            userDisplayName: WebAuthnHelper::userDisplayName($ident->screen_name, $ident->name),
+        );
+        if (!$form->verify($options)) {
             return PasskeyResponse::failure((string)$form->errorCode);
         }
 

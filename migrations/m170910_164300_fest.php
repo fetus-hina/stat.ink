@@ -19,6 +19,8 @@ final class m170910_164300_fest extends Migration
             'ADD COLUMN [[my_team_estimate_fest_power]] INTEGER NULL',
             'ADD COLUMN [[his_team_estimate_fest_power]] INTEGER NULL',
         ]));
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m170910_164300_fest extends Migration
             'DROP COLUMN [[my_team_estimate_fest_power]]',
             'DROP COLUMN [[his_team_estimate_fest_power]]',
         ]));
+
+        return true;
     }
 }

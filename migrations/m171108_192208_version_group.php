@@ -36,12 +36,16 @@ final class m171108_192208_version_group extends Migration
             'ALTER TABLE {{splatoon_version2}} ' .
             'ALTER COLUMN [[group_id]] SET NOT NULL',
         );
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropColumn('splatoon_version2', 'group_id');
+
+        return true;
     }
 
     /**

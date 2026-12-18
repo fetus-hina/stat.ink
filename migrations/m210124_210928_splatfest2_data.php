@@ -38,6 +38,8 @@ final class m210124_210928_splatfest2_data extends Migration
                 $row['regions'],
             ));
         }
+
+        return true;
     }
 
     #[Override]
@@ -46,6 +48,8 @@ final class m210124_210928_splatfest2_data extends Migration
         foreach (['splatfest2_region', 'splatfest2'] as $tableName) {
             $this->delete($tableName);
         }
+
+        return true;
     }
 
     #[Override]
@@ -113,7 +117,11 @@ final class m210124_210928_splatfest2_data extends Migration
         $locale = TypeHelper::string(setlocale(LC_CTYPE, '0'));
         setlocale(LC_CTYPE, ['en_US.utf8', 'ja_JP.utf8', 'C']);
         try {
-            $fh = fopen(__FILE__, 'rt') ?: throw new RuntimeException('Could not open ' . __FILE__);
+            $fh = fopen(__FILE__, 'rt');
+            if ($fh === false) {
+                throw new RuntimeException('Could not open ' . __FILE__);
+            }
+
             fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
             try {
                 while (!feof($fh)) {
@@ -121,7 +129,7 @@ final class m210124_210928_splatfest2_data extends Migration
                     if ($line === false) {
                         return;
                     }
-                    $line = trim((string)$line);
+                    $line = trim($line);
                     if ($line !== '') {
                         $data = array_map(TypeHelper::string(...), str_getcsv($line, ',', '"', ''));
                         if (count($data) === 5) {
@@ -135,7 +143,7 @@ final class m210124_210928_splatfest2_data extends Migration
                                 ]),
                                 'region' => $data[0],
                                 'start' => $start,
-                                'end' => $start->add(new DateInterval(sprintf('P%dD', $data[2]))),
+                                'end' => $start->add(new DateInterval(sprintf('P%dD', (int)$data[2]))),
                                 'alpha' => $data[3],
                                 'bravo' => $data[4],
                             ];

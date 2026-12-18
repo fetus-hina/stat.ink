@@ -65,17 +65,17 @@ abstract class AbstractOAuth2LoginAction extends Action
         $provider = $this->createProvider();
         $sessionKey = $this->getSessionKeyState();
 
-        if ($request->get('error')) {
+        if (!TypeHelper::isBlank($request->get('error'))) {
             $session->remove($sessionKey);
             return $response->redirect(Url::to(['user/login'], true), 303);
         }
 
         $code = TypeHelper::stringOrNull($request->get('code')) ?? '';
-        if ($code) {
+        if ($code !== '') {
             $expectedState = TypeHelper::stringOrNull($session->get($sessionKey)) ?? '';
             $session->remove($sessionKey);
             $actualState = TypeHelper::stringOrNull($request->get('state')) ?? '';
-            if (!$expectedState || $actualState !== $expectedState) {
+            if ($expectedState === '' || $actualState !== $expectedState) {
                 throw new BadRequestHttpException('Invalid state parameter.');
             }
 
@@ -89,8 +89,8 @@ abstract class AbstractOAuth2LoginAction extends Action
             $externalId = $resourceOwner->getId();
             if (is_int($externalId) || (is_string($externalId) && $externalId !== '')) {
                 $info = $this->findExistingLink($externalId);
-                if ($info && $info->login()) {
-                    if (!$user = Yii::$app->user->identity) {
+                if ($info !== null && $info->login()) {
+                    if (($user = Yii::$app->user->identity) === null) {
                         throw new ServerErrorHttpException();
                     }
 

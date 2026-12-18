@@ -111,51 +111,81 @@ final class BattleTricolorPlayer3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Ability3>
+     */
     public function getAbilities(): ActiveQuery
     {
         return $this->hasMany(Ability3::class, ['id' => 'ability_id'])->viaTable('battle_tricolor_player_gear_power3', ['player_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle3::class, ['id' => 'battle_id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleTricolorPlayerGearPower3>
+     */
     public function getBattleTricolorPlayerGearPower3s(): ActiveQuery
     {
         return $this->hasMany(BattleTricolorPlayerGearPower3::class, ['player_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<GearConfiguration3>
+     */
     public function getClothing(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration3::class, ['id' => 'clothing_id']);
     }
 
+    /**
+     * @return ActiveQuery<Crown3>
+     */
     public function getCrown(): ActiveQuery
     {
         return $this->hasOne(Crown3::class, ['id' => 'crown_id']);
     }
 
+    /**
+     * @return ActiveQuery<GearConfiguration3>
+     */
     public function getHeadgear(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration3::class, ['id' => 'headgear_id']);
     }
 
+    /**
+     * @return ActiveQuery<GearConfiguration3>
+     */
     public function getShoes(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration3::class, ['id' => 'shoes_id']);
     }
 
+    /**
+     * @return ActiveQuery<Species3>
+     */
     public function getSpecies(): ActiveQuery
     {
         return $this->hasOne(Species3::class, ['id' => 'species_id']);
     }
 
+    /**
+     * @return ActiveQuery<SplashtagTitle3>
+     */
     public function getSplashtagTitle(): ActiveQuery
     {
         return $this->hasOne(SplashtagTitle3::class, ['id' => 'splashtag_title_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon3::class, ['id' => 'weapon_id']);

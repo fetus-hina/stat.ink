@@ -55,11 +55,15 @@ final class m170812_095424_user_stat2 extends Migration
 
             'PRIMARY KEY ([[user_id]])',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('user_stat2');
+
+        return true;
     }
 }

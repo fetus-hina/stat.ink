@@ -27,6 +27,6 @@ trait GameVersionTrait
             ->limit(1)
             ->one();
 
-        return $model ? (int)$model->id : null;
+        return $model !== null ? (int)$model->id : null;
     }
 }

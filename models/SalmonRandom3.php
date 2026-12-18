@@ -51,6 +51,9 @@ final class SalmonRandom3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonScheduleWeapon3>
+     */
     public function getSalmonScheduleWeapon3s(): ActiveQuery
     {
         return $this->hasMany(SalmonScheduleWeapon3::class, ['random_id' => 'id']);

@@ -100,6 +100,8 @@ final class m160603_045703_weapon_bukichi2 extends Migration
                 ],
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -114,5 +116,7 @@ final class m160603_045703_weapon_bukichi2 extends Migration
         ];
         $this->delete('death_reason', ['key' => $keys]);
         $this->delete('weapon', ['key' => $keys]);
+
+        return true;
     }
 }

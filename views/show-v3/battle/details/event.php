@@ -17,11 +17,11 @@ return [
   'label' => Yii::t('app-lobby3', 'Challenge'),
   'format' => 'raw',
   'value' => static function (Battle3 $model): ?string {
-    if (!$event = $model->event) {
+    if (($event = $model->event) === null) {
       return null;
     }
 
-    if ($event->regulation) {
+    if (!TypeHelper::isBlank($event->regulation)) {
       TypeHelper::instanceOf(Yii::$app->view, View::class)->registerJs(
         vsprintf('$(%s).popover(%s);', [
           Json::encode('#event-regulation'),
@@ -41,7 +41,7 @@ return [
       implode('<br>', array_filter(
         [
           Html::encode(Yii::t('db/event3', $event->name)),
-          $event->desc
+          !TypeHelper::isBlank($event->desc)
             ? Html::tag(
               'small',
               Html::encode(Yii::t('db/event3/description', $event->desc)),

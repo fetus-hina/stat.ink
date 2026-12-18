@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\SimpleBattleListAsset;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Battle2FilterWidget;
 use app\components\widgets\FA;
 use app\components\widgets\Icon;
@@ -69,14 +68,9 @@ SimpleBattleListAsset::register($this);
         Yii::t('app-battle', 'Battles:{0} / Win %:{1} / Avg Kills:{2} / Avg Deaths:{3} / Kill Ratio:{4}', [
           $fmt->asInteger($summary->battle_count),
           $summary->wp === null ? '-' : $fmt->asPercent($summary->wp / 100, 1),
-          $summary->kd_present > 0 ? $fmt->asDecimal($summary->total_kill / $summary->kd_present, 2) : '-',
-          $summary->kd_present > 0 ? $fmt->asDecimal($summary->total_death / $summary->kd_present, 2) : '-',
-          $summary->kd_present > 0
-            ? (($summary->total_death ?? 0) === 0
-              ? (($summary->total_kill ?? 0) === 0 ? '-' : '∞')
-              : $fmt->asDecimal($summary->total_kill / $summary->total_death, 2)
-            )
-            : '-',
+          $summary->averageKills() === null ? '-' : $fmt->asDecimal($summary->averageKills(), 2),
+          $summary->averageDeaths() === null ? '-' : $fmt->asDecimal($summary->averageDeaths(), 2),
+          $summary->killRatio() === null ? '-' : $fmt->asDecimal($summary->killRatio(), 2),
         ]),
       );
     })(),
@@ -168,7 +162,6 @@ SimpleBattleListAsset::register($this);
         'withTeam' => true,
       ]) . "\n" ?>
       <?= UserMiniInfo2::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

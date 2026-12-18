@@ -28,20 +28,20 @@ final class BattleEditableUrlWidget extends Widget
     public Battle3|Salmon3|null $model = null;
 
     #[Override]
-    public function run(): ?string
+    public function run(): string
     {
-        if (!$model = $this->model) {
-            return null;
+        if (($model = $this->model) === null) {
+            return '';
         }
 
         $disp = $this->renderDisplay($model);
         if ($disp === null) {
-            return null;
+            return '';
         }
 
         return implode('', [
             $disp,
-            $this->renderInput($model),
+            $this->renderInput(),
         ]);
     }
 
@@ -105,7 +105,7 @@ final class BattleEditableUrlWidget extends Widget
         );
     }
 
-    private function renderInput(Battle3|Salmon3 $model): string
+    private function renderInput(): string
     {
         return Html::tag(
             'div',
@@ -148,7 +148,7 @@ final class BattleEditableUrlWidget extends Widget
     private function isEditable(Battle3|Salmon3 $model): bool
     {
         $loggedInUser = Yii::$app->user->identity;
-        if (!$loggedInUser) {
+        if ($loggedInUser === null) {
             return false;
         }
 

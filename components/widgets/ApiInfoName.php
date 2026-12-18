@@ -20,13 +20,13 @@ final class ApiInfoName extends Widget
     public ?string $lang = null;
 
     #[Override]
-    public function run(): ?string
+    public function run(): string
     {
         $enName = $this->enName;
         $name = $this->name;
         $lang = $this->lang;
         if ($enName === null || $name === null || $lang === null) {
-            return null;
+            return '';
         }
 
         return Html::tag(

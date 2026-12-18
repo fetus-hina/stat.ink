@@ -15,8 +15,8 @@ use app\assets\ColorSchemeAsset;
 use app\assets\RatioAsset;
 use app\assets\ShadowAsset;
 use app\assets\TableResponsiveForceAsset;
+use app\components\helpers\AppParams;
 use app\components\helpers\OgpHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Lobby3;
 use app\models\Rule3;
@@ -28,7 +28,6 @@ use app\models\StatWeapon3XUsage;
 use app\models\StatWeapon3XUsagePerVersion;
 use app\models\StatWeapon3XUsageRange;
 use statink\yii2\sortableTable\SortableTableAsset;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
@@ -62,8 +61,8 @@ $disableCache = YII_ENV_DEV;
 // The fragment cache serializes the ID and the variations into its key
 $cacheVariations = [
   Json::encode($data),
-  ArrayHelper::getValue(Yii::$app->params, 'gitRevision.longHash'),
-  ArrayHelper::getValue(Yii::$app->params, 'assetRevision'),
+  AppParams::gitRevision()?->longHash,
+  AppParams::assetRevision(),
   Yii::$app->version,
   Yii::$app->language,
   1, // cache version
@@ -86,7 +85,6 @@ $this->render('weapons3/charts/includes/chart-runner', []);
 <div class="container">
   <?= Html::tag('h1', Html::encode($title)) . "\n" ?>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <?= $this->render('weapons3/version-tabs') . "\n" ?>
@@ -101,7 +99,7 @@ $this->render('weapons3/charts/includes/chart-runner', []);
     <?= $this->render('weapons3/rule-tabs', compact('rule', 'rules', 'ruleUrl')) . "\n" ?>
     <?= $this->render('weapons3/x-range-tabs', compact('xRange', 'xRanges', 'xRangeUrl')) . "\n" ?>
   </div>
-<?php if ($xRange && $version) { ?>
+<?php if ($xRange !== null && $version !== null) { ?>
   <div class="mb-3">
     <div class="alert alert-warning">
       <?= Yii::t(

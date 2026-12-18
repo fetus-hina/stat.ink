@@ -26,7 +26,7 @@ use function array_values;
 use function class_exists;
 use function natsort;
 use function preg_match;
-use function substr;
+use function str_starts_with;
 
 final class AssetPublishAction extends Action
 {
@@ -88,7 +88,7 @@ final class AssetPublishAction extends Action
         $it = new DirectoryIterator(Yii::getAlias($directory));
         foreach ($it as $entry) {
             $fileName = $entry->getBasename();
-            if (substr($fileName, 0, 1) === '.') {
+            if (str_starts_with($fileName, '.')) {
                 continue;
             }
 
@@ -105,7 +105,7 @@ final class AssetPublishAction extends Action
 
             if ($entry->getExtension() === 'php') {
                 // クラス名は本当はマルチバイトを利用可能だが規約違反なので無視する
-                if (!preg_match('!^([a-zA-Z_][a-zA-Z0-9_]*)\.php$!', $fileName, $match)) {
+                if (preg_match('!^([a-zA-Z_][a-zA-Z0-9_]*)\.php$!', $fileName, $match) !== 1) {
                     continue;
                 }
 

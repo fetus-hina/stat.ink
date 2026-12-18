@@ -26,11 +26,11 @@ final class StageController extends Controller
     public function actions(): array
     {
         return [
-            'index' => [ 'class' => IndexAction::class ],
-            'map' => [ 'class' => MapAction::class ],
-            'map-detail' => [ 'class' => MapDetailAction::class ],
-            'map-history-json' => [ 'class' => MapHistoryJsonAction::class ],
-            'month' => [ 'class' => MonthAction::class ],
+            'index' => IndexAction::class,
+            'map' => MapAction::class,
+            'map-detail' => MapDetailAction::class,
+            'map-history-json' => MapHistoryJsonAction::class,
+            'month' => MonthAction::class,
         ];
     }
 }

@@ -24,6 +24,8 @@ final class m160417_103225_weapon_attack_hydra extends Migration
             'main_weapon_id' => $weapon,
             'damage' => 35.0,
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -35,5 +37,7 @@ final class m160417_103225_weapon_attack_hydra extends Migration
             'version_id' => $version,
             'main_weapon_id' => $weapon,
         ]);
+
+        return true;
     }
 }

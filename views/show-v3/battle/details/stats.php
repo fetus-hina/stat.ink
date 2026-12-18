@@ -14,6 +14,7 @@ use app\components\widgets\Icon;
 use app\enums\EntireStatsExclusionReason3;
 use app\models\Battle3;
 use yii\bootstrap\Html;
+use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 return [
@@ -33,17 +34,17 @@ return [
     $weapon = $model->weapon;
     $map = $model->map;
     $result = $model->result;
-    if (!$lobby || !$weapon || !$map || !$result) {
+    if ($lobby === null || $weapon === null || $map === null || $result === null) {
       return implode('', [
         Html::tag('span', Icon::no(), ['class' => 'text-danger']),
         $tooltip(
           Html::encode(Yii::t('app-battle', 'Incomplete Data')),
           Yii::t('app-battle', 'The following data is missing:'),
-          ...array_filter([
-            $lobby ? null : Yii::t('app', 'Lobby'),
-            $weapon ? null : Yii::t('app', 'Weapon'),
-            $map ? null : Yii::t('app', 'Stage'),
-            $result ? null : Yii::t('app-results', 'Result'),
+          ...ArrayHelper::withoutBlanks([
+            $lobby !== null ? null : Yii::t('app', 'Lobby'),
+            $weapon !== null ? null : Yii::t('app', 'Weapon'),
+            $map !== null ? null : Yii::t('app', 'Stage'),
+            $result !== null ? null : Yii::t('app-results', 'Result'),
           ]),
         ),
       ]);
@@ -72,7 +73,7 @@ return [
 
     $f = static function (string $label, bool $value, EntireStatsExclusionReason3 ...$reasons) use ($tooltip): string {
       $text = Html::encode(Yii::t('yii', $value ? 'Yes' : 'No'));
-      if ($reasons) {
+      if ($reasons !== []) {
         $text = $tooltip(
           $text,
           ...array_map(

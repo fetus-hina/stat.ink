@@ -38,6 +38,8 @@ final class m221126_073742_s3_202212_new_weapon extends Migration
             type: 'charger',
             special: 'energystand',
         );
+
+        return true;
     }
 
     /**
@@ -49,6 +51,8 @@ final class m221126_073742_s3_202212_new_weapon extends Migration
         $this->downWeapon3('spaceshooter');
         $this->downWeapon3('wideroller');
         $this->downWeapon3('rpen_5h');
+
+        return true;
     }
 
     #[Override]

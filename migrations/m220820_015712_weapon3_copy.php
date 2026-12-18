@@ -184,7 +184,7 @@ final class m220820_015712_weapon3_copy extends Migration
             }
         }
 
-        if ($inserts) {
+        if ($inserts !== []) {
             $this->batchInsert('{{%weapon3_alias}}', ['weapon_id', 'key'], $inserts);
         }
     }

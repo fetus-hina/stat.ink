@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\actions\entire\salmon3;
 
-use DateTimeImmutable;
 use DateTimeInterface;
 use Yii;
 use app\components\helpers\DateTimeHelper;
@@ -40,10 +39,10 @@ final class RandomLoanAction extends Action
     {
         return Yii::$app->db->transaction(
             function (Connection $db) use ($id): string|Response {
-                $now = new DateTimeImmutable()->setTimestamp(DateTimeHelper::requestTime());
+                $now = DateTimeHelper::now();
 
                 $schedules = $this->getRandomSchedules($now);
-                if (!$schedules) {
+                if ($schedules === []) {
                     throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
                 }
 
@@ -62,14 +61,14 @@ final class RandomLoanAction extends Action
                 }
 
                 $schedule = $this->getTargetSchedule($schedules, $id);
-                if (!$schedule) {
+                if ($schedule === null) {
                     throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
                 }
 
                 $counts = $this->getLoanCount($schedule);
                 return $controller->render('salmon3/random-loan', [
                     'counts' => $counts,
-                    'max' => $counts ? ($counts |> array_values(...) |> max(...)) : 0,
+                    'max' => $counts !== [] ? ($counts |> array_values(...) |> max(...)) : 0,
                     'schedule' => $schedule,
                     'schedules' => $schedules,
                     'total' => $counts |> array_values(...) |> array_sum(...),

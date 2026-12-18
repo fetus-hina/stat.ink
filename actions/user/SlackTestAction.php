@@ -26,7 +26,7 @@ final class SlackTestAction extends BaseAction
     public function run(): array
     {
         $ident = Yii::$app->user->getIdentity();
-        if (!$ident) {
+        if ($ident === null) {
             throw new BadRequestHttpException('Bad Request');
         }
 
@@ -40,7 +40,7 @@ final class SlackTestAction extends BaseAction
             'id' => $form->id,
             'user_id' => $ident->id,
         ]);
-        if (!$model) {
+        if ($model === null) {
             throw new BadRequestHttpException('Bad Request');
         }
 

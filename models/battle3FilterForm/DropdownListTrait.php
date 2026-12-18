@@ -177,7 +177,7 @@ trait DropdownListTrait
          */
         $groups = [];
         foreach ($models as $model) {
-            $group = TypeHelper::instanceOf($model->{$groupAttr}, ActiveRecord::class);
+            $group = TypeHelper::instanceOf(ArrayHelper::getValue($model, $groupAttr), ActiveRecord::class);
             $groupKey = TypeHelper::string($group->getAttribute('key'));
             if (!isset($groups[$groupKey])) {
                 $groups[$groupKey] = [

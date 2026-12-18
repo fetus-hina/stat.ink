@@ -22,11 +22,15 @@ final class m170718_073002_user_region extends Migration
                 $this->key2id('region', 'jp'),
             ),
         );
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropColumn('user', 'region_id');
+
+        return true;
     }
 }

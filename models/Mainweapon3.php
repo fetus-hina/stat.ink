@@ -20,7 +20,8 @@ use yii\db\ActiveRecord;
  * @property string $key
  * @property int $type_id
  * @property string $name
- * @property numeric-string|null $matching_range
+ * @property-read numeric-string|null $matching_range
+ * @property-write float|string|null $matching_range
  *
  * @property WeaponType3 $type
  * @property Weapon3[] $weapon3s
@@ -62,11 +63,17 @@ final class Mainweapon3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<WeaponType3>
+     */
     public function getType(): ActiveQuery
     {
         return $this->hasOne(WeaponType3::class, ['id' => 'type_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapon3s(): ActiveQuery
     {
         return $this->hasMany(Weapon3::class, ['mainweapon_id' => 'id']);

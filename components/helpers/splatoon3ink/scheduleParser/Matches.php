@@ -9,7 +9,8 @@ declare(strict_types=1);
 
 namespace app\components\helpers\splatoon3ink\scheduleParser;
 
-use Exception;
+use UnexpectedValueException;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Map3;
@@ -21,14 +22,9 @@ use yii\helpers\ArrayHelper;
 
 use function array_map;
 use function ceil;
-use function filter_var;
 use function is_array;
-use function is_int;
 use function strtolower;
-use function strtotime;
 use function usort;
-
-use const FILTER_VALIDATE_INT;
 
 /**
  * @phpstan-import-type MatchSchedule from ScheduleParser
@@ -120,7 +116,7 @@ trait Matches
             }
 
             $setting = TypeHelper::array(ArrayHelper::getValue($node, $structureKey));
-            $startTime = TypeHelper::string(ArrayHelper::getValue($node, 'startTime'));
+            $startTime = TypeHelper::string($node['startTime'] ?? null);
             if ($modeField === null) {
                 $results[] = self::processNode($setting, $startTime);
             } else {
@@ -154,25 +150,22 @@ trait Matches
                 |> strtolower(...)
                 |> self::rule(...),
             'map_ids' => array_map(
-                static fn (mixed $stage): ?int => ArrayHelper::getValue(TypeHelper::array($stage), 'vsStageId')
+                static fn (mixed $stage): ?int => (TypeHelper::array($stage)['vsStageId'] ?? null)
                     |> TypeHelper::int(...)
                     |> self::map(...),
-                TypeHelper::array(ArrayHelper::getValue($dataStructure, 'vsStages')),
+                TypeHelper::array($dataStructure['vsStages'] ?? null),
             ),
         ];
     }
 
     private static function calcPeriod(string $startTimeStr): int
     {
-        $timestamp = filter_var(
-            strtotime($startTimeStr),
-            FILTER_VALIDATE_INT,
-        );
-        if (is_int($timestamp)) {
-            return (int)ceil($timestamp / 7200);
+        $startTime = DateTimeHelper::parse($startTimeStr);
+        if ($startTime !== null) {
+            return (int)ceil($startTime->getTimestamp() / 7200);
         }
 
-        throw new Exception("Failed to parse timestamp \"{$startTimeStr}\"");
+        throw new UnexpectedValueException("Failed to parse timestamp \"{$startTimeStr}\"");
     }
 
     private static function rule(string $splatnetKey): ?int

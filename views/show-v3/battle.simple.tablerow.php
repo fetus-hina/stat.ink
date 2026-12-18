@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\components\widgets\Icon;
 use app\models\Battle3;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -30,7 +31,7 @@ use yii\web\View;
             // 勝敗表示
             (static function () use ($model): string {
               $result = $model->result;
-              if (!$result) {
+              if ($result === null) {
                 return Html::tag(
                   'div',
                   Html::encode(Yii::t('app-results', '?')),
@@ -39,7 +40,7 @@ use yii\web\View;
               }
               return Html::tag(
                 'div',
-                implode('<br>', array_filter([
+                implode('<br>', ArrayHelper::withoutBlanks([
                   Html::encode(Yii::t('app-results', $result->name)),
                   $result->key !== 'draw' && $model->is_knockout !== null
                     ? Html::encode($model->is_knockout ? Yii::t('app-results', 'K.O.') : Yii::t('app-results', 'Time'))
@@ -77,7 +78,7 @@ use yii\web\View;
                 ),
                 Html::tag(
                   'div',
-                  $model->weapon
+                  $model->weapon !== null
                     ? implode(' ', [
                       Icon::s3Weapon($model->weapon),
                       Html::encode(Yii::t('app-weapon3', $model->weapon->name)),
@@ -136,7 +137,7 @@ use yii\web\View;
         Html::tag(
           'div',
           Html::encode(
-            $model->end_at
+            $model->end_at !== null
               ? Yii::$app->formatter->asDatetime($model->end_at, 'short')
               : '',
           ),

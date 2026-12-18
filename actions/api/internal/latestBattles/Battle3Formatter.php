@@ -9,18 +9,18 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\latestBattles;
 
+use DateTimeImmutable;
 use Yii;
 use app\assets\s3PixelIcons\LobbyIconAsset;
 use app\assets\s3PixelIcons\ModeBackgroundAsset;
 use app\assets\s3PixelIcons\RuleIconAsset;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\models\Battle3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\web\AssetManager;
 
 use function rawurlencode;
-use function strtotime;
 use function vsprintf;
 
 trait Battle3Formatter
@@ -38,10 +38,10 @@ trait Battle3Formatter
             'thumbnail' => self::thumb3($battle),
             'isWin' => self::isWin3($battle),
             'mode' => self::mode3($battle),
-            'stage' => self::stage3($battle),
+            'stage' => null,
             'summary' => self::summary3a($battle),
             'summary2' => self::summary3b($battle),
-            'time' => strtotime($battle->end_at ?: $battle->created_at),
+            'time' => new DateTimeImmutable($battle->end_at ?? $battle->created_at)->getTimestamp(),
             'rule' => self::rule3($battle),
             'url' => self::url3($battle),
             'user' => self::formatUser($battle->user),
@@ -51,14 +51,14 @@ trait Battle3Formatter
 
     private static function image3(Battle3 $model): ?string
     {
-        if ($model->battleImageResult3) {
+        if ($model->battleImageResult3 !== null) {
             return Url::to(
                 Yii::getAlias('@imageurl') . '/' . $model->battleImageResult3->filename,
                 true,
             );
         }
 
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (AppParams::useS3ImgGen()) {
             return vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [
                 rawurlencode(Yii::$app->language),
                 rawurlencode($model->uuid),
@@ -66,7 +66,7 @@ trait Battle3Formatter
         }
 
         $lobby = $model->lobby;
-        if ($lobby) {
+        if ($lobby !== null) {
             $am = TypeHelper::instanceOf(Yii::$app->assetManager, AssetManager::class);
             return $am->getAssetUrl(
                 $am->getBundle(ModeBackgroundAsset::class),
@@ -79,11 +79,11 @@ trait Battle3Formatter
 
     private static function thumb3(Battle3 $model): ?string
     {
-        if ($model->battleImageResult3) {
+        if ($model->battleImageResult3 !== null) {
             return null;
         }
 
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (AppParams::useS3ImgGen()) {
             return vsprintf('https://s3-img-gen.stats.ink/results/thumb-<w>x<h>/%s/%s.jpg', [
                 rawurlencode(Yii::$app->language),
                 rawurlencode($model->uuid),
@@ -95,7 +95,7 @@ trait Battle3Formatter
 
     private static function isWin3(Battle3 $model): ?bool
     {
-        return ($r = $model->result)
+        return (($r = $model->result) !== null)
             ? $r->is_win
             : null;
     }
@@ -105,7 +105,7 @@ trait Battle3Formatter
      */
     private static function mode3(Battle3 $model): ?array
     {
-        if (!$lobby = $model->lobby) {
+        if (($lobby = $model->lobby) === null) {
             return null;
         }
 
@@ -125,24 +125,16 @@ trait Battle3Formatter
         ];
     }
 
-    /**
-     * @return array<string, mixed>|null
-     */
-    private static function stage3(Battle3 $model): ?array
-    {
-        return null;
-    }
-
     private static function summary3a(Battle3 $model): ?string
     {
         $map = $model->map;
         $result = $model->result;
-        if (!$map && !$result) {
+        if ($map === null && $result === null) {
             return null;
         }
 
-        $mapText = $map ? Yii::t('app-map3', $map->name) : '?';
-        $resultText = $result ? Yii::t('app-results', $result->name) : '?';
+        $mapText = $map !== null ? Yii::t('app-map3', $map->name) : '?';
+        $resultText = $result !== null ? Yii::t('app-results', $result->name) : '?';
         return vsprintf('%s @%s', [
             $resultText,
             $mapText,
@@ -153,7 +145,7 @@ trait Battle3Formatter
     {
         $lobby = $model->lobby;
         $rule = $model->rule;
-        if (!$lobby || !$rule) {
+        if ($lobby === null || $rule === null) {
             return null;
         }
 
@@ -169,7 +161,7 @@ trait Battle3Formatter
      */
     private static function rule3(Battle3 $model): ?array
     {
-        if (!$rule = $model->rule) {
+        if (($rule = $model->rule) === null) {
             return null;
         }
 

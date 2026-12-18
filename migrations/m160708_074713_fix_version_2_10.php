@@ -26,6 +26,8 @@ final class m160708_074713_fix_version_2_10 extends Migration
             ['version_id' => TypeHelper::instanceOf(SplatoonVersion::findOne(['tag' => '2.10.0']), SplatoonVersion::class)->id],
             ['>=', 'end_at', '2016-07-08T14:00:00+09:00'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -36,5 +38,7 @@ final class m160708_074713_fix_version_2_10 extends Migration
             ['released_at' => '2016-07-06T14:00:00+09:00'],
             ['tag' => '2.10.0'],
         );
+
+        return true;
     }
 }

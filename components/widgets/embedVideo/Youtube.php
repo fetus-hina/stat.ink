@@ -10,12 +10,14 @@ declare(strict_types=1);
 namespace app\components\widgets\embedVideo;
 
 use Override;
+use app\components\helpers\TypeHelper;
 use yii\base\Widget;
 use yii\helpers\Html;
 
 use function filter_var;
 use function http_build_query;
 use function implode;
+use function in_array;
 use function preg_match;
 use function rawurlencode;
 use function sprintf;
@@ -42,15 +44,15 @@ final class Youtube extends Widget
         if (!$this->rel) {
             $params['rel'] = '0';
         }
-        if ($this->timeCode) {
-            if (filter_var($this->timeCode, FILTER_VALIDATE_INT)) {
+        if (!TypeHelper::isBlank($this->timeCode)) {
+            if (!in_array(filter_var($this->timeCode, FILTER_VALIDATE_INT), [0, false], true)) {
                 $params['start'] = (string)(int)$this->timeCode;
-            } elseif (preg_match('/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/', $this->timeCode, $match)) {
+            } elseif (preg_match('/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/', $this->timeCode, $match) === 1) {
                 $fConv = static function (int $index) use ($match): int {
                     if (!isset($match[$index])) {
                         return 0;
                     }
-                    return (int)($match[$index] ?: 0);
+                    return (int)$match[$index];
                 };
                 $params['start'] = (string)($fConv(1) * 3600 + $fConv(2) * 60 + $fConv(3));
             }

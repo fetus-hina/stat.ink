@@ -33,6 +33,8 @@ final class m151016_062505_weapon extends Migration
             'key' => 'rapid_elite',
             'name' => 'Rapid Blaster Pro',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -40,5 +42,7 @@ final class m151016_062505_weapon extends Migration
     {
         $this->delete('death_reason', ['key' => 'rapid_elite']);
         $this->delete('weapon', ['key' => 'rapid_elite']);
+
+        return true;
     }
 }

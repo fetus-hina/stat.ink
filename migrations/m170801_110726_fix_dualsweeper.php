@@ -21,6 +21,8 @@ final class m170801_110726_fix_dualsweeper extends Migration
                 ['key' => 'dualsweeper'],
             );
         }
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m170801_110726_fix_dualsweeper extends Migration
                 ['key' => 'dualsweeper'],
             );
         }
+
+        return true;
     }
 }

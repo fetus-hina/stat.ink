@@ -18,6 +18,8 @@ final class m180423_185925_battle_x_power extends Migration
             'ADD COLUMN [[x_power]] NUMERIC(6, 1) NULL',
             'ADD COLUMN [[x_power_after]] NUMERIC(6, 1) NULL',
         ]));
+
+        return true;
     }
 
     #[Override]
@@ -27,5 +29,7 @@ final class m180423_185925_battle_x_power extends Migration
             'DROP COLUMN [[x_power]]',
             'DROP COLUMN [[x_power_after]]',
         ]));
+
+        return true;
     }
 }

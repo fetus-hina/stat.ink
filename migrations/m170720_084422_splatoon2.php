@@ -19,11 +19,15 @@ final class m170720_084422_splatoon2 extends Migration
             'name' => '1.0.0',
             'released_at' => '2017-07-20 18:00:00+09',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('splatoon_version2', ['tag' => '1.0.0']);
+
+        return true;
     }
 }

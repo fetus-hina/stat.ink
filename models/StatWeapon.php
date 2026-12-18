@@ -36,22 +36,20 @@ final class StatWeapon extends ActiveRecord
         return 'stat_weapon';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['total_point', 'point_available'], 'default', 'value' => null],
             [['rule_id', 'weapon_id', 'players', 'total_kill', 'total_death', 'win_count'], 'required'],
-            [['rule_id', 'weapon_id', 'players', 'total_kill', 'total_death', 'win_count'], 'integer'],
-            [['total_point', 'point_available'], 'integer'],
+            [['rule_id', 'weapon_id', 'players', 'total_kill', 'total_death', 'win_count', 'total_point', 'point_available'], 'default', 'value' => null],
+            [['rule_id', 'weapon_id', 'players', 'total_kill', 'total_death', 'win_count', 'total_point', 'point_available'], 'integer'],
+            [['rule_id', 'weapon_id'], 'unique', 'targetAttribute' => ['rule_id', 'weapon_id']],
+            [['rule_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rule::class, 'targetAttribute' => ['rule_id' => 'id']],
+            [['weapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Weapon::class, 'targetAttribute' => ['weapon_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -67,11 +65,17 @@ final class StatWeapon extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Rule>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);

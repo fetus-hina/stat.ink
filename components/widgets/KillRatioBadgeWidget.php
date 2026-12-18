@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets;
 
 use Override;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use yii\base\Widget;
 use yii\bootstrap\BootstrapAsset;
@@ -38,15 +39,8 @@ final class KillRatioBadgeWidget extends Widget
             $this->kill = static::toInteger($this->kill);
             $this->death = static::toInteger($this->death);
             if ($this->kill !== null && $this->death !== null) {
-                if ($this->death === 0) {
-                    if ($this->kill === 0) {
-                        $this->killRatio = 1.0;
-                    } else {
-                        $this->killRatio = 99.99;
-                    }
-                } else {
-                    $this->killRatio = $this->kill / $this->death;
-                }
+                // Without kills and deaths, the badge shows the battle as even (=)
+                $this->killRatio = KillRatio::fromCounts($this->kill, $this->death) ?? 1.0;
             }
         }
     }

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\JsonTerm;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
@@ -14,7 +15,7 @@ use yii\web\View;
 /**
  * @var View $this
  * @var array{
- *   term: array{s: array<string, mixed>, e: array<string, mixed>},
+ *   term: JsonTerm,
  *   agents: list<array{
  *     name: string,
  *     battles: int,

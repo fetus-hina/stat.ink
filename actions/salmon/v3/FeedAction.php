@@ -10,11 +10,11 @@ declare(strict_types=1);
 namespace app\actions\salmon\v3;
 
 use DateTimeImmutable;
-use DateTimeZone;
 use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version as FeedVersion;
 use Override;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\CombinedBattles;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\FeedEntryContent;
@@ -28,7 +28,6 @@ use app\models\User;
 use jp3cki\uuid\NS as UuidNS;
 use jp3cki\uuid\Uuid;
 use yii\base\Action;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -38,7 +37,6 @@ use function floor;
 use function implode;
 use function rawurlencode;
 use function sprintf;
-use function strtotime;
 use function substr;
 use function trim;
 use function vsprintf;
@@ -57,7 +55,7 @@ final class FeedAction extends Action
     }
 
     /**
-     * @return array{error: mixed}|string
+     * @return array{error: array<string, string[]>|string}|string
      */
     public function run(): array|string
     {
@@ -81,16 +79,14 @@ final class FeedAction extends Action
         $feedType = TypeHelper::string($input->type);
 
         $resp->format = 'raw';
-        if (!$user = User::findOne(['screen_name' => $input->screen_name])) {
+        if (($user = User::findOne(['screen_name' => $input->screen_name])) === null) {
             $resp->format = 'json';
             $resp->statusCode = 500;
             $resp->statusText = 'Internal Server Error';
             return ['error' => 'something happend'];
         }
 
-        $now = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $now = DateTimeHelper::utcNow();
 
         $feed = new FeedWriter();
         $feed->setGenerator(
@@ -146,8 +142,8 @@ final class FeedAction extends Action
         );
         $feed->setLanguage($lang);
         $feed->setEncoding('UTF-8');
-        $feed->setDateModified((int)$now->getTimestamp());
-        $feed->setLastBuildDate((int)$now->getTimestamp());
+        $feed->setDateModified($now->getTimestamp());
+        $feed->setLastBuildDate($now->getTimestamp());
         $feed->setBaseUrl(Url::home(true));
 
         //FIXME
@@ -209,7 +205,7 @@ final class FeedAction extends Action
                 'uri' => Url::to(['salmon-v3/index', 'screen_name' => $user->screen_name], true),
             ]);
             $entry->setDateCreated(TypeHelper::int(CombinedBattles::getPlayedAt($model)));
-            $entry->setDateModified(TypeHelper::int(strtotime($model->updated_at)));
+            $entry->setDateModified(new DateTimeImmutable($model->updated_at)->getTimestamp());
             $entry->setId(
                 Uuid::v5(
                     UuidNS::url(),
@@ -234,7 +230,7 @@ final class FeedAction extends Action
             );
             $entry->setTitle(FeedEntryContent::title($this->makeEntryTitle($model, $fmt, $lang), $feedType));
             $items = $this->makeEntryItems($model, $fmt, $lang);
-            $entry->setDescription(FeedEntryContent::summary($items) ?: 'Salmon Run');
+            $entry->setDescription(TypeHelper::nonEmptyStringOrNull(FeedEntryContent::summary($items)) ?? 'Salmon Run');
             $entry->setContent($this->makeEntryContent($model, $lang, $items));
             $feed->addEntry($entry);
         }
@@ -262,7 +258,7 @@ final class FeedAction extends Action
             implode(' / ', [
                 $jobLabel,
                 $stageName ?? '?',
-                ...($result ?: ['?']),
+                ...($result !== [] ? $result : ['?']),
             ]),
             $model->user->name,
             substr($model->uuid, 0, 8),
@@ -283,7 +279,7 @@ final class FeedAction extends Action
         }
 
         $html .= FeedEntryContent::definitionList($items);
-        return $html ?: '<p>Salmon Run</p>';
+        return TypeHelper::nonEmptyStringOrNull($html) ?? '<p>Salmon Run</p>';
     }
 
     /**
@@ -308,7 +304,7 @@ final class FeedAction extends Action
             [Yii::t('app-salmon2', 'Team total Power Eggs', [], $lang), $integer($model->power_eggs)],
             [
                 Yii::t('app', 'Special', [], $lang),
-                $me?->special ? Yii::t('app-special3', $me->special->name, [], $lang) : null,
+                $me?->special !== null ? Yii::t('app-special3', $me->special->name, [], $lang) : null,
             ],
             [Yii::t('app-salmon2', 'Golden Eggs', [], $lang), $integer($me?->golden_eggs)],
             [Yii::t('app-salmon2', 'Power Eggs', [], $lang), $integer($me?->power_eggs)],
@@ -323,7 +319,7 @@ final class FeedAction extends Action
     private function getResult(Salmon3 $model, Formatter $fmt, string $lang): ?string
     {
         $parts = $this->getResultParts($model, $fmt, $lang, withKing: true);
-        return $parts ? implode(' / ', $parts) : null;
+        return $parts !== [] ? implode(' / ', $parts) : null;
     }
 
     /**
@@ -343,7 +339,7 @@ final class FeedAction extends Action
                     'waveNumber' => $fmt->asInteger($model->clear_waves + 1),
                 ], $lang),
             ];
-            if ($model->failReason) {
+            if ($model->failReason !== null) {
                 $parts[] = Yii::t('app-salmon2', $model->failReason->name, [], $lang);
             }
 
@@ -351,7 +347,7 @@ final class FeedAction extends Action
         }
 
         $parts = [Yii::t('app-salmon2', 'Cleared', [], $lang)];
-        if ($withKing && !$model->is_eggstra_work && $model->kingSalmonid) {
+        if ($withKing && !$model->is_eggstra_work && $model->kingSalmonid !== null) {
             $parts[] = vsprintf('%s: %s', [
                 $model->clear_extra === null
                     ? '?'
@@ -368,7 +364,7 @@ final class FeedAction extends Action
      */
     private function getTitle(Salmon3 $model, Formatter $fmt, string $lang): ?string
     {
-        if (!$model->titleBefore && !$model->titleAfter) {
+        if ($model->titleBefore === null && $model->titleAfter === null) {
             return null;
         }
 
@@ -387,7 +383,7 @@ final class FeedAction extends Action
 
     private function getEntryImageUrl(Salmon3 $model, string $lang): ?string
     {
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (AppParams::useS3ImgGen()) {
             return vsprintf('https://s3-img-gen.stats.ink/salmon/%s/%s.jpg', [
                 rawurlencode($lang),
                 rawurlencode($model->uuid),
@@ -400,7 +396,7 @@ final class FeedAction extends Action
     private function getStageName(Salmon3 $model, string $lang): ?string
     {
         $stage = $model->is_big_run ? $model->bigStage : $model->stage;
-        return $stage
+        return $stage !== null
             ? Yii::t('app-map3', $stage->name, [], $lang)
             : null;
     }

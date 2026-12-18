@@ -28,7 +28,7 @@ final class Rank extends Widget
     public function run(): string
     {
         $model = $this->model;
-        if (!$model) {
+        if ($model === null) {
             return '';
         }
 
@@ -83,7 +83,7 @@ final class Rank extends Widget
             vsprintf('(%s)', [
                 Html::encode(
                     Yii::t('app-battle', '{point}p', [
-                        'point' => (string)(int)$this->pts,
+                        'point' => (string)$this->pts,
                     ]),
                 ),
             ]),

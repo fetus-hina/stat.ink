@@ -70,14 +70,14 @@ trait Util
             'type' => 'string',
             'pattern' => '^[a-z0-9_]+$',
             'description' => $replaceDescription && $additionalDescription !== null
-                ? (string)$additionalDescription
+                ? $additionalDescription
                 : trim(implode("\n", [
                     Yii::t('app-apidoc1', 'Identification string for use with other API'),
                     '',
                     (string)$additionalDescription,
                 ])),
         ];
-        if ($enumValues) {
+        if (($enumValues ?? []) !== []) {
             $result['enum'] = $enumValues;
         }
         return $result;
@@ -96,7 +96,7 @@ trait Util
         ?string $keyLabelHtml = null,
         string|array|null $splatnetKeys = null,
     ): ?string {
-        if (!$items) {
+        if ($items === []) {
             return null;
         }
 
@@ -112,7 +112,7 @@ trait Util
             $keyLabelHtml = Html::tag('code', Html::encode('key'));
         }
 
-        $splatnetKeys = $splatnetKeys ? (array)$splatnetKeys : [];
+        $splatnetKeys = !TypeHelper::isBlankOrEmptyArray($splatnetKeys) ? (array)$splatnetKeys : [];
 
         $keys = [];
         $values = [];
@@ -157,7 +157,7 @@ trait Util
         return Html::tag('thead', Html::tag('tr', implode('', [
             Html::tag('th', $keyLabelHtml),
             Html::tag('th', Html::encode($valueLabel)),
-            $splatnetKeys
+            $splatnetKeys !== []
                 ? Html::tag(
                     'th',
                     Html::encode(Yii::t('app-apidoc2', 'SplatNet specified ID')),

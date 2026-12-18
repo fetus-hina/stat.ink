@@ -21,11 +21,15 @@ final class m170704_172050_stage_ama extends Migration
             'area' => null,
             'release_at' => null,
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'ama']);
+
+        return true;
     }
 }

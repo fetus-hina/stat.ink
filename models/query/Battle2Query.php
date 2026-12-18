@@ -9,16 +9,13 @@ declare(strict_types=1);
 
 namespace app\models\query;
 
-use DateInterval;
-use DateTime;
 use DateTimeImmutable;
-use DateTimeZone;
-use Exception;
+use DateTimeInterface;
 use Throwable;
-use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\BattleSummarizer;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
 use app\models\Battle2;
@@ -28,7 +25,6 @@ use app\models\Special2;
 use app\models\SplatoonVersion2;
 use app\models\Subweapon2;
 use app\models\Timezone;
-use app\models\User;
 use app\models\Weapon2;
 use app\models\WeaponType2;
 use yii\db\ActiveQuery;
@@ -42,7 +38,6 @@ use function in_array;
 use function is_bool;
 use function preg_match;
 use function sprintf;
-use function substr;
 
 /**
  * @extends ActiveQuery<Battle2>
@@ -53,7 +48,7 @@ final class Battle2Query extends ActiveQuery
     public function withFreshness(): self
     {
         $alias = TypeHelper::string($this->getTableNameAndAlias()[1]);
-        if (!$this->select) {
+        if (($this->select ?? []) === []) {
             $this->select = ["{$alias}.*"];
         }
         $this->select['freshness_id'] = 'freshness2.id';
@@ -120,43 +115,45 @@ final class Battle2Query extends ActiveQuery
             }
         }
         if (!TypeHelper::isBlank($form->weapon)) {
-            switch (substr($form->weapon, 0, 1)) {
+            [$prefix, $key] = PrefixedKey::split($form->weapon, ...PrefixedKey::WEAPON_PREFIXES);
+            switch ($prefix) {
                 default:
-                    $weapon = Weapon2::findOne(['key' => $form->weapon]);
+                    $weapon = Weapon2::findOne(['key' => $key]);
                     $and[] = ['battle2.weapon_id' => $weapon?->id];
                     break;
 
-                case '@': // type
+                case PrefixedKey::WEAPON_TYPE:
                     $this->innerJoinWith('weapon');
-                    $type = WeaponType2::findOne(['key' => substr($form->weapon, 1)]);
+                    $type = WeaponType2::findOne(['key' => $key]);
                     $and[] = ['weapon2.type_id' => $type?->id];
                     break;
 
-                case '~': // main weapon
+                case PrefixedKey::MAIN_WEAPON:
                     $this->innerJoinWith('weapon');
-                    $main = Weapon2::findOne(['key' => substr($form->weapon, 1)]);
+                    $main = Weapon2::findOne(['key' => $key]);
                     $and[] = ['weapon2.main_group_id' => $main?->id];
                     break;
 
-                case '+': // sub weapon
+                case PrefixedKey::SUB_WEAPON:
                     $this->innerJoinWith('weapon');
-                    $sub = Subweapon2::findOne(['key' => substr($form->weapon, 1)]);
+                    $sub = Subweapon2::findOne(['key' => $key]);
                     $and[] = ['weapon2.subweapon_id' => $sub?->id];
                     break;
 
-                case '*': // special
+                case PrefixedKey::SPECIAL_WEAPON:
                     $this->innerJoinWith('weapon');
-                    $sp = Special2::findOne(['key' => substr($form->weapon, 1)]);
+                    $sp = Special2::findOne(['key' => $key]);
                     $and[] = ['weapon2.special_id' => $sp?->id];
                     break;
             }
         }
         if (!TypeHelper::isBlank($form->rank)) {
             $this->innerJoinWith(['rank', 'rank.group']);
-            if (substr($form->rank, 0, 1) === '~') { // group
-                $and[] = ['rank_group2.key' => substr($form->rank, 1)];
+            [$prefix, $key] = PrefixedKey::split($form->rank, PrefixedKey::RANK_GROUP);
+            if ($prefix === PrefixedKey::RANK_GROUP) {
+                $and[] = ['rank_group2.key' => $key];
             } else {
-                $and[] = ['rank2.key' => $form->rank];
+                $and[] = ['rank2.key' => $key];
             }
         }
         if (!TypeHelper::isBlank($form->result) || is_bool($form->result)) {
@@ -174,24 +171,24 @@ final class Battle2Query extends ActiveQuery
         if (!TypeHelper::isBlank($form->id_to) && $form->id_to > 0) {
             $and[] = ['<=', 'battle2.id', (int)$form->id_to];
         }
-        if ($form->getFilterTeam()) {
+        if (!TypeHelper::isBlank($form->getFilterTeam())) {
             $and[] = ['battle2.my_team_id' => $form->getFilterTeam()];
         }
-        if ($form->getFilterIdRange()) {
+        if (($form->getFilterIdRange() ?? []) !== []) {
             $and[] = ['between',
                 'battle2.id',
                 (int)$form->getFilterIdRange()[0],
                 (int)$form->getFilterIdRange()[1],
             ];
         }
-        if ($form->getFilterPeriod()) {
+        if (($form->getFilterPeriod() ?? []) !== []) {
             $and[] = ['between',
                 'battle2.period',
                 (int)$form->getFilterPeriod()[0],
                 (int)$form->getFilterPeriod()[1],
             ];
         }
-        if ($form->getFilterWithPrincipalId()) {
+        if (!TypeHelper::isBlank($form->getFilterWithPrincipalId())) {
             $this->innerJoinWith('battlePlayersPure');
             $and[] = ['{{battle_player2}}.[[splatnet_id]]' => $form->getFilterWithPrincipalId()];
 
@@ -221,18 +218,8 @@ final class Battle2Query extends ActiveQuery
      */
     public function filterTerm(string $term, array $options): self
     {
-        // DateTimeZone
-        $tz = (static function (?string $tzIdent): DateTimeZone {
-            if ($tzIdent && ($model = Timezone::findOne(['identifier' => $tzIdent]))) {
-                return new DateTimeZone($model->identifier);
-            }
-            return new DateTimeZone(Yii::$app->timeZone);
-        })(TypeHelper::stringOrNull($options['timeZone'] ?? null));
-
-        // DateTimeImmutable
-        $now = new DateTimeImmutable()
-            ->setTimestamp(DateTimeHelper::requestTime())
-            ->setTimezone($tz);
+        $tz = Timezone::findDateTimeZone($options['timeZone'] ?? null);
+        $now = DateTimeHelper::now()->setTimezone($tz);
         $currentPeriod = BattleHelper::calcPeriod2($now->getTimestamp());
         $date = sprintf('(CASE %s END)::timestamp with time zone', implode(' ', [
             'WHEN {{battle2}}.[[start_at]] IS NOT NULL THEN {{battle2}}.[[start_at]]',
@@ -251,90 +238,46 @@ final class Battle2Query extends ActiveQuery
                 break;
 
             case '24h':
-                $t = $now->sub(new DateInterval('PT24H'));
+                // Up to the latest battle, with no end
+                [$from] = DateTimeHelper::termRange('24h', $now);
                 $this->andWhere(
-                    ['>', $date, $t->format(DateTime::ATOM)],
+                    ['>=', $date, $from->format(DateTimeInterface::ATOM)],
                 );
                 break;
 
             case 'today':
-                $today = $now->setTime(0, 0, 0);
-                $tomorrow = $today->add(new DateInterval('P1D'));
-                $this->andWhere(['and',
-                    ['>=', $date, $today->format(DateTime::ATOM)],
-                    ['<', $date, $tomorrow->format(DateTime::ATOM)],
-                ]);
-                break;
-
             case 'yesterday':
-                $today = $now->setTime(0, 0, 0);
-                $yesterday = $today->sub(new DateInterval('P1D'));
+                [$from, $to] = DateTimeHelper::termRange($term === 'today' ? 'today' : 'yesterday', $now);
                 $this->andWhere(['and',
-                    ['>=', $date, $yesterday->format(DateTime::ATOM)],
-                    ['<', $date, $today->format(DateTime::ATOM)],
+                    ['>=', $date, $from->format(DateTimeInterface::ATOM)],
+                    ['<', $date, $to->format(DateTimeInterface::ATOM)],
                 ]);
                 break;
 
             case 'this-month-utc':
-                $utcNow = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp($now->getTimestamp());
-                $thisMonth = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setDate((int)$utcNow->format('Y'), (int)$utcNow->format('n'), 1)
-                    ->setTime(0, 0, 0);
                 $this->andWhere([
                     'between',
                     'battle2.period',
-                    BattleHelper::calcPeriod2($thisMonth->getTimestamp()),
+                    BattleHelper::calcPeriod2(DateTimeHelper::utcMonthStart($now)->getTimestamp()),
                     BattleHelper::calcPeriod2($now->getTimestamp()),
                 ]);
                 break;
 
             case 'last-month-utc':
-                $utcNow = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp($now->getTimestamp());
-
-                $lastMonthPeriod = BattleHelper::calcPeriod2(
-                    new DateTimeImmutable()
-                        ->setTimezone(new DateTimeZone('Etc/UTC'))
-                        ->setDate((int)$utcNow->format('Y'), (int)$utcNow->format('n') - 1, 1)
-                        ->setTime(0, 0, 0)
-                        ->getTimestamp(),
-                );
-
-                $thisMonthPeriod = BattleHelper::calcPeriod2(
-                    new DateTimeImmutable()
-                        ->setTimezone(new DateTimeZone('Etc/UTC'))
-                        ->setDate((int)$utcNow->format('Y'), (int)$utcNow->format('n'), 1)
-                        ->setTime(0, 0, 0)
-                        ->getTimestamp(),
-                );
-
+                $lastMonth = DateTimeHelper::utcMonthStart($now, -1);
+                $thisMonth = DateTimeHelper::utcMonthStart($now);
                 $this->andWhere(['and',
-                    ['>=', 'battle2.period', $lastMonthPeriod],
-                    ['<', 'battle2.period', $thisMonthPeriod],
+                    ['>=', 'battle2.period', BattleHelper::calcPeriod2($lastMonth->getTimestamp())],
+                    ['<', 'battle2.period', BattleHelper::calcPeriod2($thisMonth->getTimestamp())],
                 ]);
                 break;
 
             case 'this-fest':
-                try {
-                    if (!$form = $options['filter'] ?? null) {
-                        throw new Exception();
-                    }
-
-                    if (!$user = User::findOne(['screen_name' => $form->screen_name])) {
-                        throw new Exception();
-                    }
-
-                    if (!$range = BattleHelper::getLastPlayedSplatfestPeriodRange2($user)) {
-                        throw new Exception();
-                    }
-
-                    $this->andWhere(['between', 'battle2.period', $range[0], $range[1]]);
-                } catch (Throwable $e) {
+                $range = ($options['filter'] ?? null)?->getLastSplatfestPeriodRange();
+                if ($range === null) {
                     $this->andWhere('0 = 1');
+                } else {
+                    $this->andWhere(['between', 'battle2.period', $range[0], $range[1]]);
                 }
                 break;
 
@@ -343,19 +286,19 @@ final class Battle2Query extends ActiveQuery
                     $fromStr = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
                     $toStr = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
                     $from = $fromStr !== ''
-                        ? new DateTimeImmutable($fromStr)->setTimezone($tz)
+                        ? new DateTimeImmutable($fromStr, $tz)
                         : null;
                     $to = $toStr !== ''
-                        ? new DateTimeImmutable($toStr)->setTimezone($tz)
+                        ? new DateTimeImmutable($toStr, $tz)
                         : null;
-                    if ($from) {
+                    if ($from !== null) {
                         $this->andWhere(
-                            ['>=', $date, $from->format(DateTime::ATOM)],
+                            ['>=', $date, $from->format(DateTimeInterface::ATOM)],
                         );
                     }
-                    if ($to) {
+                    if ($to !== null) {
                         $this->andWhere(
-                            ['<', $date, $to->format(DateTime::ATOM)],
+                            ['<', $date, $to->format(DateTimeInterface::ATOM)],
                         );
                     }
                 } catch (Throwable $e) {
@@ -365,21 +308,21 @@ final class Battle2Query extends ActiveQuery
             default:
                 if (
                     isset($options['filter']) &&
-                    preg_match('/^last-(\d+)-battles$/', $term, $match)
+                    preg_match('/^last-(\d+)-battles$/', $term, $match) === 1
                 ) {
                     $range = BattleHelper::getNBattlesRange2(
                         $options['filter'],
                         (int)$match[1],
                     );
-                    if ($range && $range['min_id'] && $range['max_id']) {
+                    if ($range !== null && $range->hasValidIds()) {
                         $this->andWhere([
                             'between',
                             'battle2.id',
-                            $range['min_id'],
-                            $range['max_id'],
+                            $range->minId,
+                            $range->maxId,
                         ]);
                     }
-                } elseif (preg_match('/^last-(\d+)-periods$/', $term, $match)) {
+                } elseif (preg_match('/^last-(\d+)-periods$/', $term, $match) === 1) {
                     $currentPeriod = BattleHelper::calcPeriod2($now->getTimestamp());
                     $this->andWhere([
                         'between',
@@ -387,23 +330,28 @@ final class Battle2Query extends ActiveQuery
                         $currentPeriod - $match[1] + 1,
                         $currentPeriod,
                     ]);
-                } elseif (preg_match('/^~?v\d+/', $term)) {
+                } elseif (preg_match('/^~?v\d+/', $term) === 1) {
                     $versions = (static function () use ($term): array {
                         $query = SplatoonVersion2::find();
-                        if (substr($term, 0, 1) === '~') {
+                        [$prefix, $tag] = PrefixedKey::split(
+                            $term,
+                            PrefixedKey::VERSION,
+                            PrefixedKey::VERSION_GROUP,
+                        );
+                        if ($prefix === PrefixedKey::VERSION_GROUP) {
                             $query->innerJoinWith('group', false)
                                 ->andWhere([
-                                    'splatoon_version_group2.tag' => substr($term, 2),
+                                    'splatoon_version_group2.tag' => $tag,
                                 ]);
                         } else {
-                            $query->andWhere(['tag' => substr($term, 1)]);
+                            $query->andWhere(['tag' => $tag]);
                         }
                         return array_map(
                             static fn (SplatoonVersion2 $version): int => $version->id,
                             $query->all(),
                         );
                     })();
-                    if (!$versions) {
+                    if ($versions === []) {
                         $this->andWhere('1 <> 1'); // Always false
                     } else {
                         $this->andWhere(['battle2.version_id' => $versions]);

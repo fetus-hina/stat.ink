@@ -17,6 +17,8 @@ final class m180731_075129_update_stages extends Migration
         $this->update('map2', ['release_at' => '2018-08-01T00:00:00+00:00'], ['key' => 'anchovy']);
         $this->update('map2', ['area' => 2858], ['key' => 'sumeshi']);
         $this->update('map2', ['area' => 2405], ['key' => 'otoro']);
+
+        return true;
     }
 
     #[Override]
@@ -24,5 +26,7 @@ final class m180731_075129_update_stages extends Migration
     {
         $this->update('map2', ['release_at' => null], ['key' => 'anchovy']);
         $this->update('map2', ['area' => null], ['key' => ['sumeshi', 'otoro']]);
+
+        return true;
     }
 }

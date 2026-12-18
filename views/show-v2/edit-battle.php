@@ -39,9 +39,9 @@ $this->registerCss(implode('', [
   <h1>
     <?= Html::encode($title) . "\n" ?>
   </h1>
-<?php if ($battle->battleImageJudge || $battle->battleImageResult) : ?>
+<?php if ($battle->battleImageJudge !== null || $battle->battleImageResult !== null) : ?>
   <div class="row">
-<?php if ($battle->battleImageJudge) : ?>
+<?php if ($battle->battleImageJudge !== null) : ?>
     <div class="col-xs-12 col-md-6 image-container">
       <?= Html::img(
         $battle->battleImageJudge->url,
@@ -49,7 +49,7 @@ $this->registerCss(implode('', [
       ) . "\n" ?>
     </div>
 <?php endif; ?>
-<?php if ($battle->battleImageResult) : ?>
+<?php if ($battle->battleImageResult !== null) : ?>
     <div class="col-xs-12 col-md-6 image-container">
       <?= Html::img(
         $battle->battleImageResult->url,
@@ -151,10 +151,10 @@ $this->registerCss(implode('', [
       ) . "\n"
     ?>
     <?= $_->field($form, 'note')
-      ->textArea(['rows' => 7]) . "\n"
+      ->textarea(['rows' => 7]) . "\n"
     ?>
     <?= $_->field($form, 'private_note')
-      ->textArea(['rows' => 7]) . "\n"
+      ->textarea(['rows' => 7]) . "\n"
     ?>
     <?= Html::submitButton(
         Yii::t('app', 'Update'),

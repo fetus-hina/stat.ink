@@ -34,17 +34,17 @@ final class UserStatCauseOfDeathAction extends BaseAction
     {
         $request = Yii::$app->getRequest();
         $user = User::findOne(['screen_name' => $request->get('screen_name')]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }
 
         $filter = new BattleFilterForm();
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->screen_name = $user->screen_name;
         $filter->validate();
 
         $group = new CauseOfDeathGroupForm();
-        $group->load($_GET);
+        $group->load(Yii::$app->request->getQueryParams());
         $group->validate();
 
         return $this->controller->render('user-stat-cause-of-death', [
@@ -229,7 +229,7 @@ final class UserStatCauseOfDeathAction extends BaseAction
     private function getDeathReasonNames(array $ids): array
     {
         $names = [];
-        foreach (DeathReason::findAll(['id' => $ids]) as $deathReason) {
+        foreach (DeathReason::find()->with('type')->andWhere(['id' => $ids])->all() as $deathReason) {
             $names[$deathReason->id] = $deathReason->getTranslatedName();
         }
 
