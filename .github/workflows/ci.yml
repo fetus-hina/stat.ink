@@ -613,6 +613,12 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       -
+        # The API converts the images of the battles into JPEG with these
+        name: 'Install packages'
+        run: |
+          sudo apt update -y
+          sudo apt install -y imagemagick jpegoptim
+      -
         uses: actions/checkout@v7
       -
         uses: actions/cache/restore@v6
