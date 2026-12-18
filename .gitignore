@@ -17,6 +17,7 @@
 /config/cloudflare/turnstile.php
 /config/cookie-secret.php
 /config/db.php
+/config/test-db.php
 /config/debug-ips.php
 /config/discord.php
 /config/geoip-secret.php

@@ -63,6 +63,7 @@
     "codeception/codeception": "^5.4.0",
     "codeception/module-asserts": "^3.3.0",
     "codeception/module-filesystem": "^3.0.2",
+    "codeception/module-rest": "^3.4.4",
     "codeception/module-yii2": "^2.0.5",
     "codeception/verify": "^3.4.0",
     "ergebnis/composer-normalize": "^2.59.0",

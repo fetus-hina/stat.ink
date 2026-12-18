@@ -383,7 +383,7 @@ jobs:
         name: 'Check packages'
         run: './yii audit/audit'
   phpUnit:
-    name: 'Build & Test (PHP ${{ matrix.php.version }}, PgSQL ${{ matrix.pgsql.version }})'
+    name: 'Build & Unit Test (PHP ${{ matrix.php.version }}, PgSQL ${{ matrix.pgsql.version }})'
     needs:
       - ciDoesNotSkip
       - phpSyntaxCheck
@@ -468,11 +468,94 @@ jobs:
         name: 'Reset DB config'
         run: './yii secret/db localhost statink'
       -
-        name: 'Migrate DB'
-        run: 'make migrate-db'
+        # The database of this job is for the tests only, so the tests use it
+        name: 'Set test DB config'
+        run: './yii secret/test-db localhost statink statink'
       -
-        name: 'Run Unit test'
-        run: 'make test'
+        name: 'Migrate test DB'
+        run: 'make migrate-test-db'
+      -
+        name: 'Run unit tests'
+        run: 'make test-unit'
+  apiTest:
+    name: 'API Test (PHP ${{ matrix.php.version }}, PgSQL ${{ matrix.pgsql.version }})'
+    needs:
+      - ciDoesNotSkip
+      - phpSyntaxCheck
+      - setupComposer
+      - setupNPM
+    if: "!contains(github.event.head_commit.message, '[no php]')"
+    continue-on-error: '${{ matrix.php.experimental || matrix.pgsql.experimental }}'
+    strategy:
+      # The API tests run on the versions of the production only; add the other versions here
+      # to test them in parallel
+      matrix:
+        php:
+          -
+            version: '8.5'
+            experimental: false
+        pgsql:
+          -
+            version: '18'
+            experimental: false
+            image: '18'
+    services:
+      postgres:
+        image: 'postgres:${{ matrix.pgsql.image }}'
+        ports:
+          - '5432:5432'
+        env:
+          POSTGRES_USER: statink
+          POSTGRES_PASSWORD: statink
+          POSTGRES_DB: statink
+          POSTGRES_INITDB_ARGS: '-E UTF-8 --locale=en_US.UTF8 -k'
+        options: '--health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5'
+    runs-on: ubuntu-26.04
+    steps:
+      -
+        uses: actions/checkout@v7
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            vendor
+            ~/.cache/composer/files
+          key: "composer-${{ hashFiles('composer.lock') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            node_modules
+            ~/.npm
+          key: "npm-2-${{ hashFiles('package-lock.json') }}"
+      -
+        name: 'Set PHP environment (PHP ${{ matrix.php.version }})'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '${{ matrix.php.version }}'
+          extensions: :php-psr
+      -
+        name: 'Use node.js ${{ env.NODE_VERSION }}'
+        uses: actions/setup-node@v7
+        with:
+          node-version: '${{ env.NODE_VERSION }}'
+      -
+        # The API returns no assets, so the resources are not built
+        name: 'Basic setup the app'
+        run: 'make init-no-resource'
+      -
+        name: 'Reset DB config'
+        run: './yii secret/db localhost statink'
+      -
+        # The database of this job is for the tests only, so the tests use it
+        name: 'Set test DB config'
+        run: './yii secret/test-db localhost statink statink'
+      -
+        name: 'Migrate test DB'
+        run: 'make migrate-test-db'
+      -
+        name: 'Run API tests'
+        run: 'make test-api'
   generatedModels:
     name: 'Check generated models'
     needs:
