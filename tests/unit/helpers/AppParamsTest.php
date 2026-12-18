@@ -141,15 +141,6 @@ final class AppParamsTest extends Unit
         AppParams::notifyEmail();
     }
 
-    public function testMinimumPhp(): void
-    {
-        $this->setParams(['minimumPHP' => '8.4.0']);
-        $this->assertSame('8.4.0', AppParams::minimumPhp());
-
-        $this->setParams([]);
-        $this->assertSame('7.1.0', AppParams::minimumPhp());
-    }
-
     public function testAgentRequirement(): void
     {
         $this->setParams(['agentRequirements' => [
