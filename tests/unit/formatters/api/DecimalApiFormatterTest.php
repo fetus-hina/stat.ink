@@ -7,11 +7,11 @@
 
 declare(strict_types=1);
 
-namespace tests\formatters\api\v3;
+namespace tests\formatters\api;
 
 use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
-use app\components\formatters\api\v3\DecimalApiFormatter;
+use app\components\formatters\api\DecimalApiFormatter;
 use yii\helpers\Json;
 
 final class DecimalApiFormatterTest extends Unit

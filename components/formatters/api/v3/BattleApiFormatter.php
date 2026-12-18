@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\formatters\api\v3;
 
+use app\components\formatters\api\DecimalApiFormatter;
 use app\models\Battle3;
 use app\models\BattlePlayer3;
 use app\models\BattleTricolorPlayer3;

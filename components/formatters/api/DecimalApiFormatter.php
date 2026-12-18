@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace app\components\formatters\api\v3;
+namespace app\components\formatters\api;
 
 use yii\web\JsExpression;
 
