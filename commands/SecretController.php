@@ -9,18 +9,15 @@ declare(strict_types=1);
 
 namespace app\commands;
 
-use app\components\db\Connection;
+use app\components\helpers\DbConfigFile;
 use app\components\helpers\GeoipCipher;
 use yii\console\Controller;
 use yii\helpers\Console;
 
-use function addslashes;
 use function base64_encode;
 use function ceil;
 use function file_exists;
 use function file_put_contents;
-use function http_build_query;
-use function is_bool;
 use function max;
 use function random_bytes;
 use function sprintf;
@@ -95,53 +92,35 @@ final class SecretController extends Controller
 
     public function actionDb(string $host = 'localhost', ?string $password = null): void
     {
-        $this->stdout('Creating "config/db.php"... ', Console::FG_YELLOW);
-        if (($password ?? '') === '') {
-            $passwordBits = 128;
-            $length = max(1, (int)ceil($passwordBits / 8));
-            $binary = random_bytes($length); // PHP 7 native random_bytes() or compat-lib's one
-            $password = substr(strtr(base64_encode($binary), '+/=', '_-.'), 0, $length);
-        }
-
-        $dsnOptions = [
-            'host' => $host,
-            'port' => '5432',
-            'dbname' => 'statink',
-        ];
-
-        /** @var array<string, bool|string|null> $options */
-        $options = [
-            'class' => Connection::class,
-            'dsn' => $this->makeDsn('pgsql', $dsnOptions),
-            'username' => 'statink',
-            'password' => $password,
-            'charset' => 'UTF-8',
-            'enableSchemaCache' => true,
-            'schemaCache' => 'schemaCache',
-        ];
-
-        $file = "<?php\n\ndeclare(strict_types=1);\n\n";
-        $file .= "return [\n";
-        foreach ($options as $k => $v) {
-            if (is_bool($v)) {
-                $file .= "    '{$k}' => " . ($v ? 'true' : 'false') . ",\n";
-            } else {
-                $file .= "    '{$k}' => '" . addslashes($v ?? '') . "',\n";
-            }
-        }
-        $file .= "];\n";
-        file_put_contents(
-            __DIR__ . '/../config/db.php',
-            $file,
-        );
-        $this->stdout("Done.\n", Console::FG_GREEN);
+        $this->writeDbConfig('config/db.php', $host, 'statink', $password);
     }
 
     /**
-     * @param array<string, string> $options
+     * Creates config/test-db.php, the connection to the database for the tests.
+     * The tests use only this database and never fall back to config/db.php.
      */
-    private function makeDsn(string $driver, array $options): string
+    public function actionTestDb(
+        string $host = 'localhost',
+        ?string $password = null,
+        string $dbname = 'statink_test',
+    ): void {
+        $this->writeDbConfig('config/test-db.php', $host, $dbname, $password);
+    }
+
+    private function writeDbConfig(string $file, string $host, string $dbname, ?string $password): void
     {
-        return $driver . ':' . http_build_query($options, '', ';');
+        $this->stdout("Creating \"{$file}\"... ", Console::FG_YELLOW);
+        if (($password ?? '') === '') {
+            $passwordBits = 128;
+            $length = max(1, (int)ceil($passwordBits / 8));
+            $binary = random_bytes($length);
+            $password = substr(strtr(base64_encode($binary), '+/=', '_-.'), 0, $length);
+        }
+
+        file_put_contents(
+            __DIR__ . '/../' . $file,
+            DbConfigFile::render($host, $dbname, 'statink', $password),
+        );
+        $this->stdout("Done.\n", Console::FG_GREEN);
     }
 }
