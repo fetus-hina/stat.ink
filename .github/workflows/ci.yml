@@ -639,7 +639,8 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '${{ matrix.php.version }}'
-          extensions: :php-psr
+          # The tests post the battles in MessagePack as well as JSON
+          extensions: ':php-psr, msgpack'
       -
         name: 'Use node.js ${{ env.NODE_VERSION }}'
         uses: actions/setup-node@v7

@@ -1,0 +1,399 @@
+{
+  "uuid": "8a7d5c3e-2f1b-4c6d-9e8f-0a1b2c3d4e5f",
+  "lobby": "regular",
+  "rule": "nawabari",
+  "stage": "yunohana",
+  "weapon": "sshooter",
+  "result": "win",
+  "knockout": "no",
+  "rank_in_team": 1,
+  "kill": 6,
+  "assist": 2,
+  "kill_or_assist": 8,
+  "death": 3,
+  "special": 4,
+  "signal": 0,
+  "inked": 1350,
+  "medals": [
+    "Top Base Painter",
+    "#1 Splat Zone Guard"
+  ],
+  "our_team_inked": 4250,
+  "their_team_inked": 3800,
+  "our_team_percent": 52.3,
+  "their_team_percent": 44.1,
+  "our_team_color": "e4558cff",
+  "their_team_color": "2fbd6bff",
+  "our_team_players": [
+    {
+      "me": "yes",
+      "rank_in_team": 1,
+      "name": "Alpha",
+      "number": "1001",
+      "splashtag_title": "Test Title",
+      "weapon": "sshooter",
+      "inked": 1350,
+      "kill": 6,
+      "assist": 2,
+      "kill_or_assist": 8,
+      "death": 3,
+      "special": 4,
+      "signal": 0,
+      "gears": {
+        "headgear": {
+          "primary_ability": "comeback",
+          "secondary_abilities": [
+            "ink_saver_main",
+            "run_speed_up",
+            "swim_speed_up"
+          ]
+        },
+        "clothing": {
+          "primary_ability": "ninja_squid",
+          "secondary_abilities": [
+            "quick_respawn",
+            "ink_recovery_up",
+            "special_charge_up"
+          ]
+        },
+        "shoes": {
+          "primary_ability": "stealth_jump",
+          "secondary_abilities": [
+            "ink_resistance_up",
+            "sub_power_up",
+            "run_speed_up"
+          ]
+        }
+      },
+      "disconnected": "no",
+      "crown": "no",
+      "species": "inkling"
+    },
+    {
+      "me": "no",
+      "rank_in_team": 2,
+      "name": "Bravo",
+      "number": "1002",
+      "splashtag_title": "Test Title",
+      "weapon": "wakaba",
+      "inked": 1200,
+      "kill": 3,
+      "assist": 4,
+      "kill_or_assist": 7,
+      "death": 4,
+      "special": 5,
+      "signal": 0,
+      "gears": {
+        "headgear": {
+          "primary_ability": "comeback",
+          "secondary_abilities": [
+            "ink_saver_main",
+            "run_speed_up",
+            "swim_speed_up"
+          ]
+        },
+        "clothing": {
+          "primary_ability": "ninja_squid",
+          "secondary_abilities": [
+            "quick_respawn",
+            "ink_recovery_up",
+            "special_charge_up"
+          ]
+        },
+        "shoes": {
+          "primary_ability": "stealth_jump",
+          "secondary_abilities": [
+            "ink_resistance_up",
+            "sub_power_up",
+            "run_speed_up"
+          ]
+        }
+      },
+      "disconnected": "no",
+      "crown": "no",
+      "species": "octoling"
+    },
+    {
+      "me": "no",
+      "rank_in_team": 3,
+      "name": "Charlie",
+      "number": "1003",
+      "splashtag_title": "Test Title",
+      "weapon": "splatroller",
+      "inked": 1000,
+      "kill": 4,
+      "assist": 1,
+      "kill_or_assist": 5,
+      "death": 5,
+      "special": 2,
+      "signal": 0,
+      "gears": {
+        "headgear": {
+          "primary_ability": "comeback",
+          "secondary_abilities": [
+            "ink_saver_main",
+            "run_speed_up",
+            "swim_speed_up"
+          ]
+        },
+        "clothing": {
+          "primary_ability": "ninja_squid",
+          "secondary_abilities": [
+            "quick_respawn",
+            "ink_recovery_up",
+            "special_charge_up"
+          ]
+        },
+        "shoes": {
+          "primary_ability": "stealth_jump",
+          "secondary_abilities": [
+            "ink_resistance_up",
+            "sub_power_up",
+            "run_speed_up"
+          ]
+        }
+      },
+      "disconnected": "no",
+      "crown": "no",
+      "species": "inkling"
+    },
+    {
+      "me": "no",
+      "rank_in_team": 4,
+      "name": "Delta",
+      "number": "1004",
+      "splashtag_title": "Test Title",
+      "weapon": "splatcharger",
+      "inked": 700,
+      "kill": 5,
+      "assist": 0,
+      "kill_or_assist": 5,
+      "death": 2,
+      "special": 1,
+      "signal": 0,
+      "gears": {
+        "headgear": {
+          "primary_ability": "comeback",
+          "secondary_abilities": [
+            "ink_saver_main",
+            "run_speed_up",
+            "swim_speed_up"
+          ]
+        },
+        "clothing": {
+          "primary_ability": "ninja_squid",
+          "secondary_abilities": [
+            "quick_respawn",
+            "ink_recovery_up",
+            "special_charge_up"
+          ]
+        },
+        "shoes": {
+          "primary_ability": "stealth_jump",
+          "secondary_abilities": [
+            "ink_resistance_up",
+            "sub_power_up",
+            "run_speed_up"
+          ]
+        }
+      },
+      "disconnected": "no",
+      "crown": "no",
+      "species": "octoling"
+    }
+  ],
+  "their_team_players": [
+    {
+      "me": "no",
+      "rank_in_team": 1,
+      "name": "Echo",
+      "number": "2001",
+      "splashtag_title": "Test Title",
+      "weapon": "prime",
+      "inked": 1100,
+      "kill": 4,
+      "assist": 1,
+      "kill_or_assist": 5,
+      "death": 4,
+      "special": 3,
+      "signal": 0,
+      "gears": {
+        "headgear": {
+          "primary_ability": "comeback",
+          "secondary_abilities": [
+            "ink_saver_main",
+            "run_speed_up",
+            "swim_speed_up"
+          ]
+        },
+        "clothing": {
+          "primary_ability": "ninja_squid",
+          "secondary_abilities": [
+            "quick_respawn",
+            "ink_recovery_up",
+            "special_charge_up"
+          ]
+        },
+        "shoes": {
+          "primary_ability": "stealth_jump",
+          "secondary_abilities": [
+            "ink_resistance_up",
+            "sub_power_up",
+            "run_speed_up"
+          ]
+        }
+      },
+      "disconnected": "no",
+      "crown": "no",
+      "species": "inkling"
+    },
+    {
+      "me": "no",
+      "rank_in_team": 2,
+      "name": "Foxtrot",
+      "number": "2002",
+      "splashtag_title": "Test Title",
+      "weapon": "52gal",
+      "inked": 1000,
+      "kill": 3,
+      "assist": 2,
+      "kill_or_assist": 5,
+      "death": 5,
+      "special": 2,
+      "signal": 0,
+      "gears": {
+        "headgear": {
+          "primary_ability": "comeback",
+          "secondary_abilities": [
+            "ink_saver_main",
+            "run_speed_up",
+            "swim_speed_up"
+          ]
+        },
+        "clothing": {
+          "primary_ability": "ninja_squid",
+          "secondary_abilities": [
+            "quick_respawn",
+            "ink_recovery_up",
+            "special_charge_up"
+          ]
+        },
+        "shoes": {
+          "primary_ability": "stealth_jump",
+          "secondary_abilities": [
+            "ink_resistance_up",
+            "sub_power_up",
+            "run_speed_up"
+          ]
+        }
+      },
+      "disconnected": "no",
+      "crown": "no",
+      "species": "octoling"
+    },
+    {
+      "me": "no",
+      "rank_in_team": 3,
+      "name": "Golf",
+      "number": "2003",
+      "splashtag_title": "Test Title",
+      "weapon": "hokusai",
+      "inked": 900,
+      "kill": 2,
+      "assist": 2,
+      "kill_or_assist": 4,
+      "death": 6,
+      "special": 2,
+      "signal": 0,
+      "gears": {
+        "headgear": {
+          "primary_ability": "comeback",
+          "secondary_abilities": [
+            "ink_saver_main",
+            "run_speed_up",
+            "swim_speed_up"
+          ]
+        },
+        "clothing": {
+          "primary_ability": "ninja_squid",
+          "secondary_abilities": [
+            "quick_respawn",
+            "ink_recovery_up",
+            "special_charge_up"
+          ]
+        },
+        "shoes": {
+          "primary_ability": "stealth_jump",
+          "secondary_abilities": [
+            "ink_resistance_up",
+            "sub_power_up",
+            "run_speed_up"
+          ]
+        }
+      },
+      "disconnected": "no",
+      "crown": "no",
+      "species": "inkling"
+    },
+    {
+      "me": "no",
+      "rank_in_team": 4,
+      "name": "Hotel",
+      "number": "2004",
+      "splashtag_title": "Test Title",
+      "weapon": "momiji",
+      "inked": 800,
+      "kill": 1,
+      "assist": 3,
+      "kill_or_assist": 4,
+      "death": 6,
+      "special": 3,
+      "signal": 0,
+      "gears": {
+        "headgear": {
+          "primary_ability": "comeback",
+          "secondary_abilities": [
+            "ink_saver_main",
+            "run_speed_up",
+            "swim_speed_up"
+          ]
+        },
+        "clothing": {
+          "primary_ability": "ninja_squid",
+          "secondary_abilities": [
+            "quick_respawn",
+            "ink_recovery_up",
+            "special_charge_up"
+          ]
+        },
+        "shoes": {
+          "primary_ability": "stealth_jump",
+          "secondary_abilities": [
+            "ink_resistance_up",
+            "sub_power_up",
+            "run_speed_up"
+          ]
+        }
+      },
+      "disconnected": "no",
+      "crown": "no",
+      "species": "inkling"
+    }
+  ],
+  "level_before": 35,
+  "level_after": 35,
+  "cash_before": 1000000,
+  "cash_after": 1001500,
+  "agent": "s3s",
+  "agent_version": "v0.7.1",
+  "agent_variables": {
+    "Upload Mode": "Monitoring"
+  },
+  "automated": "yes",
+  "start_at": 1796040000,
+  "end_at": 1796040185,
+  "splatnet_json": {
+    "__typename": "VsHistoryDetail",
+    "id": "VnNIaXN0b3J5RGV0YWlsLXUtYXRlc3Q="
+  }
+}

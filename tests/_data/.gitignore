@@ -1,2 +1,5 @@
 *
 !.gitignore
+# The payloads of the API tests
+!/api/
+!/api/**
