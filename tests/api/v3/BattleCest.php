@@ -115,6 +115,11 @@ final class BattleCest
             'end_at' => ['time' => 1796040185],
         ]);
 
+        // The numeric columns are numbers of JSON, not strings
+        $I->assertSame([52.3], $I->grabDataFromResponseByJsonPath('$.our_team_percent'));
+        $I->assertSame([44.1], $I->grabDataFromResponseByJsonPath('$.their_team_percent'));
+        $I->assertSame([null], $I->grabDataFromResponseByJsonPath('$.third_team_percent'));
+
         $I->assertCount(4, $I->grabDataFromResponseByJsonPath('$.our_team_members[*]'));
         $I->assertCount(4, $I->grabDataFromResponseByJsonPath('$.their_team_members[*]'));
         $I->seeResponseContainsJson([
@@ -224,6 +229,11 @@ final class BattleCest
             'stage' => ['key' => 'yunohana'],
             'private_note' => 'private',
         ]);
+
+        // The numeric columns are numbers of JSON, not strings
+        $I->assertSame([52.3], $I->grabDataFromResponseByJsonPath('$.our_team_percent'));
+        $I->assertSame([44.1], $I->grabDataFromResponseByJsonPath('$.their_team_percent'));
+        $I->assertSame([null], $I->grabDataFromResponseByJsonPath('$.third_team_percent'));
     }
 
     public function hidesPrivateNoteFromOthers(ApiTester $I): void
