@@ -12,6 +12,7 @@ namespace app\models\traits;
 use DateTimeImmutable;
 use Yii;
 use app\attributes\InjectTo;
+use app\components\formatters\api\DecimalApiFormatter;
 use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
@@ -22,7 +23,6 @@ use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 use yii\helpers\Url;
-use yii\web\JsExpression;
 
 use function array_map;
 use function count;
@@ -118,8 +118,8 @@ trait Battle2JsonTrait
             'rank_exp' => $this->rank_exp,
             'rank_after' => $this->rankAfter !== null ? $this->rankAfter->toJsonArray() : null,
             'rank_exp_after' => $this->rank_after_exp,
-            'x_power' => $this->x_power,
-            'x_power_after' => $this->x_power_after,
+            'x_power' => DecimalApiFormatter::toJson($this->x_power),
+            'x_power_after' => DecimalApiFormatter::toJson($this->x_power_after),
             'estimate_x_power' => $this->estimate_x_power,
             'level' => $this->level,
             'level_after' => $this->level_after,
@@ -145,13 +145,13 @@ trait Battle2JsonTrait
                 ),
             'my_point' => $this->my_point,
             'estimate_gachi_power' => $this->estimate_gachi_power,
-            'league_point' => $this->league_point,
+            'league_point' => DecimalApiFormatter::toJson($this->league_point),
             'my_team_estimate_league_point' => $this->my_team_estimate_league_point,
             'his_team_estimate_league_point' => $this->his_team_estimate_league_point,
             'my_team_point' => $this->my_team_point,
             'his_team_point' => $this->his_team_point,
-            'my_team_percent' => $this->my_team_percent,
-            'his_team_percent' => $this->his_team_percent,
+            'my_team_percent' => DecimalApiFormatter::toJson($this->my_team_percent),
+            'his_team_percent' => DecimalApiFormatter::toJson($this->his_team_percent),
             'my_team_count' => $this->my_team_count,
             'his_team_count' => $this->his_team_count,
             // 'my_team_color' => [
@@ -180,7 +180,7 @@ trait Battle2JsonTrait
                 )
                 : null,
             'fest_exp_after' => $this->fest_exp_after,
-            'fest_power' => $this->fest_power,
+            'fest_power' => DecimalApiFormatter::toJson($this->fest_power),
             'my_team_estimate_fest_power' => $this->my_team_estimate_fest_power,
             'his_team_my_team_estimate_fest_power' => $this->his_team_estimate_fest_power,
             'my_team_fest_theme' => $this->my_team_fest_theme_id !== null
@@ -200,9 +200,7 @@ trait Battle2JsonTrait
             'total_clout_after' => $this->total_clout_after,
             'my_team_win_streak' => $this->my_team_win_streak,
             'his_team_win_streak' => $this->his_team_win_streak,
-            'synergy_bonus' => $this->synergy_bonus === null
-                ? null
-                : new JsExpression(sprintf('%.1f', $this->synergy_bonus)),
+            'synergy_bonus' => DecimalApiFormatter::toJson($this->synergy_bonus),
             'special_battle' => $this->special_battle_id !== null
                 ? $this->specialBattle?->toJsonArray()
                 : null,

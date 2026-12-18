@@ -169,6 +169,39 @@ final class BattleCest
     }
 
     /**
+     * The decimal columns are numbers of JSON with one fractional digit, not strings
+     */
+    public function returnsDecimalsAsNumbers(ApiTester $I): void
+    {
+        $I->amAuthenticatedAs($I->haveUser());
+
+        $this->postBattle($I, [
+            ...$this->payload(),
+            'x_power' => 2100.5,
+            'x_power_after' => 2110,
+            'league_point' => 2000,
+            'fest_power' => 1800.3,
+            'my_team_percent' => 52.3,
+            'his_team_percent' => 44.1,
+        ]);
+        $I->seeResponseCodeIs(HttpCode::CREATED);
+
+        $I->sendGet("/api/v2/battle/{$this->grabBattleId($I)}");
+        $I->seeResponseCodeIs(HttpCode::OK);
+        $expected = [
+            'x_power' => 2100.5,
+            'x_power_after' => 2110.0,
+            'league_point' => 2000.0,
+            'fest_power' => 1800.3,
+            'my_team_percent' => 52.3,
+            'his_team_percent' => 44.1,
+        ];
+        foreach ($expected as $key => $value) {
+            $I->assertSame([$value], $I->grabDataFromResponseByJsonPath("$.{$key}"), $key);
+        }
+    }
+
+    /**
      * The same uuid in a day returns the saved battle with 302 Found instead of creating another
      */
     public function returnsSameBattleForSameUuid(ApiTester $I): void
