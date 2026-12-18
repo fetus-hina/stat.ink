@@ -55,7 +55,7 @@ final class BattleImageCest
         $user = $I->haveUser();
         $I->amAuthenticatedAs($user);
 
-        $image = codecept_data_dir('api/v3/battle/image.png');
+        $image = codecept_data_dir('api/battle-image.png');
         $I->sendPost('/api/v3/battle', $this->payload(), [
             'image_judge' => $image,
             'image_result' => $image,
@@ -86,7 +86,7 @@ final class BattleImageCest
         $I->haveHttpHeader('Content-Type', 'application/x-msgpack');
         $I->sendPost('/api/v3/battle', msgpack_pack([
             ...$this->payload(),
-            'image_gear' => (string)file_get_contents(codecept_data_dir('api/v3/battle/image.png')),
+            'image_gear' => (string)file_get_contents(codecept_data_dir('api/battle-image.png')),
         ]));
         $I->seeResponseCodeIs(HttpCode::CREATED);
 
@@ -196,7 +196,7 @@ final class BattleImageCest
      */
     private function writeImageOfSize(string $name, int $size): string
     {
-        $png = (string)file_get_contents(codecept_data_dir('api/v3/battle/image.png'));
+        $png = (string)file_get_contents(codecept_data_dir('api/battle-image.png'));
         return $this->writeFile($name, $png . str_repeat("\0", $size - strlen($png)));
     }
 
