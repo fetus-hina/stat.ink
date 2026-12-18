@@ -604,9 +604,15 @@ config/twitter.php:
 config/version.php: vendor config/db.php
 	./yii revision-data/update
 
+# UPDATE_CLOUDFLARE_IP_RANGES=no uses the file as it is, without downloading it again
+# (CI restores it from its cache)
 .PHONY: config/cloudflare/ip_ranges.php
 config/cloudflare/ip_ranges.php: vendor config/db.php
+ifeq ($(UPDATE_CLOUDFLARE_IP_RANGES),no)
+	test -f $@
+else
 	./yii cloudflare/update-ip-ranges
+endif
 
 geoip: init-no-resource
 	./yii geoip/update || true
