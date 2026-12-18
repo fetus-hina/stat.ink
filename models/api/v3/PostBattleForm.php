@@ -25,6 +25,7 @@ use app\components\helpers\TypeHelper;
 use app\components\helpers\UuidRegexp;
 use app\components\helpers\db\Now;
 use app\components\validators\AgentVersionValidator;
+use app\components\validators\ArrayValidator;
 use app\components\validators\Base64Validator;
 use app\components\validators\BattleAgentVariable3Validator;
 use app\components\validators\BattleImageValidator;
@@ -302,22 +303,25 @@ final class PostBattleForm extends Model
                 'modelClass' => TricolorRole3::class,
             ],
 
-            [['our_team_players', 'their_team_players', 'third_team_players'], 'each',
+            [['our_team_players', 'their_team_players', 'third_team_players'], ArrayValidator::class,
                 'message' => '{attribute} must be an array',
                 'rule' => Yii::createObject([
                     'class' => BattlePlayer3FormValidator::class,
                     // null or '' is not a player; without this it passes and fails while saving
                     'skipOnEmpty' => false,
                 ]),
+                'min' => 1,
+                'max' => 4,
             ],
 
-            [['medals'], 'each',
+            [['medals'], ArrayValidator::class,
                 'message' => '{attribute} must be an array of strings',
                 'rule' => ['string',
                     'min' => 1,
                     'max' => 64,
                     'skipOnEmpty' => false,
                 ],
+                'max' => 3,
             ],
 
             [['agent_variables'], BattleAgentVariable3Validator::class],

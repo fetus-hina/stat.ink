@@ -16,6 +16,7 @@ use app\components\behaviors\TrimAttributesBehavior;
 use app\components\helpers\CriticalSection;
 use app\components\helpers\GearConfiguration3Fingerprint;
 use app\components\helpers\TypeHelper;
+use app\components\validators\ArrayValidator;
 use app\components\validators\KeyValidator;
 use app\models\Ability3;
 use app\models\GearConfiguration3;
@@ -54,12 +55,13 @@ final class GearForm extends Model
                 'modelClass' => Ability3::class,
             ],
 
-            [['secondary_abilities'], 'each',
+            [['secondary_abilities'], ArrayValidator::class,
                 'message' => '{attribute} must be an array',
                 'rule' => Yii::createObject([
                     'class' => KeyValidator::class,
                     'modelClass' => Ability3::class,
                 ]),
+                'max' => 3,
             ],
         ];
     }
