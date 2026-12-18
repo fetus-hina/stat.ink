@@ -188,7 +188,7 @@ init-no-resource: \
 	config/db.php \
 	config/cloudflare/ip_ranges.php \
 
-test: init-no-resource
+test: init-no-resource config/test-db.php
 	./composer.phar exec codecept run -v
 
 license: init-no-resource
@@ -542,6 +542,15 @@ migrate-db: vendor config/db.php
 	./yii migrate/up --interactive=0 --migration-path="" --migration-namespaces=yii\\queue\\db\\migrations
 	./yii cache/flush-schema --interactive=0
 
+migrate-test-db: vendor config/test-db.php
+	tests/bin/yii migrate/up --interactive=0
+	tests/bin/yii migrate/up --interactive=0 --migration-path="" --migration-namespaces=yii\\queue\\db\\migrations
+	tests/bin/yii cache/flush-schema --interactive=0
+
+config/test-db.php:
+	@echo 'config/test-db.php does not exist. Create it with ./yii secret/test-db <host> <password> [<dbname>]' >&2
+	@false
+
 config/cookie-secret.php: vendor $(SIMPLE_CONFIG_TARGETS)
 	test -f config/cookie-secret.php || ./yii secret/cookie
 	@touch config/cookie-secret.php
@@ -596,4 +605,4 @@ config/cloudflare/ip_ranges.php: vendor config/db.php
 geoip: init-no-resource
 	./yii geoip/update || true
 
-.PHONY: FORCE all check-style clean clean-resource fix-style init init-no-resource migrate-db resource geoip check-syntax check-style-php check-style-js license
+.PHONY: FORCE all check-style clean clean-resource fix-style init init-no-resource migrate-db migrate-test-db resource geoip check-syntax check-style-php check-style-js license

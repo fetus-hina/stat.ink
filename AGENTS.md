@@ -29,7 +29,8 @@ make init              # 初期セットアップ (依存関係 + マイグレ�
 make init-no-resource  # フロントエンドビルドなしのセットアップ
 make resource          # フロントエンドアセットの全ビルド
 make react             # React コンポーネントのビルド (webpack)
-make test              # Codeception テスト実行
+make test              # Codeception テスト実行 (テスト専用 DB を使う)
+make migrate-test-db   # テスト専用 DB のマイグレーション (config/test-db.php は ./yii secret/test-db <host> <password> [<dbname>] で作成)
 make migrate-db        # データベースマイグレーション実行
 make check-style       # 全リンター実行 (PHP + JS + CSS)
 make check-style-php   # PHP CodeSniffer のみ
