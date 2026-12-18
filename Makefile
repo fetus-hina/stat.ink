@@ -188,14 +188,19 @@ init-no-resource: \
 	config/db.php \
 	config/cloudflare/ip_ranges.php \
 
+# upload_max_filesize is above the limits of the images of the API (3 MiB), so that the tests check the limits
+# of the application, not the one of php.ini (2M by default). It must be given when PHP starts, so codecept
+# runs directly: "composer exec" runs it in another process without the option
+CODECEPT := php -d upload_max_filesize=8M vendor/bin/codecept
+
 test: init-no-resource config/test-db.php
-	./composer.phar exec codecept run -v
+	$(CODECEPT) run -v
 
 test-unit: init-no-resource config/test-db.php
-	./composer.phar exec codecept run unit -v
+	$(CODECEPT) run unit -v
 
 test-api: init-no-resource config/test-db.php
-	./composer.phar exec codecept run api -v
+	$(CODECEPT) run api -v
 
 license: init-no-resource
 	./yii license

@@ -27,6 +27,14 @@ $config['components']['session'] = [
 // of the battles would be written into the current directory: write them under tests/_output instead
 $config['components']['request']['scriptFile'] = dirname(__DIR__) . '/_output/web/index.php';
 
+// The assets, which the HTML error pages publish, stay in the real web/assets, since the tests remove
+// tests/_output/web (see tests/api/v3/BattleImageCest.php)
+$config['components']['assetManager']['basePath'] = '@app/web/assets';
+
+// The error pages of the site need the built resources, which the API Test job of the CI does not build;
+// the tests check the status codes, so Yii renders its plain error page instead
+$config['components']['errorHandler']['errorAction'] = null;
+
 // Lepton is configured per host (config/lepton.php); the tests write plain JPEG files
 $config['params']['lepton']['mode'] = 'none';
 

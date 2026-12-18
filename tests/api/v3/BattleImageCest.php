@@ -55,7 +55,7 @@ final class BattleImageCest
         $user = $I->haveUser();
         $I->amAuthenticatedAs($user);
 
-        $image = codecept_data_dir('api/v3/battle/image.png');
+        $image = codecept_data_dir('api/battle-image.png');
         $I->sendPost('/api/v3/battle', $this->payload(), [
             'image_judge' => $image,
             'image_result' => $image,
@@ -86,7 +86,7 @@ final class BattleImageCest
         $I->haveHttpHeader('Content-Type', 'application/x-msgpack');
         $I->sendPost('/api/v3/battle', msgpack_pack([
             ...$this->payload(),
-            'image_gear' => (string)file_get_contents(codecept_data_dir('api/v3/battle/image.png')),
+            'image_gear' => (string)file_get_contents(codecept_data_dir('api/battle-image.png')),
         ]));
         $I->seeResponseCodeIs(HttpCode::CREATED);
 
@@ -114,18 +114,26 @@ final class BattleImageCest
         $I->assertSame(0, $this->countBattles($user));
     }
 
+    public function acceptsImageOfSizeLimit(ApiTester $I): void
+    {
+        $user = $I->haveUser();
+        $I->amAuthenticatedAs($user);
+
+        $I->sendPost('/api/v3/battle', $this->payload(), [
+            'image_judge' => $this->writeImageOfSize('limit.png', BattleImageValidator::FILESIZE_LIMIT),
+        ]);
+        $I->seeResponseCodeIs(HttpCode::CREATED);
+        $I->assertNotNull(BattleImageJudge3::findOne(['battle_id' => $this->findBattle($user)->id]));
+    }
+
     public function rejectsImageOverSizeLimit(ApiTester $I): void
     {
         $user = $I->haveUser();
         $I->amAuthenticatedAs($user);
 
-        // A valid image, padded after its end to be 1 byte over the limit
-        $png = (string)file_get_contents(codecept_data_dir('api/v3/battle/image.png'));
-        $file = $this->writeFile(
-            'too-large.png',
-            $png . str_repeat("\0", BattleImageValidator::FILESIZE_LIMIT + 1 - strlen($png)),
-        );
-        $I->sendPost('/api/v3/battle', $this->payload(), ['image_judge' => $file]);
+        $I->sendPost('/api/v3/battle', $this->payload(), [
+            'image_judge' => $this->writeImageOfSize('too-large.png', BattleImageValidator::FILESIZE_LIMIT + 1),
+        ]);
         $I->seeResponseCodeIs(HttpCode::BAD_REQUEST);
         $I->seeResponseMatchesJsonType(['image_judge' => 'string'], '$.error');
         $I->assertSame(0, $this->countBattles($user));
@@ -181,6 +189,15 @@ final class BattleImageCest
         FileHelper::createDirectory($this->webroot() . '/upload');
         file_put_contents($path, $content);
         return $path;
+    }
+
+    /**
+     * A valid image, padded after its end to the size
+     */
+    private function writeImageOfSize(string $name, int $size): string
+    {
+        $png = (string)file_get_contents(codecept_data_dir('api/battle-image.png'));
+        return $this->writeFile($name, $png . str_repeat("\0", $size - strlen($png)));
     }
 
     private function webroot(): string
