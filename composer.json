@@ -48,7 +48,7 @@
     "symfony/polyfill-php86": "^1.44.1",
     "symfony/serializer": "^8.2.2",
     "symfony/uid": "^8.2.1",
-    "symfony/yaml": "^8.2.1",
+    "symfony/yaml": "^8.2.2",
     "twbs/bootstrap-icons": "^1.13.2",
     "web-auth/cose-lib": "^4.9.0",
     "web-auth/webauthn-lib": "^5.3.19",
