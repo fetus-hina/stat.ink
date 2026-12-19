@@ -12,6 +12,7 @@ namespace app\components\helpers;
 use Stringable;
 use TypeError;
 
+use function array_filter;
 use function array_map;
 use function filter_var;
 use function is_array;
@@ -23,6 +24,7 @@ use function is_object;
 use function is_scalar;
 use function is_string;
 
+use const ARRAY_FILTER_USE_KEY;
 use const FILTER_FLAG_PATH_REQUIRED;
 use const FILTER_VALIDATE_FLOAT;
 use const FILTER_VALIDATE_INT;
@@ -183,6 +185,21 @@ final class TypeHelper
             is_array($value) => $value,
             default => throw new TypeError('The value is not an array'),
         };
+    }
+
+    /**
+     * The elements of the array whose keys are strings, such as the attributes for Model::setAttributes()
+     *
+     * An integer key, which PHP also makes of a numeric string such as "0", names no attribute, so
+     * setAttributes() ignores it anyway.
+     *
+     * @template T
+     * @param array<T> $value
+     * @return array<string, T>
+     */
+    public static function stringKeyed(array $value): array
+    {
+        return array_filter($value, is_string(...), ARRAY_FILTER_USE_KEY);
     }
 
     /**
