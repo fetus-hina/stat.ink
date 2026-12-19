@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "df56d5ff944405b7d65a9136719b433a",
+    "content-hash": "15695a19ff2d567b68d5437e9b9b1447",
     "packages": [
         {
             "name": "brick/math",
@@ -4986,16 +4986,16 @@
         },
         {
             "name": "yiisoft/yii2",
-            "version": "2.0.55",
+            "version": "2.0.56",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/yii2-framework.git",
-                "reference": "b900eecdb225041a4c4e0f5e0e5336f606a23bdb"
+                "reference": "be7a5f214cd932e5fb6269f745dd38459c6e9665"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/yii2-framework/zipball/b900eecdb225041a4c4e0f5e0e5336f606a23bdb",
-                "reference": "b900eecdb225041a4c4e0f5e0e5336f606a23bdb",
+                "url": "https://api.github.com/repos/yiisoft/yii2-framework/zipball/be7a5f214cd932e5fb6269f745dd38459c6e9665",
+                "reference": "be7a5f214cd932e5fb6269f745dd38459c6e9665",
                 "shasum": ""
             },
             "require": {
@@ -5103,42 +5103,38 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-05-09T14:50:57+00:00",
-            "published-time": "2026-05-09T15:00:45+00:00"
+            "time": "2026-12-18T20:31:39+00:00",
+            "published-time": "2026-12-18T20:56:16+00:00"
         },
         {
             "name": "yiisoft/yii2-bootstrap",
-            "version": "2.0.11",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/yii2-bootstrap.git",
-                "reference": "83d144f4089adaa7064ad60dc4c1436daa2eb30e"
+                "reference": "baa14d527a5100e9f409b94153b715884416ff45"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/yii2-bootstrap/zipball/83d144f4089adaa7064ad60dc4c1436daa2eb30e",
-                "reference": "83d144f4089adaa7064ad60dc4c1436daa2eb30e",
+                "url": "https://api.github.com/repos/yiisoft/yii2-bootstrap/zipball/baa14d527a5100e9f409b94153b715884416ff45",
+                "reference": "baa14d527a5100e9f409b94153b715884416ff45",
                 "shasum": ""
             },
             "require": {
                 "bower-asset/bootstrap": "3.4.* | 3.3.* | 3.2.* | 3.1.*",
-                "yiisoft/yii2": "~2.0.6"
+                "php": ">=7.4",
+                "yiisoft/yii2": "^2.0.54"
             },
             "require-dev": {
-                "cweagans/composer-patches": "^1.7",
-                "phpunit/phpunit": "4.8.34"
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "mspirkov/yii2-rector": "^0.2",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpunit/phpunit": "^9.6",
+                "rector/rector": "^2.6"
             },
             "type": "yii2-extension",
             "extra": {
-                "patches": {
-                    "phpunit/phpunit": {
-                        "Fix PHP 7 compatibility": "https://yiisoft.github.io/phpunit-patches/phpunit_php7.patch",
-                        "Fix PHP 8 compatibility": "https://yiisoft.github.io/phpunit-patches/phpunit_php8.patch"
-                    },
-                    "phpunit/phpunit-mock-objects": {
-                        "Fix PHP 7 and 8 compatibility": "https://yiisoft.github.io/phpunit-patches/phpunit_mock_objects.patch"
-                    }
-                },
                 "branch-alias": {
                     "dev-master": "2.0.x-dev"
                 }
@@ -5156,12 +5152,12 @@
                 {
                     "name": "Qiang Xue",
                     "email": "qiang.xue@gmail.com",
-                    "homepage": "http://www.yiiframework.com/"
+                    "homepage": "https://www.yiiframework.com/"
                 },
                 {
                     "name": "Alexander Makarov",
                     "email": "sam@rmcreative.ru",
-                    "homepage": "http://rmcreative.ru/"
+                    "homepage": "https://rmcreative.ru/"
                 },
                 {
                     "name": "Antonio Ramirez",
@@ -5178,11 +5174,11 @@
                 "yii2"
             ],
             "support": {
-                "forum": "http://www.yiiframework.com/forum/",
-                "irc": "irc://irc.freenode.net/yii",
+                "forum": "https://www.yiiframework.com/forum/",
+                "irc": "ircs://irc.libera.chat:6697/yii",
                 "issues": "https://github.com/yiisoft/yii2-bootstrap/issues",
                 "source": "https://github.com/yiisoft/yii2-bootstrap",
-                "wiki": "http://www.yiiframework.com/wiki/"
+                "wiki": "https://www.yiiframework.com/wiki/"
             },
             "funding": [
                 {
@@ -5198,8 +5194,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2021-08-09T20:54:06+00:00",
-            "published-time": "2021-08-09T20:54:35+00:00"
+            "time": "2026-12-15T13:28:09+00:00",
+            "published-time": "2026-12-15T13:30:52+00:00"
         },
         {
             "name": "yiisoft/yii2-composer",
@@ -5280,16 +5276,16 @@
         },
         {
             "name": "yiisoft/yii2-httpclient",
-            "version": "2.0.17",
+            "version": "2.0.18",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/yii2-httpclient.git",
-                "reference": "498e95675b6c10aa6426bfdd33773d600a4be8a0"
+                "reference": "9f1a0ee2354b1d06fd0291860c375dcb96f7d5b0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/yii2-httpclient/zipball/498e95675b6c10aa6426bfdd33773d600a4be8a0",
-                "reference": "498e95675b6c10aa6426bfdd33773d600a4be8a0",
+                "url": "https://api.github.com/repos/yiisoft/yii2-httpclient/zipball/9f1a0ee2354b1d06fd0291860c375dcb96f7d5b0",
+                "reference": "9f1a0ee2354b1d06fd0291860c375dcb96f7d5b0",
                 "shasum": ""
             },
             "require": {
@@ -5298,10 +5294,12 @@
                 "yiisoft/yii2": "~2.0.55"
             },
             "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "mspirkov/yii2-rector": "^0.2",
                 "phpstan/phpstan": "^2.1",
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpunit/phpunit": "^9.6",
-                "yiisoft/yii2-coding-standards": "^3.0",
+                "rector/rector": "^2.6",
                 "yiisoft/yii2-debug": "^2.1"
             },
             "type": "yii2-extension",
@@ -5353,8 +5351,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-05-25T21:16:42+00:00",
-            "published-time": "2026-05-25T21:19:07+00:00"
+            "time": "2026-12-15T17:22:08+00:00",
+            "published-time": "2026-12-15T17:25:00+00:00"
         },
         {
             "name": "yiisoft/yii2-queue",
@@ -7226,67 +7224,6 @@
             "published-time": "2026-12-06T07:56:20+00:00"
         },
         {
-            "name": "myclabs/deep-copy",
-            "version": "1.14.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/myclabs/DeepCopy.git",
-                "reference": "8680aa248f8e07bc8fb43f56f0f5fc77a0c96aae"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/myclabs/DeepCopy/zipball/8680aa248f8e07bc8fb43f56f0f5fc77a0c96aae",
-                "reference": "8680aa248f8e07bc8fb43f56f0f5fc77a0c96aae",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.0"
-            },
-            "conflict": {
-                "doctrine/collections": "<1.6.8",
-                "doctrine/common": "<2.13.3 || >=3 <3.2.2"
-            },
-            "require-dev": {
-                "doctrine/collections": "^1.6.8",
-                "doctrine/common": "^2.13.3 || ^3.2.2",
-                "phpspec/prophecy": "^1.10",
-                "phpunit/phpunit": "^7.5.20 || ^8.5.23 || ^9.5.13"
-            },
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "src/DeepCopy/deep_copy.php"
-                ],
-                "psr-4": {
-                    "DeepCopy\\": "src/DeepCopy/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "Create deep copies (clones) of your objects",
-            "keywords": [
-                "clone",
-                "copy",
-                "duplicate",
-                "object",
-                "object graph"
-            ],
-            "support": {
-                "issues": "https://github.com/myclabs/DeepCopy/issues",
-                "source": "https://github.com/myclabs/DeepCopy/tree/1.14.0"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/mnapoli",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-08-11T10:17:44+00:00",
-            "published-time": "2026-08-11T10:29:20+00:00"
-        },
-        {
             "name": "nikic/php-parser",
             "version": "v5.10.0",
             "source": {
@@ -7855,16 +7792,16 @@
         },
         {
             "name": "phpunit/php-code-coverage",
-            "version": "14.6.1",
+            "version": "14.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/php-code-coverage.git",
-                "reference": "7fe35bb8f2c9ed84bd16f19860116f3be99d2054"
+                "reference": "f8cfcbdb70a0edcd7fbe576f6e548df45c1c9c55"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/7fe35bb8f2c9ed84bd16f19860116f3be99d2054",
-                "reference": "7fe35bb8f2c9ed84bd16f19860116f3be99d2054",
+                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/f8cfcbdb70a0edcd7fbe576f6e548df45c1c9c55",
+                "reference": "f8cfcbdb70a0edcd7fbe576f6e548df45c1c9c55",
                 "shasum": ""
             },
             "require": {
@@ -7875,14 +7812,14 @@
                 "nikic/php-parser": "^5.10.0",
                 "php": ">=8.4",
                 "phpunit/php-text-template": "^6.0.1",
-                "sebastian/complexity": "^6.0",
+                "sebastian/complexity": "^6.0.1",
                 "sebastian/environment": "^9.3.3",
                 "sebastian/git-state": "^1.1.0",
                 "sebastian/lines-of-code": "^5.0.2",
                 "sebastian/version": "^7.1.0"
             },
             "require-dev": {
-                "phpunit/phpunit": "^13.5.1"
+                "phpunit/phpunit": "^13.5.2"
             },
             "suggest": {
                 "ext-pcov": "PHP extension that provides line coverage",
@@ -7920,7 +7857,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/php-code-coverage/issues",
                 "security": "https://github.com/sebastianbergmann/php-code-coverage/security/policy",
-                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.6.1"
+                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.6.2"
             },
             "funding": [
                 {
@@ -7936,8 +7873,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-08T13:03:24+00:00",
-            "published-time": "2026-12-08T13:04:37+00:00"
+            "time": "2026-12-16T05:17:18+00:00",
+            "published-time": "2026-12-16T05:20:30+00:00"
         },
         {
             "name": "phpunit/php-file-iterator",
@@ -8238,16 +8175,16 @@
         },
         {
             "name": "phpunit/phpunit",
-            "version": "13.5.2",
+            "version": "13.5.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/phpunit.git",
-                "reference": "5fc75256d15540c8f5d5400e0959ddda7054c582"
+                "reference": "b551a4045e318dae9921b1043d26f5354386de13"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/5fc75256d15540c8f5d5400e0959ddda7054c582",
-                "reference": "5fc75256d15540c8f5d5400e0959ddda7054c582",
+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/b551a4045e318dae9921b1043d26f5354386de13",
+                "reference": "b551a4045e318dae9921b1043d26f5354386de13",
                 "shasum": ""
             },
             "require": {
@@ -8257,17 +8194,16 @@
                 "ext-libxml": "*",
                 "ext-mbstring": "*",
                 "ext-xmlwriter": "*",
-                "myclabs/deep-copy": "^1.14.0",
                 "phar-io/manifest": "^2.0.4",
                 "phar-io/version": "^3.2.1",
                 "php": ">=8.4.1",
-                "phpunit/php-code-coverage": "^14.6.1",
+                "phpunit/php-code-coverage": "^14.6.2",
                 "phpunit/php-file-iterator": "^7.0.2",
                 "phpunit/php-invoker": "^7.0.0",
                 "phpunit/php-text-template": "^6.0.1",
                 "phpunit/php-timer": "^9.0.0",
                 "sebastian/cli-parser": "^5.0.1",
-                "sebastian/comparator": "^8.4",
+                "sebastian/comparator": "^8.4.1",
                 "sebastian/diff": "^9.0.1",
                 "sebastian/environment": "^9.3.3",
                 "sebastian/exporter": "^8.2.1",
@@ -8319,7 +8255,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/phpunit/issues",
                 "security": "https://github.com/sebastianbergmann/phpunit/security/policy",
-                "source": "https://github.com/sebastianbergmann/phpunit/tree/13.5.2"
+                "source": "https://github.com/sebastianbergmann/phpunit/tree/13.5.3"
             },
             "funding": [
                 {
@@ -8327,8 +8263,8 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-12-08T13:06:29+00:00",
-            "published-time": "2026-12-08T13:08:53+00:00"
+            "time": "2026-12-16T05:22:47+00:00",
+            "published-time": "2026-12-16T05:25:03+00:00"
         },
         {
             "name": "psy/psysh",
@@ -8643,24 +8579,24 @@
         },
         {
             "name": "sebastian/complexity",
-            "version": "6.0.0",
+            "version": "6.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/complexity.git",
-                "reference": "c5651c795c98093480df79350cb050813fc7a2f3"
+                "reference": "d05bccb05f67b04812d6a3194f7c9c839075c931"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/complexity/zipball/c5651c795c98093480df79350cb050813fc7a2f3",
-                "reference": "c5651c795c98093480df79350cb050813fc7a2f3",
+                "url": "https://api.github.com/repos/sebastianbergmann/complexity/zipball/d05bccb05f67b04812d6a3194f7c9c839075c931",
+                "reference": "d05bccb05f67b04812d6a3194f7c9c839075c931",
                 "shasum": ""
             },
             "require": {
-                "nikic/php-parser": "^5.0",
+                "nikic/php-parser": "^5.10.0",
                 "php": ">=8.4"
             },
             "require-dev": {
-                "phpunit/phpunit": "^13.0"
+                "phpunit/phpunit": "^13.5.2"
             },
             "type": "library",
             "extra": {
@@ -8689,7 +8625,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/complexity/issues",
                 "security": "https://github.com/sebastianbergmann/complexity/security/policy",
-                "source": "https://github.com/sebastianbergmann/complexity/tree/6.0.0"
+                "source": "https://github.com/sebastianbergmann/complexity/tree/6.0.1"
             },
             "funding": [
                 {
@@ -8703,14 +8639,10 @@
                 {
                     "url": "https://thanks.dev/u/gh/sebastianbergmann",
                     "type": "thanks_dev"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/sebastian/complexity",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2026-02-06T04:41:32+00:00",
-            "published-time": "2026-02-06T04:41:49+00:00"
+            "time": "2026-12-15T13:30:35+00:00",
+            "published-time": "2026-12-15T13:31:08+00:00"
         },
         {
             "name": "sebastian/diff",
@@ -10424,16 +10356,16 @@
         },
         {
             "name": "yiisoft/yii2-debug",
-            "version": "2.1.28",
+            "version": "2.1.29",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/yii2-debug.git",
-                "reference": "0a2ce3cb91d36d5558c7189d9012795874e1ee60"
+                "reference": "0d96d617affd2fc80cbe17cd83282661cccb0d9b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/yii2-debug/zipball/0a2ce3cb91d36d5558c7189d9012795874e1ee60",
-                "reference": "0a2ce3cb91d36d5558c7189d9012795874e1ee60",
+                "url": "https://api.github.com/repos/yiisoft/yii2-debug/zipball/0d96d617affd2fc80cbe17cd83282661cccb0d9b",
+                "reference": "0d96d617affd2fc80cbe17cd83282661cccb0d9b",
                 "shasum": ""
             },
             "require": {
@@ -10442,16 +10374,18 @@
                 "yiisoft/yii2": "~2.0.54"
             },
             "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "mspirkov/yii2-rector": "^0.2",
                 "phpstan/phpstan": "^2.1",
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpunit/phpunit": "^9.6",
-                "yiisoft/yii2-coding-standards": "~3.0",
+                "rector/rector": "^2.6",
                 "yiisoft/yii2-swiftmailer": "*"
             },
             "type": "yii2-extension",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "2.0.x-dev"
+                    "dev-master": "2.1.x-dev"
                 }
             },
             "autoload": {
@@ -10501,51 +10435,41 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-22T10:35:38+00:00",
-            "published-time": "2026-04-22T10:38:30+00:00"
+            "time": "2026-12-15T14:07:24+00:00",
+            "published-time": "2026-12-15T14:09:58+00:00"
         },
         {
             "name": "yiisoft/yii2-gii",
-            "version": "2.2.7",
+            "version": "2.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/yii2-gii.git",
-                "reference": "f17c7ef7ef3081213f612b37ad0ceaa8e8cd3d3b"
+                "reference": "7cd06c5f601ebf92fa3f105b633755dccc31f701"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/yii2-gii/zipball/f17c7ef7ef3081213f612b37ad0ceaa8e8cd3d3b",
-                "reference": "f17c7ef7ef3081213f612b37ad0ceaa8e8cd3d3b",
+                "url": "https://api.github.com/repos/yiisoft/yii2-gii/zipball/7cd06c5f601ebf92fa3f105b633755dccc31f701",
+                "reference": "7cd06c5f601ebf92fa3f105b633755dccc31f701",
                 "shasum": ""
             },
             "require": {
+                "php": ">=7.4",
                 "phpspec/php-diff": "^1.1.0",
-                "yiisoft/yii2": "~2.0.46"
+                "yiisoft/yii2": "~2.0.54"
             },
             "require-dev": {
-                "cweagans/composer-patches": "^1.7",
-                "phpunit/phpunit": "4.8.34",
-                "yiisoft/yii2-coding-standards": "~2.0"
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "mspirkov/yii2-rector": "^0.2",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpunit/phpunit": "^9.6",
+                "rector/rector": "^2.6"
             },
             "type": "yii2-extension",
             "extra": {
-                "patches": {
-                    "phpunit/phpunit": {
-                        "Fix PHP 7 compatibility": "https://yiisoft.github.io/phpunit-patches/phpunit_php7.patch",
-                        "Fix PHP 8 compatibility": "https://yiisoft.github.io/phpunit-patches/phpunit_php8.patch",
-                        "Fix PHP 8.1 compatibility": "https://yiisoft.github.io/phpunit-patches/phpunit_php81.patch"
-                    },
-                    "phpunit/php-file-iterator": {
-                        "Fix PHP 8.1 compatibility": "https://yiisoft.github.io/phpunit-patches/phpunit_path_file_iterator.patch"
-                    },
-                    "phpunit/phpunit-mock-objects": {
-                        "Fix PHP 7 and 8 compatibility": "https://yiisoft.github.io/phpunit-patches/phpunit_mock_objects.patch"
-                    }
-                },
                 "branch-alias": {
                     "dev-master": "2.0.x-dev"
-                },
-                "composer-exit-on-patch-failure": true
+                }
             },
             "autoload": {
                 "psr-4": {
@@ -10590,8 +10514,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-02-13T21:21:17+00:00",
-            "published-time": "2025-02-13T21:21:26+00:00"
+            "time": "2026-12-15T13:10:55+00:00",
+            "published-time": "2026-12-15T13:14:11+00:00"
         }
     ],
     "aliases": [],

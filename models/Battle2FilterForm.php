@@ -309,9 +309,11 @@ final class Battle2FilterForm extends Model
         }
 
         parent::setAttributes(
-            array_filter(
-                $values,
-                static fn (mixed $value): bool => $value === null || is_scalar($value),
+            TypeHelper::stringKeyed(
+                array_filter(
+                    $values,
+                    static fn (mixed $value): bool => $value === null || is_scalar($value),
+                ),
             ),
             $safeOnly,
         );

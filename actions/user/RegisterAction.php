@@ -40,7 +40,7 @@ final class RegisterAction extends BaseAction
         if ($request->isPost) {
             $values = $request->post('RegisterForm');
             if (is_array($values)) {
-                $form->setAttributes($values);
+                $form->setAttributes(TypeHelper::stringKeyed($values));
             }
             if ($form->validate()) {
                 $user = $form->toUserModel();

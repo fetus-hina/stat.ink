@@ -65,12 +65,6 @@ parameters:
         - views/show-v3/stats/badge/table/includes/row.php
         - views/user/profile/profile/blackout.php
     -
-      # The PHPDoc of CompositeAuth::$authMethods allows only array{class: ...} as a configuration
-      # array, so the sealed array shapes of bleedingEdge refuse the other properties to configure
-      identifier: mspirkovYii2.componentBehaviorsValidation
-      message: '#^Behavior option "authMethods" for yii\\filters\\auth\\CompositeAuth must be #'
-      path: controllers/ApiV2BattleController.php
-    -
       # Code shared by the web and console applications. PHPStan types these
       # components by the web config, but they differ on the console.
       identifier: instanceof.alwaysTrue
@@ -102,12 +96,6 @@ parameters:
         - views/entire/v3/weapons3/charts/ka-ratio.php
         - views/entire/v3/weapons3/charts/kill-adv.php
         - views/entire/v3/weapons3/charts/kill-ratio.php
-    -
-      # refresh() reloads is_deleted, which another request may have changed
-      identifier: if.alwaysTrue
-      paths:
-        - actions/api/v3/DeleteBattleAction.php
-        - actions/api/v3/salmon/DeleteSalmonAction.php
     -
       # The s3-img-gen prefetch is disabled for now by a "&& false" switch
       identifier: booleanAnd.rightAlwaysFalse

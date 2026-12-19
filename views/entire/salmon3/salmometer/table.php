@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\helpers\StandardError;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\StatSalmon3Salmometer;
 use yii\bootstrap\Progress;
@@ -76,7 +77,7 @@ $maxSamples = max(array_map(static fn (StatSalmon3Salmometer $model): int => $mo
               Html::tag('td', Html::encode($fmt->asInteger($level)), ['class' => 'text-center']),
               Html::tag(
                 'td',
-                $fmt->format(
+                TypeHelper::stringOrEmpty($fmt->format(
                   $row,
                   static function (?StatSalmon3Salmometer $row) use ($fmt): string {
                     if ($row === null || $row->jobs < 1) {
@@ -99,7 +100,7 @@ $maxSamples = max(array_map(static fn (StatSalmon3Salmometer $model): int => $mo
 
                     return Html::encode($fmt->asPercent($row->cleared / $row->jobs, 2));
                   },
-                ),
+                )),
                 ['class' => 'text-center'],
               ),
               Html::tag(

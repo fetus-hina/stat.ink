@@ -12,6 +12,7 @@ namespace app\components\widgets;
 use Closure;
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\models\Salmon2;
 use app\models\SalmonPlayer2;
@@ -215,9 +216,11 @@ final class SalmonPlayers extends Widget
     {
         return Html::tag(
             'td',
-            $this->formatter->format(
-                $this->renderCellValue($rowInfo, $player),
-                $rowInfo['format'] ?? 'text',
+            TypeHelper::stringOrEmpty(
+                $this->formatter->format(
+                    $this->renderCellValue($rowInfo, $player),
+                    $rowInfo['format'] ?? 'text',
+                ),
             ),
         );
     }
