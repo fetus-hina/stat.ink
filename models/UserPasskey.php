@@ -68,7 +68,7 @@ final class UserPasskey extends ActiveRecord
     {
         return [
             [['last_used_at', 'key_bits'], 'default', 'value' => null],
-            [['backup_state'], 'default', 'value' => 0],
+            [['sign_count', 'backup_eligible', 'backup_state'], 'default', 'value' => 0],
             [['user_id', 'credential_id', 'public_key', 'aaguid', 'attestation_format', 'nickname', 'cose_key', 'algorithm_id'], 'required'],
             [['user_id', 'sign_count', 'algorithm_id', 'key_bits'], 'default', 'value' => null],
             [['user_id', 'sign_count', 'algorithm_id', 'key_bits'], 'integer'],
