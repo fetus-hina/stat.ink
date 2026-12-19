@@ -39,7 +39,7 @@ final class Salmon3UserStatsWeapon extends ActiveRecord
     public function rules(): array
     {
         return [
-            [['xtra_waves_cleared'], 'default', 'value' => 0],
+            [['total_waves', 'normal_waves', 'normal_waves_cleared', 'xtra_waves', 'xtra_waves_cleared'], 'default', 'value' => 0],
             [['user_id', 'weapon_id'], 'required'],
             [['user_id', 'weapon_id', 'total_waves', 'normal_waves', 'normal_waves_cleared', 'xtra_waves', 'xtra_waves_cleared'], 'default', 'value' => null],
             [['user_id', 'weapon_id', 'total_waves', 'normal_waves', 'normal_waves_cleared', 'xtra_waves', 'xtra_waves_cleared'], 'integer'],

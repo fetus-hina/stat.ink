@@ -155,7 +155,7 @@ class User extends ActiveRecord implements IdentityInterface
             [['region_id'], 'default', 'value' => 1],
             [['blackout_list'], 'default', 'value' => 'not-friend'],
             [['link_mode_id'], 'default', 'value' => 2],
-            [['hide_data_on_toppage'], 'default', 'value' => 0],
+            [['apikey_password_reset', 'hide_data_on_toppage'], 'default', 'value' => 0],
             [['name', 'screen_name', 'api_key', 'join_at'], 'required'],
             [['join_at'], 'safe'],
             [['ikanakama', 'env_id', 'ikanakama2', 'region_id', 'link_mode_id', 'email_lang_id'], 'default', 'value' => null],

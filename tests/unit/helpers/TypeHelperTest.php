@@ -190,6 +190,22 @@ final class TypeHelperTest extends Unit
         $this->assertNull(TypeHelper::arrayOrNull(null));
     }
 
+    public function testStringKeyedKeepsTheStringKeysInOrder(): void
+    {
+        $this->assertSame(
+            ['b' => 2, 'a' => [1], 'c' => null],
+            TypeHelper::stringKeyed(['b' => 2, 'a' => [1], 'c' => null]),
+        );
+        $this->assertSame([], TypeHelper::stringKeyed([]));
+    }
+
+    public function testStringKeyedDropsTheIntegerKeys(): void
+    {
+        // A numeric string key such as "0" is an integer key in PHP
+        $this->assertSame(['a' => 1], TypeHelper::stringKeyed([0 => 'x', 'a' => 1, '1' => 'y']));
+        $this->assertSame([], TypeHelper::stringKeyed(['x', 'y']));
+    }
+
     public function testArrayOfReturnsTheArrayWhenEveryElementMatches(): void
     {
         $a = new stdClass();

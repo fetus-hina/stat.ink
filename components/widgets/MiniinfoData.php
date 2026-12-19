@@ -154,7 +154,7 @@ final class MiniinfoData extends Widget
 
         return Html::tag(
             $tag,
-            $f->format($value, $format),
+            TypeHelper::stringOrEmpty($f->format($value, $format)),
             $options,
         );
     }

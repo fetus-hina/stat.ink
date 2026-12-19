@@ -60,7 +60,7 @@ final class SalmonSchedule3 extends ActiveRecord
     {
         return [
             [['map_id', 'big_map_id', 'king_id'], 'default', 'value' => null],
-            [['is_random_map_big_run'], 'default', 'value' => 0],
+            [['is_eggstra_work', 'is_random_map_big_run'], 'default', 'value' => 0],
             [['map_id', 'big_map_id', 'king_id'], 'default', 'value' => null],
             [['map_id', 'big_map_id', 'king_id'], 'integer'],
             [['start_at', 'end_at'], 'required'],

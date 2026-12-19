@@ -11,6 +11,7 @@ namespace app\actions\user;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\LoginForm;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
@@ -28,7 +29,7 @@ final class LoginAction extends BaseAction
         if ($request->isPost) {
             $values = $request->post('LoginForm');
             if (is_array($values)) {
-                $form->setAttributes($values);
+                $form->setAttributes(TypeHelper::stringKeyed($values));
             }
             if ($form->login()) {
                 if (($user = Yii::$app->user->identity) === null) {

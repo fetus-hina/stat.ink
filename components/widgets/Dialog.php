@@ -13,6 +13,7 @@ use Override;
 use Stringable;
 use Yii;
 use app\assets\FlexboxAsset;
+use app\components\helpers\TypeHelper;
 use app\enums\DialogSize;
 use yii\base\Widget;
 use yii\bootstrap\BootstrapAsset;
@@ -112,7 +113,9 @@ class Dialog extends Widget implements Stringable
                 implode('', [
                     Html::tag(
                         $tag,
-                        Yii::$app->formatter->format((string)$this->title, $this->titleFormat),
+                        TypeHelper::stringOrEmpty(
+                            Yii::$app->formatter->format((string)$this->title, $this->titleFormat),
+                        ),
                         $options,
                     ),
                     $this->hasClose

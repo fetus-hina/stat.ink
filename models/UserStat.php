@@ -64,7 +64,7 @@ final class UserStat extends ActiveRecord
     {
         return [
             [['wp', 'wp_short', 'nawabari_wp', 'gachi_wp'], 'default', 'value' => null],
-            [['gachi_rank_peak'], 'default', 'value' => 0],
+            [['battle_count', 'total_kill', 'total_death', 'nawabari_count', 'nawabari_kill', 'nawabari_death', 'gachi_count', 'gachi_kill', 'gachi_death', 'total_kd_battle_count', 'nawabari_inked', 'nawabari_inked_max', 'nawabari_inked_battle', 'gachi_kd_battle', 'gachi_kill2', 'gachi_death2', 'gachi_total_time', 'gachi_rank_peak'], 'default', 'value' => 0],
             [['user_id'], 'required'],
             [['user_id', 'battle_count', 'total_kill', 'total_death', 'nawabari_count', 'nawabari_kill', 'nawabari_death', 'gachi_count', 'gachi_kill', 'gachi_death', 'total_kd_battle_count', 'nawabari_inked', 'nawabari_inked_max', 'nawabari_inked_battle', 'gachi_kd_battle', 'gachi_kill2', 'gachi_death2', 'gachi_total_time', 'gachi_rank_peak'], 'default', 'value' => null],
             [['user_id', 'battle_count', 'total_kill', 'total_death', 'nawabari_count', 'nawabari_kill', 'nawabari_death', 'gachi_count', 'gachi_kill', 'gachi_death', 'total_kd_battle_count', 'nawabari_inked', 'nawabari_inked_max', 'nawabari_inked_battle', 'gachi_kd_battle', 'gachi_kill2', 'gachi_death2', 'gachi_total_time', 'gachi_rank_peak'], 'integer'],

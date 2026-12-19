@@ -11,6 +11,7 @@ namespace app\components\validators;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\api\v3\postSalmon\PlayerForm;
 use yii\helpers\ArrayHelper;
 use yii\validators\Validator;
@@ -71,7 +72,7 @@ final class SalmonPlayer3FormValidator extends Validator
         }
 
         $form = Yii::createObject(PlayerForm::class);
-        $form->setAttributes($value);
+        $form->setAttributes(TypeHelper::stringKeyed($value));
         if ($form->validate()) {
             return [];
         }

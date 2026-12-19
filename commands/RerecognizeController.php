@@ -11,6 +11,7 @@ namespace app\commands;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\BattleRerecognizeForm;
 use yii\base\InvalidArgumentException;
 use yii\console\Controller;
@@ -64,7 +65,7 @@ final class RerecognizeController extends Controller
 
             $transaction = Yii::$app->db->beginTransaction();
             $form = new BattleRerecognizeForm();
-            $form->setAttributes($data);
+            $form->setAttributes(TypeHelper::stringKeyed($data));
             if (!$form->validate() || !$form->save()) {
                 fwrite(STDERR, "line {$lineNo}:\n");
                 foreach ($form->getFirstErrors() as $k => $v) {

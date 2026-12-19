@@ -1,5 +1,5 @@
 {
-    "_hash": "84c708f86633dd6f84c9258eefd3fae4096dae1860bd65febdabbd809ef5bd23",
+    "_hash": "5166f28f477616513ad9c1f5b1c2e9d3d7ff864334de3211efac97737cc01e7a",
     "patches": {
         "yiisoft/yii2": [
             {
@@ -27,16 +27,6 @@
                 "description": "enhance: use sha256 to caching key",
                 "url": "data/patch/yii2-cache-key.patch",
                 "sha256": "9c0cadddd05deabbd5b4c9e17fc73261411c4154676a1d5927b18c332f6a17f1",
-                "depth": 1,
-                "extra": {
-                    "provenance": "root"
-                }
-            },
-            {
-                "package": "yiisoft/yii2",
-                "description": "fix: avoid unserialize() on cache miss in Cache::multiGet()",
-                "url": "data/patch/yii2-cache-multiget-miss.patch",
-                "sha256": "eceb91110cc7b6600e508a62968634d2f839a52e7f00075d6d46726d322d53ab",
                 "depth": 1,
                 "extra": {
                     "provenance": "root"

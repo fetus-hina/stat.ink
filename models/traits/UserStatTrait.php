@@ -376,7 +376,7 @@ trait UserStatTrait
             ->leftJoin('rank rank_after', '{{battle}}.[[rank_after_id]] = {{rank_after}}.[[id]]')
             ->andWhere(['{{battle}}.[[user_id]]' => $this->user_id]);
 
-        $this->setAttributes($query->createCommand()->queryOne() |> TypeHelper::array(...));
+        $this->setAttributes($query->createCommand()->queryOne() |> TypeHelper::array(...) |> TypeHelper::stringKeyed(...));
 
         $keys = [
             'battle_count', 'total_kill', 'total_death', 'total_kd_battle_count',
