@@ -72,7 +72,7 @@ final class BattlePlayer3FormValidator extends Validator
         }
 
         $form = Yii::createObject(PlayerForm::class);
-        $form->setAttributes($value);
+        $form->setAttributes(TypeHelper::stringKeyed($value));
         if ($form->validate()) {
             // OK
             return [];

@@ -100,14 +100,6 @@ final class AppParams
     }
 
     /**
-     * The minimum PHP version that the application runs on, which chooses the password hash
-     */
-    public static function minimumPhp(): string
-    {
-        return self::string('minimumPHP') ?? '7.1.0';
-    }
-
-    /**
      * The minimum version of the client, or null when the client has none
      *
      * @param string $gameVersion e.g. "splatoon3"

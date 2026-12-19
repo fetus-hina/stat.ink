@@ -11,6 +11,7 @@ namespace app\components\validators;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\SalmonBoss3;
 use app\models\SalmonBoss3Alias;
 use app\models\api\v3\postSalmon\BossForm;
@@ -107,7 +108,7 @@ final class SalmonBoss3Validator extends Validator
             $exists[] = $boss->key;
 
             $subForm = Yii::createObject(BossForm::class);
-            $subForm->setAttributes($v);
+            $subForm->setAttributes(TypeHelper::stringKeyed($v));
             if (!$subForm->validate()) {
                 foreach ($subForm->getFirstErrors() as $subKey => $subError) {
                     return [

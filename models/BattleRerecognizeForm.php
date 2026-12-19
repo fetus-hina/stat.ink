@@ -101,7 +101,7 @@ final class BattleRerecognizeForm extends Model
             }
 
             $form = new BattleRerecognizePlayerForm();
-            $form->setAttributes($row);
+            $form->setAttributes(TypeHelper::stringKeyed($row));
             if (!$form->validate()) {
                 foreach ($form->getFirstErrors() as $k => $v) {
                     $this->addError("{$attr}", "{$attr}.{$i} => {$k} : {$v}");

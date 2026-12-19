@@ -79,14 +79,14 @@ final class Label extends Widget
 
         if (!TypeHelper::isBlankOrEmptyArray($this->link)) {
             return Html::a(
-                $this->formatter->format($this->content, $this->format),
+                TypeHelper::stringOrEmpty($this->formatter->format($this->content, $this->format)),
                 $this->link,
                 $options,
             );
         } else {
             return Html::tag(
                 TypeHelper::nonEmptyStringOrNull(TypeHelper::stringOrNull($tag)) ?? 'span',
-                $this->formatter->format($this->content, $this->format),
+                TypeHelper::stringOrEmpty($this->formatter->format($this->content, $this->format)),
                 $options,
             );
         }

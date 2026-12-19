@@ -12,6 +12,7 @@ namespace app\components\widgets\v3\salmonJob;
 use Override;
 use Yii;
 use app\assets\FlexboxAsset;
+use app\components\helpers\TypeHelper;
 use yii\base\Widget;
 use yii\helpers\Html;
 use yii\web\View;
@@ -74,7 +75,7 @@ final class Block extends Widget
 
     private function renderValue(): string
     {
-        $value = Yii::$app->formatter->format($this->value, $this->format);
+        $value = TypeHelper::stringOrEmpty(Yii::$app->formatter->format($this->value, $this->format));
         return Html::tag('div', $value, [
             'class' => [
                 'pl-1',

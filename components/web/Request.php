@@ -54,9 +54,11 @@ final class Request extends Base
                     return parent::getMethod();
                 }
 
-                $override = is_object($params)
-                    ? (get_object_vars($params)[$this->methodParam] ?? null)
-                    : ($params[$this->methodParam] ?? null);
+                $override = match (true) {
+                    is_object($params) => get_object_vars($params)[$this->methodParam] ?? null,
+                    is_array($params) => $params[$this->methodParam] ?? null,
+                    default => null,
+                };
                 // An override other than a string (an array of JSON, for example) is ignored, and so is
                 // one to a read method as the parent does for the _method of a form, which would skip
                 // the CSRF validation

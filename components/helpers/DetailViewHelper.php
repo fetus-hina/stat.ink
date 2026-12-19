@@ -38,7 +38,7 @@ final class DetailViewHelper
             throw new LogicException('Unexpected format');
         }
 
-        return $formatter->format($attribute['value'] ?? null, $format);
+        return TypeHelper::stringOrEmpty($formatter->format($attribute['value'] ?? null, $format));
     }
 
     /**

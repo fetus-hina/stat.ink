@@ -12,24 +12,15 @@ namespace app\components\helpers;
 use NoDiscard;
 use SensitiveParameter;
 use Yii;
+use app\enums\PasswordAlgorithm;
 
-use function array_merge;
 use function base64_encode;
-use function defined;
 use function hash;
 use function password_hash;
 use function password_needs_rehash;
 use function password_verify;
 use function rtrim;
-use function str_starts_with;
 use function substr;
-use function version_compare;
-
-use const PASSWORD_ARGON2I;
-use const PASSWORD_ARGON2ID;
-use const PASSWORD_BCRYPT;
-use const PASSWORD_DEFAULT;
-use const PHP_VERSION;
 
 final class Password
 {
@@ -37,10 +28,10 @@ final class Password
 
     public static function hash(#[SensitiveParameter] string $password): string
     {
-        $algo = self::currentAlgo();
+        $algo = PasswordAlgorithm::strongest();
         return password_hash(
             self::preprocess($password, $algo),
-            $algo,
+            $algo->value,
         );
     }
 
@@ -48,7 +39,7 @@ final class Password
     public static function verify(#[SensitiveParameter] string $password, string $hash): bool
     {
         return password_verify(
-            self::preprocess($password, self::detectAlgorithm($hash)),
+            self::preprocess($password, PasswordAlgorithm::fromHash($hash)),
             $hash,
         );
     }
@@ -63,7 +54,7 @@ final class Password
         // doubling the time of the first verification in a request
         return self::$dummyHash ??= TypeHelper::string(
             Yii::$app->cache->getOrSet(
-                [__METHOD__, self::currentAlgo()],
+                [__METHOD__, PasswordAlgorithm::strongest()->value],
                 static fn (): string => self::hash('dummy-password-for-timing-equalization'),
                 86400 * 30,
             ),
@@ -72,91 +63,20 @@ final class Password
 
     public static function needsRehash(string $hash): bool
     {
-        return password_needs_rehash($hash, self::currentAlgo());
+        return password_needs_rehash($hash, PasswordAlgorithm::strongest()->value);
     }
 
-    private static function preprocess(#[SensitiveParameter] string $password, string $algo): string
+    /**
+     * The password as it is hashed: bcrypt reads only 72 bytes, so its input starts with a digest
+     * of the whole password
+     */
+    private static function preprocess(#[SensitiveParameter] string $password, ?PasswordAlgorithm $algo): string
     {
-        if ($algo !== PASSWORD_BCRYPT) {
+        if ($algo !== PasswordAlgorithm::Bcrypt) {
             return $password;
         }
 
         $hash = rtrim(base64_encode(hash('sha256', $password, true)), '=');
         return substr("{$hash}:{$password}", 0, 72);
-    }
-
-    private static function detectAlgorithm(string $hash): string
-    {
-        foreach (self::algoList() as $algoInfo) {
-            foreach ($algoInfo['prefixes'] as $prefix) {
-                if (str_starts_with($hash, $prefix)) {
-                    return $algoInfo['algo'];
-                }
-            }
-        }
-
-        return PASSWORD_DEFAULT;
-    }
-
-    private static function currentAlgo(): string
-    {
-        // minimumPHP （最小バージョン実行環境）として定義された
-        // バージョンで利用可能な最高のアルゴリズムを選択する
-        // 7.1.x : PASSWORD_BCRYPT
-        // 7.2.x : PASSWORD_ARGON2I
-        // 7.3.x : PASSWORD_ARGON2ID
-        // が選択されるはず
-        $phpVersion = AppParams::minimumPhp();
-        foreach (self::algoList() as $algoInfo) {
-            if (version_compare($phpVersion, $algoInfo['php'], '>=')) {
-                return $algoInfo['algo'];
-            }
-        }
-        return PASSWORD_DEFAULT;
-    }
-
-    /**
-     * @return list<array{php: string, algo: string, prefixes: list<string>}>
-     */
-    private static function algoList(): array
-    {
-        // order: stronger to weaker
-        return array_merge(
-            version_compare(PHP_VERSION, '7.3.0', '>=') && defined('PASSWORD_ARGON2ID')
-                ? [
-                    [
-                        'php' => '7.3.0',
-                        'algo' => PASSWORD_ARGON2ID,
-                        'prefixes' => [
-                            '$argon2id$',
-                        ],
-                    ],
-                ]
-                : [],
-            version_compare(PHP_VERSION, '7.2.0', '>=') && defined('PASSWORD_ARGON2I')
-                ? [
-                    [
-                        'php' => '7.2.0',
-                        'algo' => PASSWORD_ARGON2I,
-                        'prefixes' => [
-                            '$argon2i$',
-                        ],
-                    ],
-                ]
-                : [],
-            [
-                [
-                    'php' => '5.5.0',
-                    'algo' => PASSWORD_BCRYPT,
-                    'prefixes' => [
-                        '$2y$',
-                        '$2x$',
-                        '$2a$',
-                        '$2b$',
-                        '$2$',
-                    ],
-                ],
-            ],
-        );
     }
 }

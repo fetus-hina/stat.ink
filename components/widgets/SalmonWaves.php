@@ -257,9 +257,11 @@ final class SalmonWaves extends Widget
     {
         return Html::tag(
             'td',
-            $this->formatter->format(
-                $this->renderCellValue($rowInfo, $wave, $waveNumber),
-                $rowInfo['format'] ?? 'text',
+            TypeHelper::stringOrEmpty(
+                $this->formatter->format(
+                    $this->renderCellValue($rowInfo, $wave, $waveNumber),
+                    $rowInfo['format'] ?? 'text',
+                ),
             ),
         );
     }
@@ -313,9 +315,11 @@ final class SalmonWaves extends Widget
                     $value = $this->renderCellValue($rowInfo, $wave, $i + 1);
                     $total += TypeHelper::numericOrNull($value) ?? 0;
                 }
-                return $this->formatter->format(
-                    $total,
-                    $rowInfo['format'] ?? 'text',
+                return TypeHelper::stringOrEmpty(
+                    $this->formatter->format(
+                        $total,
+                        $rowInfo['format'] ?? 'text',
+                    ),
                 );
         }
     }
