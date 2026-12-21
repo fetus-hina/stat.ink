@@ -859,16 +859,16 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "3.6.2",
+            "version": "3.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "508025c8526a1b38b6a00e2323e574aeab168e48"
+                "reference": "97cc897a292daba6e5d89d864d9012edb8d2d2f4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/508025c8526a1b38b6a00e2323e574aeab168e48",
-                "reference": "508025c8526a1b38b6a00e2323e574aeab168e48",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/97cc897a292daba6e5d89d864d9012edb8d2d2f4",
+                "reference": "97cc897a292daba6e5d89d864d9012edb8d2d2f4",
                 "shasum": ""
             },
             "require": {
@@ -960,7 +960,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/3.6.2"
+                "source": "https://github.com/guzzle/psr7/tree/3.7.0"
             },
             "funding": [
                 {
@@ -976,8 +976,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:17:36+00:00",
-            "published-time": "2026-12-15T23:18:28+00:00"
+            "time": "2026-12-17T02:59:12+00:00",
+            "published-time": "2026-12-17T02:59:37+00:00"
         },
         {
             "name": "jaybizzle/crawler-detect",
@@ -7792,16 +7792,16 @@
         },
         {
             "name": "phpunit/php-code-coverage",
-            "version": "14.6.3",
+            "version": "14.6.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/php-code-coverage.git",
-                "reference": "f8799c29217d9f8c91fa0948e68dc8ec67b0e0bf"
+                "reference": "76fdb2b43a41ddef1ed7cb99383a987b3088ebe0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/f8799c29217d9f8c91fa0948e68dc8ec67b0e0bf",
-                "reference": "f8799c29217d9f8c91fa0948e68dc8ec67b0e0bf",
+                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/76fdb2b43a41ddef1ed7cb99383a987b3088ebe0",
+                "reference": "76fdb2b43a41ddef1ed7cb99383a987b3088ebe0",
                 "shasum": ""
             },
             "require": {
@@ -7819,7 +7819,7 @@
                 "sebastian/version": "^7.1.0"
             },
             "require-dev": {
-                "phpunit/phpunit": "^13.5.2"
+                "phpunit/phpunit": "^13.5.4"
             },
             "suggest": {
                 "ext-pcov": "PHP extension that provides line coverage",
@@ -7857,7 +7857,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/php-code-coverage/issues",
                 "security": "https://github.com/sebastianbergmann/php-code-coverage/security/policy",
-                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.6.3"
+                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.6.4"
             },
             "funding": [
                 {
@@ -7873,8 +7873,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-16T08:50:00+00:00",
-            "published-time": "2026-12-16T08:50:46+00:00"
+            "time": "2026-12-17T15:01:45+00:00",
+            "published-time": "2026-12-17T15:02:40+00:00"
         },
         {
             "name": "phpunit/php-file-iterator",

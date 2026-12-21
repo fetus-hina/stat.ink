@@ -58,7 +58,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.7.1",
-    "caniuse-lite": "^1.0.30001834",
+    "caniuse-lite": "^1.0.30001835",
     "css-loader": "^7.1.5",
     "cssnano": "^9.9.0",
     "eslint": "^10.17.0",
@@ -85,7 +85,7 @@
   "overrides": {
     "license-checker-rseidelsohn": {
       "glob": "^14.0.9",
-      "minimatch": "^11.0.13",
+      "minimatch": "^11.0.16",
       "tar": "^8.1.9"
     },
     "svgo": {
