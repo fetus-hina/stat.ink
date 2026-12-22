@@ -48,7 +48,7 @@
     "punycode": "^2.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-redux": "^9.3.1",
+    "react-redux": "^9.3.2",
     "stupid-table-plugin": "^1.1.3",
     "yii2-pjax": "git+https://github.com/yiisoft/jquery-pjax.git#semver:^2.0.9"
   },
@@ -85,7 +85,7 @@
   "overrides": {
     "license-checker-rseidelsohn": {
       "glob": "^14.0.9",
-      "minimatch": "^11.0.18",
+      "minimatch": "^11.0.19",
       "tar": "^8.1.10"
     },
     "svgo": {
