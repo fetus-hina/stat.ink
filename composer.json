@@ -157,6 +157,10 @@
             "constraint": "8.8.1",
             "reason": "Security fix for GHSA-jxpx-53gf-mvvw (HTTP_PROXY read from the Proxy request header on CLI servers); remove this entry after the cooldown ends at 2026-12-20T00:48:01Z"
           },
+          "spomky-labs/pki-framework": {
+            "constraint": "1.6.5",
+            "reason": "Security fix for GHSA-p4fv-3wh4-fgcj (DoS by the name constraints of a crafted certificate chain), and the locked version is affected; remove this entry after the cooldown ends at 2026-12-26T19:57:17Z"
+          },
           "yiisoft/yii2": {
             "constraint": "2.0.56",
             "reason": "Security fixes for GHSA-gcmh-9pjj-7fp4, GHSA-wwp6-3v9j-rvhm, GHSA-g7vq-gg3g-5pf9, GHSA-7h2p-8q5p-h4h8, GHSA-hf8j-cjrj-739c, GHSA-977r-mvwm-vgmc, GHSA-3g8x-5x32-5jjj, GHSA-v86j-g45c-7g78, GHSA-m6cp-c4q2-54px, GHSA-2q3v-f6g8-4cmp and GHSA-rmxv-69x5-63hp (RCE via crafted behaviors, unsafe unserialization, AccessControl bypass by route aliases, XSS, CSRF bypass, session fixation among others), and every locked version is affected; remove this entry after the cooldown ends at 2026-12-21T20:31:39Z"
