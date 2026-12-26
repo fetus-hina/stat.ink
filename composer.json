@@ -72,7 +72,7 @@
     "nikic/php-parser": "^4.19.5 || ^5.10.0",
     "phpstan/phpstan-deprecation-rules": "^2.0.7",
     "phpstan/phpstan-strict-rules": "^2.1.3",
-    "sebastian/diff": "^9.0.1",
+    "sebastian/diff": "^9.0.2",
     "squizlabs/php_codesniffer": "^4.0.4",
     "yiisoft/yii2-debug": "^2.1.29",
     "yiisoft/yii2-gii": "^2.3.0"
