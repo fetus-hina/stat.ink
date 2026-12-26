@@ -15,7 +15,6 @@ use app\models\User;
 use yii\db\Connection;
 use yii\db\Expression;
 use yii\db\Query;
-use yii\db\Transaction;
 
 use function implode;
 use function vsprintf;
@@ -24,23 +23,21 @@ use const SORT_ASC;
 
 trait OverfishingTrait
 {
+    /**
+     * Call this in a transaction: the temporary table lives until the transaction ends
+     */
     private function getOverfishingStats(
         Connection $db,
         User $user,
         SalmonSchedule3 $schedule,
     ): ?OverfishingStats {
-        return $db->transaction(
-            function (Connection $db) use ($user, $schedule): ?OverfishingStats {
-                if ($this->createOverfishingEventWaveCountTmpTable($db, $user, $schedule) < 1) {
-                    return null;
-                }
+        if ($this->createOverfishingEventWaveCountTmpTable($db, $user, $schedule) < 1) {
+            return null;
+        }
 
-                return new OverfishingStats(
-                    total: $this->getOverfishingTotalStats($db, $user, $schedule),
-                    waves: $this->getOverfishingWavesStats($db, $user, $schedule),
-                );
-            },
-            Transaction::REPEATABLE_READ,
+        return new OverfishingStats(
+            total: $this->getOverfishingTotalStats($db, $user, $schedule),
+            waves: $this->getOverfishingWavesStats($db, $user, $schedule),
         );
     }
 
