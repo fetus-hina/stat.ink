@@ -148,7 +148,7 @@ echo GridView::widget([
             'data' => [
               'id' => $model->id,
             ],
-            'disabled ' => true,
+            'disabled' => true,
           ],
         ),
       ]),
