@@ -32,7 +32,7 @@
     "league/oauth1-client": "^1.12",
     "league/oauth2-client": "^2.10.0",
     "league/oauth2-google": "^5.0",
-    "lipis/flag-icons": "^7.7.0",
+    "lipis/flag-icons": "^7.9.0",
     "markrogoyski/math-php": "^2.13.0",
     "paragonie/constant_time_encoding": "^3.1.5",
     "spomky-labs/cbor-php": "^3.5.0",
