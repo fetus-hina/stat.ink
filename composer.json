@@ -151,13 +151,7 @@
     },
     "policy": {
       "cooldown": {
-        "period": "3 days",
-        "ignore": {
-          "spomky-labs/pki-framework": {
-            "constraint": "1.6.5",
-            "reason": "Security fix for GHSA-p4fv-3wh4-fgcj (DoS by the name constraints of a crafted certificate chain), and the locked version is affected; remove this entry after the cooldown ends at 2026-12-26T19:57:17Z"
-          }
-        }
+        "period": "3 days"
       }
     },
     "process-timeout": 1800
