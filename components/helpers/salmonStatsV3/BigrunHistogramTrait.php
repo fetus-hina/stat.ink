@@ -11,9 +11,8 @@ namespace app\components\helpers\salmonStatsV3;
 
 use LogicException;
 use Throwable;
-use Yii;
-use app\components\helpers\CriticalSection;
 use app\components\helpers\db\TransactionFailure;
+use app\components\helpers\db\TransactionLock;
 use app\models\StatBigrunDistribJobAbstract3;
 use app\models\StatBigrunDistribJobHistogram3;
 use app\models\StatBigrunDistribUserAbstract3;
@@ -33,11 +32,10 @@ trait BigrunHistogramTrait
         Connection $db,
         bool $updateJobStats = false,
     ): bool {
-        $lock = null;
         try {
-            try {
-                $lock = CriticalSection::lock(__METHOD__, 60, Yii::$app->pgMutex);
-            } catch (Throwable $e) {
+            // The tables are shared by all users. The lock must be held until the commit: the next process could not
+            // delete the rows that are not committed yet, and would insert duplicate keys
+            if (!TransactionLock::acquire($db, __METHOD__, 60)) {
                 return true;
             }
 
@@ -51,10 +49,6 @@ trait BigrunHistogramTrait
             return true;
         } catch (Throwable $e) {
             return TransactionFailure::rollBack($db, $e, __METHOD__);
-        } finally {
-            if ($lock !== null) {
-                unset($lock);
-            }
         }
     }
 

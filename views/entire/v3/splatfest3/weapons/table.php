@@ -60,6 +60,10 @@ $maxWinRate = min(
   ),
 );
 
+// Required here, not in the closure below: an arrow function does not capture the variables that only the required
+// files use
+$columns = require __DIR__ . '/table/columns-weapon.php';
+
 $cacheId = [__FILE__, $splatfest->id, $samples, Yii::$app->language];
 
 BattleSummaryDialogAsset::register($this);
@@ -85,7 +89,7 @@ TableResponsiveForceAsset::register($this);
         'pagination' => false,
         'sort' => false,
       ]),
-      'columns' => require __DIR__ . '/table/columns-weapon.php',
+      'columns' => $columns,
       'emptyCell' => '',
       'emptyText' => '',
       'layout' => '{items}',

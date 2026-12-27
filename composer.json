@@ -32,7 +32,7 @@
     "league/oauth1-client": "^1.12",
     "league/oauth2-client": "^2.10.0",
     "league/oauth2-google": "^5.0",
-    "lipis/flag-icons": "^7.7.0",
+    "lipis/flag-icons": "^7.9.0",
     "markrogoyski/math-php": "^2.13.0",
     "paragonie/constant_time_encoding": "^3.1.5",
     "spomky-labs/cbor-php": "^3.5.0",
@@ -151,13 +151,7 @@
     },
     "policy": {
       "cooldown": {
-        "period": "3 days",
-        "ignore": {
-          "spomky-labs/pki-framework": {
-            "constraint": "1.6.5",
-            "reason": "Security fix for GHSA-p4fv-3wh4-fgcj (DoS by the name constraints of a crafted certificate chain), and the locked version is affected; remove this entry after the cooldown ends at 2026-12-26T19:57:17Z"
-          }
-        }
+        "period": "3 days"
       }
     },
     "process-timeout": 1800
