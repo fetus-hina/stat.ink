@@ -79,14 +79,14 @@
     "ts-loader": "^9.6.2",
     "typescript": "^6.0.3",
     "updates": "^20.1.0",
-    "webpack": "^5.114.3",
+    "webpack": "^5.114.4",
     "webpack-cli": "^7.3.4"
   },
   "overrides": {
     "license-checker-rseidelsohn": {
       "glob": "^14.0.9",
-      "minimatch": "^11.0.22",
-      "tar": "^8.2.0"
+      "minimatch": "^11.0.26",
+      "tar": "^8.2.1"
     },
     "svgo": {
       "css-what": "^8.1.0"
