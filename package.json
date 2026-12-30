@@ -85,7 +85,7 @@
   "overrides": {
     "license-checker-rseidelsohn": {
       "glob": "^14.0.9",
-      "minimatch": "^11.0.26",
+      "minimatch": "^11.0.27",
       "tar": "^8.2.1"
     },
     "svgo": {
