@@ -193,6 +193,7 @@ final class UserController extends Controller
                     'edit-screen-name' => [ 'get', 'post' ],
                     'language' => [ 'post' ],
                     'login' => [ 'get', 'post' ],
+                    'logout' => [ 'post' ],
                     'passkey-delete' => [ 'post' ],
                     'passkey-login-finish' => [ 'post' ],
                     'passkey-login-start' => [ 'post' ],
