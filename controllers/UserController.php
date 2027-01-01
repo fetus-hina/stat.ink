@@ -181,6 +181,9 @@ final class UserController extends Controller
                 'class' => VerbFilter::class,
                 'actions' => [
                     '*' => [ 'get' ],
+                    'clear-login-with-discord' => [ 'post' ],
+                    'clear-login-with-google' => [ 'post' ],
+                    'clear-login-with-twitter' => [ 'post' ],
                     'disable-password' => [ 'get', 'post' ],
                     'edit-email' => [ 'get', 'post' ],
                     'edit-email-verify' => [ 'post' ],
