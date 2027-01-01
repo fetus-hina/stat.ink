@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\feed;
 
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use yii\base\Action;
 use yii\web\Controller;
 use yii\web\Response;
@@ -28,7 +29,7 @@ final class CompatUserAction extends Action
                 'lang' => $lang,
                 'type' => $type,
             ],
-            308,
+            HttpStatus::PermanentRedirect->value,
         );
     }
 }

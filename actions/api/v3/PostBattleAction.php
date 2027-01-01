@@ -18,6 +18,7 @@ use app\components\helpers\TypeHelper;
 use app\components\jobs\BattlePlayedWith3Job;
 use app\components\jobs\S3ImgGenPrefetchJob;
 use app\components\jobs\SlackJob;
+use app\enums\HttpStatus;
 use app\enums\S3ImgGenPrefetchType;
 use app\models\Battle3;
 use app\models\api\v3\PostBattleForm;
@@ -84,9 +85,9 @@ final class PostBattleAction extends Action
                 }
             }
 
-            return $this->formatError($form->getFirstErrors(), 400);
+            return $this->formatError($form->getFirstErrors(), HttpStatus::BadRequest);
         } elseif ($battle === true) {
-            return $this->formatError(null, 200); // validation OK
+            return $this->formatError(null, HttpStatus::Ok); // validation OK
         }
 
         // 保存時間の読み込みのために再読込する
@@ -137,7 +138,7 @@ final class PostBattleAction extends Action
     private function created(Battle3 $battle, bool $isCreated): Response
     {
         $resp = Yii::$app->response;
-        $resp->statusCode = 201;
+        $resp->statusCode = HttpStatus::Created->value;
         $resp->headers->fromArray([
             'Location' => Url::to(
                 ['/show-v3/battle',
@@ -161,10 +162,10 @@ final class PostBattleAction extends Action
     /**
      * @param array<string, string>|null $errors
      */
-    private function formatError(?array $errors, int $code): Response
+    private function formatError(?array $errors, HttpStatus $status): Response
     {
         $resp = Yii::$app->response;
-        $resp->statusCode = $code;
+        $resp->statusCode = $status->value;
         $resp->data = ['error' => $errors];
         return $resp;
     }

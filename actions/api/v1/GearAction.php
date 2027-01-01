@@ -11,6 +11,7 @@ namespace app\actions\api\v1;
 
 use Override;
 use Yii;
+use app\enums\HttpStatus;
 use app\models\Gear;
 use app\models\api\v1\GearGetForm;
 use yii\web\ViewAction as BaseAction;
@@ -31,7 +32,7 @@ final class GearAction extends BaseAction
         $form = new GearGetForm();
         $form->load(Yii::$app->getRequest()->get(), '');
         if (!$form->validate()) {
-            $response->statusCode = 400;
+            $response->statusCode = HttpStatus::BadRequest->value;
             return [
                 'error' => $form->getErrors(),
             ];

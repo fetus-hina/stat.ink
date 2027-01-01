@@ -12,6 +12,7 @@ namespace app\actions\user;
 use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use app\models\UserLanguageForm;
 use yii\web\Cookie;
 use yii\web\ViewAction as BaseAction;
@@ -42,7 +43,7 @@ final class LanguageAction extends BaseAction
         $form = $this->makeValidationModel();
         $form->language = TypeHelper::stringOrNull(Yii::$app->getRequest()->post('language'));
         if (!$form->validate()) {
-            $response->statusCode = 400;
+            $response->statusCode = HttpStatus::BadRequest->value;
             return ['errors' => $form->getErrors()];
         }
 

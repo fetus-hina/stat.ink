@@ -11,6 +11,7 @@ namespace app\actions\api\internal;
 
 use Override;
 use Yii;
+use app\enums\HttpStatus;
 use app\models\Battle;
 use app\models\api\internal\PatchBattleForm as Form;
 use yii\web\BadRequestHttpException;
@@ -90,11 +91,11 @@ final class PatchBattleAction extends ViewAction
      * @param array<string, string[]> $errors
      * @return array{error: array<string, string[]>}
      */
-    public function formatError(array $errors, int $code = 400): array
+    public function formatError(array $errors, HttpStatus $status = HttpStatus::BadRequest): array
     {
         $resp = Yii::$app->getResponse();
         $resp->format = 'json';
-        $resp->statusCode = $code;
+        $resp->statusCode = $status->value;
         return [
             'error' => $errors,
         ];

@@ -10,12 +10,13 @@ declare(strict_types=1);
 namespace app\components\web;
 
 use Throwable;
+use app\enums\HttpStatus;
 use yii\web\HttpException;
 
 final class ServiceUnavailableHttpException extends HttpException
 {
     public function __construct(?string $message = null, int $code = 0, ?Throwable $previous = null)
     {
-        parent::__construct(503, $message, $code, $previous);
+        parent::__construct(HttpStatus::ServiceUnavailable->value, $message, $code, $previous);
     }
 }

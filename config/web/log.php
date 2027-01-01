@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\enums\HttpStatus;
 use yii\log\FileTarget;
 use yii\web\HttpException;
 
@@ -27,8 +28,16 @@ return [
             ],
             'except' => array_merge(
                 array_map(
-                    static fn (int $httpStatus): string => sprintf('%s:%03d', HttpException::class, $httpStatus),
-                    [400, 401, 403, 404, 405, 410, 414],
+                    static fn (HttpStatus $status): string => sprintf('%s:%03d', HttpException::class, $status->value),
+                    [
+                        HttpStatus::BadRequest,
+                        HttpStatus::Unauthorized,
+                        HttpStatus::Forbidden,
+                        HttpStatus::NotFound,
+                        HttpStatus::MethodNotAllowed,
+                        HttpStatus::Gone,
+                        HttpStatus::UriTooLong,
+                    ],
                 ),
                 [
                 ],

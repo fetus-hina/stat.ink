@@ -11,6 +11,7 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\enums\HttpStatus;
 use app\models\User;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
@@ -29,7 +30,7 @@ final class UserStatWeaponAction extends BaseAction
 
         return $this->controller->redirect(
             ['show/user-stat-by-weapon', 'screen_name' => $user->screen_name],
-            301,
+            HttpStatus::MovedPermanently->value,
         );
     }
 }

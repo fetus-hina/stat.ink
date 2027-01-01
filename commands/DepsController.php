@@ -15,6 +15,7 @@ use app\components\helpers\DependencyChange;
 use app\components\helpers\DepsAuditReport;
 use app\components\helpers\DepsLockfileDiff;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use yii\console\Controller;
 use yii\console\ExitCode;
 use yii\helpers\FileHelper;
@@ -575,7 +576,7 @@ final class DepsController extends Controller
                 ))
                 ->setHeaders($headers)
                 ->send();
-            if (TypeHelper::int($response->statusCode) === 404) {
+            if (TypeHelper::int($response->statusCode) === HttpStatus::NotFound->value) {
                 return null;
             }
             if (!$response->isOk) {

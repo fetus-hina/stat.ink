@@ -11,6 +11,7 @@ namespace app\actions\salmon;
 
 use app\components\helpers\TypeHelper;
 use app\components\web\HttpErrorTrait;
+use app\enums\HttpStatus;
 use app\models\Salmon2;
 use yii\base\Action;
 use yii\web\Controller;
@@ -31,7 +32,7 @@ final class ViewAction extends Action
         if ($model->user->screen_name !== $screen_name) {
             return $controller->redirect(
                 ['salmon/view', 'id' => $model->id, 'screen_name' => $model->user->screen_name],
-                301,
+                HttpStatus::MovedPermanently->value,
             );
         }
 

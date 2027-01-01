@@ -15,6 +15,7 @@ use Override;
 use Yii;
 use app\components\helpers\BattleHelper;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use app\models\InternalActivityForm;
 use app\models\User;
 use yii\base\Action;
@@ -51,7 +52,7 @@ final class ActivityAction extends Action
     {
         $form = $this->getInputPseudoForm();
         if ($form->hasErrors()) {
-            $this->resp->statusCode = 400;
+            $this->resp->statusCode = HttpStatus::BadRequest->value;
             $this->resp->data = $form->getErrors();
             return;
         }

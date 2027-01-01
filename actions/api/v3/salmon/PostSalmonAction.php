@@ -16,6 +16,7 @@ use app\components\formatters\api\v3\SalmonApiFormatter;
 use app\components\helpers\AppParams;
 use app\components\jobs\S3ImgGenPrefetchJob;
 use app\components\jobs\SalmonPlayedWith3Job;
+use app\enums\HttpStatus;
 use app\enums\S3ImgGenPrefetchType;
 use app\models\Salmon3;
 use app\models\api\v3\PostSalmonForm;
@@ -45,9 +46,9 @@ final class PostSalmonAction extends Action
 
         $battle = $form->save();
         if ($battle === null) {
-            return $this->formatError($form->getFirstErrors(), 400);
+            return $this->formatError($form->getFirstErrors(), HttpStatus::BadRequest);
         } elseif ($battle === true) {
-            return $this->formatError(null, 200); // validation OK
+            return $this->formatError(null, HttpStatus::Ok); // validation OK
         }
 
         // 保存時間の読み込みのために再読込する
@@ -84,7 +85,7 @@ final class PostSalmonAction extends Action
     private function created(Salmon3 $battle): Response
     {
         $resp = Yii::$app->response;
-        $resp->statusCode = 201;
+        $resp->statusCode = HttpStatus::Created->value;
         $resp->headers->fromArray([
             'Location' => Url::to(
                 ['/salmon-v3/view',
@@ -109,10 +110,10 @@ final class PostSalmonAction extends Action
     /**
      * @param array<string, string>|null $errors
      */
-    private function formatError(?array $errors, int $code): Response
+    private function formatError(?array $errors, HttpStatus $status): Response
     {
         $resp = Yii::$app->response;
-        $resp->statusCode = $code;
+        $resp->statusCode = $status->value;
         $resp->data = ['error' => $errors];
         return $resp;
     }

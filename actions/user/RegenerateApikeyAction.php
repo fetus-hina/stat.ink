@@ -11,6 +11,7 @@ namespace app\actions\user;
 
 use Override;
 use Yii;
+use app\enums\HttpStatus;
 use app\models\User;
 use yii\helpers\Url;
 use yii\web\Response;
@@ -28,6 +29,6 @@ final class RegenerateApikeyAction extends BaseAction
         }
         $user->api_key = User::generateNewApiKey();
         $user->save();
-        return $response->redirect(Url::to(['user/profile'], true), 303);
+        return $response->redirect(Url::to(['user/profile'], true), HttpStatus::SeeOther->value);
     }
 }

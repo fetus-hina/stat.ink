@@ -15,6 +15,7 @@ use Yii;
 use app\actions\api\v3\traits\ApiInitializerTrait;
 use app\components\helpers\UuidRegexp;
 use app\components\jobs\SalmonStatsJob;
+use app\enums\HttpStatus;
 use app\models\Salmon3;
 use app\models\User;
 use yii\base\Action;
@@ -71,7 +72,7 @@ final class DeleteSalmonAction extends Action
                     usleep(250000);
                     $model->refresh();
                     if ($model->is_deleted) {
-                        $resp->statusCode = 409;
+                        $resp->statusCode = HttpStatus::Conflict->value;
                         $resp->data = ['error' => 'conflict'];
                         return $resp;
                     }
@@ -80,13 +81,13 @@ final class DeleteSalmonAction extends Action
                 $model->is_deleted = true;
                 if ($model->save(false)) {
                     SalmonStatsJob::pushQueue3($user);
-                    $resp->statusCode = 204;
+                    $resp->statusCode = HttpStatus::NoContent->value;
                     return $resp;
                 }
             } catch (Throwable $e) {
             }
         }
-        $resp->statusCode = 503;
+        $resp->statusCode = HttpStatus::ServiceUnavailable->value;
         $resp->data = ['error' => 'failed to delete the job'];
         return $resp;
     }

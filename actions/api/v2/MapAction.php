@@ -11,6 +11,7 @@ namespace app\actions\api\v2;
 
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use yii\base\Action;
 use yii\web\Controller;
 use yii\web\Response;
@@ -26,7 +27,7 @@ final class MapAction extends Action
     {
         return TypeHelper::instanceOf($this->controller, Controller::class)->redirect(
             array_merge(Yii::$app->request->get(), ['/api-v2/stage']),
-            301,
+            HttpStatus::MovedPermanently->value,
         );
     }
 }

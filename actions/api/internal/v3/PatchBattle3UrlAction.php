@@ -13,6 +13,7 @@ use Override;
 use Throwable;
 use Yii;
 use app\components\formatters\api\v3\BattleApiFormatter;
+use app\enums\HttpStatus;
 use app\models\Battle3;
 use app\models\api\internal\PatchBattle3UrlForm;
 use jp3cki\uuid\Uuid;
@@ -131,11 +132,11 @@ final class PatchBattle3UrlAction extends Action
      * @param array<string, string[]> $errors
      * @return array{error: array<string, string[]>}
      */
-    public function formatError(array $errors, int $code = 400): array
+    public function formatError(array $errors, HttpStatus $status = HttpStatus::BadRequest): array
     {
         $resp = Yii::$app->getResponse();
         $resp->format = Response::FORMAT_JSON;
-        $resp->statusCode = $code;
+        $resp->statusCode = $status->value;
         return [
             'error' => $errors,
         ];

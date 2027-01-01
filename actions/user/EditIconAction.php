@@ -14,6 +14,7 @@ use Throwable;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
+use app\enums\HttpStatus;
 use app\models\EditIconForm;
 use app\models\User;
 use app\models\UserIcon;
@@ -65,7 +66,7 @@ final class EditIconAction extends BaseAction
                     'success',
                     Yii::t('app-user', 'Your profile icon has been updated.'),
                 );
-                return $this->controller->redirect(['user/profile'], 303);
+                return $this->controller->redirect(['user/profile'], HttpStatus::SeeOther->value);
             }
 
             Yii::$app->session->addFlash(
