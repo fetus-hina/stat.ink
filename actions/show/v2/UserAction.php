@@ -31,7 +31,6 @@ use function explode;
 use function implode;
 use function in_array;
 use function sprintf;
-use function str_contains;
 use function str_starts_with;
 use function time;
 
@@ -161,23 +160,9 @@ final class UserAction extends BaseAction
     public function getViewMode(): string
     {
         $request = Yii::$app->request;
-        $mode = null;
-        if (($cookie = $request->cookies->get('battle-list')) !== null) {
-            $mode = $cookie->value;
-        }
-        if ($mode === 'simple' || $mode === 'standard') {
-            return $mode;
-        }
-        $ua = (string)$request->userAgent;
-        if (str_contains($ua, 'iPod') || str_contains($ua, 'iPhone')) {
-            return 'simple';
-        }
-        if (str_contains($ua, 'Android')) {
-            return 'simple';
-        }
-        if (str_contains($ua, 'Windows Phone')) {
-            return 'simple';
-        }
-        return 'standard';
+        return ListViewHelper::detect(
+            $request->cookies->getValue('battle-list'),
+            $request->userAgent,
+        )->value;
     }
 }
