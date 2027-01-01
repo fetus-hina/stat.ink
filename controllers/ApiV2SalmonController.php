@@ -12,6 +12,7 @@ namespace app\controllers;
 use Override;
 use Yii;
 use app\actions\api\v2\salmon\IndexAction;
+use app\actions\api\v2\salmon\OptionsAction;
 use app\actions\api\v2\salmon\PostAction;
 use app\actions\api\v2\salmon\PostStatsAction;
 use app\actions\api\v2\salmon\ViewAction;
@@ -22,7 +23,6 @@ use yii\rest\Controller;
 use yii\web\Response;
 
 use function array_merge;
-use function implode;
 
 final class ApiV2SalmonController extends Controller
 {
@@ -90,38 +90,9 @@ final class ApiV2SalmonController extends Controller
                 'class' => IndexAction::class,
                 'isAuthMode' => true,
             ],
+            'options' => OptionsAction::class,
             'view' => ViewAction::class,
             'view-stats' => ViewStatsAction::class,
         ];
-    }
-
-    public function actionOptions(?string $id = null): Response
-    {
-        $res = Yii::$app->response;
-        if (Yii::$app->request->method !== 'OPTIONS') {
-            $res->statusCode = 405;
-            return $res;
-        }
-
-        $allowedMethods = $id === null
-            ? ['GET', 'HEAD', 'POST', 'OPTIONS']
-            : ['GET', 'HEAD', 'OPTIONS'];
-
-        $allowedHeaders = [
-            'Accept',
-            'Authorization',
-            'Content-Type',
-            'Origin',
-            'X-Requested-With',
-        ];
-
-        $res->statusCode = 204;
-        $header = $res->getHeaders();
-        $header->set('Access-Control-Allow-Headers', implode(', ', $allowedHeaders));
-        $header->set('Access-Control-Allow-Methods', implode(', ', $allowedMethods));
-        $header->set('Access-Control-Allow-Origin', '*');
-        $header->set('Access-Control-Max-Age', '86400');
-        $header->set('Allow', implode(', ', $allowedMethods));
-        return $res;
     }
 }

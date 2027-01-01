@@ -25,7 +25,6 @@ use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
 use function array_merge;
-use function str_contains;
 use function time;
 
 use const SORT_DESC;
@@ -109,25 +108,9 @@ final class UserAction extends BaseAction
     public function getViewMode(): string
     {
         $request = Yii::$app->request;
-        $mode = null;
-        if (($cookie = $request->cookies->get('battle-list')) !== null) {
-            $mode = $cookie->value;
-        }
-
-        if ($mode === 'simple' || $mode === 'standard') {
-            return $mode;
-        }
-
-        $ua = $request->userAgent ?? '';
-        if (
-            str_contains($ua, 'iPhone') ||
-            str_contains($ua, 'Android') ||
-            str_contains($ua, 'Windows Phone') ||
-            str_contains($ua, 'iPod')
-        ) {
-            return 'simple';
-        }
-
-        return 'standard';
+        return ListViewHelper::detect(
+            $request->cookies->getValue('battle-list'),
+            $request->userAgent,
+        )->value;
     }
 }

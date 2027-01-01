@@ -32,7 +32,6 @@ use function array_map;
 use function array_merge;
 use function hash_hmac;
 use function http_build_query;
-use function str_contains;
 use function time;
 
 use const SORT_DESC;
@@ -222,23 +221,9 @@ final class UserAction extends Action
     public function getViewMode(): string
     {
         $request = Yii::$app->request;
-        $mode = null;
-        if (($cookie = $request->cookies->get('battle-list')) !== null) {
-            $mode = $cookie->value;
-        }
-        if ($mode === 'simple' || $mode === 'standard') {
-            return $mode;
-        }
-        $ua = (string)$request->userAgent;
-        if (str_contains($ua, 'iPod') || str_contains($ua, 'iPhone')) {
-            return 'simple';
-        }
-        if (str_contains($ua, 'Android')) {
-            return 'simple';
-        }
-        if (str_contains($ua, 'Windows Phone')) {
-            return 'simple';
-        }
-        return 'standard';
+        return ListViewHelper::detect(
+            $request->cookies->getValue('battle-list'),
+            $request->userAgent,
+        )->value;
     }
 }
