@@ -11,6 +11,7 @@ namespace app\actions\api\v2\salmon;
 
 use Override;
 use Yii;
+use app\enums\HttpStatus;
 use app\models\api\v2\PostSalmonStatsForm;
 use yii\helpers\Json;
 use yii\helpers\Url;
@@ -46,22 +47,20 @@ final class PostStatsAction extends ViewAction
         $form = Yii::createObject(PostSalmonStatsForm::class);
         $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
         if (!$form->validate()) {
-            return $this->error($form->getErrors(), 400);
+            return $this->error($form->getErrors(), HttpStatus::BadRequest);
         }
 
         if (($prev = $form->findPreviousStats()) !== null) {
             $resp = Yii::$app->response;
-            $resp->statusCode = 302;
-            $resp->statusText = 'Found';
+            $resp->statusCode = HttpStatus::Found->value;
             $newId = $prev->id;
         } else {
             if (!$form->save()) {
-                return $this->error($form->getErrors(), 500);
+                return $this->error($form->getErrors(), HttpStatus::InternalServerError);
             }
 
             $resp = Yii::$app->response;
-            $resp->statusCode = 201;
-            $resp->statusText = 'Created';
+            $resp->statusCode = HttpStatus::Created->value;
             $newId = $form->created_id;
         }
 
@@ -76,21 +75,21 @@ final class PostStatsAction extends ViewAction
      * @param array<string, string[]> $errors
      * @return array{error: array<string, string[]>}
      */
-    private function error(array $errors, int $code): array
+    private function error(array $errors, HttpStatus $status): array
     {
         $this->logError($errors);
-        return $this->formatError($errors, $code);
+        return $this->formatError($errors, $status);
     }
 
     /**
      * @param array<string, string[]> $errors
      * @return array{error: array<string, string[]>}
      */
-    private function formatError(array $errors, int $code): array
+    private function formatError(array $errors, HttpStatus $status): array
     {
         $resp = Yii::$app->getResponse();
         $resp->format = 'json';
-        $resp->statusCode = $code;
+        $resp->statusCode = $status->value;
         return [
             'error' => $errors,
         ];

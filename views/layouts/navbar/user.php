@@ -15,6 +15,7 @@ use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\View;
+use yii\web\YiiAsset;
 
 /**
  * @var View $this
@@ -43,6 +44,9 @@ if ($user === null) {
         ),
         View::POS_HEAD,
     );
+} else {
+    // Sends the logout link by POST
+    YiiAsset::register($this);
 }
 
 ?>
@@ -143,6 +147,7 @@ if ($user === null) {
           Html::encode(Yii::t('app-layouts', 'Logout')),
         ]),
         ['/user/logout'],
+        ['data' => ['method' => 'post']],
       )),
     ]
     : [

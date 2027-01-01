@@ -11,18 +11,8 @@ namespace app\controllers;
 
 use Override;
 use Yii;
-use app\components\helpers\TypeHelper;
+use app\actions\api\v3\PreflightAction;
 use yii\rest\Controller;
-use yii\web\HeaderCollection;
-use yii\web\MethodNotAllowedHttpException;
-use yii\web\Request;
-use yii\web\Response;
-
-use function implode;
-use function sort;
-
-use const SORT_FLAG_CASE;
-use const SORT_NATURAL;
 
 final class ApiV3PreflightController extends Controller
 {
@@ -51,64 +41,18 @@ final class ApiV3PreflightController extends Controller
         ];
     }
 
-    public function actionPostOptions(): Response
+    #[Override]
+    public function actions(): array
     {
-        return $this->doOptions(post: true);
-    }
-
-    public function actionDeleteOptions(): Response
-    {
-        return $this->doOptions(post: true, delete: true);
-    }
-
-    private function doOptions(bool $post = false, bool $delete = false): Response
-    {
-        $req = TypeHelper::instanceOf(Yii::$app->request, Request::class);
-        $res = TypeHelper::instanceOf(Yii::$app->response, Response::class);
-
-        if ($req->method !== 'OPTIONS') {
-            throw new MethodNotAllowedHttpException();
-        }
-
-        $allowedMethods = [
-            'GET',
-            'HEAD',
-            'OPTIONS',
+        return [
+            'delete-options' => [
+                'class' => PreflightAction::class,
+                'isDeletable' => true,
+            ],
+            'post-options' => [
+                'class' => PreflightAction::class,
+                'isDeletable' => false,
+            ],
         ];
-
-        if ($post) {
-            $allowedMethods[] = 'POST';
-            $allowedMethods[] = 'PUT';
-        }
-
-        if ($delete) {
-            $allowedMethods[] = 'DELETE';
-        }
-
-        sort($allowedMethods, SORT_NATURAL | SORT_FLAG_CASE);
-
-        $allowedHeaders = [
-            'Accept',
-            'Authorization',
-            'Content-Type',
-            'Origin',
-            'X-Requested-With',
-        ];
-
-        $headers = [
-            'Access-Control-Allow-Headers' => implode(', ', $allowedHeaders),
-            'Access-Control-Allow-Methods' => implode(', ', $allowedMethods),
-            'Access-Control-Allow-Origin' => '*',
-            'Access-Control-Max-Age' => '86400',
-            'Allow' => implode(', ', $allowedMethods),
-        ];
-
-        $headerCollection = TypeHelper::instanceOf($res->headers, HeaderCollection::class);
-        foreach ($headers as $key => $value) {
-            $headerCollection->set($key, $value);
-        }
-
-        $res->statusCode = 204;
-        return $res;
     }
 }

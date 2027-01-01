@@ -10,9 +10,10 @@ declare(strict_types=1);
 namespace app\controllers;
 
 use Override;
-use Yii;
+use app\actions\site\ApiAction;
 use app\actions\site\IndexAction;
 use app\actions\site\LicenseAction;
+use app\actions\site\RobotsAction;
 use app\actions\site\SimpleAction;
 use app\actions\site\StartAction;
 use app\components\web\AssetPublishAction;
@@ -32,9 +33,6 @@ use yii\filters\AccessControl;
 use yii\web\ErrorAction;
 use yii\web\JqueryAsset;
 use yii\web\YiiAsset;
-
-use function defined;
-use function implode;
 
 final class SiteController extends Controller
 {
@@ -63,6 +61,7 @@ final class SiteController extends Controller
                 'class' => ErrorAction::class,
                 'view' => 'error',
             ],
+            'api' => ApiAction::class,
             'asset-publish' => [
                 'class' => AssetPublishAction::class,
                 'classes' => [
@@ -87,6 +86,7 @@ final class SiteController extends Controller
                 'class' => SimpleAction::class,
                 'view' => 'privacy',
             ],
+            'robots' => RobotsAction::class,
             'start' => StartAction::class,
             'kamiup' => [
                 'class' => SimpleAction::class,
@@ -105,78 +105,5 @@ final class SiteController extends Controller
                 'view' => 'translate',
             ],
         ];
-    }
-
-    public function actionApi(): void
-    {
-        $this->redirect('https://github.com/fetus-hina/stat.ink/blob/master/API.md');
-    }
-
-    public function actionRobots(): void
-    {
-        $resp = Yii::$app->response;
-        $resp->format = 'raw';
-        $resp->headers->set('Content-Type', 'text/plain; charset=UTF-8');
-        if ((defined('YII_ENV') ? YII_ENV : '') !== 'prod') {
-            $resp->content = implode("\n", [
-                'User-agent: *',
-                'Disallow: /',
-            ]);
-            return;
-        }
-
-        $disallow = [
-            'Disallow: /api/internal/',
-            'Disallow: /login',
-            'Disallow: /logout',
-            'Disallow: /register',
-            'Disallow: /user/',
-            'Disallow: /*?filter',
-            'Disallow: /*?f%5B',
-        ];
-        $resp->content = implode("\n", [
-            'User-agent: *',
-            ...$disallow,
-            '',
-            'User-agent: Googlebot',
-            'User-agent: Bingbot',
-            'User-agent: DuckDuckBot',
-            'User-agent: YandexBot',
-            'User-agent: Slurp',
-            'User-agent: Applebot',
-            ...$disallow,
-            'Crawl-delay: 20',
-            '',
-            'User-agent: GPTBot',
-            'User-agent: ChatGPT-User',
-            'User-agent: OAI-SearchBot',
-            'User-agent: ClaudeBot',
-            'User-agent: Claude-User',
-            'User-agent: Claude-SearchBot',
-            'User-agent: anthropic-ai',
-            'User-agent: Google-Extended',
-            'User-agent: Applebot-Extended',
-            'User-agent: Meta-ExternalAgent',
-            'User-agent: Meta-ExternalFetcher',
-            'User-agent: PerplexityBot',
-            'User-agent: Perplexity-User',
-            'User-agent: Bytespider',
-            'User-agent: CCBot',
-            'User-agent: Amazonbot',
-            'User-agent: cohere-ai',
-            'User-agent: DuckAssistBot',
-            ...$disallow,
-            'Crawl-delay: 60',
-            '',
-            'User-agent: AhrefsBot',
-            'User-agent: SemrushBot',
-            'User-agent: MJ12bot',
-            'User-agent: DotBot',
-            'User-agent: PetalBot',
-            'Disallow: /',
-            '',
-            'User-agent: Baiduspider',
-            'Disallow: /',
-        ]);
     }
 }

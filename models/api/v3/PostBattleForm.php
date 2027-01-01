@@ -447,11 +447,11 @@ final class PostBattleForm extends Model
                 return $battle;
             });
         } catch (Throwable $e) {
+            Yii::error($e, __METHOD__);
             $this->addError(
                 '_system',
-                vsprintf('Failed to store your battle (internal error), %s, %s', [
+                vsprintf('Failed to store your battle (internal error), %s', [
                     $e::class,
-                    $e->getMessage(),
                 ]),
             );
             return null;

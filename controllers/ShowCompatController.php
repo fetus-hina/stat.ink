@@ -10,67 +10,31 @@ declare(strict_types=1);
 namespace app\controllers;
 
 use Override;
-use Yii;
+use app\actions\show\compat\BattleAction;
+use app\actions\show\compat\EditBattleAction;
+use app\actions\show\compat\UserAction;
+use app\actions\show\compat\UserFromtoAction;
+use app\actions\show\compat\UserStatByAction;
+use app\actions\show\compat\UserStatReportMonthAction;
+use app\actions\show\compat\UserStatReportYearAction;
 use app\components\web\Controller;
-use yii\web\Response;
 
 final class ShowCompatController extends Controller
 {
     #[Override]
     public $layout = 'main';
 
-    /**
-     * @param string|array<int|string, mixed> $url
-     */
     #[Override]
-    public function redirect($url, $unused = 302): Response
+    public function actions(): array
     {
-        return parent::redirect($url, 308);
-    }
-
-    public function actionBattle(string $screen_name, string $battle): Response
-    {
-        return $this->redirect(['/show/battle', 'screen_name' => $screen_name, 'battle' => $battle]);
-    }
-
-    public function actionEditBattle(string $screen_name, string $battle): Response
-    {
-        return $this->redirect(['/show/edit-battle', 'screen_name' => $screen_name, 'battle' => $battle]);
-    }
-
-    public function actionUserFromto(string $screen_name, string $id_from, string $id_to): Response
-    {
-        return $this->redirect(['/show/user'] + Yii::$app->request->getQueryParams());
-    }
-
-    public function actionUser(string $screen_name): Response
-    {
-        return $this->redirect(['/show/user'] + Yii::$app->request->getQueryParams());
-    }
-
-    public function actionUserStatReportY(string $screen_name, int $year): Response
-    {
-        return $this->redirect([
-            '/show/user-stat-report',
-            'screen_name' => $screen_name,
-            'year' => $year,
-        ]);
-    }
-
-    public function actionUserStatReportYM(string $screen_name, int $year, int $month): Response
-    {
-        return $this->redirect([
-            '/show/user-stat-report',
-            'screen_name' => $screen_name,
-            'year' => $year,
-            'month' => $month,
-        ]);
-    }
-
-    public function actionUserStatBy(string $screen_name, string $by): Response
-    {
-        $params = ["/show/user-stat-{$by}"] + Yii::$app->request->getQueryParams();
-        unset($params['by']);
-        return $this->redirect($params);
+        return [
+            'battle' => BattleAction::class,
+            'edit-battle' => EditBattleAction::class,
+            'user' => UserAction::class,
+            'user-fromto' => UserFromtoAction::class,
+            'user-stat-by' => UserStatByAction::class,
+            'user-stat-report-y' => UserStatReportYearAction::class,
+            'user-stat-report-ym' => UserStatReportMonthAction::class,
+        ];
     }
 }

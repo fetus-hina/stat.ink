@@ -14,7 +14,9 @@ use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\ConvenienceMetadata;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
+use app\enums\HttpStatus;
 use app\enums\PasskeyAaguidSource;
 use yii\console\Controller;
 use yii\console\ExitCode;
@@ -139,7 +141,7 @@ final class PasskeyAaguidController extends Controller
                 ->setMethod('get')
                 ->setUrl($url)
                 ->send();
-            if ($response->statusCode === '304') {
+            if (TypeHelper::int($response->statusCode) === HttpStatus::NotModified->value) {
                 return null;
             }
 

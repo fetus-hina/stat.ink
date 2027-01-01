@@ -44,6 +44,9 @@ echo implode(' ', [
       Html::encode(Yii::t('app-user', 'Unlink account')),
     ]),
     ['clear-login-with-twitter'],
-    ['class' => 'btn btn-danger'],
+    [
+      'class' => 'btn btn-danger',
+      'data' => ['method' => 'post'],
+    ],
   ),
 ]);

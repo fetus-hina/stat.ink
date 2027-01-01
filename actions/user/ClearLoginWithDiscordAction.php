@@ -11,6 +11,7 @@ namespace app\actions\user;
 
 use Override;
 use Yii;
+use app\enums\HttpStatus;
 use yii\helpers\Url;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
@@ -30,6 +31,6 @@ final class ClearLoginWithDiscordAction extends BaseAction
         if ($info !== null) {
             $info->delete();
         }
-        return $response->redirect(Url::to(['user/profile'], true), 303);
+        return $response->redirect(Url::to(['user/profile'], true), HttpStatus::SeeOther->value);
     }
 }

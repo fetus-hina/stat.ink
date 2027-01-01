@@ -20,6 +20,7 @@ use app\components\helpers\AppParams;
 use app\components\helpers\TwitterV2User;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
+use app\enums\HttpStatus;
 use app\models\LoginWithTwitter;
 use yii\base\Action;
 use yii\helpers\Json;
@@ -55,7 +56,7 @@ final class UpdateLoginWithTwitterAction extends Action
         try {
             if (!TypeHelper::isBlank($request->get('denied'))) {
                 $session->remove(self::SESSION_KEY_TEMP_CREDS);
-                return $response->redirect(Url::to(['user/profile'], true), 303);
+                return $response->redirect(Url::to(['user/profile'], true), HttpStatus::SeeOther->value);
             } elseif (!TypeHelper::isBlank($request->get('oauth_token'))) {
                 $tempCreds = $this->restoreTemporaryCredentials($session->get(self::SESSION_KEY_TEMP_CREDS));
                 $session->remove(self::SESSION_KEY_TEMP_CREDS);
@@ -96,7 +97,7 @@ final class UpdateLoginWithTwitterAction extends Action
                             Yii::t('app-user', 'This twitter account has already been integrated with another user.'),
                         );
                         $transaction->rollBack();
-                        return $response->redirect(Url::to(['user/profile'], true), 303);
+                        return $response->redirect(Url::to(['user/profile'], true), HttpStatus::SeeOther->value);
                     }
 
                     $info = Yii::createObject([
@@ -115,7 +116,7 @@ final class UpdateLoginWithTwitterAction extends Action
                         );
                     }
                     $transaction->commit();
-                    return $response->redirect(Url::to(['user/profile'], true), 303);
+                    return $response->redirect(Url::to(['user/profile'], true), HttpStatus::SeeOther->value);
                 } catch (Throwable $e) {
                     return self::failToUpdateLogin(
                         $transaction,
@@ -131,7 +132,7 @@ final class UpdateLoginWithTwitterAction extends Action
                     'secret' => $tempCreds->getSecret(),
                 ]);
                 $url = $twitter->getAuthorizationUrl($tempCreds);
-                return $response->redirect($url, 303);
+                return $response->redirect($url, HttpStatus::SeeOther->value);
             }
         } catch (Throwable $e) {
             throw $e;

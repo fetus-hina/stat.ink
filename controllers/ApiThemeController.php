@@ -10,8 +10,7 @@ declare(strict_types=1);
 namespace app\controllers;
 
 use Override;
-use Yii;
-use app\components\helpers\TypeHelper;
+use app\actions\api\internal\SetThemeAction;
 use app\components\web\Controller;
 use yii\filters\VerbFilter;
 
@@ -30,19 +29,11 @@ final class ApiThemeController extends Controller
         ];
     }
 
-    public function actionSet(): bool
+    #[Override]
+    public function actions(): array
     {
-        $resp = Yii::$app->response;
-        $resp->format = 'json';
-
-        $theme = Yii::$app->theme;
-        $themeId = TypeHelper::stringOrNull(Yii::$app->request->post('theme')) ?? '';
-        if ($theme->isValidTheme($themeId)) {
-            Yii::$app->theme->setTheme($themeId);
-            return true;
-        }
-
-        $resp->statusCode = 400;
-        return false;
+        return [
+            'set' => SetThemeAction::class,
+        ];
     }
 }

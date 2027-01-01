@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\actions\api\v3\traits\ApiInitializerTrait;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use app\models\Battle3;
 use app\models\Lobby3;
 use app\models\User;
@@ -46,7 +47,7 @@ final class UuidListAction extends Action
         }
 
         $resp = Yii::$app->response;
-        $resp->statusCode = 200;
+        $resp->statusCode = HttpStatus::Ok->value;
         $resp->content = null;
         $resp->data = Yii::$app->db->transaction(
             static fn (): array => self::getList($user, $lobby),
