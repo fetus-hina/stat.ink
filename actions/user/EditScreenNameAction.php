@@ -35,13 +35,18 @@ final class EditScreenNameAction extends Action
             }
 
             $user->screen_name = TypeHelper::string($form->screen_name);
-            $user->save();
+            // Only the name: the other attributes, such as the DNS check of the email, must not stop it
+            if ($user->save(true, ['screen_name'])) {
+                if (!headers_sent()) {
+                    Yii::$app->session->regenerateID(true);
+                }
 
-            if (!headers_sent()) {
-                Yii::$app->session->regenerateID(true);
+                return TypeHelper::instanceOf($this->controller, Controller::class)->redirect(['/user/profile']);
             }
 
-            return TypeHelper::instanceOf($this->controller, Controller::class)->redirect(['/user/profile']);
+            Yii::error(['Failed to update the screen name', $user->getErrors()], __METHOD__);
+            Yii::$app->session->addFlash('danger', Yii::t('app-user', 'Please try again later.'));
+            $user->refresh(); // The page shows the current name
         }
 
         return $this->controller->render('edit-screen-name', [
