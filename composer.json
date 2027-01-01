@@ -153,9 +153,9 @@
       "cooldown": {
         "period": "3 days",
         "ignore": {
-          "egulias/email-validator": {
-            "constraint": "4.0.7",
-            "reason": "Security fixes for GHSA-gqww-hx7q-rvqm (SMTP command injection through an unfolded CRLF) and GHSA-8fc8-4g95-gg3h (quadratic CPU use on long Unicode domain labels), and the locked version is affected; remove this entry after the cooldown ends at 2026-12-31T15:38:22Z"
+          "spomky-labs/cbor-php": {
+            "constraint": "3.5.2",
+            "reason": "Security fix for GHSA-g5f9-xc77-6mhq (maps nested through their keys make decode() take seconds and exhaust memory), and the locked version is affected; remove this entry after the cooldown ends at 2027-01-03T16:27:47Z"
           }
         }
       }
