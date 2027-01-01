@@ -74,6 +74,20 @@ final class MasterDataCest
         $I->seeResponseMatchesJsonType(['type' => 'array'], '$.error');
     }
 
+    public function redirectsMapToStage(ApiTester $I): void
+    {
+        $I->stopFollowingRedirects();
+
+        $I->sendGet('/api/v2/map', ['foo' => 'bar']);
+        $I->seeResponseCodeIs(HttpCode::MOVED_PERMANENTLY);
+        $I->seeHttpHeader('Location', 'http://localhost/api/v2/stage?foo=bar');
+
+        // A query parameter named 0 does not change the route
+        $I->sendGet('/api/v2/map', ['@app']);
+        $I->seeResponseCodeIs(HttpCode::MOVED_PERMANENTLY);
+        $I->seeHttpHeader('Location', 'http://localhost/api/v2/stage');
+    }
+
     /**
      * The causes of death are an object keyed by the key
      */

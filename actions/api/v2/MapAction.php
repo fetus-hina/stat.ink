@@ -16,8 +16,6 @@ use yii\base\Action;
 use yii\web\Controller;
 use yii\web\Response;
 
-use function array_merge;
-
 /**
  * The old name of the stage API
  */
@@ -26,7 +24,7 @@ final class MapAction extends Action
     public function run(): Response
     {
         return TypeHelper::instanceOf($this->controller, Controller::class)->redirect(
-            array_merge(Yii::$app->request->get(), ['/api-v2/stage']),
+            ['/api-v2/stage'] + Yii::$app->request->get(),
             HttpStatus::MovedPermanently->value,
         );
     }
