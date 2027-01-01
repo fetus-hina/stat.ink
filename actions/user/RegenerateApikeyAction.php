@@ -11,6 +11,7 @@ namespace app\actions\user;
 
 use Override;
 use Yii;
+use app\enums\HttpStatus;
 use app\models\User;
 use yii\helpers\Url;
 use yii\web\Response;
@@ -27,7 +28,11 @@ final class RegenerateApikeyAction extends BaseAction
             throw new ServerErrorHttpException();
         }
         $user->api_key = User::generateNewApiKey();
-        $user->save();
-        return $response->redirect(Url::to(['user/profile'], true), 303);
+        // Only the key: the other attributes, such as the DNS check of the email, must not stop it
+        if (!$user->save(true, ['api_key'])) {
+            Yii::error(['Failed to regenerate the API key', $user->getErrors()], __METHOD__);
+            Yii::$app->session->addFlash('danger', Yii::t('app-user', 'Please try again later.'));
+        }
+        return $response->redirect(Url::to(['user/profile'], true), HttpStatus::SeeOther->value);
     }
 }

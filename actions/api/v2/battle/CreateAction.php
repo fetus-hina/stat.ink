@@ -16,6 +16,7 @@ use app\components\helpers\ImageConverter;
 use app\components\helpers\TypeHelper;
 use app\components\jobs\SlackJob;
 use app\components\web\ServiceUnavailableHttpException;
+use app\enums\HttpStatus;
 use app\models\Battle2;
 use app\models\api\v2\PostBattleForm;
 use yii\helpers\Url;
@@ -56,14 +57,14 @@ final class CreateAction extends BaseAction
                 $form->getErrors(),
                 ['req' => base64_encode($request->getRawBody())],
             ));
-            return $this->formatError($form->getErrors(), 400);
+            return $this->formatError($form->getErrors(), HttpStatus::BadRequest);
         }
 
         // テストモード用
         if ($form->isTest) {
             $resp = Yii::$app->getResponse();
             $resp->format = 'json';
-            $resp->statusCode = 200;
+            $resp->statusCode = HttpStatus::Ok->value;
             return [
                 'validate' => true,
             ];
@@ -95,7 +96,7 @@ final class CreateAction extends BaseAction
             // The message can hold the SQL and the values of a database error; it is kept in the log only
             return $this->formatError([
                 'system' => [ Yii::t('app-api', 'Could not save {0}', ['battle']) ],
-            ], 500);
+            ], HttpStatus::InternalServerError);
         }
         unset($userLock);
 
@@ -121,7 +122,7 @@ final class CreateAction extends BaseAction
             ]);
             return $this->formatError([
                 'system' => [ Yii::t('app-api', 'Please send meaningful data.') ],
-            ], 400);
+            ], HttpStatus::BadRequest);
         }
         if (!$battle->save()) {
             $this->logError([
@@ -131,7 +132,7 @@ final class CreateAction extends BaseAction
             return $this->formatError([
                 'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle']) ],
                 'system_' => $battle->getErrors(),
-            ], 500);
+            ], HttpStatus::InternalServerError);
         }
         if (($events = $form->toEvents($battle)) !== null) {
             if (!$events->save()) {
@@ -142,7 +143,7 @@ final class CreateAction extends BaseAction
                 return $this->formatError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
                     'system_' => $events->getErrors(),
-                ], 500);
+                ], HttpStatus::InternalServerError);
             }
         }
         if (($json = $form->toSplatnetJson($battle)) !== null) {
@@ -154,7 +155,7 @@ final class CreateAction extends BaseAction
                 return $this->formatError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle2_splatnet']) ],
                     'system_' => $json->getErrors(),
-                ], 500);
+                ], HttpStatus::InternalServerError);
             }
         }
         foreach ($form->toDeathReasons($battle) as $reason) {
@@ -166,7 +167,7 @@ final class CreateAction extends BaseAction
                 return $this->formatError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_death_reason']) ],
                     'system_' => $reason->getErrors(),
-                ], 500);
+                ], HttpStatus::InternalServerError);
             }
         }
         foreach ($form->toPlayers($battle) as $player) {
@@ -178,7 +179,7 @@ final class CreateAction extends BaseAction
                 return $this->formatError([
                     'system' => [ 'Could not save to database: battle_player' ],
                     'system_' => $player->getErrors(),
-                ], 500);
+                ], HttpStatus::InternalServerError);
             }
         }
         $imageOutputDir = Yii::getAlias('@webroot/images');
@@ -203,7 +204,7 @@ final class CreateAction extends BaseAction
                     'system' => [
                         Yii::t('app-api', 'Could not convert "{0}" image.', ['judge']),
                     ],
-                ], 500);
+                ], HttpStatus::InternalServerError);
             }
             if (!$image->save()) {
                 $this->logError([
@@ -215,7 +216,7 @@ final class CreateAction extends BaseAction
                     'system' => [
                         Yii::t('app-api', 'Could not save {0}', ['battle_image(judge)']),
                     ],
-                ], 500);
+                ], HttpStatus::InternalServerError);
             }
         }
         if (($image = $form->toImageResult($battle)) !== null) {
@@ -253,7 +254,7 @@ final class CreateAction extends BaseAction
                     'system' => [
                         Yii::t('app-api', 'Could not convert "{0}" image.', ['result']),
                     ],
-                ], 500);
+                ], HttpStatus::InternalServerError);
             }
             if (!$image->save()) {
                 $this->logError([
@@ -265,7 +266,7 @@ final class CreateAction extends BaseAction
                     'system' => [
                         Yii::t('app-api', 'Could not save {0}', ['battle_image(result)']),
                     ],
-                ], 500);
+                ], HttpStatus::InternalServerError);
             }
         }
         if (($image = $form->toImageGear($battle)) !== null) {
@@ -289,7 +290,7 @@ final class CreateAction extends BaseAction
                     'system' => [
                         Yii::t('app-api', 'Could not convert "{0}" image.', ['gear']),
                     ],
-                ], 500);
+                ], HttpStatus::InternalServerError);
             }
             if (!$image->save()) {
                 $this->logError([
@@ -301,7 +302,7 @@ final class CreateAction extends BaseAction
                     'system' => [
                         Yii::t('app-api', 'Could not save {0}', ['battle_image(gear)']),
                     ],
-                ], 500);
+                ], HttpStatus::InternalServerError);
             }
         }
 
@@ -328,11 +329,11 @@ final class CreateAction extends BaseAction
      * @param array<string, mixed> $errors
      * @return array{error: array<string, mixed>}
      */
-    private function formatError(array $errors, int $code): array
+    private function formatError(array $errors, HttpStatus $status): array
     {
         $resp = Yii::$app->getResponse();
         $resp->format = 'json';
-        $resp->statusCode = $code;
+        $resp->statusCode = $status->value;
         return [
             'error' => $errors,
         ];
@@ -364,8 +365,7 @@ final class CreateAction extends BaseAction
     {
         $resp = Yii::$app->getResponse();
         $header = $resp->getHeaders();
-        $resp->statusCode = 201;
-        $resp->statusText = 'Created';
+        $resp->statusCode = HttpStatus::Created->value;
         $resp->format = 'raw';
         $resp->data = '';
         $header->set('Location', Url::to([
@@ -377,8 +377,7 @@ final class CreateAction extends BaseAction
         $header->set('X-User-Screen-Name', $battle->user->screen_name);
         $header->set('X-Battle-ID', (string)$battle->id);
         if ($found) {
-            $resp->statusCode = 302;
-            $resp->statusText = 'Found';
+            $resp->statusCode = HttpStatus::Found->value;
         }
         return $resp;
     }

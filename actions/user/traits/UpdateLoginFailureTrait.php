@@ -11,6 +11,7 @@ namespace app\actions\user\traits;
 
 use Throwable;
 use Yii;
+use app\enums\HttpStatus;
 use yii\db\Transaction;
 use yii\helpers\Url;
 use yii\web\Response;
@@ -30,6 +31,6 @@ trait UpdateLoginFailureTrait
         $transaction->rollBack();
         Yii::error($reason, static::class);
         $session->addFlash('warning', Yii::t('app-user', 'Please try again later.'));
-        return $response->redirect(Url::to(['user/profile'], true), 303);
+        return $response->redirect(Url::to(['user/profile'], true), HttpStatus::SeeOther->value);
     }
 }

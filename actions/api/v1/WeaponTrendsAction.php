@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\components\formatters\api\DecimalApiFormatter;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use app\models\StatWeaponMapTrend;
 use app\models\api\v1\WeaponTrendsGetForm as Form;
 use yii\web\ViewAction as BaseAction;
@@ -40,7 +41,7 @@ final class WeaponTrendsAction extends BaseAction
         $form = Yii::createObject(Form::class);
         $form->load(Yii::$app->getRequest()->get(), '');
         if (!$form->validate()) {
-            $response->statusCode = 400;
+            $response->statusCode = HttpStatus::BadRequest->value;
             return [
                 'error' => $form->getErrors(),
             ];

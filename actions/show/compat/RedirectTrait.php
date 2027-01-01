@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\show\compat;
 
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use yii\web\Controller;
 use yii\web\Response;
 
@@ -23,6 +24,6 @@ trait RedirectTrait
      */
     private function redirect(array $url): Response
     {
-        return TypeHelper::instanceOf($this->controller, Controller::class)->redirect($url, 308);
+        return TypeHelper::instanceOf($this->controller, Controller::class)->redirect($url, HttpStatus::PermanentRedirect->value);
     }
 }

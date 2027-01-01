@@ -14,6 +14,7 @@ use League\OAuth2\Client\Token\AccessToken;
 use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use app\models\OAuth2LoginLinkInterface;
 use yii\base\Action;
 use yii\helpers\Url;
@@ -67,7 +68,7 @@ abstract class AbstractOAuth2LoginAction extends Action
 
         if (!TypeHelper::isBlank($request->get('error'))) {
             $session->remove($sessionKey);
-            return $response->redirect(Url::to(['user/login'], true), 303);
+            return $response->redirect(Url::to(['user/login'], true), HttpStatus::SeeOther->value);
         }
 
         $code = TypeHelper::stringOrNull($request->get('code')) ?? '';
@@ -103,11 +104,11 @@ abstract class AbstractOAuth2LoginAction extends Action
             }
 
             $session->addFlash('danger', $this->getNoUserFoundMessage());
-            return $response->redirect(Url::to(['user/login'], true), 303);
+            return $response->redirect(Url::to(['user/login'], true), HttpStatus::SeeOther->value);
         }
 
         $url = $provider->getAuthorizationUrl($this->getAuthorizationOptions());
         $session->set($sessionKey, $provider->getState());
-        return $response->redirect($url, 303);
+        return $response->redirect($url, HttpStatus::SeeOther->value);
     }
 }

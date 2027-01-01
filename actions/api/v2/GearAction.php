@@ -13,6 +13,7 @@ use Generator;
 use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use app\models\Gear2;
 use app\models\Language;
 use app\models\api\v2\GearGetForm;
@@ -40,7 +41,7 @@ final class GearAction extends BaseAction
         $form = new GearGetForm();
         $form->load(Yii::$app->getRequest()->get(), '');
         if (!$form->validate()) {
-            $response->statusCode = 400;
+            $response->statusCode = HttpStatus::BadRequest->value;
             return [
                 'error' => $form->getErrors(),
             ];

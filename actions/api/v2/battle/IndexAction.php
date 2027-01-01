@@ -11,6 +11,7 @@ namespace app\actions\api\v2\battle;
 
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use app\models\ApiV2BattleListForm;
 use app\models\ApiV2UserBattleListForm;
 use app\models\Battle2;
@@ -57,7 +58,7 @@ final class IndexAction extends Action
         if ($model->hasErrors()) {
             $res = Yii::$app->response;
             $res->format = 'json';
-            $res->statusCode = 400;
+            $res->statusCode = HttpStatus::BadRequest->value;
             return $model->getErrors();
         }
         return $this->createList(
@@ -92,7 +93,7 @@ final class IndexAction extends Action
         if ($model->hasErrors()) {
             $res = Yii::$app->response;
             $res->format = 'json';
-            $res->statusCode = 400;
+            $res->statusCode = HttpStatus::BadRequest->value;
             return $model->getErrors();
         }
         return $this->createList(

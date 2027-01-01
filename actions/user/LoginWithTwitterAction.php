@@ -17,6 +17,7 @@ use Yii;
 use app\components\helpers\AppParams;
 use app\components\helpers\TwitterV2User;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use app\models\LoginWithTwitter;
 use yii\base\Action;
 use yii\helpers\Url;
@@ -50,7 +51,7 @@ final class LoginWithTwitterAction extends Action
         try {
             if (!TypeHelper::isBlank($request->get('denied'))) {
                 $session->remove(self::SESSION_KEY_TEMP_CREDS);
-                return $response->redirect(Url::to(['user/login'], true), 303);
+                return $response->redirect(Url::to(['user/login'], true), HttpStatus::SeeOther->value);
             } elseif (!TypeHelper::isBlank($request->get('oauth_token'))) {
                 $tempCreds = $this->restoreTemporaryCredentials($session->get(self::SESSION_KEY_TEMP_CREDS));
                 $session->remove(self::SESSION_KEY_TEMP_CREDS);
@@ -84,7 +85,7 @@ final class LoginWithTwitterAction extends Action
                     'danger',
                     Yii::t('app-user', 'There is no user associated with the specified twitter account.'),
                 );
-                return $response->redirect(Url::to(['user/login'], true), 303);
+                return $response->redirect(Url::to(['user/login'], true), HttpStatus::SeeOther->value);
             } else {
                 $tempCreds = $twitter->getTemporaryCredentials();
                 $session->set(self::SESSION_KEY_TEMP_CREDS, [
@@ -92,7 +93,7 @@ final class LoginWithTwitterAction extends Action
                     'secret' => $tempCreds->getSecret(),
                 ]);
                 $url = $twitter->getAuthorizationUrl($tempCreds);
-                return $response->redirect($url, 303);
+                return $response->redirect($url, HttpStatus::SeeOther->value);
             }
         } catch (Throwable $e) {
             throw $e;

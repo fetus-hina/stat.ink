@@ -11,6 +11,7 @@ namespace app\actions\api\v2;
 
 use Override;
 use Yii;
+use app\enums\HttpStatus;
 use app\models\ApiV2UserStatsForm;
 use app\models\User;
 use app\models\UserStat2;
@@ -35,7 +36,7 @@ final class UserStatsAction extends Action
         if ($form->hasErrors()) {
             $resp = Yii::$app->response;
             $resp->format = 'json';
-            $resp->statusCode = 400;
+            $resp->statusCode = HttpStatus::BadRequest->value;
             return [
                 'error' => $form->getErrors(),
             ];

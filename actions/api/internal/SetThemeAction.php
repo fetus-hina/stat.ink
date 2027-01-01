@@ -11,6 +11,7 @@ namespace app\actions\api\internal;
 
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use yii\base\Action;
 
 final class SetThemeAction extends Action
@@ -27,7 +28,7 @@ final class SetThemeAction extends Action
             return true;
         }
 
-        $resp->statusCode = 400;
+        $resp->statusCode = HttpStatus::BadRequest->value;
         return false;
     }
 }

@@ -14,6 +14,7 @@ use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use app\models\Battle;
 use app\models\User;
 use yii\db\Query;
@@ -41,7 +42,7 @@ final class UserAction extends BaseAction
                 !is_scalar($screenName) ||
                 ($user = User::findOne(['screen_name' => $screenName])) === null
             ) {
-                Yii::$app->response->statusCode = 400;
+                Yii::$app->response->statusCode = HttpStatus::BadRequest->value;
                 return [
                     'error' => [
                         'screen_name' => ['not found'],

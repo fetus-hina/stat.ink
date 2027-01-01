@@ -11,6 +11,7 @@ namespace app\actions\api\v2;
 
 use Yii;
 use app\components\helpers\PreflightHeaders;
+use app\enums\HttpStatus;
 use yii\web\Response;
 
 trait PreflightTrait
@@ -19,7 +20,7 @@ trait PreflightTrait
     {
         $res = Yii::$app->response;
         if (Yii::$app->request->method !== 'OPTIONS') {
-            $res->statusCode = 405;
+            $res->statusCode = HttpStatus::MethodNotAllowed->value;
             return $res;
         }
 
@@ -32,7 +33,7 @@ trait PreflightTrait
             $res->headers->set($name, $value);
         }
 
-        $res->statusCode = 204;
+        $res->statusCode = HttpStatus::NoContent->value;
         return $res;
     }
 }

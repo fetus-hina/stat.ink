@@ -16,6 +16,7 @@ use app\assets\s3PixelIcons\LobbyIconAsset;
 use app\assets\s3PixelIcons\SalmonModeIconAsset;
 use app\assets\s3PixelIcons\UiIconAsset;
 use app\components\helpers\TypeHelper;
+use app\components\web\ServiceUnavailableHttpException;
 use app\models\Battle;
 use app\models\Battle2;
 use app\models\Salmon2;
@@ -26,7 +27,6 @@ use yii\db\Query;
 use yii\db\Transaction;
 use yii\helpers\Url;
 use yii\web\AssetBundle;
-use yii\web\HttpException;
 
 use function array_merge;
 use function filter_var;
@@ -52,7 +52,7 @@ final class CounterAction extends Action
             }
         }
 
-        throw new HttpException(503, 'Fetch failed');
+        throw new ServiceUnavailableHttpException('Fetch failed');
     }
 
     /**

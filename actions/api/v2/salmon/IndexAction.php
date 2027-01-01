@@ -11,6 +11,7 @@ namespace app\actions\api\v2\salmon;
 
 use Override;
 use Yii;
+use app\enums\HttpStatus;
 use app\models\Salmon2;
 use app\models\api\v2\salmon\IndexFilterForm;
 use yii\base\Action;
@@ -51,7 +52,7 @@ final class IndexAction extends Action
         }
 
         if (($query = $form->find()) === null) {
-            $resp->statusCode = 400; // bad request
+            $resp->statusCode = HttpStatus::BadRequest->value;
             return $form->getErrors();
         }
 

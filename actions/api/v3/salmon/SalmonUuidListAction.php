@@ -12,6 +12,7 @@ namespace app\actions\api\v3\salmon;
 use Override;
 use Yii;
 use app\actions\api\v3\traits\ApiInitializerTrait;
+use app\enums\HttpStatus;
 use app\models\Salmon3;
 use yii\base\Action;
 use yii\helpers\ArrayHelper;
@@ -40,7 +41,7 @@ final class SalmonUuidListAction extends Action
         }
 
         $resp = Yii::$app->response;
-        $resp->statusCode = 200;
+        $resp->statusCode = HttpStatus::Ok->value;
         $resp->content = null;
         $resp->data = ArrayHelper::getColumn(
             Salmon3::find()

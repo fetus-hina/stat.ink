@@ -11,6 +11,7 @@ namespace app\actions\api\v2\salmon;
 
 use Override;
 use Yii;
+use app\enums\HttpStatus;
 use app\models\api\v2\salmon\PostForm;
 use yii\helpers\Json;
 use yii\helpers\Url;
@@ -42,17 +43,15 @@ final class PostAction extends ViewAction
         $form = Yii::createObject(PostForm::class);
         $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
         if (($model = $form->save()) === null) {
-            return $this->error($form->getErrors(), 400);
+            return $this->error($form->getErrors(), HttpStatus::BadRequest);
         }
 
         $resp = Yii::$app->response;
         $resp->format = Response::FORMAT_RAW; // An empty body, not "" in JSON
         if ($form->is_found) {
-            $resp->statusCode = 302;
-            $resp->statusText = 'Found';
+            $resp->statusCode = HttpStatus::Found->value;
         } else {
-            $resp->statusCode = 201;
-            $resp->statusText = 'Created';
+            $resp->statusCode = HttpStatus::Created->value;
         }
 
         $headers = $resp->headers;
@@ -78,21 +77,21 @@ final class PostAction extends ViewAction
      * @param array<string, string[]> $errors
      * @return array{error: array<string, string[]>}
      */
-    private function error(array $errors, int $code): array
+    private function error(array $errors, HttpStatus $status): array
     {
         $this->logError($errors);
-        return $this->formatError($errors, $code);
+        return $this->formatError($errors, $status);
     }
 
     /**
      * @param array<string, string[]> $errors
      * @return array{error: array<string, string[]>}
      */
-    private function formatError(array $errors, int $code): array
+    private function formatError(array $errors, HttpStatus $status): array
     {
         $resp = Yii::$app->getResponse();
         $resp->format = 'json';
-        $resp->statusCode = $code;
+        $resp->statusCode = $status->value;
         return [
             'error' => $errors,
         ];

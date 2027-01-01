@@ -11,6 +11,7 @@ namespace app\actions\api\internal;
 
 use Yii;
 use app\components\helpers\UserTimeZone;
+use app\enums\HttpStatus;
 use yii\base\Action;
 use yii\web\Response;
 
@@ -24,7 +25,7 @@ final class GuessTimezoneAction extends Action
         if ((($data = $this->makeData()) ?? []) !== []) {
             $resp->data = $data;
         } else {
-            $resp->statusCode = 500;
+            $resp->statusCode = HttpStatus::InternalServerError->value;
             $resp->data = [
                 'error' => 'Could not guess your time zone',
             ];

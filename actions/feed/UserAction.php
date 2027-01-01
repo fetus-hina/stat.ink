@@ -17,6 +17,7 @@ use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\FeedEntryContent;
 use app\components\helpers\TypeHelper;
+use app\enums\HttpStatus;
 use app\models\Battle;
 use app\models\User;
 use app\models\UserFeedForm;
@@ -58,8 +59,7 @@ final class UserAction extends Action
         );
         if ($model->hasErrors()) {
             $resp->format = 'json';
-            $resp->statusCode = 404;
-            $resp->statusText = 'Not Found';
+            $resp->statusCode = HttpStatus::NotFound->value;
             return ['error' => $model->getErrors()];
         }
 
@@ -70,8 +70,7 @@ final class UserAction extends Action
 
         if (($user = User::findOne(['screen_name' => $model->screen_name])) === null) {
             $resp->format = 'json';
-            $resp->statusCode = 500;
-            $resp->statusText = 'Internal Server Error';
+            $resp->statusCode = HttpStatus::InternalServerError->value;
             return ['error' => 'something happend'];
         }
 

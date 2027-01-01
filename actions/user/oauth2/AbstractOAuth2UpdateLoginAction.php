@@ -18,6 +18,7 @@ use Yii;
 use app\actions\user\traits\UpdateLoginFailureTrait;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
+use app\enums\HttpStatus;
 use app\models\User;
 use yii\base\Action;
 use yii\db\ActiveRecord;
@@ -93,7 +94,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
 
         if (!TypeHelper::isBlank($request->get('error'))) {
             $session->remove($sessionKey);
-            return $response->redirect(Url::to(['user/profile'], true), 303);
+            return $response->redirect(Url::to(['user/profile'], true), HttpStatus::SeeOther->value);
         }
 
         $code = TypeHelper::stringOrNull($request->get('code')) ?? '';
@@ -137,7 +138,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
                 if ($duplicate !== null) {
                     $session->addFlash('danger', $this->getAlreadyIntegratedMessage());
                     $transaction->rollBack();
-                    return $response->redirect(Url::to(['user/profile'], true), 303);
+                    return $response->redirect(Url::to(['user/profile'], true), HttpStatus::SeeOther->value);
                 }
 
                 $newLink = $this->createNewLink($user, $externalId, $userData);
@@ -150,7 +151,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
                     );
                 }
                 $transaction->commit();
-                return $response->redirect(Url::to(['user/profile'], true), 303);
+                return $response->redirect(Url::to(['user/profile'], true), HttpStatus::SeeOther->value);
             } catch (Throwable $e) {
                 return self::failToUpdateLogin(
                     $transaction,
@@ -163,6 +164,6 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
 
         $url = $provider->getAuthorizationUrl($this->getAuthorizationOptions());
         $session->set($sessionKey, $provider->getState());
-        return $response->redirect($url, 303);
+        return $response->redirect($url, HttpStatus::SeeOther->value);
     }
 }

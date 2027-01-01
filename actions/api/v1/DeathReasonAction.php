@@ -11,6 +11,7 @@ namespace app\actions\api\v1;
 
 use Override;
 use Yii;
+use app\enums\HttpStatus;
 use app\models\DeathReason;
 use app\models\api\v1\DeathReasonGetForm;
 use yii\web\ViewAction as BaseAction;
@@ -31,7 +32,7 @@ final class DeathReasonAction extends BaseAction
         $form = new DeathReasonGetForm();
         $form->load(Yii::$app->getRequest()->get(), '');
         if (!$form->validate()) {
-            $response->statusCode = 400;
+            $response->statusCode = HttpStatus::BadRequest->value;
             return [
                 'error' => $form->getErrors(),
             ];
