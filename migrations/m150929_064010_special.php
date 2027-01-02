@@ -26,13 +26,13 @@ final class m150929_064010_special extends Migration
             'name' => $this->string(32)->notNull()->unique(),
         ]);
         $this->batchInsert('special', ['key', 'name'], [
-            [ 'barrier', 'Bubbler' ],
-            [ 'bombrush', 'Bomb Rush' ],
-            [ 'daioika', 'Kraken' ],
-            [ 'megaphone', 'Killer Wail' ],
-            [ 'supersensor', 'Echolocator' ],
-            [ 'supershot', 'Inkzooka' ],
-            [ 'tornado', 'Inkstrike' ],
+            ['barrier', 'Bubbler'],
+            ['bombrush', 'Bomb Rush'],
+            ['daioika', 'Kraken'],
+            ['megaphone', 'Killer Wail'],
+            ['supersensor', 'Echolocator'],
+            ['supershot', 'Inkzooka'],
+            ['tornado', 'Inkstrike'],
         ]);
 
         $this->execute('ALTER TABLE {{weapon}} ADD COLUMN [[special_id]] INTEGER');

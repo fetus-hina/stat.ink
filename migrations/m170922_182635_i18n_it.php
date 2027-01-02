@@ -27,9 +27,9 @@ final class m170922_182635_i18n_it extends Migration
         $ansi = TypeHelper::instanceOf(Charset::findOne(['php_name' => 'CP1252']), Charset::class)->id;
 
         $this->batchInsert('language_charset', ['language_id', 'charset_id', 'is_win_acp'], [
-            [ $itIt, $utf8, false ],
-            [ $itIt, $utf16, false ],
-            [ $itIt, $ansi, true ],
+            [$itIt, $utf8, false],
+            [$itIt, $utf16, false],
+            [$itIt, $ansi, true],
         ]);
 
         return true;

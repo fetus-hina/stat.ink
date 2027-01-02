@@ -24,8 +24,8 @@ final class m230907_004831_species extends Migration
         ]);
 
         $this->batchInsert('{{%species3}}', ['key', 'name'], [
-            [ 'inkling', 'Inkling' ],
-            [ 'octoling', 'Octoling' ],
+            ['inkling', 'Inkling'],
+            ['octoling', 'Octoling'],
         ]);
 
         $tables = [

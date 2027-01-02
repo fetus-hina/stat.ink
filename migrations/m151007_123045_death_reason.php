@@ -25,11 +25,11 @@ final class m151007_123045_death_reason extends Migration
             'name' => $this->string(32)->notNull()->unique(),
         ]);
         $this->batchInsert('death_reason_type', ['key', 'name'], [
-            [ 'main', 'Main Weapon' ],
-            [ 'sub', 'Sub Weapon' ],
-            [ 'special', 'Special' ],
-            [ 'suicide', 'Out of Bounds' ],
-            [ 'hoko', 'Rainmaker' ],
+            ['main', 'Main Weapon'],
+            ['sub', 'Sub Weapon'],
+            ['special', 'Special'],
+            ['suicide', 'Out of Bounds'],
+            ['hoko', 'Rainmaker'],
         ]);
 
         $this->createTable('death_reason', [
@@ -52,12 +52,12 @@ final class m151007_123045_death_reason extends Migration
         $suicide = TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'suicide']), DeathReasonType::class)->id;
         $hoko = TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'hoko']), DeathReasonType::class)->id;
         $this->batchInsert('death_reason', ['type_id', 'key', 'name'], [
-            [ $suicide, 'oob', 'Out of Bounds' ],
-            [ $suicide, 'drown', 'Drowning' ],
-            [ $suicide, 'fall', 'Fall' ],
-            [ $hoko, 'hoko_shot', 'Rainmaker Shot' ],
-            [ $hoko, 'hoko_barrier', 'Rainmaker Shield' ],
-            [ $hoko, 'hoko_inksplode', 'Rainmaker Inksplode' ],
+            [$suicide, 'oob', 'Out of Bounds'],
+            [$suicide, 'drown', 'Drowning'],
+            [$suicide, 'fall', 'Fall'],
+            [$hoko, 'hoko_shot', 'Rainmaker Shot'],
+            [$hoko, 'hoko_barrier', 'Rainmaker Shield'],
+            [$hoko, 'hoko_inksplode', 'Rainmaker Inksplode'],
         ]);
 
         $this->createTable('battle_death_reason', [

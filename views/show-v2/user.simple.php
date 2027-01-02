@@ -124,7 +124,7 @@ SimpleBattleListAsset::register($this);
         <div class="text-center">
           <?= ListView::widget([
             'dataProvider' => $battleDataProvider,
-            'itemOptions' => [ 'tag' => false ],
+            'itemOptions' => ['tag' => false],
             'layout' => '{pager}',
             'pager' => [
               'maxButtonCount' => 5,
@@ -136,7 +136,7 @@ SimpleBattleListAsset::register($this);
             <?= ListView::widget([
               'dataProvider' => $battleDataProvider,
               'itemView' => 'battle.simple.tablerow.php',
-              'itemOptions' => [ 'tag' => false ],
+              'itemOptions' => ['tag' => false],
               'layout' => '{items}',
             ]) . "\n" ?>
           </ul>
@@ -144,7 +144,7 @@ SimpleBattleListAsset::register($this);
         <div class="text-center">
           <?= ListView::widget([
             'dataProvider' => $battleDataProvider,
-            'itemOptions' => [ 'tag' => false ],
+            'itemOptions' => ['tag' => false],
             'layout' => '{pager}',
             'pager' => [
               'maxButtonCount' => 5,

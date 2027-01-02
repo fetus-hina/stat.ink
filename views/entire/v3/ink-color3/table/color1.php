@@ -28,7 +28,7 @@ return [
   'label' => Yii::t('app-entire', 'Color 1'),
   'value' => static function (StatInkColor3 $model): string {
     $f = Yii::$app->formatter;
-    [$luminance, ] = Color::getYUVFromRGB(
+    [$luminance] = Color::getYUVFromRGB(
       intval(substr($model->color1, 0, 2), 16),
       intval(substr($model->color1, 2, 2), 16),
       intval(substr($model->color1, 4, 2), 16),

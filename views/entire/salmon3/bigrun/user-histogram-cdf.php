@@ -59,9 +59,9 @@ for ($x = $histogramWidth / 2; $x <= $keyMax; $x += $histogramWidth) {
 }
 
 $datasetHistogram = [
-  'backgroundColor' => [ new JsExpression('window.colorScheme.graph2') ],
+  'backgroundColor' => [new JsExpression('window.colorScheme.graph2')],
   'barPercentage' => 1.0,
-  'borderColor' => [ new JsExpression('window.colorScheme.graph2') ],
+  'borderColor' => [new JsExpression('window.colorScheme.graph2')],
   'borderWidth' => 1,
   'categoryPercentage' => 1.0,
   'data' => $totalHistogram,
@@ -87,8 +87,8 @@ $makeDistributionData = static function (NormalDistribution $nd) use ($chartMax)
 $datasetNormalDistrib = null;
 if ($normalDistrib !== null && $chartMax > 0) {
   $datasetNormalDistrib = [
-    'backgroundColor' => [ new JsExpression('window.colorScheme.graph1') ],
-    'borderColor' => [ new JsExpression('window.colorScheme.graph1') ],
+    'backgroundColor' => [new JsExpression('window.colorScheme.graph1')],
+    'borderColor' => [new JsExpression('window.colorScheme.graph1')],
     'borderWidth' => 2,
     'data' => $makeDistributionData($normalDistrib),
     'label' => Yii::t('app-statistics', 'Normal Distribution'),
@@ -100,8 +100,8 @@ if ($normalDistrib !== null && $chartMax > 0) {
 $datasetEstimatedDistrib = null;
 if ($estimatedDistrib !== null && $chartMax > 0) {
   $datasetEstimatedDistrib = [
-    'backgroundColor' => [ new JsExpression('window.colorScheme.moving1') ],
-    'borderColor' => [ new JsExpression('window.colorScheme.moving1') ],
+    'backgroundColor' => [new JsExpression('window.colorScheme.moving1')],
+    'borderColor' => [new JsExpression('window.colorScheme.moving1')],
     'borderWidth' => 2,
     'data' => $makeDistributionData($estimatedDistrib),
     'label' => Yii::t('app-entire', 'Overall Estimates'),
@@ -113,8 +113,8 @@ if ($estimatedDistrib !== null && $chartMax > 0) {
 $datasetRuleOfThumbDistrib = null;
 if (($datasetEstimatedDistrib ?? []) === [] && $ruleOfThumbDistrib !== null && $chartMax > 0) {
   $datasetRuleOfThumbDistrib = [
-    'backgroundColor' => [ new JsExpression('window.colorScheme.moving1') ],
-    'borderColor' => [ new JsExpression('window.colorScheme.moving1') ],
+    'backgroundColor' => [new JsExpression('window.colorScheme.moving1')],
+    'borderColor' => [new JsExpression('window.colorScheme.moving1')],
     'borderWidth' => 2,
     'borderDash' => [5, 5],
     'data' => $makeDistributionData($ruleOfThumbDistrib),
@@ -130,8 +130,8 @@ $dataset80pct = null;
 $dataset50pct = null;
 if ($chartMax > 0) {
   $dataset95pct = [
-    'backgroundColor' => [ new JsExpression('window.colorScheme._accent.red') ],
-    'borderColor' => [ new JsExpression('window.colorScheme._accent.red') ],
+    'backgroundColor' => [new JsExpression('window.colorScheme._accent.red')],
+    'borderColor' => [new JsExpression('window.colorScheme._accent.red')],
     'borderWidth' => 1,
     'data' => [
       ['x' => 0, 'y' => 0.95],
@@ -143,8 +143,8 @@ if ($chartMax > 0) {
   ];
 
   $dataset80pct = [
-    'backgroundColor' => [ new JsExpression('window.colorScheme._accent.red') ],
-    'borderColor' => [ new JsExpression('window.colorScheme._accent.red') ],
+    'backgroundColor' => [new JsExpression('window.colorScheme._accent.red')],
+    'borderColor' => [new JsExpression('window.colorScheme._accent.red')],
     'borderWidth' => 1,
     'data' => [
       ['x' => 0, 'y' => 0.8],
@@ -156,8 +156,8 @@ if ($chartMax > 0) {
   ];
 
   $dataset50pct = [
-    'backgroundColor' => [ new JsExpression('window.colorScheme._accent.red') ],
-    'borderColor' => [ new JsExpression('window.colorScheme._accent.red') ],
+    'backgroundColor' => [new JsExpression('window.colorScheme._accent.red')],
+    'borderColor' => [new JsExpression('window.colorScheme._accent.red')],
     'borderWidth' => 1,
     'data' => [
       ['x' => 0, 'y' => 0.5],

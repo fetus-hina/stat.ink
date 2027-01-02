@@ -166,7 +166,7 @@ $widget = Yii::createObject([
             return null;
           }
 
-          [$periodStart, ] = BattleHelper::periodToRange2($period);
+          [$periodStart] = BattleHelper::periodToRange2($period);
           return Yii::t('app-salmon2', 'From {shiftStart}', [
             'shiftStart' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asTimestampColumn($periodStart, false),
           ]);

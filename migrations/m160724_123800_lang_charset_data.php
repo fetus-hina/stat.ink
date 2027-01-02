@@ -20,18 +20,18 @@ final class m160724_123800_lang_charset_data extends Migration
         $langs = $this->getLanguages();
         $charsets = $this->getCharsets();
         $this->batchInsert('language_charset', ['language_id', 'charset_id', 'is_win_acp'], [
-            [ $langs['en-US'], $charsets['UTF-8'], false ],
+            [$langs['en-US'], $charsets['UTF-8'], false],
 
-            [ $langs['en-GB'], $charsets['UTF-8'], false ],
+            [$langs['en-GB'], $charsets['UTF-8'], false],
 
-            [ $langs['ja-JP'], $charsets['UTF-8'], false ],
-            [ $langs['ja-JP'], $charsets['CP932'], true ],
+            [$langs['ja-JP'], $charsets['UTF-8'], false],
+            [$langs['ja-JP'], $charsets['CP932'], true],
 
-            [ $langs['es-ES'], $charsets['UTF-8'], false ],
-            [ $langs['es-ES'], $charsets['CP1252'], true ],
+            [$langs['es-ES'], $charsets['UTF-8'], false],
+            [$langs['es-ES'], $charsets['CP1252'], true],
 
-            [ $langs['es-MX'], $charsets['UTF-8'], false ],
-            [ $langs['es-MX'], $charsets['CP1252'], true ],
+            [$langs['es-MX'], $charsets['UTF-8'], false],
+            [$langs['es-MX'], $charsets['CP1252'], true],
         ]);
 
         return true;

@@ -63,9 +63,9 @@ final class m160304_132438_weapon extends Migration
             'death_reason',
             ['type_id', 'key', 'name', 'weapon_id'],
             [
-                [ $type, 'sshooter_wasabi', 'Wasabi Splattershot', TypeHelper::instanceOf(Weapon::findOne(['key' => 'sshooter_wasabi']), Weapon::class)->id ],
-                [ $type, 'prime_berry', 'Berry Splattershot Pro',TypeHelper::instanceOf(Weapon::findOne(['key' => 'prime_berry']), Weapon::class)->id ],
-                [ $type, 'squiclean_g', 'Fresh Squiffer', TypeHelper::instanceOf(Weapon::findOne(['key' => 'squiclean_g']), Weapon::class)->id ],
+                [$type, 'sshooter_wasabi', 'Wasabi Splattershot', TypeHelper::instanceOf(Weapon::findOne(['key' => 'sshooter_wasabi']), Weapon::class)->id],
+                [$type, 'prime_berry', 'Berry Splattershot Pro', TypeHelper::instanceOf(Weapon::findOne(['key' => 'prime_berry']), Weapon::class)->id],
+                [$type, 'squiclean_g', 'Fresh Squiffer', TypeHelper::instanceOf(Weapon::findOne(['key' => 'squiclean_g']), Weapon::class)->id],
             ],
         );
 

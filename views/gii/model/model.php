@@ -13,7 +13,7 @@
  *
  * - strict_types, final classes, native types and #[Override]
  * - Imports in place of fully qualified names, ::class in place of ::className(), and self::class for the class itself
- * - Column types as PHPStan reads them: numeric-string for decimal columns, array<mixed> for JSON columns,
+ * - Column types as PHPStan reads them: numeric-string for decimal columns, mixed for JSON columns,
  *   ArrayExpression for array columns, and separate read and write types for the columns that accept expressions
  * - Nullable types for nullable columns and for hasOne relations that may find nothing
  * - The model class of each relation as the generic type of ActiveQuery
@@ -56,8 +56,8 @@ $readType = static fn (ColumnSchema $column): string => match (true) {
   // Yii reads an array column (PostgreSQL) as an ArrayExpression
   Generator::isArrayColumn($column) => 'ArrayExpression',
   $column->type === Schema::TYPE_DECIMAL => 'numeric-string',
-  // Yii decodes a JSON column to an array, whose keys and values the schema does not tell
-  $column->type === Schema::TYPE_JSON => 'array<mixed>',
+  // Yii decodes a JSON column to any value: an array, but also a string when the column holds a JSON string
+  $column->type === Schema::TYPE_JSON => 'mixed',
   $column->phpType === 'integer' => 'int',
   $column->phpType === 'boolean' => 'bool',
   $column->phpType === 'double' => 'float',
@@ -75,9 +75,11 @@ $writeType = static fn (ColumnSchema $column): ?string => match (true) {
     default => null,
   },
 };
-$nullable = static fn (ColumnSchema $column, ?string $type): ?string => $type !== null && $column->allowNull
-  ? $type . '|null'
-  : $type;
+// mixed includes null
+$nullable = static fn (ColumnSchema $column, ?string $type): ?string => match (true) {
+  $type === null, $type === 'mixed', !$column->allowNull => $type,
+  default => $type . '|null',
+};
 // A hasOne relation is non-null only when its link is a foreign key of this table whose columns are all NOT NULL
 $relationNullable = static function (string $code, bool $hasMany) use ($tableSchema): bool {
   if ($hasMany || preg_match('/->hasOne\(\s*[\w\\\\]+::class,\s*\[(.*?)\]\s*\)/s', $code, $match) !== 1) {

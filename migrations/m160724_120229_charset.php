@@ -24,9 +24,9 @@ final class m160724_120229_charset extends Migration
             'substitute' => $this->integer()->notNull()->defaultValue(ord('?')),
         ]);
         $this->batchInsert('charset', ['name', 'php_name', 'substitute'], [
-            [ 'UTF-8', 'UTF-8', ord('?') ],
-            [ 'Shift-JIS', 'CP932', 0x3013 ],
-            [ 'Windows-1252', 'CP1252', ord('?') ],
+            ['UTF-8', 'UTF-8', ord('?')],
+            ['Shift-JIS', 'CP932', 0x3013],
+            ['Windows-1252', 'CP1252', ord('?')],
         ]);
 
         return true;

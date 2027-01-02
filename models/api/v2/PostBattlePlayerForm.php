@@ -84,7 +84,7 @@ final class PostBattlePlayerForm extends Model
             // Every attribute takes a scalar
             [array_keys($this->attributes), NotArrayValidator::class],
             [['team', 'is_me'], 'required'],
-            [['team'], 'in', 'range' => [ 'my', 'his' ]],
+            [['team'], 'in', 'range' => ['my', 'his']],
             [['is_me'], 'boolean', 'trueValue' => 'yes', 'falseValue' => 'no'],
             [['weapon'], 'exist',
                 'targetClass' => Weapon2::class,

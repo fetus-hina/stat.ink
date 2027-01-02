@@ -54,9 +54,9 @@ foreach ($bosses as $boss) {
     'adjust' => $badgeAdjust[$key] ?? 0,
     'badgePath' => 'salmonids/' . $boss->key,
     'steps' => [
-      [ 0, 100, 0, 1],
-      [ 100, 1000, 1, 2],
-      [ 1000, 10000, 2, 3],
+      [0, 100, 0, 1],
+      [100, 1000, 1, 2],
+      [1000, 10000, 2, 3],
       [10000, null, 3, 3],
     ],
   ]);

@@ -182,7 +182,7 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
               Html::encode(Yii::t('app', 'Battles')),
               Html::tag('span', '', ['class' => 'arrow fa fa-angle-down']),
             ]),
-            'headerOptions' => [ 'data-sort' => 'int' ],
+            'headerOptions' => ['data-sort' => 'int'],
             'format' => 'raw',
             'contentOptions' => static fn (WeaponRow $row): array => [
               'class' => 'text-right',
@@ -236,7 +236,7 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
           [
             // Kill Ratio
             'label' => Yii::t('app', 'Ratio'),
-            'headerOptions' => [ 'data-sort' => 'float' ],
+            'headerOptions' => ['data-sort' => 'float'],
             'contentOptions' => static function (WeaponRow $row): array {
               $value = $row->kill->avg === null || $row->death->avg === null
                 ? null

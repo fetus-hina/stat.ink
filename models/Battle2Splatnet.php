@@ -19,7 +19,7 @@ use yii\db\ActiveRecord;
  * This is the model class for table "battle2_splatnet".
  *
  * @property int $id
- * @property array<mixed> $json
+ * @property mixed $json
  *
  * @property Battle2 $id0
  */

@@ -23,10 +23,10 @@ final class m160814_143902_rank_group extends Migration
             'name' => $this->string(16)->notNull()->unique(),
         ]);
         $this->batchInsert('rank_group', ['key', 'name'], [
-            [ 'c', 'C zone' ],
-            [ 'b', 'B zone' ],
-            [ 'a', 'A zone' ],
-            [ 's', 'S zone' ],
+            ['c', 'C zone'],
+            ['b', 'B zone'],
+            ['a', 'A zone'],
+            ['s', 'S zone'],
         ]);
 
         return true;

@@ -88,7 +88,7 @@ final class UserStatByWeaponAction extends BaseAction
             ->leftJoin('rank_group', '{{rank}}.[[group_id]] = {{rank_group}}.[[id]]')
             ->andWhere([
                 '{{battle}}.[[user_id]]' => $user->id,
-                '{{battle}}.[[is_win]]' => [ true, false ],
+                '{{battle}}.[[is_win]]' => [true, false],
             ])
             ->groupBy('{{battle}}.[[weapon_id]]');
         if (!$filter->hasErrors()) {

@@ -20,9 +20,9 @@ final class m181214_094805_login_history extends Migration
             'PRIMARY KEY ([[id]])',
         ]);
         $this->batchInsert('login_method', ['id', 'name'], [
-            [ 1, 'Password' ],
-            [ 2, 'Auto (cookie)' ],
-            [ 3, 'Twitter' ],
+            [1, 'Password'],
+            [2, 'Auto (cookie)'],
+            [3, 'Twitter'],
         ]);
         $this->createTable('http_user_agent', [
             'id' => $this->primaryKey(),

@@ -77,8 +77,8 @@ if (
   };
 
   $datasetNormalDistrib = [
-    'backgroundColor' => [ new JsExpression('window.colorScheme.graph1') ],
-    'borderColor' => [ new JsExpression('window.colorScheme.graph1') ],
+    'backgroundColor' => [new JsExpression('window.colorScheme.graph1')],
+    'borderColor' => [new JsExpression('window.colorScheme.graph1')],
     'borderWidth' => 2,
     'data' => $makeDistributionData(
       new NormalDistribution($average, $stddev),

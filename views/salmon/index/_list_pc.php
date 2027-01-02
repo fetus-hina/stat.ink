@@ -43,7 +43,7 @@ SalmonWorkListAsset::register($this);
 <div class="text-center">
   <?= ListView::widget([
     'dataProvider' => $dataProvider,
-    'itemOptions' => [ 'tag' => false ],
+    'itemOptions' => ['tag' => false],
     'layout' => '{pager}',
     'pager' => [
       'maxButtonCount' => 5,
@@ -508,7 +508,7 @@ SalmonWorkListAsset::register($this);
 <div class="text-center">
   <?= ListView::widget([
     'dataProvider' => $dataProvider,
-    'itemOptions' => [ 'tag' => false ],
+    'itemOptions' => ['tag' => false],
     'layout' => '{pager}',
     'pager' => [
       'maxButtonCount' => 5,
