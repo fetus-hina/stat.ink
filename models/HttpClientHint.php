@@ -19,7 +19,7 @@ use yii\db\ActiveRecord;
  *
  * @property int $id
  * @property string $hash
- * @property array<mixed> $value
+ * @property mixed $value
  *
  * @property UserLoginHistory[] $userLoginHistories
  */

@@ -75,7 +75,7 @@ trait DataCreator
             return [];
         }
 
-        return self::filterBadgeAdjustmentData($model->data);
+        return self::filterBadgeAdjustmentData(TypeHelper::array($model->data));
     }
 
     /**

@@ -82,7 +82,7 @@ use yii\db\ExpressionInterface;
  * @property int|null $fest_power
  * @property int|null $version_id
  * @property string|null $client_uuid
- * @property array<mixed>|null $ua_variables
+ * @property mixed $ua_variables
  * @property int|null $agent_game_version_id
  * @property string|null $agent_game_version_date
  * @property int|null $max_kill_combo
