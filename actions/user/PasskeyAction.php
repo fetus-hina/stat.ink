@@ -12,7 +12,6 @@ namespace app\actions\user;
 use Override;
 use Yii;
 use app\components\helpers\PasskeyNickname;
-use app\components\helpers\TypeHelper;
 use app\models\PasskeyAaguid;
 use app\models\UserPasskey;
 use yii\helpers\ArrayHelper;
@@ -65,8 +64,8 @@ final class PasskeyAction extends BaseAction
 
         $names = [];
         foreach ($rows as $row) {
-            $aaguid = TypeHelper::string($row['aaguid'] ?? null);
-            $name = PasskeyNickname::providerName($aaguid, TypeHelper::stringOrNull($row['name'] ?? null));
+            $aaguid = $row['aaguid'];
+            $name = PasskeyNickname::providerName($aaguid, $row['name']);
             if ($name !== null) {
                 $names[$aaguid] = $name;
             }
