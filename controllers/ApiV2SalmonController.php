@@ -49,7 +49,7 @@ final class ApiV2SalmonController extends Controller
             ],
             'authenticator' => [
                 'class' => HttpBearerAuth::class,
-                'except' => [ 'options' ],
+                'except' => ['options'],
                 'optional' => [
                     'index',
                     'index-with-auth',

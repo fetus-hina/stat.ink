@@ -23,18 +23,18 @@ final class m150923_122013_map extends Migration
             'name' => $this->string(32)->notNull()->unique(),
         ]);
         $this->batchInsert('map', ['key', 'name'], [
-            [ 'arowana', 'Arowana Mall' ],
-            [ 'bbass', 'Blackbelly Skatepark' ],
-            [ 'shionome', 'Saltspray Rig' ],
-            [ 'dekaline', 'Urchin Underpass' ],
-            [ 'hakofugu', 'Walleye Warehouse' ],
-            [ 'hokke', 'Port Mackerel' ],
-            [ 'mozuku', 'Kelp Dome' ],
-            [ 'negitoro', 'Bluefin Depot' ],
-            [ 'tachiuo', 'Moray Towers' ],
-            [ 'mongara', 'Camp Triggerfish' ],
-            [ 'hirame', 'Flounder Heights' ],
-            [ 'masaba', 'Hammerhead Bridge' ],
+            ['arowana', 'Arowana Mall'],
+            ['bbass', 'Blackbelly Skatepark'],
+            ['shionome', 'Saltspray Rig'],
+            ['dekaline', 'Urchin Underpass'],
+            ['hakofugu', 'Walleye Warehouse'],
+            ['hokke', 'Port Mackerel'],
+            ['mozuku', 'Kelp Dome'],
+            ['negitoro', 'Bluefin Depot'],
+            ['tachiuo', 'Moray Towers'],
+            ['mongara', 'Camp Triggerfish'],
+            ['hirame', 'Flounder Heights'],
+            ['masaba', 'Hammerhead Bridge'],
         ]);
 
         return true;

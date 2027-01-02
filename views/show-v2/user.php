@@ -939,7 +939,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
       <div class="text-center">
         <?= ListView::widget([
           'dataProvider' => $battleDataProvider,
-          'itemOptions' => [ 'tag' => false ],
+          'itemOptions' => ['tag' => false],
           'layout' => '{pager}',
           'pager' => [
             'maxButtonCount' => 5,

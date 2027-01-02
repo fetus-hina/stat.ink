@@ -40,12 +40,12 @@ final class m171125_144954_lang extends Migration
         );
 
         $this->batchInsert('language_charset', ['language_id', 'charset_id', 'is_win_acp'], [
-            [ $nl, $c['UTF-8'], false ],
-            [ $nl, $c['UTF-16LE'], false ],
-            [ $nl, $c['CP1252'], true ],
-            [ $ru, $c['UTF-8'], false ],
-            [ $ru, $c['UTF-16LE'], false ],
-            [ $ru, $c['CP1251'], true ],
+            [$nl, $c['UTF-8'], false],
+            [$nl, $c['UTF-16LE'], false],
+            [$nl, $c['CP1252'], true],
+            [$ru, $c['UTF-8'], false],
+            [$ru, $c['UTF-16LE'], false],
+            [$ru, $c['CP1251'], true],
         ]);
 
         return true;

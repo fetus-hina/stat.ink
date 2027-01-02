@@ -24,11 +24,11 @@ final class m160725_063530_utf16le extends Migration
         ]);
         $id = TypeHelper::instanceOf(Charset::findOne(['php_name' => 'UTF-16LE']), Charset::class)->id;
         $this->batchInsert('language_charset', ['language_id', 'charset_id', 'is_win_acp'], [
-            [ TypeHelper::instanceOf(Language::findOne(['lang' => 'en-US']), Language::class)->id, $id, false ],
-            [ TypeHelper::instanceOf(Language::findOne(['lang' => 'en-GB']), Language::class)->id, $id, false ],
-            [ TypeHelper::instanceOf(Language::findOne(['lang' => 'es-ES']), Language::class)->id, $id, false ],
-            [ TypeHelper::instanceOf(Language::findOne(['lang' => 'es-MX']), Language::class)->id, $id, false ],
-            [ TypeHelper::instanceOf(Language::findOne(['lang' => 'ja-JP']), Language::class)->id, $id, false ],
+            [TypeHelper::instanceOf(Language::findOne(['lang' => 'en-US']), Language::class)->id, $id, false],
+            [TypeHelper::instanceOf(Language::findOne(['lang' => 'en-GB']), Language::class)->id, $id, false],
+            [TypeHelper::instanceOf(Language::findOne(['lang' => 'es-ES']), Language::class)->id, $id, false],
+            [TypeHelper::instanceOf(Language::findOne(['lang' => 'es-MX']), Language::class)->id, $id, false],
+            [TypeHelper::instanceOf(Language::findOne(['lang' => 'ja-JP']), Language::class)->id, $id, false],
         ]);
 
         return true;

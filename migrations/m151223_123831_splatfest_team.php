@@ -26,8 +26,8 @@ final class m151223_123831_splatfest_team extends Migration
             'leader' => 'VARCHAR(8) NOT NULL',
         ]);
         $this->batchInsert('team', ['id', 'name', 'leader'], [
-            [ 1, 'Alpha', 'Callie' ],
-            [ 2, 'Bravo', 'Marie' ],
+            [1, 'Alpha', 'Callie'],
+            [2, 'Bravo', 'Marie'],
         ]);
 
         $this->createTable('splatfest_team', [

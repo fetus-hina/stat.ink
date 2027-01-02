@@ -94,8 +94,8 @@ final class IPHelper
     protected static function queryIpAddressListByName(string $hostName): array
     {
         $tasks = [
-            [ DNS_A, 'ip' ],
-            [ DNS_AAAA, 'ipv6' ],
+            [DNS_A, 'ip'],
+            [DNS_AAAA, 'ipv6'],
         ];
         $results = [];
         foreach ($tasks as $task) {

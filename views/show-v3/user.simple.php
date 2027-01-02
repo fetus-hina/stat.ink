@@ -108,7 +108,7 @@ OgpHelper::profileV3($this, $user, $permLink);
         <div class="text-center">
           <?= ListView::widget([
             'dataProvider' => $battleDataProvider,
-            'itemOptions' => [ 'tag' => false ],
+            'itemOptions' => ['tag' => false],
             'layout' => '{pager}',
             'pager' => [
               'maxButtonCount' => 5,
@@ -120,7 +120,7 @@ OgpHelper::profileV3($this, $user, $permLink);
             <?= ListView::widget([
               'dataProvider' => $battleDataProvider,
               'itemView' => 'battle.simple.tablerow.php',
-              'itemOptions' => [ 'tag' => false ],
+              'itemOptions' => ['tag' => false],
               'layout' => '{items}',
             ]) . "\n" ?>
           </ul>
@@ -128,7 +128,7 @@ OgpHelper::profileV3($this, $user, $permLink);
         <div class="text-center">
           <?= ListView::widget([
             'dataProvider' => $battleDataProvider,
-            'itemOptions' => [ 'tag' => false ],
+            'itemOptions' => ['tag' => false],
             'layout' => '{pager}',
             'pager' => [
               'maxButtonCount' => 5,

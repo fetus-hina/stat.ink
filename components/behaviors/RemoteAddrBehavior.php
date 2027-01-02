@@ -22,7 +22,7 @@ final class RemoteAddrBehavior extends AttributeBehavior
      */
     #[Override]
     public $attributes = [
-        ActiveRecord::EVENT_BEFORE_INSERT => [ 'remote_addr' ],
+        ActiveRecord::EVENT_BEFORE_INSERT => ['remote_addr'],
     ];
 
     #[Override]

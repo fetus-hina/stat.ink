@@ -48,7 +48,7 @@ final class ApiV1Controller extends Controller
                         'patch',
                         'post',
                     ],
-                    '*' => [ 'head', 'get' ],
+                    '*' => ['head', 'get'],
                 ],
             ],
         ];

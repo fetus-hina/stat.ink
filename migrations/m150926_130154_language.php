@@ -24,8 +24,8 @@ final class m150926_130154_language extends Migration
             'name_en' => $this->string(32)->notNull()->unique(),
         ]);
         $this->batchInsert('language', ['lang', 'name', 'name_en'], [
-            [ 'en-US', 'English(US)', 'English(US)' ],
-            [ 'ja-JP', '日本語', 'Japanese' ],
+            ['en-US', 'English(US)', 'English(US)'],
+            ['ja-JP', '日本語', 'Japanese'],
         ]);
 
         return true;

@@ -21,7 +21,7 @@ final class UserAgentBehavior extends AttributeBehavior
      */
     #[Override]
     public $attributes = [
-        ActiveRecord::EVENT_BEFORE_INSERT => [ 'user_agent_id' ],
+        ActiveRecord::EVENT_BEFORE_INSERT => ['user_agent_id'],
     ];
 
     #[Override]

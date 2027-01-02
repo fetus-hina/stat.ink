@@ -90,7 +90,7 @@ final class m181119_120843_timezone extends Migration
             'Europe/Kaliningrad' => ['Russia (Kaliningrad)', 'Russia Time (Kaliningrad)'],
             'Europe/Moscow' => ['Russia (Moscow)', 'Russia Time (Moscow)'],
             'Europe/Samara' => ['Russia (Samara)', 'Russia Time (Samara)'],
-            'Asia/Yekaterinburg' => ['Russia (Yekaterinburg)','Russia Time (Yekaterinburg)'],
+            'Asia/Yekaterinburg' => ['Russia (Yekaterinburg)', 'Russia Time (Yekaterinburg)'],
             'Asia/Omsk' => ['Russia (Omsk)', 'Russia Time (Omsk)'],
             'Asia/Krasnoyarsk' => ['Russia (Krasnoyarsk)', 'Russia Time (Krasnoyarsk)'],
             'Asia/Irkutsk' => ['Russia (Irkutsk)', 'Russia Time (Irkutsk)'],

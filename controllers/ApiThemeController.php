@@ -23,7 +23,7 @@ final class ApiThemeController extends Controller
             'verbs' => [
                 'class' => VerbFilter::class,
                 'actions' => [
-                    'set' => [ 'post' ],
+                    'set' => ['post'],
                 ],
             ],
         ];

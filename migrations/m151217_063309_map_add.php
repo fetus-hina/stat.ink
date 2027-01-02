@@ -25,8 +25,8 @@ final class m151217_063309_map_add extends Migration
             'splapi_map',
             ['map_id', 'name'],
             [
-                [ TypeHelper::instanceOf(Map::findOne(['key' => 'shottsuru']), Map::class)->id, 'ショッツル鉱山' ],
-                [ TypeHelper::instanceOf(Map::findOne(['key' => 'anchovy']), Map::class)->id, 'アンチョビットゲームズ' ],
+                [TypeHelper::instanceOf(Map::findOne(['key' => 'shottsuru']), Map::class)->id, 'ショッツル鉱山'],
+                [TypeHelper::instanceOf(Map::findOne(['key' => 'anchovy']), Map::class)->id, 'アンチョビットゲームズ'],
             ],
         );
 

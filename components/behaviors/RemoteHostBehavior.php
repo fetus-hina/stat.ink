@@ -23,7 +23,7 @@ final class RemoteHostBehavior extends AttributeBehavior
      */
     #[Override]
     public $attributes = [
-        ActiveRecord::EVENT_BEFORE_INSERT => [ 'remote_host' ],
+        ActiveRecord::EVENT_BEFORE_INSERT => ['remote_host'],
     ];
 
     #[Override]

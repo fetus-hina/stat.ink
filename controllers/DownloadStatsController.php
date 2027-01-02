@@ -27,7 +27,7 @@ final class DownloadStatsController extends Controller
             'verbs' => [
                 'class' => VerbFilter::class,
                 'actions' => [
-                    '*' => [ 'head', 'get' ],
+                    '*' => ['head', 'get'],
                 ],
             ],
         ];

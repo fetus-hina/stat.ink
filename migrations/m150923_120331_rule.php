@@ -33,17 +33,17 @@ final class m150923_120331_rule extends Migration
         $this->addForeignKey('fk_rule_1', 'rule', 'mode_id', 'game_mode', 'id');
 
         $this->batchInsert('game_mode', ['key', 'name'], [
-            [ 'regular', 'Regular Battle' ],
-            [ 'gachi', 'Ranked Battle' ],
+            ['regular', 'Regular Battle'],
+            ['gachi', 'Ranked Battle'],
         ]);
 
         $modeRegular = TypeHelper::instanceOf(GameMode::findOne(['key' => 'regular']), GameMode::class)->id;
         $modeGachi = TypeHelper::instanceOf(GameMode::findOne(['key' => 'gachi']), GameMode::class)->id;
         $this->batchInsert('rule', ['key', 'mode_id', 'name'], [
-            [ 'nawabari', $modeRegular, 'Turf War' ],
-            [ 'area', $modeGachi, 'Splat Zones' ],
-            [ 'yagura', $modeGachi, 'Tower Control' ],
-            [ 'hoko', $modeGachi, 'Rainmaker'],
+            ['nawabari', $modeRegular, 'Turf War'],
+            ['area', $modeGachi, 'Splat Zones'],
+            ['yagura', $modeGachi, 'Tower Control'],
+            ['hoko', $modeGachi, 'Rainmaker'],
         ]);
 
         return true;

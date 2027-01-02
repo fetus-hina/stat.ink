@@ -41,16 +41,16 @@ final class ShowController extends Controller
             'verbs' => [
                 'class' => VerbFilter::class,
                 'actions' => [
-                    'edit-battle' => [ 'head', 'get', 'post' ],
-                    '*' => [ 'head', 'get' ],
+                    'edit-battle' => ['head', 'get', 'post'],
+                    '*' => ['head', 'get'],
                 ],
             ],
             'access' => [
                 'class' => AccessControl::class,
-                'only' => [ 'edit-battle' ],
+                'only' => ['edit-battle'],
                 'rules' => [
                     [
-                        'actions' => [ 'edit-battle' ],
+                        'actions' => ['edit-battle'],
                         'roles' => ['@'],
                         'allow' => true,
                     ],

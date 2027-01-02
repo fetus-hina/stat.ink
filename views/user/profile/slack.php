@@ -53,7 +53,7 @@ echo GridView::widget([
         sprintf('slack-%d', $model->id),
         !$model->suspended,
         [
-          'class' => [ 'slack-toggle-enable' ],
+          'class' => ['slack-toggle-enable'],
           'data' => [
             'toggle' => 'toggle',
             'on' => Yii::t('app', 'Enabled'),
