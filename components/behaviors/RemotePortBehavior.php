@@ -21,7 +21,7 @@ final class RemotePortBehavior extends AttributeBehavior
      */
     #[Override]
     public $attributes = [
-        ActiveRecord::EVENT_BEFORE_INSERT => [ 'remote_port' ],
+        ActiveRecord::EVENT_BEFORE_INSERT => ['remote_port'],
     ];
 
     #[Override]

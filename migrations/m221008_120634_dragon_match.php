@@ -36,9 +36,9 @@ final class m221008_120634_dragon_match extends Migration
         ]);
 
         $this->batchInsert('{{%dragon_match3_alias}}', ['dragon_id', 'key'], [
-            [ $this->key2id('{{%dragon_match3}}', '10x'), 'decuple' ],
-            [ $this->key2id('{{%dragon_match3}}', '100x'), 'dragon' ],
-            [ $this->key2id('{{%dragon_match3}}', '333x'), 'double_dragon' ],
+            [$this->key2id('{{%dragon_match3}}', '10x'), 'decuple'],
+            [$this->key2id('{{%dragon_match3}}', '100x'), 'dragon'],
+            [$this->key2id('{{%dragon_match3}}', '333x'), 'double_dragon'],
         ]);
 
         $this->addColumn(

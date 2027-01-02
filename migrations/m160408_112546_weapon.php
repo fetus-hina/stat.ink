@@ -43,7 +43,7 @@ final class m160408_112546_weapon extends Migration
             'death_reason',
             ['type_id', 'key', 'name', 'weapon_id'],
             [
-                [ $type, 'pablo_permanent', 'Permanent Inkbrush', TypeHelper::instanceOf(Weapon::findOne(['key' => 'pablo_permanent']), Weapon::class)->id ],
+                [$type, 'pablo_permanent', 'Permanent Inkbrush', TypeHelper::instanceOf(Weapon::findOne(['key' => 'pablo_permanent']), Weapon::class)->id],
             ],
         );
 

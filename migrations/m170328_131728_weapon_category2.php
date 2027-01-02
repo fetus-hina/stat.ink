@@ -20,11 +20,11 @@ final class m170328_131728_weapon_category2 extends Migration
             'name' => $this->string(32)->notNull()->unique(),
         ]);
         $this->batchInsert('weapon_category2', ['key', 'name'], [
-            [ 'shooter', 'Shooters' ],
-            [ 'roller', 'Rollers' ],
-            [ 'charger', 'Chargers' ],
-            [ 'slosher', 'Sloshers' ],
-            [ 'splatling', 'Splatlings' ],
+            ['shooter', 'Shooters'],
+            ['roller', 'Rollers'],
+            ['charger', 'Chargers'],
+            ['slosher', 'Sloshers'],
+            ['splatling', 'Splatlings'],
         ]);
 
         return true;

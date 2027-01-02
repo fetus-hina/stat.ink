@@ -23,11 +23,11 @@ final class m160108_141929_country extends Migration
             'name' => 'VARCHAR(32) NOT NULL',
         ]);
         $this->batchInsert('country', ['key', 'name'], [
-            [ 'au', 'Australia' ],
-            [ 'ca', 'Canada' ],
-            [ 'eu', 'Europe' ], // OK, I know, It's not a country.
-            [ 'jp', 'Japan' ],
-            [ 'us', 'United States' ],
+            ['au', 'Australia'],
+            ['ca', 'Canada'],
+            ['eu', 'Europe'], // OK, I know, It's not a country.
+            ['jp', 'Japan'],
+            ['us', 'United States'],
         ]);
 
         return true;

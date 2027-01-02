@@ -138,7 +138,7 @@ if (
         <?= ListView::widget([
           'dataProvider' => $battleDataProvider,
           'itemView' => '_battle.tablerow.php',
-          'itemOptions' => [ 'tag' => false ],
+          'itemOptions' => ['tag' => false],
           'layout' => '{pager}',
           'pager' => [
             'maxButtonCount' => 5,
@@ -206,7 +206,7 @@ if (
             <?= ListView::widget([
               'dataProvider' => $battleDataProvider,
               'itemView' => '_battle.tablerow.php',
-              'itemOptions' => [ 'tag' => false ],
+              'itemOptions' => ['tag' => false],
               'layout' => '{items}',
             ]) . "\n" ?>
           </tbody>
@@ -216,7 +216,7 @@ if (
         <?= ListView::widget([
           'dataProvider' => $battleDataProvider,
           'itemView' => '_battle.tablerow.php',
-          'itemOptions' => [ 'tag' => false ],
+          'itemOptions' => ['tag' => false],
           'layout' => '{pager}',
           'pager' => [
             'maxButtonCount' => 5,

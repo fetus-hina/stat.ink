@@ -31,9 +31,9 @@ final class m170328_140403_playstyle extends Migration
             'name' => $this->string(32)->notNull()->unique(),
         ]);
         $this->batchInsert('ns_mode2', ['key', 'name'], [
-            [ 'tv', 'TV Mode' ],
-            [ 'tabletop', 'Tabletop Mode' ],
-            [ 'handheld', 'Handheld Mode' ],
+            ['tv', 'TV Mode'],
+            ['tabletop', 'Tabletop Mode'],
+            ['handheld', 'Handheld Mode'],
         ]);
     }
 
@@ -45,10 +45,10 @@ final class m170328_140403_playstyle extends Migration
             'name' => $this->string(32)->notNull()->unique(),
         ]);
         $this->batchInsert('controller_mode2', ['key', 'name'], [
-            [ 'procon', 'Pro Controller' ],
-            [ 'joycon_with_grip', 'Joy-Con with Grip' ],
-            [ 'joycon_wo_grip', 'Joy-Con without Grip' ],
-            [ 'handheld', 'Handheld Mode' ],
+            ['procon', 'Pro Controller'],
+            ['joycon_with_grip', 'Joy-Con with Grip'],
+            ['joycon_wo_grip', 'Joy-Con without Grip'],
+            ['handheld', 'Handheld Mode'],
         ]);
     }
 
@@ -70,13 +70,13 @@ final class m170328_140403_playstyle extends Migration
             'PRIMARY KEY([[ns_mode_id]], [[controller_mode_id]])',
         ]);
         $this->batchInsert('playstyle2', ['ns_mode_id', 'controller_mode_id'], [
-            [ $ns['tv'], $ctl['procon'] ],
-            [ $ns['tv'], $ctl['joycon_with_grip'] ],
-            [ $ns['tv'], $ctl['joycon_wo_grip'] ],
-            [ $ns['tabletop'], $ctl['procon'] ],
-            [ $ns['tabletop'], $ctl['joycon_with_grip'] ],
-            [ $ns['tabletop'], $ctl['joycon_wo_grip'] ],
-            [ $ns['handheld'], $ctl['handheld'] ],
+            [$ns['tv'], $ctl['procon']],
+            [$ns['tv'], $ctl['joycon_with_grip']],
+            [$ns['tv'], $ctl['joycon_wo_grip']],
+            [$ns['tabletop'], $ctl['procon']],
+            [$ns['tabletop'], $ctl['joycon_with_grip']],
+            [$ns['tabletop'], $ctl['joycon_wo_grip']],
+            [$ns['handheld'], $ctl['handheld']],
         ]);
     }
 

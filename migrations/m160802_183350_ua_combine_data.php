@@ -25,11 +25,11 @@ final class m160802_183350_ua_combine_data extends Migration
         $ikarec = $this->findGroup('IkaRec');
 
         $this->batchInsert('agent_group_map', ['group_id', 'agent_name'], [
-            [ $ikalog, 'IkaLog' ],
-            [ $ikalog, 'TakoLog' ],
-            [ $ikarec, 'IkaRec' ],
-            [ $ikarec, 'IkaRecord' ],
-            [ $ikarec, 'IkaRec-en' ],
+            [$ikalog, 'IkaLog'],
+            [$ikalog, 'TakoLog'],
+            [$ikarec, 'IkaRec'],
+            [$ikarec, 'IkaRecord'],
+            [$ikarec, 'IkaRec-en'],
         ]);
 
         return true;

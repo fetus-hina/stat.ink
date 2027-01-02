@@ -44,7 +44,7 @@ final class m170611_074525_e3_weapons extends Migration
     private function registerSpecials(): array
     {
         $this->batchInsert('special2', ['key', 'name'], [
-            [ 'amefurashi', 'Ink Storm' ],
+            ['amefurashi', 'Ink Storm'],
         ]);
         return ArrayHelper::map(
             (new Query())
@@ -67,13 +67,13 @@ final class m170611_074525_e3_weapons extends Migration
     private function registerSubs(): array
     {
         $this->batchInsert('subweapon2', ['key', 'name'], [
-            [ 'jumpbeacon', 'Squid Beakon' ],
-            [ 'pointsensor', 'Point Sensor' ],
-            [ 'poisonmist', 'Toxic Mist' ],
-            [ 'rocketbomb', 'Autobomb' ],
-            [ 'splashshield', 'Splash Wall' ],
-            [ 'sprinkler', 'Sprinkler' ],
-            [ 'trap', 'Ink Mine' ],
+            ['jumpbeacon', 'Squid Beakon'],
+            ['pointsensor', 'Point Sensor'],
+            ['poisonmist', 'Toxic Mist'],
+            ['rocketbomb', 'Autobomb'],
+            ['splashshield', 'Splash Wall'],
+            ['sprinkler', 'Sprinkler'],
+            ['trap', 'Ink Mine'],
         ]);
         return ArrayHelper::map(
             (new Query())

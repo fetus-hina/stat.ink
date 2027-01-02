@@ -26,16 +26,16 @@ final class m150928_122509_subweapon extends Migration
             'name' => $this->string(32)->notNull()->unique(),
         ]);
         $this->batchInsert('subweapon', ['key', 'name'], [
-            [ 'chasebomb', 'Seeker' ],
-            [ 'jumpbeacon', 'Squid Beakon' ],
-            [ 'kyubanbomb', 'Suction Bomb' ],
-            [ 'pointsensor', 'Point Sensor' ],
-            [ 'poison', 'Disruptor' ],
-            [ 'quickbomb', 'Burst Bomb' ],
-            [ 'splashbomb', 'Splat Bomb' ],
-            [ 'splashshield', 'Splash Wall' ],
-            [ 'sprinkler', 'Sprinkler' ],
-            [ 'trap', 'Ink Mine' ],
+            ['chasebomb', 'Seeker'],
+            ['jumpbeacon', 'Squid Beakon'],
+            ['kyubanbomb', 'Suction Bomb'],
+            ['pointsensor', 'Point Sensor'],
+            ['poison', 'Disruptor'],
+            ['quickbomb', 'Burst Bomb'],
+            ['splashbomb', 'Splat Bomb'],
+            ['splashshield', 'Splash Wall'],
+            ['sprinkler', 'Sprinkler'],
+            ['trap', 'Ink Mine'],
         ]);
 
         $this->execute('ALTER TABLE {{weapon}} ADD COLUMN [[subweapon_id]] INTEGER');

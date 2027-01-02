@@ -59,12 +59,12 @@ final class m160511_092026_14th_splatfest extends Migration
             'splatfest_team',
             ['fest_id', 'team_id', 'name'],
             [
-                [ $ids['jp'], 1, 'オシャレなパーティー' ],
-                [ $ids['jp'], 2, 'コスプレパーティー' ],
-                [ $ids['eu'], 1, 'Black Tie Event' ],
-                [ $ids['eu'], 2, 'Fancy Dress Party' ],
-                [ $ids['na'], 1, 'Fancy Party ' ],
-                [ $ids['na'], 2, 'Costume Party' ],
+                [$ids['jp'], 1, 'オシャレなパーティー'],
+                [$ids['jp'], 2, 'コスプレパーティー'],
+                [$ids['eu'], 1, 'Black Tie Event'],
+                [$ids['eu'], 2, 'Fancy Dress Party'],
+                [$ids['na'], 1, 'Fancy Party '],
+                [$ids['na'], 2, 'Costume Party'],
             ],
         );
 

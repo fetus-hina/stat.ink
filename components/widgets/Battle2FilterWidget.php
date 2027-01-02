@@ -84,7 +84,7 @@ final class Battle2FilterWidget extends Widget
             echo Html::beginTag('div', ['id' => $divId]);
             $form = ActiveForm::begin([
                 'id' => $this->id,
-                'action' => [ $this->route, 'screen_name' => $this->screen_name ],
+                'action' => [$this->route, 'screen_name' => $this->screen_name],
                 'method' => 'get',
             ]);
             echo $this->drawFields($form);
@@ -136,7 +136,7 @@ final class Battle2FilterWidget extends Widget
                 Yii::t('app', 'Summarize'),
                 [
                     'type' => 'submit',
-                    'class' => [ 'btn', 'btn-primary' ],
+                    'class' => ['btn', 'btn-primary'],
                 ],
             ),
             FilterWidgetAction::Search => Html::tag(
@@ -147,7 +147,7 @@ final class Battle2FilterWidget extends Widget
                 ]),
                 [
                     'type' => 'submit',
-                    'class' => [ 'btn', 'btn-primary' ],
+                    'class' => ['btn', 'btn-primary'],
                 ],
             ),
         };

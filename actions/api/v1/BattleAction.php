@@ -249,12 +249,12 @@ final class BattleAction extends BaseAction
         } catch (Throwable $e) {
             $transaction->rollBack();
             $this->logError([
-                'system' => [ $e->getMessage() ],
+                'system' => [$e->getMessage()],
                 'stackTrace' => $e->getTraceAsString(),
             ]);
             // The message can hold the SQL and the values of a database error; it is kept in the log only
             return $this->formatError([
-                'system' => [ Yii::t('app-api', 'Could not save {0}', ['battle']) ],
+                'system' => [Yii::t('app-api', 'Could not save {0}', ['battle'])],
             ], HttpStatus::InternalServerError);
         }
         unset($userLock);
@@ -284,10 +284,10 @@ final class BattleAction extends BaseAction
         $battle = $form->toBattle();
         if (!$battle->isMeaningful) {
             $this->logError([
-                'system' => [ Yii::t('app-api', 'Please send meaningful data.') ],
+                'system' => [Yii::t('app-api', 'Please send meaningful data.')],
             ]);
             return $this->formatError([
-                'system' => [ Yii::t('app-api', 'Please send meaningful data.') ],
+                'system' => [Yii::t('app-api', 'Please send meaningful data.')],
             ], HttpStatus::BadRequest);
         }
         if (!TypeHelper::isBlank($form->agent) || !TypeHelper::isBlank($form->agent_version)) {
@@ -301,11 +301,11 @@ final class BattleAction extends BaseAction
                 $agent->version = TypeHelper::stringOrNull($form->agent_version) ?? '';
                 if (!$agent->save()) {
                     $this->logError([
-                        'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['agent']) ],
+                        'system' => [Yii::t('app-api', 'Could not save to database: {0}', ['agent'])],
                         'system_' => $agent->getErrors(),
                     ]);
                     return $this->formatError([
-                        'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['agent']) ],
+                        'system' => [Yii::t('app-api', 'Could not save to database: {0}', ['agent'])],
                         'system_' => $agent->getErrors(),
                     ], HttpStatus::InternalServerError);
                 }
@@ -314,22 +314,22 @@ final class BattleAction extends BaseAction
         }
         if (!$battle->save()) {
             $this->logError([
-                'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle']) ],
+                'system' => [Yii::t('app-api', 'Could not save to database: {0}', ['battle'])],
                 'system_' => $battle->getErrors(),
             ]);
             return $this->formatError([
-                'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle']) ],
+                'system' => [Yii::t('app-api', 'Could not save to database: {0}', ['battle'])],
                 'system_' => $battle->getErrors(),
             ], HttpStatus::InternalServerError);
         }
         if (($events = $form->toEvents($battle)) !== null) {
             if (!$events->save()) {
                 $this->logError([
-                    'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
+                    'system' => [Yii::t('app-api', 'Could not save to database: {0}', ['battle_events'])],
                     'system_' => $events->getErrors(),
                 ]);
                 return $this->formatError([
-                    'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
+                    'system' => [Yii::t('app-api', 'Could not save to database: {0}', ['battle_events'])],
                     'system_' => $events->getErrors(),
                 ], HttpStatus::InternalServerError);
             }
@@ -337,11 +337,11 @@ final class BattleAction extends BaseAction
         foreach ($form->toDeathReasons($battle) as $reason) {
             if (!$reason->save()) {
                 $this->logError([
-                    'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_death_reason']) ],
+                    'system' => [Yii::t('app-api', 'Could not save to database: {0}', ['battle_death_reason'])],
                     'system_' => $reason->getErrors(),
                 ]);
                 return $this->formatError([
-                    'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_death_reason']) ],
+                    'system' => [Yii::t('app-api', 'Could not save to database: {0}', ['battle_death_reason'])],
                     'system_' => $reason->getErrors(),
                 ], HttpStatus::InternalServerError);
             }
@@ -349,11 +349,11 @@ final class BattleAction extends BaseAction
         foreach ($form->toPlayers($battle) as $player) {
             if (!$player->save()) {
                 $this->logError([
-                    'system' => [ 'Could not save to database: battle_player' ],
+                    'system' => ['Could not save to database: battle_player'],
                     'system_' => $player->getErrors(),
                 ]);
                 return $this->formatError([
-                    'system' => [ 'Could not save to database: battle_player' ],
+                    'system' => ['Could not save to database: battle_player'],
                     'system_' => $player->getErrors(),
                 ], HttpStatus::InternalServerError);
             }

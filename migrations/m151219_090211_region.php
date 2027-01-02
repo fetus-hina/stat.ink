@@ -23,9 +23,9 @@ final class m151219_090211_region extends Migration
             'name' => 'VARCHAR(64) NOT NULL',
         ]);
         $this->batchInsert('region', ['key', 'name'], [
-            [ 'jp', 'Japan' ],
-            [ 'eu', 'Europe/Oceania' ],
-            [ 'na', 'North America' ],
+            ['jp', 'Japan'],
+            ['eu', 'Europe/Oceania'],
+            ['na', 'North America'],
         ]);
 
         return true;

@@ -43,9 +43,9 @@ RatioAsset::register($this);
 $this->registerJs('$(".bigrun-histogram").easyChartJs();');
 
 $datasetHistogram = [
-  'backgroundColor' => [ new JsExpression('window.colorScheme.graph2') ],
+  'backgroundColor' => [new JsExpression('window.colorScheme.graph2')],
   'barPercentage' => 1.0,
-  'borderColor' => [ new JsExpression('window.colorScheme.graph2') ],
+  'borderColor' => [new JsExpression('window.colorScheme.graph2')],
   'borderWidth' => 1,
   'categoryPercentage' => 1.0,
   'data' => array_map(
@@ -92,8 +92,8 @@ $makeWaveDistributionData = static function (
       ? new JsExpression('window.colorScheme.graph1')
       : new JsExpression('window.colorScheme._gray.black');
     return [
-      'backgroundColor' => [ $color ],
-      'borderColor' => [ $color ],
+      'backgroundColor' => [$color],
+      'borderColor' => [$color],
       'borderWidth' => $failedWave > 3 ? 2 : 1,
       'data' => $makeDistributionData(
         average: $average,

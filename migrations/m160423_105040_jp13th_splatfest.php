@@ -36,8 +36,8 @@ final class m160423_105040_jp13th_splatfest extends Migration
         )->id;
 
         $this->batchInsert('splatfest_team', ['fest_id', 'team_id', 'name', 'color_hue'], [
-            [ $festId, 1, 'ツナマヨネーズ', 184 ],
-            [ $festId, 2, '紅しゃけ', 352 ],
+            [$festId, 1, 'ツナマヨネーズ', 184],
+            [$festId, 2, '紅しゃけ', 352],
         ]);
 
         return true;

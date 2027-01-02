@@ -29,12 +29,12 @@ final class m170810_080542_french extends Migration
         $ansi = TypeHelper::instanceOf(Charset::findOne(['php_name' => 'CP1252']), Charset::class)->id;
 
         $this->batchInsert('language_charset', ['language_id', 'charset_id', 'is_win_acp'], [
-            [ $frFr, $utf8, false ],
-            [ $frFr, $utf16, false ],
-            [ $frFr, $ansi, true ],
-            [ $frCa, $utf8, false ],
-            [ $frCa, $utf16, false ],
-            [ $frCa, $ansi, true ],
+            [$frFr, $utf8, false],
+            [$frFr, $utf16, false],
+            [$frFr, $ansi, true],
+            [$frCa, $utf8, false],
+            [$frCa, $utf16, false],
+            [$frCa, $ansi, true],
         ]);
 
         return true;

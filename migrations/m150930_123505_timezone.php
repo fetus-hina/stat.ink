@@ -24,19 +24,19 @@ final class m150930_123505_timezone extends Migration
             'order' => $this->integer()->unique(),
         ]);
         $this->batchInsert('timezone', ['identifier', 'name', 'order'], [
-            [ 'Asia/Tokyo', 'Japan Time', 1 ],
-            [ 'Europe/Athens', 'European Time (East)', 11 ],
-            [ 'Europe/Paris', 'European Time (Central)', 12 ],
-            [ 'Europe/London', 'European Time (West)', 13 ],
-            [ 'America/New_York', 'North America (ET)', 21 ],
-            [ 'America/Chicago', 'North America (CT)', 22 ],
-            [ 'America/Denver', 'North America (MT)', 23 ],
-            [ 'America/Phoenix', 'North America (Arizona)', 24 ],
-            [ 'America/Los_Angeles', 'North America (PT)', 25 ],
-            [ 'America/Anchorage', 'North America (Alaska)', 26 ],
-            [ 'America/Adak', 'North America (Adak)', 27 ],
-            [ 'Pacific/Honolulu', 'Hawaii', 28 ],
-            [ 'Etc/UTC', 'UTC', 99 ],
+            ['Asia/Tokyo', 'Japan Time', 1],
+            ['Europe/Athens', 'European Time (East)', 11],
+            ['Europe/Paris', 'European Time (Central)', 12],
+            ['Europe/London', 'European Time (West)', 13],
+            ['America/New_York', 'North America (ET)', 21],
+            ['America/Chicago', 'North America (CT)', 22],
+            ['America/Denver', 'North America (MT)', 23],
+            ['America/Phoenix', 'North America (Arizona)', 24],
+            ['America/Los_Angeles', 'North America (PT)', 25],
+            ['America/Anchorage', 'North America (Alaska)', 26],
+            ['America/Adak', 'North America (Adak)', 27],
+            ['Pacific/Honolulu', 'Hawaii', 28],
+            ['Etc/UTC', 'UTC', 99],
         ]);
 
         return true;

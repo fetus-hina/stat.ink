@@ -59,12 +59,12 @@ final class m160722_075551_16th_splatfest extends Migration
             'splatfest_team',
             ['fest_id', 'team_id', 'name', 'color_hue'],
             [
-                [ $ids['jp'], 1, 'アオリ', 305],
-                [ $ids['jp'], 2, 'ホタル', 97],
-                [ $ids['eu'], 1, 'Callie', 305],
-                [ $ids['eu'], 2, 'Marie', 97],
-                [ $ids['na'], 1, 'Callie', 305],
-                [ $ids['na'], 2, 'Marie', 97],
+                [$ids['jp'], 1, 'アオリ', 305],
+                [$ids['jp'], 2, 'ホタル', 97],
+                [$ids['eu'], 1, 'Callie', 305],
+                [$ids['eu'], 2, 'Marie', 97],
+                [$ids['na'], 1, 'Callie', 305],
+                [$ids['na'], 2, 'Marie', 97],
             ],
         );
 

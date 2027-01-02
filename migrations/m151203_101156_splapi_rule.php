@@ -35,10 +35,10 @@ final class m151203_101156_splapi_rule extends Migration
             'splapi_rule',
             ['rule_id', 'name'],
             [
-                [ $rule['nawabari'], 'ナワバリバトル' ],
-                [ $rule['area'], 'ガチエリア' ],
-                [ $rule['yagura'], 'ガチヤグラ' ],
-                [ $rule['hoko'], 'ガチホコ' ],
+                [$rule['nawabari'], 'ナワバリバトル'],
+                [$rule['area'], 'ガチエリア'],
+                [$rule['yagura'], 'ガチヤグラ'],
+                [$rule['hoko'], 'ガチホコ'],
             ],
         );
 
