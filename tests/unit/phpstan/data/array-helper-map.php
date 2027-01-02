@@ -117,14 +117,16 @@ function run(
     assertType('array<int|string, int>', ArrayHelper::map($openObjects, 'key', 'id'));
     assertType('array<int|string, int>', ArrayHelper::map($openObjects, 'name', 'id'));
 
-    // Unknown cases keep the declared type
-    assertType('array', ArrayHelper::map($mixedRows, 'id', 'name'));
-    assertType('array', ArrayHelper::map($objectRows, 'tag', 'name'));
-    assertType('array', ArrayHelper::map($rows, $name, 'name'));
-    assertType('array', ArrayHelper::map($objectRows, 'name', 'name', 'tag'));
+    // The values are kept when the keys are unknown
+    assertType('array<mixed>', ArrayHelper::map($mixedRows, 'id', 'name'));
+    assertType('array<string>', ArrayHelper::map($objectRows, 'tag', 'name'));
+    assertType('array<string>', ArrayHelper::map($rows, $name, 'name'));
+    assertType('array<non-empty-array<string, string>>', ArrayHelper::map($objectRows, 'name', 'name', 'tag'));
 
     // A group that may be null may nest the result or not
-    assertType('array', ArrayHelper::map($rows, 'key', 'name', $maybeGroup));
+    assertType('array<non-empty-array<string, string>>|array<string, string>', ArrayHelper::map($rows, 'key', 'name', $maybeGroup));
+
+    // Non-array iterables keep the declared type
     assertType('array', ArrayHelper::map($generator, 'id', 'id'));
 
     // Subclasses that override map() may map the elements in another way

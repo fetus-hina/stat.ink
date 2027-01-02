@@ -125,13 +125,6 @@ parameters:
       identifier: instanceof.alwaysTrue
       path: models/query/AcceptLanguageQuery.php
     -
-      # asArray() queries return arrays, but ActiveQuery types the results by the model
-      identifier: argument.type
-      message: '#^Parameter \#\d+ \$callback of function (array_map|usort) expects .+, Closure\(array(, array)?\): .+ given\.$#'
-      paths:
-        - actions/entire/users/Splatoon2.php
-        - actions/show/v2/UserStatReportAction.php
-    -
       # The grid passes the row models of TModel, which the native type of the closures cannot express
       identifier: argument.type
       message: '#^Parameter \#1 \$model of method app\\components\\grid\\KillRatioColumn<TModel of yii\\db\\ActiveRecord>::getKillRat(e|io)\(\) expects TModel of yii\\db\\ActiveRecord, yii\\base\\Model given\.$#'

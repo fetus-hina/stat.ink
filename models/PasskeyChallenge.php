@@ -23,7 +23,7 @@ use yii\db\ExpressionInterface;
  * @property string $purpose
  * @property int|null $user_id
  * @property string $challenge
- * @property array<mixed>|null $payload
+ * @property mixed $payload
  * @property-read string $expires_at
  * @property-write string|ExpressionInterface $expires_at
  * @property-read string $created_at

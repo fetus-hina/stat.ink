@@ -70,13 +70,17 @@ function run(
     assertType('non-empty-array<string, array{key: string}>', ArrayHelper::index($nonEmptyRows, 'key'));
     assertType('array<string, app\tests\unit\phpstan\data\ArrayHelperGetColumn\Child>', ArrayHelper::index($nonEmptyChildren, 'name'));
 
-    // Unknown cases keep the declared type
-    assertType('array', ArrayHelper::index($mixedRows, 'id'));
-    assertType('array', ArrayHelper::index($objectRows, 'tag'));
-    assertType('array', ArrayHelper::index($rows, $name));
-    assertType('array', ArrayHelper::index($rows, null, 'key'));
-    assertType('array', ArrayHelper::index($rows, 'key', 'count'));
-    assertType('array', ArrayHelper::index($rows, 'key', ['count']));
+    // The elements are kept when the key is unknown
+    assertType('array<array<string, mixed>>', ArrayHelper::index($mixedRows, 'id'));
+    assertType('array<array{tag: app\tests\unit\phpstan\data\ArrayHelperGetColumn\Child}>', ArrayHelper::index($objectRows, 'tag'));
+    assertType('array<array{key: string, count: int}>', ArrayHelper::index($rows, $name));
+
+    // The groups nest the result: lists of the elements without a key
+    assertType('array<string, non-empty-list<array{key: string, count: int}>>', ArrayHelper::index($rows, null, 'key'));
+    assertType('array<int, non-empty-array<string, array{key: string, count: int}>>', ArrayHelper::index($rows, 'key', 'count'));
+    assertType('array<int, non-empty-array<string, array{key: string, count: int}>>', ArrayHelper::index($rows, 'key', ['count']));
+
+    // Non-array iterables keep the declared type
     assertType('array', ArrayHelper::index($generator, 'id'));
 
     // No groups keep the inferred type

@@ -78,7 +78,7 @@ use yii\db\ExpressionInterface;
  * @property int|null $bonus_id
  * @property int|null $env_id
  * @property string $client_uuid
- * @property array<mixed>|null $ua_variables
+ * @property mixed $ua_variables
  * @property string|null $ua_custom
  * @property int|null $agent_game_version_id
  * @property string|null $agent_game_version_date

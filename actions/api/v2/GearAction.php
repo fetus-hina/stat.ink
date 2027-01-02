@@ -21,7 +21,6 @@ use yii\db\ActiveQuery;
 use yii\web\ViewAction as BaseAction;
 
 use function array_map;
-use function array_values;
 use function preg_match;
 use function sprintf;
 
@@ -113,7 +112,7 @@ final class GearAction extends BaseAction
      */
     protected function formatCsvRows(ActiveQuery $query): Generator
     {
-        $langs = array_values(array_map(
+        $langs = array_map(
             TypeHelper::string(...),
             Language::find()
                 ->standard()
@@ -121,7 +120,7 @@ final class GearAction extends BaseAction
                 ->asArray()
                 ->select(['lang'])
                 ->column(),
-        ));
+        );
         yield [
             'type',
             'brand',
