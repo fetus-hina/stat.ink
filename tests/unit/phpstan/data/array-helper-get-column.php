@@ -67,19 +67,20 @@ function run(
     // Closures return what the closure returns
     assertType('list<string>', ArrayHelper::getColumn($children, fn (Child $c): string => $c->name ?? '', false));
 
-    // Unknown cases keep the declared type, also when the value type contains mixed
-    // (it would be stricter than the declared array without telling more)
-    assertType('array', ArrayHelper::getColumn($mixedMap, 'foo'));
-    assertType('array', ArrayHelper::getColumn($mixedRows, 'foo'));
-    assertType('array', ArrayHelper::getColumn($map, fn (array $row): array => $row));
-    assertType('array', ArrayHelper::getColumn($records, fn (Record $r): array => $r->attributes));
-    assertType('array', ArrayHelper::getColumn($map, 'count', $keepKeys));
+    // The keys are kept also when the values are mixed, or arrays of unknown elements
+    assertType('array<string, mixed>', ArrayHelper::getColumn($mixedMap, 'foo'));
+    assertType('array<string, mixed>', ArrayHelper::getColumn($mixedRows, 'foo'));
+    assertType('array<string, array>', ArrayHelper::getColumn($map, fn (array $row): array => $row));
+    assertType('array<int, array<string, mixed>>', ArrayHelper::getColumn($records, fn (Record $r): array => $r->attributes));
 
-    // Closures that never return would make the result an impossible non-empty array
-    assertType('array', ArrayHelper::getColumn($map, fn (array $row): never => throw new Exception()));
+    // The keys may be kept or dropped when $keepKeys is unknown
+    assertType('array<string, int>|list<int>', ArrayHelper::getColumn($map, 'count', $keepKeys));
 
-    // A non-constant name may be a dotted path
-    assertType('array', ArrayHelper::getColumn($map, $name));
+    // Closures that never return leave only the empty array possible
+    assertType('array<string, never>', ArrayHelper::getColumn($map, fn (array $row): never => throw new Exception()));
+
+    // A non-constant name may be a dotted path, so the values are unknown
+    assertType('array<string, mixed>', ArrayHelper::getColumn($map, $name));
 
     // Subclasses that override getColumn() may read the elements in another way, so the declared type
     // of the override is kept
